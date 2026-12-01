@@ -1,0 +1,306 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'طبخة';
+
+  @override
+  String get appNameAr => 'Tabkha';
+
+  @override
+  String get tagline => 'اعرض طبقك في ٣٠ ثانية.\nكل كأنك في بيت حد.';
+
+  @override
+  String get largeText => 'نص كبير';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get or => 'أو';
+
+  @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لتطلب أو لتدير مطبخك';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get emailHint => 'name@domain.com';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get forgotPasswordLink => 'نسيت كلمة المرور؟';
+
+  @override
+  String get loginButton => 'تسجيل الدخول';
+
+  @override
+  String get createNewAccount => 'إنشاء حساب جديد';
+
+  @override
+  String get trustBadge => 'سوق محلي مشفّر وموثّق';
+
+  @override
+  String get createAccountTitle => 'إنشاء حساب';
+
+  @override
+  String get createAccountSubtitle =>
+      'انضم إلى مجتمع الطهاة المنزليين الموثّقين في مصر';
+
+  @override
+  String get iWantTo => 'أريد أن...';
+
+  @override
+  String get safeVerified => 'آمن وموثّق';
+
+  @override
+  String get roleCustomerTitle => 'أطلب الطعام';
+
+  @override
+  String get roleCustomerSub => 'اعثر على طهاة منزليين موثّقين بالقرب مني';
+
+  @override
+  String get roleCookTitle => 'أبيع طبخي';
+
+  @override
+  String get roleCookSub => 'افتح مطبخي المنزلي';
+
+  @override
+  String get roleCannotChange => 'لا يمكن تغيير هذا الاختيار لاحقًا.';
+
+  @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get homeCookingTitle => 'أكل بيت حقيقي';
+
+  @override
+  String get homeCookingSub => 'مطبوخ بحب في القاهرة والجيزة';
+
+  @override
+  String get agreeTerms => 'أوافق على شروط الخدمة وسياسة الخصوصية';
+
+  @override
+  String get createAccountButton => 'إنشاء الحساب';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get logIn => 'تسجيل الدخول';
+
+  @override
+  String get forgotTitle => 'نسيت كلمة المرور';
+
+  @override
+  String get forgotSubtitle =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة التعيين.';
+
+  @override
+  String get sendResetLink => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get linkSentTitle => 'تم إرسال الرابط. تحقق من بريدك.';
+
+  @override
+  String linkSentBody(String email) {
+    return 'أرسلنا رابط إعادة تعيين كلمة المرور إلى $email. تحقق من البريد المزعج إن لم تجده.';
+  }
+
+  @override
+  String get needHelp =>
+      'تحتاج مساعدة؟ تواصل مع دعم مضيفي مطابخ طبخة في أي وقت.';
+
+  @override
+  String get backToLogin => 'العودة لتسجيل الدخول';
+
+  @override
+  String get emailRequired => 'من فضلك أدخل بريدك الإلكتروني';
+
+  @override
+  String get emailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get passwordRequired => 'من فضلك أدخل كلمة المرور';
+
+  @override
+  String get passwordTooShort => 'يجب ألا تقل كلمة المرور عن ٨ أحرف';
+
+  @override
+  String get nameRequired => 'من فضلك أدخل اسمك';
+
+  @override
+  String get phoneRequired => 'من فضلك أدخل رقم هاتفك';
+
+  @override
+  String get phoneInvalid => 'أدخل رقم هاتف صحيحًا';
+
+  @override
+  String get roleRequired => 'من فضلك اختر كيف ستستخدم طبخة';
+
+  @override
+  String get roleNotAllowed => 'لا يمكن اختيار هذا الدور';
+
+  @override
+  String get confirmMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get termsRequired => 'من فضلك وافق على الشروط للمتابعة';
+
+  @override
+  String get errEmailInUse => 'يوجد حساب بهذا البريد بالفعل';
+
+  @override
+  String get errInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get errTooManyRequests => 'محاولات كثيرة. حاول لاحقًا';
+
+  @override
+  String get errNetwork => 'لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى';
+
+  @override
+  String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى';
+
+  @override
+  String get customerHomeTitle => 'الرئيسية';
+
+  @override
+  String get cookDashboardTitle => 'لوحة الطاهي';
+
+  @override
+  String get underReviewTitle => 'طلبك قيد المراجعة';
+
+  @override
+  String get rejectedTitle => 'تم رفض طلبك';
+
+  @override
+  String get suspendedTitle => 'تم تعليق مطبخك';
+
+  @override
+  String get onboardingTitle => 'جهّز مطبخك';
+
+  @override
+  String get adminQueueTitle => 'قائمة الطلبات';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get languageSection => 'اللغة';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get appearanceSection => 'المظهر';
+
+  @override
+  String get largeTextMode => 'وضع النص الكبير';
+
+  @override
+  String get largeTextSub => 'يجعل النص أكبر وأسهل في القراءة';
+
+  @override
+  String get accountSection => 'الحساب';
+
+  @override
+  String get aboutSection => 'حول';
+
+  @override
+  String get termsPrivacy => 'الشروط وسياسة الخصوصية';
+
+  @override
+  String get aboutTabkha => 'عن طبخة';
+
+  @override
+  String get aboutBody =>
+      'طبخة تربط الطهاة المنزليين الموثّقين بمن يريدون أكل بيت.';
+
+  @override
+  String get versionLabel => 'الإصدار';
+
+  @override
+  String get termsComingSoon => 'سيتم نشر الشروط وسياسة الخصوصية قبل الإطلاق.';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get logoutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get logoutBody => 'ستحتاج إلى تسجيل الدخول مرة أخرى لاستخدام طبخة.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get statusSubmitted => 'تم الإرسال';
+
+  @override
+  String get statusInReview => 'قيد المراجعة';
+
+  @override
+  String get statusApproved => 'تمت الموافقة';
+
+  @override
+  String get underReviewBody =>
+      'نراجع بياناتك الآن. يستغرق ذلك عادةً من يوم إلى يومين.';
+
+  @override
+  String get underReviewNote => 'سنخطرك فور انتهاء المراجعة.';
+
+  @override
+  String get rejectedBody =>
+      'يحتاج طلبك إلى تعديلات قبل أن نتمكن من الموافقة عليه.';
+
+  @override
+  String get rejectionReasonLabel => 'سبب الرفض من المشرف';
+
+  @override
+  String get noReasonGiven => 'لم يتم ذكر سبب.';
+
+  @override
+  String get editResubmit => 'تعديل وإعادة الإرسال';
+
+  @override
+  String get suspendedBody =>
+      'تم تعليق مطبخك ولا يمكنه استقبال الطلبات. بياناتك للعرض فقط.';
+
+  @override
+  String get suspendedHelp => 'تعتقد أن هذا خطأ؟ تواصل مع دعم طبخة.';
+
+  @override
+  String get readOnlyBadge => 'للعرض فقط';
+
+  @override
+  String get settingsTooltip => 'الإعدادات';
+}

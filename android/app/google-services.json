@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "517892278383",
+    "project_id": "tabkha-9f4cd",
+    "storage_bucket": "tabkha-9f4cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:517892278383:android:1c2eebe153a8f7dcbba59a",
+        "android_client_info": {
+          "package_name": "com.tabkha.tabkha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6ssWa9MyL9AjVFZuIbnbohDwuDTzTiJ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

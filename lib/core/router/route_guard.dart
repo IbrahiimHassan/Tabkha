@@ -1,0 +1,77 @@
+import '../../features/auth/session.dart';
+import '../models/enums.dart';
+import 'app_routes.dart';
+
+const _authPaths = {AppPaths.login, AppPaths.register, AppPaths.forgotPassword};
+const _sharedPaths = {AppPaths.profile, AppPaths.editProfile, AppPaths.settings};
+const _onboardingPaths = {
+  AppPaths.onboardingStep1,
+  AppPaths.onboardingStep2,
+  AppPaths.onboardingStep3,
+};
+
+const _statusPaths = {AppPaths.underReview, AppPaths.rejected, AppPaths.suspended};
+
+bool _isCookArea(String p) => p.startsWith('/cook/');
+bool _isAdminArea(String p) => p.startsWith('/admin/');
+
+/// Where a signed-in user lands by default.
+String homePathFor(SessionState s) {
+  final user = s.user!;
+  switch (user.role) {
+    case UserRole.admin:
+      return AppPaths.adminQueue;
+    case UserRole.customer:
+      return AppPaths.customerHome;
+    case UserRole.cook:
+      final v = s.vendor;
+      if (v == null) return AppPaths.onboardingStep1;
+      switch (v.verificationStatus) {
+        case VerificationStatus.verified:
+          return AppPaths.cookDashboard;
+        case VerificationStatus.pending:
+          return AppPaths.underReview;
+        case VerificationStatus.rejected:
+          return AppPaths.rejected;
+        case VerificationStatus.suspended:
+          return AppPaths.suspended;
+      }
+  }
+}
+
+/// go_router redirect: returns the path to send the user to, or null to allow.
+String? resolveRedirect(SessionState s, String path) {
+  switch (s.status) {
+    case SessionStatus.unknown:
+      return path == AppPaths.splash ? null : AppPaths.splash;
+    case SessionStatus.signedOut:
+      return _authPaths.contains(path) ? null : AppPaths.login;
+    case SessionStatus.signedIn:
+      break;
+  }
+
+  final home = homePathFor(s);
+  if (path == AppPaths.splash || _authPaths.contains(path)) return home;
+  if (_sharedPaths.contains(path)) return null;
+
+  switch (s.user!.role) {
+    case UserRole.admin:
+      return _isAdminArea(path) ? null : home;
+    case UserRole.customer:
+      return (_isCookArea(path) || _isAdminArea(path)) ? home : null;
+    case UserRole.cook:
+      if (_isAdminArea(path)) return home;
+      final v = s.vendor;
+      if (v == null) return _onboardingPaths.contains(path) ? null : home;
+      switch (v.verificationStatus) {
+        case VerificationStatus.verified:
+          return (_statusPaths.contains(path) || _onboardingPaths.contains(path)) ? home : null;
+        case VerificationStatus.pending:
+          return path == AppPaths.underReview ? null : home;
+        case VerificationStatus.rejected:
+          return (path == AppPaths.rejected || _onboardingPaths.contains(path)) ? null : home;
+        case VerificationStatus.suspended:
+          return path == AppPaths.suspended ? null : home;
+      }
+  }
+}

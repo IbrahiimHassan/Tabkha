@@ -1,0 +1,220 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tabkha/core/users/mock_user_repository.dart';
+import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
+import 'package:tabkha/features/auth/auth_controller.dart';
+import 'package:tabkha/features/auth/auth_repository.dart';
+import 'package:tabkha/main.dart';
+
+Future<void> _pumpApp(WidgetTester tester, {MockAuthRepository? auth}) async {
+  tester.view.physicalSize = const Size(900, 2400);
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  final controller = AuthController(
+    auth ?? MockAuthRepository(seeded: true),
+    MockUserRepository(),
+    MockVendorRepository(),
+  );
+  addTearDown(controller.dispose);
+  await tester.pumpWidget(TabkhaApp(auth: controller, useGoogleFonts: false));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _enter(WidgetTester tester, int fieldIndex, String text) async {
+  await tester.enterText(find.byType(TextFormField).at(fieldIndex), text);
+}
+
+void main() {
+  group('login screen', () {
+    testWidgets('signed-out users land on the login screen', (tester) async {
+      await _pumpApp(tester);
+      expect(find.text('User Login'), findsOneWidget);
+      expect(find.text('Create a new account'), findsOneWidget);
+    });
+
+    testWidgets('empty form shows required-field errors', (tester) async {
+      await _pumpApp(tester);
+      await tester.tap(find.text('Log in'));
+      await tester.pump();
+      expect(find.text('Please enter your email'), findsOneWidget);
+      expect(find.text('Please enter your password'), findsOneWidget);
+    });
+
+    testWidgets('wrong password shows an error banner and stays on login', (tester) async {
+      await _pumpApp(tester);
+      await _enter(tester, 0, 'sara@tabkha.test');
+      await _enter(tester, 1, 'wrong-password');
+      await tester.tap(find.text('Log in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Incorrect email or password'), findsOneWidget);
+      expect(find.text('User Login'), findsOneWidget);
+    });
+
+    testWidgets('customer logs in and reaches home, then logs out', (tester) async {
+      await _pumpApp(tester);
+      await _enter(tester, 0, 'sara@tabkha.test');
+      await _enter(tester, 1, 'password123');
+      await tester.tap(find.text('Log in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Sara Ali'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('logout-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('User Login'), findsOneWidget);
+    });
+
+    testWidgets('a session persisted before launch skips the login screen', (tester) async {
+      final auth = MockAuthRepository(seeded: true);
+      await auth.signIn('sara@tabkha.test', 'password123');
+      await _pumpApp(tester, auth: auth);
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('User Login'), findsNothing);
+    });
+
+    testWidgets('pending cook is routed to the under-review screen', (tester) async {
+      await _pumpApp(tester);
+      await _enter(tester, 0, 'pending@tabkha.test');
+      await _enter(tester, 1, 'password123');
+      await tester.tap(find.text('Log in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Your application is under review'), findsOneWidget);
+    });
+
+    testWidgets('admin is routed to the application queue', (tester) async {
+      await _pumpApp(tester);
+      await _enter(tester, 0, 'admin@tabkha.test');
+      await _enter(tester, 1, 'password123');
+      await tester.tap(find.text('Log in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Application queue'), findsOneWidget);
+    });
+  });
+
+  group('forgot password screen', () {
+    testWidgets('sends a reset link and shows the confirmation', (tester) async {
+      final auth = MockAuthRepository(seeded: true);
+      await _pumpApp(tester, auth: auth);
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Forgot Password'), findsOneWidget);
+
+      await _enter(tester, 0, 'sara@tabkha.test');
+      await tester.tap(find.text('Send reset link'));
+      await tester.pumpAndSettle();
+      expect(find.text('Link sent. Check your inbox.'), findsOneWidget);
+      expect(auth.resetRequests, ['sara@tabkha.test']);
+    });
+
+    testWidgets('unknown email gets the same confirmation (no account leak)', (tester) async {
+      await _pumpApp(tester);
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      await _enter(tester, 0, 'nobody@tabkha.test');
+      await tester.tap(find.text('Send reset link'));
+      await tester.pumpAndSettle();
+      expect(find.text('Link sent. Check your inbox.'), findsOneWidget);
+    });
+
+    testWidgets('invalid email is rejected before sending', (tester) async {
+      await _pumpApp(tester);
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      await _enter(tester, 0, 'nope');
+      await tester.tap(find.text('Send reset link'));
+      await tester.pump();
+      expect(find.text('Enter a valid email address'), findsOneWidget);
+    });
+  });
+
+  group('register screen', () {
+    Future<void> openRegister(WidgetTester tester) async {
+      await _pumpApp(tester);
+      await tester.tap(find.text('Create a new account'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> fillValid(WidgetTester tester, {String email = 'fresh@tabkha.test'}) async {
+      await _enter(tester, 0, 'Fresh User');
+      await _enter(tester, 1, email);
+      await _enter(tester, 2, '101 234 5678');
+      await _enter(tester, 3, 'secret123');
+      await _enter(tester, 4, 'secret123');
+    }
+
+    testWidgets('shows both role cards with the customer role preselected', (tester) async {
+      await openRegister(tester);
+      expect(find.text('Order food'), findsOneWidget);
+      expect(find.text('Sell my cooking'), findsOneWidget);
+      expect(find.text('This choice cannot be changed later.'), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
+    });
+
+    testWidgets('empty form shows field errors and the terms error', (tester) async {
+      await openRegister(tester);
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pump();
+      expect(find.text('Please enter your name'), findsOneWidget);
+      expect(find.text('Please enter your email'), findsOneWidget);
+      expect(find.text('Please enter your phone number'), findsOneWidget);
+      expect(find.text('Please accept the terms to continue'), findsOneWidget);
+    });
+
+    testWidgets('mismatched confirm password is rejected', (tester) async {
+      await openRegister(tester);
+      await fillValid(tester);
+      await _enter(tester, 4, 'different123');
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pump();
+      expect(find.text('Passwords do not match'), findsOneWidget);
+    });
+
+    testWidgets('terms must be accepted even when the rest is valid', (tester) async {
+      await openRegister(tester);
+      await fillValid(tester);
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pump();
+      expect(find.text('Please accept the terms to continue'), findsOneWidget);
+      expect(find.text('Home'), findsNothing);
+    });
+
+    testWidgets('customer registers and lands on home', (tester) async {
+      await openRegister(tester);
+      await fillValid(tester);
+      await tester.ensureVisible(find.byKey(const Key('terms-checkbox')));
+      await tester.tap(find.byKey(const Key('terms-checkbox')));
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Fresh User'), findsOneWidget);
+    });
+
+    testWidgets('cook registers and is sent to kitchen onboarding', (tester) async {
+      await openRegister(tester);
+      await tester.tap(find.byKey(const Key('role-cook')));
+      await tester.pump();
+      await fillValid(tester, email: 'newcook@tabkha.test');
+      await tester.ensureVisible(find.byKey(const Key('terms-checkbox')));
+      await tester.tap(find.byKey(const Key('terms-checkbox')));
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Set up your kitchen'), findsOneWidget);
+    });
+
+    testWidgets('an email that already exists shows an error', (tester) async {
+      await openRegister(tester);
+      await fillValid(tester, email: 'sara@tabkha.test');
+      await tester.ensureVisible(find.byKey(const Key('terms-checkbox')));
+      await tester.tap(find.byKey(const Key('terms-checkbox')));
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pumpAndSettle();
+      expect(find.text('An account with this email already exists'), findsOneWidget);
+    });
+  });
+}
