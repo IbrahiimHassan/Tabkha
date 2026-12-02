@@ -56,7 +56,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final state = cart.state;
     final draft = checkout.draft;
     final isDelivery = draft.deliveryMethod == DeliveryMethod.delivery;
-    final error = checkoutErrorText(context, checkout.error);
+    final error =
+        checkout.backendError ?? checkoutErrorText(context, checkout.error);
 
     if (state.isEmpty) {
       return CheckoutScaffold(
@@ -94,13 +95,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         onPressed: checkout.isAvailable ? _continue : null,
       ),
       children: [
-        if (checkout.isPreview) ...[
-          CheckoutNotice(
-            title: l.checkoutPreviewTitle,
-            message: l.checkoutPreviewBody,
-          ),
-          const SizedBox(height: 20),
-        ] else if (!checkout.isAvailable) ...[
+        if (!checkout.isAvailable) ...[
           CheckoutNotice(message: l.checkoutUnavailable, warning: true),
           const SizedBox(height: 20),
         ],

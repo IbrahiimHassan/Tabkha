@@ -13,6 +13,7 @@ class FakeFirestore {
     return {path, id: path.split('/').at(-1), get: async () => this.snapshot(path)};
   }
   collection(path) { return {doc: (id = randomUUID()) => this.doc(`${path}/${id}`)}; }
+  async getAll(...refs) { return refs.map(ref => this.snapshot(ref.path)); }
   snapshot(path) {
     const data = this.data.get(path);
     return {exists: data !== undefined, data: () => clone(data)};

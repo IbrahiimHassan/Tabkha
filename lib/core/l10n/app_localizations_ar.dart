@@ -495,12 +495,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkoutTestBadge => 'تجريبي';
 
   @override
-  String get checkoutPreviewTitle => 'معاينة إتمام الطلب';
-
-  @override
-  String get checkoutPreviewBody => 'تُحفظ الطلبات التجريبية على هذا الجهاز.';
-
-  @override
   String get checkoutUnavailable =>
       'لم يتم ربط إتمام الطلب بعد. يمكنك مراجعة الطلب والعودة إلى السلة.';
 
@@ -539,33 +533,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkoutPaymentTitle => 'الدفع بالبطاقة';
 
   @override
-  String get checkoutPaymentPreview => 'معاينة الدفع';
-
-  @override
-  String get checkoutPaymentPreviewBody =>
-      'لن يتم خصم أي مبلغ. سيتم ربط الدفع عبر باي موب في الخطوة التالية.';
-
-  @override
-  String get checkoutTestCard => 'بطاقة تجريبية';
-
-  @override
-  String get checkoutCardHolder => 'حامل البطاقة';
-
-  @override
-  String get checkoutCardHolderValue => 'عميل طبخة';
-
-  @override
   String get checkoutSecureTitle => 'الدفع الآمن بالبطاقة';
 
   @override
   String get checkoutSecureBody =>
       'ستُدخل بيانات بطاقتك في صفحة الدفع الآمنة لباي موب.';
-
-  @override
-  String get checkoutPreviewPay => 'معاينة الدفع';
-
-  @override
-  String get checkoutPreviewDecline => 'معاينة رفض الدفع';
 
   @override
   String get checkoutPaymentProcessing => 'جارٍ معالجة الدفع…';
@@ -582,9 +554,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkoutReturn => 'العودة لإتمام الطلب';
-
-  @override
-  String get checkoutPaymobPending => 'لم يتم ربط بيئة باي موب التجريبية بعد.';
 
   @override
   String get checkoutOrderPlaced => 'تم إرسال الطلب!';
@@ -606,9 +575,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkoutAwaitingCook => 'في انتظار تأكيد المطبخ';
 
   @override
-  String get checkoutLocalOrder => 'هذا طلب تجريبي محفوظ على جهازك.';
-
-  @override
   String get checkoutViewDetails => 'عرض تفاصيل الطلب';
 
   @override
@@ -622,7 +588,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkoutDeliveryFeeNote =>
-      'الاستلام من المطبخ مجاني. رسوم التوصيل التجريبية ١٥ جنيهاً.';
+      'الاستلام من المطبخ مجاني. التوصيل مقابل ١٥ جنيهاً.';
 
   @override
   String get checkoutReceiptTitle => 'تفاصيل الطلب';
@@ -631,5 +597,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkoutEmptyBody => 'أضف طبقاً إلى السلة قبل إتمام الطلب.';
 
   @override
-  String get checkoutPaidPreview => 'بطاقة · تمت الموافقة التجريبية';
+  String get checkoutLoadTestCart => 'تحميل السلة التجريبية';
+
+  @override
+  String get checkoutSandboxMode => 'وضع باي موب التجريبي';
+
+  @override
+  String get checkoutSandboxBody =>
+      'يستخدم هذا الدفع بوابة باي موب التجريبية، دون خصم أموال حقيقية.';
+
+  @override
+  String get checkoutTestCardLabel => 'بطاقة باي موب التجريبية';
+
+  @override
+  String get checkoutCopyCard => 'نسخ رقم البطاقة التجريبية';
+
+  @override
+  String get checkoutTestCardDetails =>
+      'تاريخ الانتهاء: 12/30 · رمز الأمان: 123';
 }

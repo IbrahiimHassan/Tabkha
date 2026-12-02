@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 
 import '../../core/models/checkout.dart';
 import '../../core/models/enums.dart';
@@ -12,18 +13,13 @@ import 'checkout_repository.dart';
 enum CheckoutError { addressRequired, unavailable, paymentDeclined, saveFailed }
 
 class CheckoutController extends ChangeNotifier {
-  CheckoutController({
-    required this.cart,
-    required this.repository,
-    this.previewDelay = const Duration(milliseconds: 1100),
-  }) {
+  CheckoutController({required this.cart, required this.repository}) {
     cart.addListener(_cartChanged);
     _cartChanged();
   }
 
   final CartController cart;
   final CheckoutRepository repository;
-  final Duration previewDelay;
   CheckoutDraft _draft = const CheckoutDraft();
   String? _customerId;
   String? _vendorId;
@@ -32,10 +28,10 @@ class CheckoutController extends ChangeNotifier {
   bool _disposed = false;
   bool isSubmitting = false;
   CheckoutError? error;
+  String? backendError;
   CheckoutReceipt? receipt;
 
   CheckoutDraft get draft => _draft;
-  bool get isPreview => repository.isPreview;
   bool get isAvailable => repository.isAvailable;
   CheckoutQuote get quote => CheckoutQuote(
     subtotalCents: cart.state.subtotalCents,
@@ -60,16 +56,10 @@ class CheckoutController extends ChangeNotifier {
       _vendorId = cart.state.vendor?.uid;
       _attemptId = null;
       error = null;
+      backendError = null;
       if (accountChanged) {
         receipt = null;
-        _draft = CheckoutDraft(
-          address: isPreview
-              ? const CheckoutAddress(
-                  street: 'Nasr City, Street 9, Building 12',
-                  details: 'Floor 3, Apt 6 · Ring bell',
-                )
-              : null,
-        );
+        _draft = const CheckoutDraft();
       }
     }
     _notify();
@@ -93,11 +83,13 @@ class CheckoutController extends ChangeNotifier {
     );
     error = null;
     _attemptId = null;
+    backendError = null;
     _notify();
   }
 
   bool validate() {
     error = null;
+    backendError = null;
     if (!isAvailable ||
         cart.isLoading ||
         cart.state.isEmpty ||
@@ -111,7 +103,7 @@ class CheckoutController extends ChangeNotifier {
     return error == null;
   }
 
-  Future<CheckoutReceipt?> submit({bool declinePreviewPayment = false}) async {
+  Future<CheckoutReceipt?> submit() async {
     if (isSubmitting || !validate()) return null;
     final customerId = cart.customerId!;
     final snapshot = cart.state;
@@ -124,15 +116,10 @@ class CheckoutController extends ChangeNotifier {
     isSubmitting = true;
     _notify();
     try {
-      await Future<void>.delayed(previewDelay);
+      await Future<void>.value();
       if (_disposed ||
           customerId != cart.customerId ||
           !identical(snapshot, cart.state)) {
-        return null;
-      }
-      if (submittedDraft.paymentMethod == CheckoutPaymentMethod.card &&
-          declinePreviewPayment) {
-        error = CheckoutError.paymentDeclined;
         return null;
       }
       final now = DateTime.now();
@@ -167,19 +154,24 @@ class CheckoutController extends ChangeNotifier {
           kitchenName: snapshot.vendor!.kitchenName,
           draft: submittedDraft,
           quote: submittedQuote,
-          paymentReference:
-              submittedDraft.paymentMethod == CheckoutPaymentMethod.card
-              ? 'preview-$attemptId'
-              : null,
         ),
       );
       if (_disposed || customerId != cart.customerId) return null;
       receipt = result;
       if (identical(snapshot, cart.state)) await cart.clear();
       return result;
-    } catch (_) {
+    } catch (failure) {
       if (!_disposed && customerId == cart.customerId) {
-        error = CheckoutError.saveFailed;
+        error = failure is PaymentDeclinedException
+            ? CheckoutError.paymentDeclined
+            : CheckoutError.saveFailed;
+        backendError = failure is PaymentDeclinedException
+            ? failure.message
+            : failure is FirebaseFunctionsException
+            ? failure.message
+            : failure is StateError
+            ? failure.message.toString()
+            : null;
       }
       return null;
     } finally {

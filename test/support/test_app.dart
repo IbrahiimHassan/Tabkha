@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tabkha/core/settings/settings_controller.dart';
+import 'package:tabkha/core/orders/local_order_repository.dart';
 import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/features/auth/auth_controller.dart';
 import 'package:tabkha/features/auth/auth_repository.dart';
+import 'package:tabkha/features/cart/cart_demo_data.dart';
 import 'package:tabkha/main.dart';
+
+import 'fake_checkout_repository.dart';
 
 /// Everything a widget test needs to drive the app against in-memory data.
 class TestApp {
@@ -33,7 +37,7 @@ Future<TestApp> pumpTabkha(
   WidgetTester tester, {
   MockAuthRepository? auth,
   Map<String, Object> storedPrefs = const {},
-  bool useMockCartData = false,
+  bool seedCart = false,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 2;
@@ -48,13 +52,17 @@ Future<TestApp> pumpTabkha(
   final controller = AuthController(authRepo, users, vendors);
   addTearDown(controller.dispose);
   final settings = SettingsController(prefs);
+  final orders = LocalOrderRepository();
+  addTearDown(orders.dispose);
 
   await tester.pumpWidget(
     TabkhaApp(
       auth: controller,
       settings: settings,
       useGoogleFonts: false,
-      useMockCartData: useMockCartData,
+      initialCart: seedCart ? demoCart : null,
+      orderCache: orders,
+      checkoutRepository: FakeCheckoutRepository(orders),
     ),
   );
   await tester.pumpAndSettle();

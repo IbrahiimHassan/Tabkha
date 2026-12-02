@@ -16,7 +16,7 @@ one maximum instance, 256 MiB memory, concurrency 1, and a 30-second timeout.
 | `paymobWebhook` | HTTP POST | Verify the HMAC and match payment amount, currency, integration and Paymob order before finalizing |
 
 Callable endpoints require Firebase Authentication and a `users/<uid>` document
-with `role: "customer"`. Sara's local mock login is not a Firebase session.
+with `role: "customer"`. The app signs in through Firebase Authentication.
 
 ## Build and deploy
 
@@ -36,9 +36,10 @@ Cloud Run APIs. Firebase project billing must already support Functions.
 
 ## Configure Paymob sandbox
 
-The initial deployment keeps `PAYMOB_ENABLED=false`. All five functions can be
-registered before merchant credentials exist. The two Paymob endpoints explicitly
-report unavailable in this state. They do not fabricate payment success.
+The example configuration starts with `PAYMOB_ENABLED=false`. All five functions
+can be registered before merchant credentials exist. The Paymob endpoints report
+unavailable in this state. The current `tabkha-9f4cd` deployment has its test
+configuration enabled and both secrets set.
 
 1. Copy `.env.example` to `.env.tabkha-9f4cd` if that local file does not exist.
 2. Fill its public key and card integration ID using the same Paymob **test**
@@ -92,8 +93,10 @@ the same quote ID after the SDK returns, and confirm only when `orderId` exists.
 An SDK success result is not proof that the backend has created the order.
 
 The Flutter caller must use `FirebaseFunctions.instanceFor(region: 'europe-west1')`.
-The existing checkout UI remains a local preview until its Firebase adapter and
-the Paymob SDK are connected; this deployment does not change mock-mode behavior.
+Flutter's Firebase adapter and Paymob SDK are connected in the app.
+A completed status response additionally
+contains the canonical `order` and checkout `details`; order dates and status
+history dates use ISO strings, which the Dart adapter converts before parsing.
 
 ## Data and consistency
 
@@ -101,7 +104,7 @@ the Paymob SDK are connected; this deployment does not change mock-mode behavior
   Dart model. The stable ID prevents duplicate order/promo/capacity writes on retry.
 - `checkoutDetails/<quoteId>` stores address, delivery time, discount, fee and
   payment reference separately. `scheduledFor` is an ISO string at this boundary;
-  the future Dart adapter must convert it when constructing CheckoutDraft.
+  the Dart adapter converts it when constructing CheckoutDraft.
 - `checkoutQuotes` stores server quotes and checkout state.
 - `paymentAttempts`, `paymentEvents`, and `paymobOrders` correlate gateway results.
 - `checkoutCapacity/<vendorId>_<Cairo date>` counts ordered dish quantities against
