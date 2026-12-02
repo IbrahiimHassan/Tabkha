@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/l10n/app_localizations.dart';
-import '../../../core/models/enums.dart';
 import '../../../core/router/app_routes.dart';
 import '../auth_controller.dart';
 
@@ -23,9 +22,9 @@ class PlaceholderScreen extends StatelessWidget {
         actions: [
           IconButton(
             key: const Key('cart-button'),
-            tooltip: l.logout,
+            tooltip: l.cartTitle,
             icon: const Icon(Icons.shopping_bag_outlined),
-            onPressed: () => context.read<AuthController>().logout(),
+            onPressed: () => context.pushNamed(AppRoutes.cart),
           ),
           IconButton(
             key: const Key('open-settings'),
@@ -42,27 +41,9 @@ class PlaceholderScreen extends StatelessWidget {
         ],
       ),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              user?.name ?? '',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            if (user?.role == UserRole.customer &&
-                title == l.customerHomeTitle) ...[
-              const SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: FilledButton.icon(
-                  key: const Key('open-cart'),
-                  onPressed: () => context.pushNamed(AppRoutes.cart),
-                  icon: const Icon(Icons.shopping_bag_outlined),
-                  label: Text(l.cartTitle),
-                ),
-              ),
-            ],
-          ],
+        child: Text(
+          user?.name ?? '',
+          style: Theme.of(context).textTheme.titleLarge,
         ),
       ),
     );
