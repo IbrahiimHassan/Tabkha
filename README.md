@@ -52,3 +52,13 @@ until that backend exists. Preview orders are not sent to cooks or Firebase.
 - Android Firebase options are configured; configure iOS before running on iOS.
 - TODO (Blaze): wire `lib/services/fcm/notify.dart` to Cloud Functions.
 - Gemini / Cloud Functions / Cloud Storage deliberately deferred.
+
+## Checkout Functions
+
+The TypeScript backend is registered under the `checkout` codebase in
+`firebase.json` and linked to project `tabkha-9f4cd`. See
+[functions/README.md](functions/README.md) for endpoint contracts, deployment,
+Paymob test credentials, region settings, and current integration limits.
+The Paymob endpoints deploy disabled until their test configuration and Secret
+Manager credentials are supplied. The Flutter checkout remains a local preview
+until its Firebase adapter is connected.
