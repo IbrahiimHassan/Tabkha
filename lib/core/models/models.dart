@@ -1,4 +1,5 @@
 export 'app_user.dart';
+export 'checkout.dart';
 export 'dish.dart';
 export 'enums.dart';
 export 'insight.dart';

@@ -8,6 +8,9 @@ import '../../features/auth/screens/placeholder_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/cart/screens/cart_screen.dart';
+import '../../features/checkout/screens/card_payment_screen.dart';
+import '../../features/checkout/screens/checkout_screen.dart';
+import '../../features/checkout/screens/order_placed_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
 import '../../features/vendor_onboarding/screens/rejected_screen.dart';
 import '../../features/vendor_onboarding/screens/suspended_screen.dart';
@@ -64,7 +67,18 @@ GoRouter buildRouter(AuthController auth) {
       GoRoute(
         path: AppPaths.checkout,
         name: AppRoutes.checkout,
-        builder: (_, _) => placeholder((l) => l.checkoutTitle),
+        builder: (_, _) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.cardPayment,
+        name: AppRoutes.cardPayment,
+        builder: (_, _) => const CardPaymentScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.orderPlaced,
+        name: AppRoutes.orderPlaced,
+        builder: (_, state) =>
+            OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
       ),
       // Destinations owned by other stories: placeholders until they are built.
       GoRoute(
