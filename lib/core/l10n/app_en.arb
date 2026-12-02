@@ -211,8 +211,6 @@
   "checkoutCard": "Card",
   "checkoutCardDescription": "Debit or credit card",
   "checkoutTestBadge": "Test",
-  "checkoutPreviewTitle": "Checkout preview",
-  "checkoutPreviewBody": "Preview orders are saved on this device.",
   "checkoutUnavailable": "Checkout is not connected yet. You can review your order and return to your cart.",
   "checkoutTotal": "Total Amount",
   "checkoutFeesNote": "Includes kitchen fees",
@@ -225,35 +223,25 @@
   "checkoutCancel": "Cancel",
   "checkoutPromo": "Add a promo code",
   "checkoutPaymentTitle": "Pay by card",
-  "checkoutPaymentPreview": "Payment preview",
-  "checkoutPaymentPreviewBody": "No charge will occur. Paymob checkout will be connected in the next step.",
-  "checkoutTestCard": "TEST CARD",
-  "checkoutCardHolder": "CARDHOLDER",
-  "checkoutCardHolderValue": "TABKHA CUSTOMER",
   "checkoutSecureTitle": "Secure card checkout",
   "checkoutSecureBody": "Your card details will be entered in Paymob’s secure checkout.",
-  "checkoutPreviewPay": "Preview payment",
-  "checkoutPreviewDecline": "Preview a declined payment",
   "checkoutPaymentProcessing": "Processing payment…",
   "checkoutPaymentProcessingBody": "Please keep this screen open.",
   "checkoutPaymentFailed": "Payment declined",
   "checkoutPaymentFailedBody": "Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.",
   "checkoutReturn": "Return to checkout",
-  "checkoutPaymobPending": "Paymob sandbox is not connected yet.",
   "checkoutOrderPlaced": "Order placed!",
   "checkoutBrand": "FRESH & HOMEMADE",
   "checkoutOrderPending": "{kitchen} will confirm it shortly",
   "checkoutOrderLabel": "Order #{reference}",
   "checkoutAwaitingCook": "Waiting for cook confirmation",
-  "checkoutLocalOrder": "This is a preview order, saved on your device.",
   "checkoutViewDetails": "View order details",
   "checkoutBackHome": "Back to home",
   "checkoutMissingOrder": "We couldn’t find this order.",
   "checkoutScheduledFor": "Requested time",
-  "checkoutDeliveryFeeNote": "Pickup is free. The preview delivery fee is 15 EGP.",
+  "checkoutDeliveryFeeNote": "Pickup is free. Delivery is 15 EGP.",
   "checkoutReceiptTitle": "Order details",
   "checkoutEmptyBody": "Add a dish to your cart before checking out.",
-  "checkoutPaidPreview": "Card · preview approved",
   "@checkoutCutoff": {
     "placeholders": {
       "time": {
@@ -274,5 +262,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "checkoutLoadTestCart": "Load test cart",
+  "checkoutSandboxMode": "Paymob test mode",
+  "checkoutSandboxBody": "This uses Paymob’s test gateway. No real money is charged.",
+  "checkoutTestCardLabel": "Paymob test card",
+  "checkoutCopyCard": "Copy test card number",
+  "checkoutTestCardDetails": "Expiry: 12/30 · CVV: 123"
 }

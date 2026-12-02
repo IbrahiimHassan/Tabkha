@@ -1,3 +1,5 @@
+import '../../support/fake_checkout_repository.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -19,14 +21,19 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> setup({
   final cart = CartController(
     storage: MemoryCartStorage(),
     promos: MockPromoCodeRepository(),
-    demoCart: demoCart,
+    initialCart: demoCart,
   );
   await cart.setCustomer('cust_1');
   final store = orders ?? LocalOrderRepository();
   final checkout = CheckoutController(
     cart: cart,
-    repository: repository ?? PreviewCheckoutRepository(store),
-    previewDelay: Duration.zero,
+    repository: repository ?? FakeCheckoutRepository(store),
+  );
+  checkout.update(
+    address: const CheckoutAddress(
+      street: 'Nasr City, Street 9, Building 12',
+      details: 'Floor 3, Apt 6 · Ring bell',
+    ),
   );
   addTearDown(checkout.dispose);
   addTearDown(cart.dispose);
@@ -34,7 +41,7 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> setup({
   return (cart, checkout, store);
 }
 
-class _LostResponseRepository extends PreviewCheckoutRepository {
+class _LostResponseRepository extends FakeCheckoutRepository {
   _LostResponseRepository(super.orders);
   bool first = true;
   @override
@@ -89,13 +96,14 @@ void main() {
         paymentMethod: CheckoutPaymentMethod.card,
         address: const CheckoutAddress(street: '10 Test Street, Cairo'),
       );
-      expect(await checkout.submit(declinePreviewPayment: true), isNull);
+      (checkout.repository as FakeCheckoutRepository).declineNextPayment = true;
+      expect(await checkout.submit(), isNull);
       expect(checkout.error, CheckoutError.paymentDeclined);
       expect(cart.state.items, hasLength(2));
       expect(await orders.watchForCustomer('cust_1').first, isEmpty);
       final result = await checkout.submit();
       expect(result!.order.paymentMethod, 'card');
-      expect(result.paymentReference, startsWith('preview-'));
+      expect(result.paymentReference, 'test-payment-ref');
       expect(result.draft.address!.street, '10 Test Street, Cairo');
       expect(cart.state.isEmpty, isTrue);
     },
@@ -118,7 +126,7 @@ void main() {
   });
 
   test(
-    'account switch cancels an in-flight preview and restricts receipt access',
+    'account switch cancels a submission and restricts receipt access',
     () async {
       final (cart, checkout, orders) = await setup();
       final pending = checkout.submit();
@@ -126,6 +134,8 @@ void main() {
       expect(await pending, isNull);
       expect(await orders.watchForCustomer('cust_1').first, isEmpty);
       await cart.setCustomer('cust_1');
+      expect(checkout.draft.address, isNull);
+      checkout.update(deliveryMethod: DeliveryMethod.pickup);
       final receipt = await checkout.submit();
       expect(receipt, isNotNull);
       await cart.setCustomer('cust_2');
@@ -134,7 +144,7 @@ void main() {
     },
   );
 
-  test('unconfigured live checkout cannot create a preview order', () async {
+  test('unconfigured checkout cannot create an order', () async {
     final (cart, checkout, orders) = await setup(
       repository: const UnavailableCheckoutRepository(),
     );

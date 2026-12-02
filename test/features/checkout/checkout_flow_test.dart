@@ -1,3 +1,5 @@
+import '../../support/fake_checkout_repository.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -70,7 +72,7 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
   final cart = CartController(
     storage: MemoryCartStorage(),
     promos: MockPromoCodeRepository(),
-    demoCart: demoCart,
+    initialCart: demoCart,
   );
   await cart.setCustomer('cust_1');
   final orders = LocalOrderRepository();
@@ -78,8 +80,13 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
     cart: cart,
     repository: live
         ? const UnavailableCheckoutRepository()
-        : PreviewCheckoutRepository(orders),
-    previewDelay: const Duration(milliseconds: 80),
+        : FakeCheckoutRepository(orders),
+  );
+  checkout.update(
+    address: const CheckoutAddress(
+      street: 'Nasr City, Street 9, Building 12',
+      details: 'Floor 3, Apt 6 · Ring bell',
+    ),
   );
   addTearDown(checkout.dispose);
   addTearDown(cart.dispose);
@@ -176,13 +183,15 @@ void main() {
   testWidgets(
     'app providers connect Sara login, cart, checkout and confirmation',
     (tester) async {
-      await support.pumpTabkha(tester, useMockCartData: true);
+      await support.pumpTabkha(tester, seedCart: true);
       await support.loginAs(tester, 'sara@tabkha.test');
-      await tester.tap(find.byKey(const Key('cart-button')));
+      await tester.tap(find.byKey(const Key('load-test-cart')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('cart-checkout')));
       await tester.pumpAndSettle();
       expect(find.byType(CheckoutScreen), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('checkout-delivery-pickup')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('checkout-submit')));
       await tester.pumpAndSettle();
       expect(find.byType(OrderPlacedScreen), findsOneWidget);
@@ -312,15 +321,15 @@ void main() {
     expect(cart.state.isEmpty, isFalse);
     await tester.tap(find.byKey(const Key('checkout-submit')));
     await tester.pumpAndSettle();
-    await reveal(tester, find.byKey(const Key('card-preview-decline')));
-    await tester.tap(find.byKey(const Key('card-preview-decline')));
+    (checkout.repository as FakeCheckoutRepository).declineNextPayment = true;
+    await tester.tap(find.byKey(const Key('card-pay')));
     await tester.pump(const Duration(milliseconds: 20));
     await preview(tester, 'checkout-card-processing');
     await tester.pumpAndSettle();
     expect(find.text('Payment declined'), findsOneWidget);
     expect(cart.state.isEmpty, isFalse);
     await preview(tester, 'checkout-card-declined');
-    await tester.tap(find.byKey(const Key('card-preview-pay')));
+    await tester.tap(find.byKey(const Key('card-pay')));
     await tester.pumpAndSettle();
     expect(find.text('Order placed!'), findsOneWidget);
     expect(checkout.receipt!.order.paymentMethod, 'card');
@@ -340,7 +349,7 @@ void main() {
       await tester.tap(find.byKey(const Key('checkout-submit')));
       await tester.pumpAndSettle();
       await preview(tester, 'checkout-arabic-card');
-      await tester.tap(find.byKey(const Key('card-preview-pay')));
+      await tester.tap(find.byKey(const Key('card-pay')));
       await tester.pumpAndSettle();
       await preview(tester, 'checkout-arabic-confirmation');
       expect(find.byType(OrderPlacedScreen), findsOneWidget);

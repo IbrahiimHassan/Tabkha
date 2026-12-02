@@ -500,12 +500,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutTestBadge => 'Test';
 
   @override
-  String get checkoutPreviewTitle => 'Checkout preview';
-
-  @override
-  String get checkoutPreviewBody => 'Preview orders are saved on this device.';
-
-  @override
   String get checkoutUnavailable =>
       'Checkout is not connected yet. You can review your order and return to your cart.';
 
@@ -545,33 +539,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutPaymentTitle => 'Pay by card';
 
   @override
-  String get checkoutPaymentPreview => 'Payment preview';
-
-  @override
-  String get checkoutPaymentPreviewBody =>
-      'No charge will occur. Paymob checkout will be connected in the next step.';
-
-  @override
-  String get checkoutTestCard => 'TEST CARD';
-
-  @override
-  String get checkoutCardHolder => 'CARDHOLDER';
-
-  @override
-  String get checkoutCardHolderValue => 'TABKHA CUSTOMER';
-
-  @override
   String get checkoutSecureTitle => 'Secure card checkout';
 
   @override
   String get checkoutSecureBody =>
       'Your card details will be entered in Paymob’s secure checkout.';
-
-  @override
-  String get checkoutPreviewPay => 'Preview payment';
-
-  @override
-  String get checkoutPreviewDecline => 'Preview a declined payment';
 
   @override
   String get checkoutPaymentProcessing => 'Processing payment…';
@@ -588,9 +560,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkoutReturn => 'Return to checkout';
-
-  @override
-  String get checkoutPaymobPending => 'Paymob sandbox is not connected yet.';
 
   @override
   String get checkoutOrderPlaced => 'Order placed!';
@@ -612,10 +581,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutAwaitingCook => 'Waiting for cook confirmation';
 
   @override
-  String get checkoutLocalOrder =>
-      'This is a preview order, saved on your device.';
-
-  @override
   String get checkoutViewDetails => 'View order details';
 
   @override
@@ -628,8 +593,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkoutScheduledFor => 'Requested time';
 
   @override
-  String get checkoutDeliveryFeeNote =>
-      'Pickup is free. The preview delivery fee is 15 EGP.';
+  String get checkoutDeliveryFeeNote => 'Pickup is free. Delivery is 15 EGP.';
 
   @override
   String get checkoutReceiptTitle => 'Order details';
@@ -639,5 +603,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add a dish to your cart before checking out.';
 
   @override
-  String get checkoutPaidPreview => 'Card · preview approved';
+  String get checkoutLoadTestCart => 'Load test cart';
+
+  @override
+  String get checkoutSandboxMode => 'Paymob test mode';
+
+  @override
+  String get checkoutSandboxBody =>
+      'This uses Paymob’s test gateway. No real money is charged.';
+
+  @override
+  String get checkoutTestCardLabel => 'Paymob test card';
+
+  @override
+  String get checkoutCopyCard => 'Copy test card number';
+
+  @override
+  String get checkoutTestCardDetails => 'Expiry: 12/30 · CVV: 123';
 }

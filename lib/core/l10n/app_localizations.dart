@@ -1010,18 +1010,6 @@ abstract class AppLocalizations {
   /// **'Test'**
   String get checkoutTestBadge;
 
-  /// No description provided for @checkoutPreviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkout preview'**
-  String get checkoutPreviewTitle;
-
-  /// No description provided for @checkoutPreviewBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview orders are saved on this device.'**
-  String get checkoutPreviewBody;
-
   /// No description provided for @checkoutUnavailable.
   ///
   /// In en, this message translates to:
@@ -1094,36 +1082,6 @@ abstract class AppLocalizations {
   /// **'Pay by card'**
   String get checkoutPaymentTitle;
 
-  /// No description provided for @checkoutPaymentPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment preview'**
-  String get checkoutPaymentPreview;
-
-  /// No description provided for @checkoutPaymentPreviewBody.
-  ///
-  /// In en, this message translates to:
-  /// **'No charge will occur. Paymob checkout will be connected in the next step.'**
-  String get checkoutPaymentPreviewBody;
-
-  /// No description provided for @checkoutTestCard.
-  ///
-  /// In en, this message translates to:
-  /// **'TEST CARD'**
-  String get checkoutTestCard;
-
-  /// No description provided for @checkoutCardHolder.
-  ///
-  /// In en, this message translates to:
-  /// **'CARDHOLDER'**
-  String get checkoutCardHolder;
-
-  /// No description provided for @checkoutCardHolderValue.
-  ///
-  /// In en, this message translates to:
-  /// **'TABKHA CUSTOMER'**
-  String get checkoutCardHolderValue;
-
   /// No description provided for @checkoutSecureTitle.
   ///
   /// In en, this message translates to:
@@ -1135,18 +1093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your card details will be entered in Paymob’s secure checkout.'**
   String get checkoutSecureBody;
-
-  /// No description provided for @checkoutPreviewPay.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview payment'**
-  String get checkoutPreviewPay;
-
-  /// No description provided for @checkoutPreviewDecline.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview a declined payment'**
-  String get checkoutPreviewDecline;
 
   /// No description provided for @checkoutPaymentProcessing.
   ///
@@ -1178,12 +1124,6 @@ abstract class AppLocalizations {
   /// **'Return to checkout'**
   String get checkoutReturn;
 
-  /// No description provided for @checkoutPaymobPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Paymob sandbox is not connected yet.'**
-  String get checkoutPaymobPending;
-
   /// No description provided for @checkoutOrderPlaced.
   ///
   /// In en, this message translates to:
@@ -1214,12 +1154,6 @@ abstract class AppLocalizations {
   /// **'Waiting for cook confirmation'**
   String get checkoutAwaitingCook;
 
-  /// No description provided for @checkoutLocalOrder.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a preview order, saved on your device.'**
-  String get checkoutLocalOrder;
-
   /// No description provided for @checkoutViewDetails.
   ///
   /// In en, this message translates to:
@@ -1247,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkoutDeliveryFeeNote.
   ///
   /// In en, this message translates to:
-  /// **'Pickup is free. The preview delivery fee is 15 EGP.'**
+  /// **'Pickup is free. Delivery is 15 EGP.'**
   String get checkoutDeliveryFeeNote;
 
   /// No description provided for @checkoutReceiptTitle.
@@ -1262,11 +1196,41 @@ abstract class AppLocalizations {
   /// **'Add a dish to your cart before checking out.'**
   String get checkoutEmptyBody;
 
-  /// No description provided for @checkoutPaidPreview.
+  /// No description provided for @checkoutLoadTestCart.
   ///
   /// In en, this message translates to:
-  /// **'Card · preview approved'**
-  String get checkoutPaidPreview;
+  /// **'Load test cart'**
+  String get checkoutLoadTestCart;
+
+  /// No description provided for @checkoutSandboxMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test mode'**
+  String get checkoutSandboxMode;
+
+  /// No description provided for @checkoutSandboxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This uses Paymob’s test gateway. No real money is charged.'**
+  String get checkoutSandboxBody;
+
+  /// No description provided for @checkoutTestCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test card'**
+  String get checkoutTestCardLabel;
+
+  /// No description provided for @checkoutCopyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy test card number'**
+  String get checkoutCopyCard;
+
+  /// No description provided for @checkoutTestCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry: 12/30 · CVV: 123'**
+  String get checkoutTestCardDetails;
 }
 
 class _AppLocalizationsDelegate

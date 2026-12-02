@@ -126,8 +126,20 @@ export class CheckoutService {
     const quoteId = documentId(object(data).quoteId);
     const record = (await this.db.doc(`checkoutQuotes/${quoteId}`).get()).data();
     if (!record || record.customerId !== uid) throw new HttpsError('not-found', 'Checkout not found.');
+    let receipt = {};
+    if (record.orderId) {
+      const [orderDoc, detailsDoc] = await this.db.getAll(
+        this.db.doc(`orders/${record.orderId}`), this.db.doc(`checkoutDetails/${record.orderId}`));
+      const order = orderDoc.data();
+      if (order && order.customerId === uid) {
+        receipt = {order: {...order, createdAt: order.createdAt.toDate().toISOString(),
+          updatedAt: order.updatedAt.toDate().toISOString(),
+          statusHistory: order.statusHistory.map((entry: {at: Timestamp; status: string; by: string}) =>
+            ({...entry, at: entry.at.toDate().toISOString()}))}, details: detailsDoc.data()};
+      }
+    }
     return {quoteId, state: record.state, orderId: record.orderId ?? null,
-      paymentStatus: record.paymentStatus ?? null};
+      paymentStatus: record.paymentStatus ?? null, ...receipt};
   }
 
   async intention(uid: string, email: string | undefined, data: unknown, config: GatewayConfig, create: CreateIntention) {

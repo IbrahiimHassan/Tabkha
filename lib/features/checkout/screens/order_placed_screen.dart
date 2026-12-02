@@ -146,11 +146,6 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
                 onPressed: () => context.goNamed(AppRoutes.customerHome),
                 child: Text(l.checkoutBackHome),
               ),
-              const SizedBox(height: 20),
-              CheckoutNotice(
-                message: l.checkoutLocalOrder,
-                icon: Icons.check_circle_outline,
-              ),
             ],
           );
         },
@@ -186,7 +181,7 @@ class _ReceiptCard extends StatelessWidget {
             icon: Icons.payments_outlined,
             title: l.checkoutPaymentMethod,
             value: receipt.draft.paymentMethod == CheckoutPaymentMethod.card
-                ? l.checkoutPaidPreview
+                ? l.checkoutCard
                 : delivery
                 ? l.checkoutCash
                 : l.checkoutCashPickup,

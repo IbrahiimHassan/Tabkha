@@ -27,3 +27,23 @@ plugins {
 }
 
 include(":app")
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
+        maven { url = uri("https://jitpack.io") }
+        val pluginsFile = file("../.flutter-plugins-dependencies")
+        if (pluginsFile.exists()) {
+            @Suppress("UNCHECKED_CAST")
+            val dependencies = groovy.json.JsonSlurper().parse(pluginsFile) as Map<String, Any>
+            @Suppress("UNCHECKED_CAST")
+            val plugins = (dependencies["plugins"] as? Map<String, Any>)?.get("android") as? List<Map<String, Any>> ?: emptyList()
+            plugins.find { it["name"] == "flutter_paymob_sdk" }?.get("path")?.let {
+                maven { url = uri("${it}android/libs") }
+            }
+        }
+    }
+}
