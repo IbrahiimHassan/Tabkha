@@ -667,6 +667,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTooltip;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cart'**
+  String get cartTitle;
+
+  /// No description provided for @cartCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get cartCurrency;
+
+  /// No description provided for @cartVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get cartVerified;
+
+  /// No description provided for @cartOneCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart holds dishes from one cook at a time'**
+  String get cartOneCook;
+
+  /// No description provided for @cartSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to remove'**
+  String get cartSwipeHint;
+
+  /// No description provided for @cartPromoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo Code'**
+  String get cartPromoTitle;
+
+  /// No description provided for @cartPromoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter promo code'**
+  String get cartPromoHint;
+
+  /// No description provided for @cartApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get cartApply;
+
+  /// No description provided for @cartChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get cartChange;
+
+  /// No description provided for @cartRemovePromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove promo code'**
+  String get cartRemovePromo;
+
+  /// No description provided for @cartPromoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is invalid or no longer available.'**
+  String get cartPromoInvalid;
+
+  /// No description provided for @cartPromoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo codes are unavailable right now. Try again at checkout.'**
+  String get cartPromoUnavailable;
+
+  /// No description provided for @cartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Summary'**
+  String get cartSummary;
+
+  /// No description provided for @cartSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get cartSubtotal;
+
+  /// No description provided for @cartDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee'**
+  String get cartDelivery;
+
+  /// No description provided for @cartFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get cartFree;
+
+  /// No description provided for @cartTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get cartTotal;
+
+  /// No description provided for @cartContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to checkout'**
+  String get cartContinue;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @cartEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add delicious home-cooked meals from verified local cooks in your neighborhood.'**
+  String get cartEmptyBody;
+
+  /// No description provided for @cartBrowseCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cooks'**
+  String get cartBrowseCooks;
+
+  /// No description provided for @cartStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load or save your cart on this device. Please try again.'**
+  String get cartStorageError;
+
+  /// No description provided for @cartRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get cartRetry;
+
+  /// No description provided for @cartStartNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new cart?'**
+  String get cartStartNewTitle;
+
+  /// No description provided for @cartStartNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start new'**
+  String get cartStartNew;
+
+  /// No description provided for @cartKeepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep current'**
+  String get cartKeepCurrent;
+
+  /// No description provided for @checkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkoutTitle;
+
+  /// No description provided for @cartPromoApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} applied, -{percent}%'**
+  String cartPromoApplied(String code, int percent);
+
+  /// No description provided for @cartDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount ({code})'**
+  String cartDiscount(String code);
+
+  /// No description provided for @cartRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String cartRemoveItem(String name);
+
+  /// No description provided for @cartIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity of {name}'**
+  String cartIncrease(String name);
+
+  /// No description provided for @cartDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity of {name}'**
+  String cartDecrease(String name);
+
+  /// No description provided for @cartQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity}'**
+  String cartQuantity(int quantity);
+
+  /// No description provided for @cartStartNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart already has dishes from {kitchen}. Starting a new cart will replace them with items from the new cook.'**
+  String cartStartNewBody(String kitchen);
 }
 
 class _AppLocalizationsDelegate

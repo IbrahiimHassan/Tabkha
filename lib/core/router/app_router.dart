@@ -7,6 +7,7 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/placeholder_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
+import '../../features/cart/screens/cart_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
 import '../../features/vendor_onboarding/screens/rejected_screen.dart';
 import '../../features/vendor_onboarding/screens/suspended_screen.dart';
@@ -16,24 +17,55 @@ import 'app_routes.dart';
 import 'route_guard.dart';
 
 GoRouter buildRouter(AuthController auth) {
-  Widget placeholder(String Function(AppLocalizations) title) =>
-      Builder(builder: (c) => PlaceholderScreen(title: title(AppLocalizations.of(c))));
+  Widget placeholder(String Function(AppLocalizations) title) => Builder(
+    builder: (c) => PlaceholderScreen(title: title(AppLocalizations.of(c))),
+  );
 
   return GoRouter(
     initialLocation: AppPaths.splash,
     refreshListenable: auth,
     redirect: (context, state) => resolveRedirect(auth.session, state.uri.path),
     routes: [
-      GoRoute(path: AppPaths.splash, name: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(path: AppPaths.login, name: AppRoutes.login, builder: (_, _) => const LoginScreen()),
-      GoRoute(path: AppPaths.register, name: AppRoutes.register, builder: (_, _) => const RegisterScreen()),
+      GoRoute(
+        path: AppPaths.splash,
+        name: AppRoutes.splash,
+        builder: (_, _) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.login,
+        name: AppRoutes.login,
+        builder: (_, _) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.register,
+        name: AppRoutes.register,
+        builder: (_, _) => const RegisterScreen(),
+      ),
       GoRoute(
         path: AppPaths.forgotPassword,
         name: AppRoutes.forgotPassword,
         builder: (_, _) => const ForgotPasswordScreen(),
       ),
-      GoRoute(path: AppPaths.settings, name: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
-      GoRoute(path: AppPaths.cookSettings, name: AppRoutes.cookSettings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: AppPaths.settings,
+        name: AppRoutes.settings,
+        builder: (_, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.cookSettings,
+        name: AppRoutes.cookSettings,
+        builder: (_, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.cart,
+        name: AppRoutes.cart,
+        builder: (_, _) => const CartScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.checkout,
+        name: AppRoutes.checkout,
+        builder: (_, _) => placeholder((l) => l.checkoutTitle),
+      ),
       // Destinations owned by other stories: placeholders until they are built.
       GoRoute(
         path: AppPaths.customerHome,

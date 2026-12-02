@@ -101,5 +101,91 @@
   "suspendedBody": "Your kitchen is suspended and cannot receive orders. Your information is read-only.",
   "suspendedHelp": "Think this is a mistake? Contact Tabkha support.",
   "readOnlyBadge": "Read-only",
-  "settingsTooltip": "Settings"
+  "settingsTooltip": "Settings",
+  "cartTitle": "Your Cart",
+  "cartCurrency": "EGP",
+  "cartVerified": "Verified",
+  "cartOneCook": "Your cart holds dishes from one cook at a time",
+  "cartSwipeHint": "Swipe to remove",
+  "cartPromoTitle": "Promo Code",
+  "cartPromoHint": "Enter promo code",
+  "cartApply": "Apply",
+  "cartChange": "Change",
+  "cartRemovePromo": "Remove promo code",
+  "cartPromoInvalid": "This code is invalid or no longer available.",
+  "cartPromoUnavailable": "Promo codes are unavailable right now. Try again at checkout.",
+  "cartSummary": "Order Summary",
+  "cartSubtotal": "Subtotal",
+  "cartDelivery": "Delivery fee",
+  "cartFree": "Free",
+  "cartTotal": "Total",
+  "cartContinue": "Continue to checkout",
+  "cartEmptyTitle": "Your cart is empty",
+  "cartEmptyBody": "Add delicious home-cooked meals from verified local cooks in your neighborhood.",
+  "cartBrowseCooks": "Browse cooks",
+  "cartStorageError": "We could not load or save your cart on this device. Please try again.",
+  "cartRetry": "Try again",
+  "cartStartNewTitle": "Start a new cart?",
+  "cartStartNew": "Start new",
+  "cartKeepCurrent": "Keep current",
+  "checkoutTitle": "Checkout",
+  "cartPromoApplied": "{code} applied, -{percent}%",
+  "@cartPromoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cartDiscount": "Discount ({code})",
+  "@cartDiscount": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cartRemoveItem": "Remove {name}",
+  "@cartRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartIncrease": "Increase quantity of {name}",
+  "@cartIncrease": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartDecrease": "Decrease quantity of {name}",
+  "@cartDecrease": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartQuantity": "Quantity: {quantity}",
+  "@cartQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "cartStartNewBody": "Your cart already has dishes from {kitchen}. Starting a new cart will replace them with items from the new cook.",
+  "@cartStartNewBody": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  }
 }

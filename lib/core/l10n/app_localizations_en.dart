@@ -305,4 +305,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTooltip => 'Settings';
+
+  @override
+  String get cartTitle => 'Your Cart';
+
+  @override
+  String get cartCurrency => 'EGP';
+
+  @override
+  String get cartVerified => 'Verified';
+
+  @override
+  String get cartOneCook => 'Your cart holds dishes from one cook at a time';
+
+  @override
+  String get cartSwipeHint => 'Swipe to remove';
+
+  @override
+  String get cartPromoTitle => 'Promo Code';
+
+  @override
+  String get cartPromoHint => 'Enter promo code';
+
+  @override
+  String get cartApply => 'Apply';
+
+  @override
+  String get cartChange => 'Change';
+
+  @override
+  String get cartRemovePromo => 'Remove promo code';
+
+  @override
+  String get cartPromoInvalid => 'This code is invalid or no longer available.';
+
+  @override
+  String get cartPromoUnavailable =>
+      'Promo codes are unavailable right now. Try again at checkout.';
+
+  @override
+  String get cartSummary => 'Order Summary';
+
+  @override
+  String get cartSubtotal => 'Subtotal';
+
+  @override
+  String get cartDelivery => 'Delivery fee';
+
+  @override
+  String get cartFree => 'Free';
+
+  @override
+  String get cartTotal => 'Total';
+
+  @override
+  String get cartContinue => 'Continue to checkout';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get cartEmptyBody =>
+      'Add delicious home-cooked meals from verified local cooks in your neighborhood.';
+
+  @override
+  String get cartBrowseCooks => 'Browse cooks';
+
+  @override
+  String get cartStorageError =>
+      'We could not load or save your cart on this device. Please try again.';
+
+  @override
+  String get cartRetry => 'Try again';
+
+  @override
+  String get cartStartNewTitle => 'Start a new cart?';
+
+  @override
+  String get cartStartNew => 'Start new';
+
+  @override
+  String get cartKeepCurrent => 'Keep current';
+
+  @override
+  String get checkoutTitle => 'Checkout';
+
+  @override
+  String cartPromoApplied(String code, int percent) {
+    return '$code applied, -$percent%';
+  }
+
+  @override
+  String cartDiscount(String code) {
+    return 'Discount ($code)';
+  }
+
+  @override
+  String cartRemoveItem(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String cartIncrease(String name) {
+    return 'Increase quantity of $name';
+  }
+
+  @override
+  String cartDecrease(String name) {
+    return 'Decrease quantity of $name';
+  }
+
+  @override
+  String cartQuantity(int quantity) {
+    return 'Quantity: $quantity';
+  }
+
+  @override
+  String cartStartNewBody(String kitchen) {
+    return 'Your cart already has dishes from $kitchen. Starting a new cart will replace them with items from the new cook.';
+  }
 }
