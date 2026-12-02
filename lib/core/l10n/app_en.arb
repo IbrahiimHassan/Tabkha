@@ -187,5 +187,92 @@
         "type": "String"
       }
     }
+  },
+  "checkoutDeliveryMethod": "Delivery Method",
+  "checkoutFreshKitchen": "Fresh from kitchen",
+  "checkoutPickup": "Pickup",
+  "checkoutCookDelivers": "Cook delivers",
+  "checkoutDeliveryAddress": "Delivery address",
+  "checkoutAddAddress": "Add delivery address",
+  "checkoutAddressHint": "Street, building, neighborhood",
+  "checkoutAddressDetails": "Floor, apartment, delivery instructions",
+  "checkoutAddressRequired": "Please add your delivery address.",
+  "checkoutAddressInvalid": "Enter a complete street and building address.",
+  "checkoutSaveAddress": "Save address",
+  "checkoutKitchenAddress": "Kitchen address",
+  "checkoutPickupNote": "Collect your order directly from the kitchen.",
+  "checkoutPreparation": "Preparation & Time",
+  "checkoutAsap": "As soon as possible",
+  "checkoutCutoff": "Orders close at {time}",
+  "checkoutPaymentMethod": "Payment Method",
+  "checkoutCash": "Cash on delivery",
+  "checkoutCashPickup": "Cash at pickup",
+  "checkoutCashDescription": "Pay when you receive your order",
+  "checkoutCard": "Card",
+  "checkoutCardDescription": "Debit or credit card",
+  "checkoutTestBadge": "Test",
+  "checkoutPreviewTitle": "Checkout preview",
+  "checkoutPreviewBody": "Preview orders are saved on this device.",
+  "checkoutUnavailable": "Checkout is not connected yet. You can review your order and return to your cart.",
+  "checkoutTotal": "Total Amount",
+  "checkoutFeesNote": "Includes kitchen fees",
+  "checkoutCookConfirms": "Your cook confirms the order after you place it.",
+  "checkoutPlaceOrder": "Place order",
+  "checkoutContinueCard": "Continue to card payment",
+  "checkoutProcessing": "Placing your order…",
+  "checkoutSaveFailed": "Your order could not be saved. Your cart is still here. Please try again.",
+  "checkoutViewCart": "Back to cart",
+  "checkoutCancel": "Cancel",
+  "checkoutPromo": "Add a promo code",
+  "checkoutPaymentTitle": "Pay by card",
+  "checkoutPaymentPreview": "Payment preview",
+  "checkoutPaymentPreviewBody": "No charge will occur. Paymob checkout will be connected in the next step.",
+  "checkoutTestCard": "TEST CARD",
+  "checkoutCardHolder": "CARDHOLDER",
+  "checkoutCardHolderValue": "TABKHA CUSTOMER",
+  "checkoutSecureTitle": "Secure card checkout",
+  "checkoutSecureBody": "Your card details will be entered in Paymob’s secure checkout.",
+  "checkoutPreviewPay": "Preview payment",
+  "checkoutPreviewDecline": "Preview a declined payment",
+  "checkoutPaymentProcessing": "Processing payment…",
+  "checkoutPaymentProcessingBody": "Please keep this screen open.",
+  "checkoutPaymentFailed": "Payment declined",
+  "checkoutPaymentFailedBody": "Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.",
+  "checkoutReturn": "Return to checkout",
+  "checkoutPaymobPending": "Paymob sandbox is not connected yet.",
+  "checkoutOrderPlaced": "Order placed!",
+  "checkoutBrand": "FRESH & HOMEMADE",
+  "checkoutOrderPending": "{kitchen} will confirm it shortly",
+  "checkoutOrderLabel": "Order #{reference}",
+  "checkoutAwaitingCook": "Waiting for cook confirmation",
+  "checkoutLocalOrder": "This is a preview order, saved on your device.",
+  "checkoutViewDetails": "View order details",
+  "checkoutBackHome": "Back to home",
+  "checkoutMissingOrder": "We couldn’t find this order.",
+  "checkoutScheduledFor": "Requested time",
+  "checkoutDeliveryFeeNote": "Pickup is free. The preview delivery fee is 15 EGP.",
+  "checkoutReceiptTitle": "Order details",
+  "checkoutEmptyBody": "Add a dish to your cart before checking out.",
+  "checkoutPaidPreview": "Card · preview approved",
+  "@checkoutCutoff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderPending": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderLabel": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   }
 }

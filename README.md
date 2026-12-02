@@ -32,7 +32,21 @@ mock cart contains sample dishes; edits are saved locally with Hive, separately
 for each customer. Removing every item keeps the cart empty after a restart.
 Mock and live carts use separate storage boxes. Sample promo validation is a local
 preview; live checkout must validate prices and redeem promos on the server.
-Checkout currently opens a placeholder while its screen is being built.
+From the cart, Continue to checkout opens the Stitch checkout: pickup or delivery,
+an editable address, requested time, cash or card, promo codes, and calculated
+totals. Pickup is free; the preview delivery fee is 15 EGP.
+
+In mock mode, cash checkout and the card preview both save an order to the local
+`tabkha_mock_orders` Hive box before clearing the cart. Order details remain
+available through `OrderRepository` for the future history and tracking screens.
+Checkout details are saved alongside the existing Order map, without changing
+the shared Order model.
+
+The card screen is explicitly a local UI preview. It offers approval and decline
+previews and does not call Paymob or collect card details. Paymob sandbox will be
+connected through deployed Firebase Functions in the next backend step; no
+Firebase emulator is configured. Checkout submission is disabled in live mode
+until that backend exists. Preview orders are not sent to cooks or Firebase.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

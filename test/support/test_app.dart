@@ -33,6 +33,7 @@ Future<TestApp> pumpTabkha(
   WidgetTester tester, {
   MockAuthRepository? auth,
   Map<String, Object> storedPrefs = const {},
+  bool useMockCartData = false,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 2;
@@ -48,7 +49,14 @@ Future<TestApp> pumpTabkha(
   addTearDown(controller.dispose);
   final settings = SettingsController(prefs);
 
-  await tester.pumpWidget(TabkhaApp(auth: controller, settings: settings, useGoogleFonts: false));
+  await tester.pumpWidget(
+    TabkhaApp(
+      auth: controller,
+      settings: settings,
+      useGoogleFonts: false,
+      useMockCartData: useMockCartData,
+    ),
+  );
   await tester.pumpAndSettle();
   return TestApp(
     auth: authRepo,
@@ -61,7 +69,11 @@ Future<TestApp> pumpTabkha(
 }
 
 /// Logs in through the real login screen.
-Future<void> loginAs(WidgetTester tester, String email, {String password = 'password123'}) async {
+Future<void> loginAs(
+  WidgetTester tester,
+  String email, {
+  String password = 'password123',
+}) async {
   await tester.enterText(find.byType(TextFormField).at(0), email);
   await tester.enterText(find.byType(TextFormField).at(1), password);
   await tester.tap(find.text('Log in'));

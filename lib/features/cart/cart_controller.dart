@@ -162,6 +162,11 @@ class CartController extends ChangeNotifier {
     await _persist();
   }
 
+  Future<void> clear() async {
+    _state = const CartState();
+    await _persist();
+  }
+
   Future<void> retrySave() =>
       _restoreFailed ? setCustomer(_customerId, force: true) : _persist();
 

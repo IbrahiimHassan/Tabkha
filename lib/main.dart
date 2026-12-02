@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
+import 'core/orders/local_order_repository.dart';
+import 'core/orders/order_repository.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/router/app_router.dart';
@@ -23,12 +25,15 @@ import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
 import 'features/cart/cart_demo_data.dart';
 import 'features/cart/cart_storage.dart';
+import 'features/checkout/checkout_controller.dart';
+import 'features/checkout/checkout_repository.dart';
 import 'firebase_options.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
 
-/// Run with `--dart-define=MOCK=true` to use in-memory data (no Firebase).
+/// Run with `--dart-define=MOCK=true` for a fake backend. Carts and preview
+/// orders still persist locally in Hive.
 const bool kUseMockBackend = bool.fromEnvironment('MOCK');
 
 Future<void> main() async {
@@ -55,6 +60,9 @@ Future<void> main() async {
   final cartBox = await Hive.openBox<dynamic>(
     kUseMockBackend ? 'tabkha_mock_carts' : 'tabkha_carts',
   );
+  final orderBox = kUseMockBackend
+      ? await Hive.openBox<dynamic>('tabkha_mock_orders')
+      : null;
   runApp(
     TabkhaApp(
       auth: AuthController(
@@ -66,6 +74,7 @@ Future<void> main() async {
       settings: SettingsController(prefs),
       cartStorage: HiveCartStorage(cartBox),
       useMockCartData: kUseMockBackend,
+      previewOrders: LocalOrderRepository(box: orderBox),
     ),
   );
 }
@@ -78,12 +87,14 @@ class TabkhaApp extends StatefulWidget {
     this.useGoogleFonts = true,
     this.cartStorage,
     this.useMockCartData = false,
+    this.previewOrders,
   });
   final AuthController auth;
   final SettingsController? settings;
   final bool useGoogleFonts;
   final CartStorage? cartStorage;
   final bool useMockCartData;
+  final LocalOrderRepository? previewOrders;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -97,6 +108,14 @@ class _TabkhaAppState extends State<TabkhaApp> {
     storage: widget.cartStorage ?? MemoryCartStorage(),
     promos: widget.useMockCartData ? MockPromoCodeRepository() : null,
     demoCart: widget.useMockCartData ? demoCart : null,
+  );
+  late final LocalOrderRepository _orders =
+      widget.previewOrders ?? LocalOrderRepository();
+  late final CheckoutController _checkout = CheckoutController(
+    cart: _cart,
+    repository: widget.useMockCartData
+        ? PreviewCheckoutRepository(_orders)
+        : const UnavailableCheckoutRepository(),
   );
 
   @override
@@ -116,7 +135,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
   @override
   void dispose() {
     widget.auth.removeListener(_syncCartCustomer);
+    _checkout.dispose();
     _cart.dispose();
+    if (widget.previewOrders == null) _orders.dispose();
     _router.dispose();
     if (widget.settings == null) _settings.dispose();
     super.dispose();
@@ -128,6 +149,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
       providers: [
         ChangeNotifierProvider.value(value: widget.auth),
         ChangeNotifierProvider.value(value: _cart),
+        ChangeNotifierProvider.value(value: _checkout),
+        Provider<OrderRepository>.value(value: _orders),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

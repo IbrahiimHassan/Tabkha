@@ -1,0 +1,23 @@
+{
+  "name": "tabkha-checkout-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firebase checkout and Paymob sandbox backend for Tabkha",
+  "main": "lib/index.js",
+  "engines": {"node": "22"},
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "deploy:checkout": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout:quoteCheckout,functions:checkout:placeCashOrder,functions:checkout:getCheckoutStatus --project tabkha-9f4cd",
+    "deploy:paymob": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout:createPaymobIntention,functions:checkout:paymobWebhook --project tabkha-9f4cd",
+    "deploy": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout --project tabkha-9f4cd"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
