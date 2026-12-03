@@ -13,8 +13,8 @@ flutter run
 Sign in with a registered Firebase customer account. Debug builds provide
 **Load test cart** on Home; this also restores the cart after a completed order.
 Saved carts remain separate for each customer in Hive, including empty carts.
-The app always uses Firebase Authentication and the deployed checkout Functions.
-The old `MOCK` flag and simulated payment controls have been removed.
+By default the app uses Firebase Authentication and the deployed checkout
+Functions. Simulated payment controls have been removed.
 
 The test cart references actual verified Firestore records:
 
@@ -48,6 +48,32 @@ two dishes, then verifies the IDs and prices. It does not create cook login
 credentials. The test kitchen is verified, has a high capacity and closes at
 23:59 Cairo time. No extra backend endpoint or Firebase emulator is needed.
 Private merchant credentials stay on the backend; card details go to Paymob.
+
+## Optional mock mode for team development
+
+Run the app with seeded, in-memory users and kitchens:
+
+```powershell
+flutter run --dart-define=MOCK=true
+```
+
+All dummy accounts use `password123`:
+
+| Role | Email |
+| --- | --- |
+| Customer | `sara@tabkha.test` |
+| Second customer | `omar@tabkha.test` |
+| Verified cook | `cook@tabkha.test` |
+| Pending cook | `pending@tabkha.test` |
+| Rejected cook | `rejected@tabkha.test` |
+| Suspended cook | `suspended@tabkha.test` |
+| Admin | `admin@tabkha.test` |
+
+Mock mode skips Firebase initialization. User and kitchen edits reset on a full
+restart; cart and order storage use separate mock Hive boxes. Checkout submission
+is unavailable in this mode. Use plain `flutter run` with a Firebase customer
+account to test cash orders or Paymob sandbox payments. Stop and relaunch the app
+when switching modes; hot reload does not change the build flag.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

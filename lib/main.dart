@@ -15,9 +15,12 @@ import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
 import 'core/settings/settings_controller.dart';
+import 'core/users/mock_user_repository.dart';
+import 'core/vendors/mock_vendor_repository.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
 import 'features/cart/cart_demo_data.dart';
 import 'features/cart/cart_storage.dart';
@@ -30,29 +33,43 @@ import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
 
+const kUseMockBackend = bool.fromEnvironment('MOCK', defaultValue: false);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (!kUseMockBackend) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  }
 
   final prefs = await SharedPreferences.getInstance();
   await Hive.initFlutter();
-  final cartBox = await Hive.openBox<dynamic>('tabkha_carts');
-  final orderBox = await Hive.openBox<dynamic>('tabkha_orders');
+  final cartBox = await Hive.openBox<dynamic>(
+    kUseMockBackend ? 'tabkha_mock_carts' : 'tabkha_carts',
+  );
+  final orderBox = await Hive.openBox<dynamic>(
+    kUseMockBackend ? 'tabkha_mock_orders' : 'tabkha_orders',
+  );
   final orders = LocalOrderRepository(box: orderBox);
   runApp(
     TabkhaApp(
       auth: AuthController(
-        FirebaseAuthRepository(),
-        FirestoreUserRepository(),
-        FirestoreVendorRepository(),
+        kUseMockBackend
+            ? MockAuthRepository(seeded: true)
+            : FirebaseAuthRepository(),
+        kUseMockBackend ? MockUserRepository() : FirestoreUserRepository(),
+        kUseMockBackend ? MockVendorRepository() : FirestoreVendorRepository(),
         minSplash: const Duration(seconds: 10),
       ),
       settings: SettingsController(prefs),
       cartStorage: HiveCartStorage(cartBox),
       initialCart: kDebugMode ? demoCart : null,
       orderCache: orders,
-      checkoutRepository: FirebaseCheckoutRepository(cache: orders),
+      checkoutRepository: kUseMockBackend
+          ? const UnavailableCheckoutRepository()
+          : FirebaseCheckoutRepository(cache: orders),
     ),
   );
 }
