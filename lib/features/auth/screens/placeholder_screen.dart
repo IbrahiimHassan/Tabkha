@@ -21,6 +21,12 @@ class PlaceholderScreen extends StatelessWidget {
         title: Text(title),
         actions: [
           IconButton(
+            key: const Key('cart-button'),
+            tooltip: l.cartTitle,
+            icon: const Icon(Icons.shopping_bag_outlined),
+            onPressed: () => context.pushNamed(AppRoutes.cart),
+          ),
+          IconButton(
             key: const Key('open-settings'),
             tooltip: l.settingsTooltip,
             icon: const Icon(Icons.settings_outlined),
@@ -34,7 +40,12 @@ class PlaceholderScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(child: Text(user?.name ?? '', style: Theme.of(context).textTheme.titleLarge)),
+      body: Center(
+        child: Text(
+          user?.name ?? '',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
     );
   }
 }

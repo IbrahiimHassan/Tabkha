@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/l10n/app_localizations.dart';
 import 'core/l10n/text_scale_controller.dart';
+import 'core/models/enums.dart';
+import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -15,6 +20,9 @@ import 'core/vendors/mock_vendor_repository.dart';
 import 'core/vendors/vendor_repository.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/auth_repository.dart';
+import 'features/cart/cart_controller.dart';
+import 'features/cart/cart_demo_data.dart';
+import 'features/cart/cart_storage.dart';
 import 'firebase_options.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
@@ -34,24 +42,48 @@ Future<void> main() async {
     users = MockUserRepository();
     vendors = MockVendorRepository();
   } else {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     auth = FirebaseAuthRepository();
     users = FirestoreUserRepository();
     vendors = FirestoreVendorRepository();
   }
 
   final prefs = await SharedPreferences.getInstance();
-  runApp(TabkhaApp(
-    auth: AuthController(auth, users, vendors, minSplash: const Duration(seconds: 10)),
-    settings: SettingsController(prefs),
-  ));
+  await Hive.initFlutter();
+  final cartBox = await Hive.openBox<dynamic>(
+    kUseMockBackend ? 'tabkha_mock_carts' : 'tabkha_carts',
+  );
+  runApp(
+    TabkhaApp(
+      auth: AuthController(
+        auth,
+        users,
+        vendors,
+        minSplash: const Duration(seconds: 10),
+      ),
+      settings: SettingsController(prefs),
+      cartStorage: HiveCartStorage(cartBox),
+      useMockCartData: kUseMockBackend,
+    ),
+  );
 }
 
 class TabkhaApp extends StatefulWidget {
-  const TabkhaApp({super.key, required this.auth, this.settings, this.useGoogleFonts = true});
+  const TabkhaApp({
+    super.key,
+    required this.auth,
+    this.settings,
+    this.useGoogleFonts = true,
+    this.cartStorage,
+    this.useMockCartData = false,
+  });
   final AuthController auth;
   final SettingsController? settings;
   final bool useGoogleFonts;
+  final CartStorage? cartStorage;
+  final bool useMockCartData;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -59,13 +91,43 @@ class TabkhaApp extends StatefulWidget {
 
 class _TabkhaAppState extends State<TabkhaApp> {
   late final _router = buildRouter(widget.auth);
-  late final SettingsController _settings = widget.settings ?? SettingsController();
+  late final SettingsController _settings =
+      widget.settings ?? SettingsController();
+  late final CartController _cart = CartController(
+    storage: widget.cartStorage ?? MemoryCartStorage(),
+    promos: widget.useMockCartData ? MockPromoCodeRepository() : null,
+    demoCart: widget.useMockCartData ? demoCart : null,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.auth.addListener(_syncCartCustomer);
+    _syncCartCustomer();
+  }
+
+  void _syncCartCustomer() {
+    final user = widget.auth.session.user;
+    unawaited(
+      _cart.setCustomer(user?.role == UserRole.customer ? user!.uid : null),
+    );
+  }
+
+  @override
+  void dispose() {
+    widget.auth.removeListener(_syncCartCustomer);
+    _cart.dispose();
+    _router.dispose();
+    if (widget.settings == null) _settings.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: widget.auth),
+        ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

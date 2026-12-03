@@ -303,4 +303,123 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsTooltip => 'الإعدادات';
+
+  @override
+  String get cartTitle => 'سلة مشترياتك';
+
+  @override
+  String get cartCurrency => 'ج.م';
+
+  @override
+  String get cartVerified => 'موثّق';
+
+  @override
+  String get cartOneCook => 'يمكن أن تحتوي السلة على أطباق من مطبخ واحد فقط';
+
+  @override
+  String get cartSwipeHint => 'اسحب لإزالة الطبق';
+
+  @override
+  String get cartPromoTitle => 'كود الخصم';
+
+  @override
+  String get cartPromoHint => 'أدخل كود الخصم';
+
+  @override
+  String get cartApply => 'تطبيق';
+
+  @override
+  String get cartChange => 'تغيير';
+
+  @override
+  String get cartRemovePromo => 'إزالة كود الخصم';
+
+  @override
+  String get cartPromoInvalid => 'هذا الكود غير صالح أو لم يعد متاحًا.';
+
+  @override
+  String get cartPromoUnavailable =>
+      'أكواد الخصم غير متاحة حاليًا. حاول مرة أخرى عند إتمام الطلب.';
+
+  @override
+  String get cartSummary => 'ملخص الطلب';
+
+  @override
+  String get cartSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get cartDelivery => 'رسوم التوصيل';
+
+  @override
+  String get cartFree => 'مجانًا';
+
+  @override
+  String get cartTotal => 'الإجمالي';
+
+  @override
+  String get cartContinue => 'المتابعة لإتمام الطلب';
+
+  @override
+  String get cartEmptyTitle => 'سلة مشترياتك فارغة';
+
+  @override
+  String get cartEmptyBody =>
+      'أضف وجبات بيتية لذيذة من مطابخ موثّقة بالقرب منك.';
+
+  @override
+  String get cartBrowseCooks => 'تصفّح المطابخ';
+
+  @override
+  String get cartStorageError =>
+      'تعذّر تحميل السلة أو حفظها على هذا الجهاز. حاول مرة أخرى.';
+
+  @override
+  String get cartRetry => 'حاول مرة أخرى';
+
+  @override
+  String get cartStartNewTitle => 'هل تريد بدء سلة جديدة؟';
+
+  @override
+  String get cartStartNew => 'بدء سلة جديدة';
+
+  @override
+  String get cartKeepCurrent => 'الاحتفاظ بالسلة الحالية';
+
+  @override
+  String get checkoutTitle => 'إتمام الطلب';
+
+  @override
+  String cartPromoApplied(String code, int percent) {
+    return 'تم تطبيق $code، خصم $percent٪';
+  }
+
+  @override
+  String cartDiscount(String code) {
+    return 'الخصم ($code)';
+  }
+
+  @override
+  String cartRemoveItem(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
+  String cartIncrease(String name) {
+    return 'زيادة كمية $name';
+  }
+
+  @override
+  String cartDecrease(String name) {
+    return 'تقليل كمية $name';
+  }
+
+  @override
+  String cartQuantity(int quantity) {
+    return 'الكمية: $quantity';
+  }
+
+  @override
+  String cartStartNewBody(String kitchen) {
+    return 'تحتوي السلة على أطباق من $kitchen. بدء سلة جديدة سيستبدلها بأطباق من المطبخ الجديد.';
+  }
 }

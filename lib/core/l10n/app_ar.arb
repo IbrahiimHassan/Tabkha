@@ -101,5 +101,91 @@
   "suspendedBody": "تم تعليق مطبخك ولا يمكنه استقبال الطلبات. بياناتك للعرض فقط.",
   "suspendedHelp": "تعتقد أن هذا خطأ؟ تواصل مع دعم طبخة.",
   "readOnlyBadge": "للعرض فقط",
-  "settingsTooltip": "الإعدادات"
+  "settingsTooltip": "الإعدادات",
+  "cartTitle": "سلة مشترياتك",
+  "cartCurrency": "ج.م",
+  "cartVerified": "موثّق",
+  "cartOneCook": "يمكن أن تحتوي السلة على أطباق من مطبخ واحد فقط",
+  "cartSwipeHint": "اسحب لإزالة الطبق",
+  "cartPromoTitle": "كود الخصم",
+  "cartPromoHint": "أدخل كود الخصم",
+  "cartApply": "تطبيق",
+  "cartChange": "تغيير",
+  "cartRemovePromo": "إزالة كود الخصم",
+  "cartPromoInvalid": "هذا الكود غير صالح أو لم يعد متاحًا.",
+  "cartPromoUnavailable": "أكواد الخصم غير متاحة حاليًا. حاول مرة أخرى عند إتمام الطلب.",
+  "cartSummary": "ملخص الطلب",
+  "cartSubtotal": "المجموع الفرعي",
+  "cartDelivery": "رسوم التوصيل",
+  "cartFree": "مجانًا",
+  "cartTotal": "الإجمالي",
+  "cartContinue": "المتابعة لإتمام الطلب",
+  "cartEmptyTitle": "سلة مشترياتك فارغة",
+  "cartEmptyBody": "أضف وجبات بيتية لذيذة من مطابخ موثّقة بالقرب منك.",
+  "cartBrowseCooks": "تصفّح المطابخ",
+  "cartStorageError": "تعذّر تحميل السلة أو حفظها على هذا الجهاز. حاول مرة أخرى.",
+  "cartRetry": "حاول مرة أخرى",
+  "cartStartNewTitle": "هل تريد بدء سلة جديدة؟",
+  "cartStartNew": "بدء سلة جديدة",
+  "cartKeepCurrent": "الاحتفاظ بالسلة الحالية",
+  "checkoutTitle": "إتمام الطلب",
+  "cartPromoApplied": "تم تطبيق {code}، خصم {percent}٪",
+  "@cartPromoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cartDiscount": "الخصم ({code})",
+  "@cartDiscount": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cartRemoveItem": "إزالة {name}",
+  "@cartRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartIncrease": "زيادة كمية {name}",
+  "@cartIncrease": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartDecrease": "تقليل كمية {name}",
+  "@cartDecrease": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartQuantity": "الكمية: {quantity}",
+  "@cartQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "cartStartNewBody": "تحتوي السلة على أطباق من {kitchen}. بدء سلة جديدة سيستبدلها بأطباق من المطبخ الجديد.",
+  "@cartStartNewBody": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  }
 }
