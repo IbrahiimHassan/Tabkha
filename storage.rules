@@ -1,0 +1,45 @@
+rules_version = '2';
+// IB-4: Cloud Storage rules.
+//   vendors/{uid}/private/*  ID photos: readable only by the owner and admins.
+//   vendors/{uid}/public/*   kitchen photos: readable by signed-in users.
+//   dishes/{uid}/*           dish photos: readable by signed-in users.
+// Uploads are limited to the owner, images only, 5 MB. Nothing may be deleted by
+// anyone but the owner. Deploy with: firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn()
+          && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    function isCook() {
+      return signedIn()
+          && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'cook';
+    }
+    function validImage() {
+      return request.resource.contentType.matches('image/.*')
+          && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    match /vendors/{uid}/private/{file} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) && isCook() && validImage();
+      allow delete: if isOwner(uid);
+    }
+
+    match /vendors/{uid}/public/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && isCook() && validImage();
+      allow delete: if isOwner(uid);
+    }
+
+    match /dishes/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && isCook() && validImage();
+      allow delete: if isOwner(uid);
+    }
+  }
+}

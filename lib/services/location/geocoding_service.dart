@@ -20,11 +20,17 @@ class GeocodingService {
       'format': 'json',
       'limit': '1',
     });
-    final res = await _client.get(uri, headers: {'User-Agent': 'TabkhaApp/1.0'});
+    final res = await _client.get(
+      uri,
+      headers: {'User-Agent': 'TabkhaApp/1.0'},
+    );
     if (res.statusCode != 200) return null;
     final list = jsonDecode(res.body) as List<dynamic>;
     if (list.isEmpty) return null;
     final m = list.first as Map<String, dynamic>;
-    return GeoPoint2(double.parse(m['lat'] as String), double.parse(m['lon'] as String));
+    return GeoPoint2(
+      double.parse(m['lat'] as String),
+      double.parse(m['lon'] as String),
+    );
   }
 }

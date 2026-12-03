@@ -144,7 +144,7 @@ void main() {
   ) async {
     await support.pumpTabkha(tester);
     await support.loginAs(tester, 'sara@tabkha.test');
-    await tester.tap(find.byKey(const Key('open-cart')));
+    await tester.tap(find.byKey(const Key('cart-button')));
     await tester.pumpAndSettle();
     expect(find.text('Your cart is empty'), findsOneWidget);
     await tester.pageBack();

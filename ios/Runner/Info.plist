@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Tabkha uses the camera to photograph your ID, kitchen and dishes.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Tabkha records your voice note so we can write your dish listing for you.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Tabkha lets you choose photos of your ID, kitchen and dishes.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

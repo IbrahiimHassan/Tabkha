@@ -15,7 +15,11 @@ class RejectedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final reason = context.watch<AuthController>().session.vendor?.rejectionReason;
+    final reason = context
+        .watch<AuthController>()
+        .session
+        .vendor
+        ?.rejectionReason;
     final hasReason = reason != null && reason.trim().isNotEmpty;
     return StatusPage(
       icon: Icons.assignment_late_outlined,
@@ -26,12 +30,23 @@ class RejectedScreen extends StatelessWidget {
       children: [
         InfoCard(
           color: AppColors.errorContainer.withValues(alpha: 0.5),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.rejectionReasonLabel,
-                style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.error)),
-            const SizedBox(height: 6),
-            Text(hasReason ? reason : l.noReasonGiven, key: const Key('rejection-reason')),
-          ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.rejectionReasonLabel,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.error,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                hasReason ? reason : l.noReasonGiven,
+                key: const Key('rejection-reason'),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 24),
         FilledButton.icon(

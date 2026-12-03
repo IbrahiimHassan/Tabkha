@@ -424,4 +424,365 @@ class AppLocalizationsEn extends AppLocalizations {
   String cartStartNewBody(String kitchen) {
     return 'Your cart already has dishes from $kitchen. Starting a new cart will replace them with items from the new cook.';
   }
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileTooltip => 'Profile';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get profileRoleCustomer => 'Customer';
+
+  @override
+  String get profileRoleCook => 'Home cook';
+
+  @override
+  String get profileRoleAdmin => 'Admin';
+
+  @override
+  String get profileEmailProtected => 'Protected';
+
+  @override
+  String get profileEmailNote => 'Email cannot be changed here';
+
+  @override
+  String get profileSave => 'Save changes';
+
+  @override
+  String get profileSaved => 'Profile updated';
+
+  @override
+  String get profileSaveError =>
+      'We couldn\'t save your changes. Please try again.';
+
+  @override
+  String get profileMyDishes => 'My dishes';
+
+  @override
+  String get myDishesTitle => 'My Dishes';
+
+  @override
+  String get myDishesTooltip => 'My dishes';
+
+  @override
+  String get dishesEmptyTitle => 'No dishes yet';
+
+  @override
+  String get dishesEmptyBody =>
+      'The dishes you list will appear here so you can keep your menu up to date.';
+
+  @override
+  String get dishesLoadError =>
+      'We couldn\'t load your dishes. Please try again.';
+
+  @override
+  String get dishAvailable => 'Available';
+
+  @override
+  String get dishHidden => 'Hidden from customers';
+
+  @override
+  String get dishToggleError =>
+      'We couldn\'t update this dish. Please try again.';
+
+  @override
+  String get editDishTitle => 'Edit dish';
+
+  @override
+  String get dishNotFound => 'This dish could not be found.';
+
+  @override
+  String get dishNameEn => 'Dish name (English)';
+
+  @override
+  String get dishNameAr => 'Dish name (Arabic)';
+
+  @override
+  String get dishDescEn => 'Description (English)';
+
+  @override
+  String get dishDescAr => 'Description (Arabic)';
+
+  @override
+  String get dishPrice => 'Price (EGP)';
+
+  @override
+  String get dishServings => 'Servings';
+
+  @override
+  String get dishAvailability => 'Available to order';
+
+  @override
+  String get dishAvailabilitySub =>
+      'Customers can only see and order available dishes.';
+
+  @override
+  String get dishNameRequired => 'Enter a dish name in at least one language';
+
+  @override
+  String get dishPriceInvalid => 'Enter a price greater than 0';
+
+  @override
+  String get dishServingsInvalid => 'Enter a whole number of at least 1';
+
+  @override
+  String get dishSave => 'Save dish';
+
+  @override
+  String get dishSaved => 'Dish updated';
+
+  @override
+  String get dishSaveError => 'We couldn\'t save this dish. Please try again.';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingStep1Title => 'Your kitchen';
+
+  @override
+  String get onboardingStep1Sub => 'Tell customers about your home kitchen.';
+
+  @override
+  String get kitchenNameLabel => 'Kitchen name';
+
+  @override
+  String get kitchenNameHint => 'e.g. Umm Karim\'s Kitchen';
+
+  @override
+  String get kitchenBioLabel => 'About your kitchen (optional)';
+
+  @override
+  String get kitchenBioHint => 'What do you love to cook?';
+
+  @override
+  String get kitchenAddressLabel => 'Kitchen address';
+
+  @override
+  String get kitchenAddressHint => 'Street, area, city';
+
+  @override
+  String get kitchenAddressNote =>
+      'We use this to show you to customers nearby. Only the area is shown, never your door.';
+
+  @override
+  String get kitchenNameRequired => 'Enter your kitchen name';
+
+  @override
+  String get addressRequired => 'Enter your kitchen address';
+
+  @override
+  String get addressNotFound =>
+      'We couldn\'t find this address. Check it and try again.';
+
+  @override
+  String get addressLookupFailed =>
+      'We couldn\'t check the address. Check your connection and try again.';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingStep2Title => 'Your ID';
+
+  @override
+  String get onboardingStep2Sub =>
+      'We check your ID once to keep the community safe. Only you and our review team can see it.';
+
+  @override
+  String get idPhotoRequired => 'Add a clear photo of your ID';
+
+  @override
+  String get idPhotoPrivate => 'Private: never shown to customers';
+
+  @override
+  String get photoTake => 'Take a photo';
+
+  @override
+  String get photoChoose => 'Choose from gallery';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
+  String get photoReplace => 'Replace photo';
+
+  @override
+  String get photoPickError => 'We couldn\'t open the photo. Please try again.';
+
+  @override
+  String get onboardingStep3Title => 'Kitchen & hygiene';
+
+  @override
+  String get onboardingStep3Sub => 'Show customers where their food is made.';
+
+  @override
+  String get kitchenPhotosLabel => 'Kitchen photos (1 to 5)';
+
+  @override
+  String get kitchenPhotoAdd => 'Add photo';
+
+  @override
+  String get kitchenPhotosRequired => 'Add at least one kitchen photo';
+
+  @override
+  String get kitchenPhotosMax => 'You can add up to 5 photos.';
+
+  @override
+  String get hygienePledgeText =>
+      'I promise to cook in a clean kitchen, follow food safety rules and use fresh ingredients.';
+
+  @override
+  String get hygienePledgeRequired =>
+      'Please accept the hygiene pledge to continue';
+
+  @override
+  String get submitApplication => 'Submit for review';
+
+  @override
+  String get submitApplicationError =>
+      'We couldn\'t submit your application. Check your connection and try again.';
+
+  @override
+  String get onboardingAlreadySubmitted =>
+      'You have already submitted your application.';
+
+  @override
+  String get resubmitPhotosNote =>
+      'Please add your ID and kitchen photos again before resubmitting.';
+
+  @override
+  String get snapSpeakTitle => 'Snap & Speak';
+
+  @override
+  String get snapSpeakIntro =>
+      'Take a photo of your dish and tell us about it. We will write the listing for you; you check it before it goes live.';
+
+  @override
+  String get snapPhotoLabel => 'Dish photo';
+
+  @override
+  String get snapPhotoAdd => 'Add a photo';
+
+  @override
+  String get voiceLabel => 'Voice note';
+
+  @override
+  String get voiceRecord => 'Record a voice note';
+
+  @override
+  String get voiceRerecord => 'Record again';
+
+  @override
+  String get voiceStop => 'Stop recording';
+
+  @override
+  String get voiceRecording => 'Recording... tell us about your dish.';
+
+  @override
+  String get voiceRecorded => 'Voice note ready';
+
+  @override
+  String get voiceMicDenied =>
+      'Microphone access is off. Type a few words about your dish instead, or allow the microphone in your phone settings.';
+
+  @override
+  String get voiceOrType => 'Or describe it in words';
+
+  @override
+  String get voiceTypeHint => 'e.g. Stuffed vine leaves with rice, feeds 4';
+
+  @override
+  String get snapGenerate => 'Create my listing';
+
+  @override
+  String get snapGenerating => 'Writing your listing...';
+
+  @override
+  String get snapNeedPhoto => 'Add a photo of your dish.';
+
+  @override
+  String get snapNeedVoiceOrText => 'Record a voice note or type a few words.';
+
+  @override
+  String get snapErrorGenerate =>
+      'We could not create the draft. Check your connection and try again.';
+
+  @override
+  String get snapErrorDaily =>
+      'You have reached today\'s limit of AI listings. Try again tomorrow.';
+
+  @override
+  String get snapErrorNotVerified => 'Only verified cooks can add dishes.';
+
+  @override
+  String get snapErrorPublish =>
+      'We could not publish your dish. Check your connection and try again.';
+
+  @override
+  String get draftResumeTitle => 'You have an unfinished listing';
+
+  @override
+  String get draftResume => 'Continue';
+
+  @override
+  String get draftDiscard => 'Discard';
+
+  @override
+  String get reviewTitle => 'Review your listing';
+
+  @override
+  String get reviewAiNote =>
+      'Drafted by AI from your photo and voice. Check everything, especially the price and allergens, before you publish.';
+
+  @override
+  String get reviewPublish => 'Publish dish';
+
+  @override
+  String get reviewPublished => 'Your dish is live.';
+
+  @override
+  String get reviewNoDraft => 'There is no draft to review.';
+
+  @override
+  String get allergensLabel => 'Allergens';
+
+  @override
+  String get allergenGluten => 'Gluten';
+
+  @override
+  String get allergenDairy => 'Dairy';
+
+  @override
+  String get allergenNuts => 'Nuts';
+
+  @override
+  String get allergenPeanuts => 'Peanuts';
+
+  @override
+  String get allergenEggs => 'Eggs';
+
+  @override
+  String get allergenFish => 'Fish';
+
+  @override
+  String get allergenShellfish => 'Shellfish';
+
+  @override
+  String get allergenSoy => 'Soy';
+
+  @override
+  String get allergenSesame => 'Sesame';
+
+  @override
+  String get addDish => 'Add dish';
 }

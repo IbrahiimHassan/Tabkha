@@ -871,6 +871,684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your cart already has dishes from {kitchen}. Starting a new cart will replace them with items from the new cook.'**
   String cartStartNewBody(String kitchen);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTooltip;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileTitle;
+
+  /// No description provided for @profileRoleCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get profileRoleCustomer;
+
+  /// No description provided for @profileRoleCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Home cook'**
+  String get profileRoleCook;
+
+  /// No description provided for @profileRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get profileRoleAdmin;
+
+  /// No description provided for @profileEmailProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get profileEmailProtected;
+
+  /// No description provided for @profileEmailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Email cannot be changed here'**
+  String get profileEmailNote;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileSaved;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save your changes. Please try again.'**
+  String get profileSaveError;
+
+  /// No description provided for @profileMyDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'My dishes'**
+  String get profileMyDishes;
+
+  /// No description provided for @myDishesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Dishes'**
+  String get myDishesTitle;
+
+  /// No description provided for @myDishesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'My dishes'**
+  String get myDishesTooltip;
+
+  /// No description provided for @dishesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dishes yet'**
+  String get dishesEmptyTitle;
+
+  /// No description provided for @dishesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The dishes you list will appear here so you can keep your menu up to date.'**
+  String get dishesEmptyBody;
+
+  /// No description provided for @dishesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your dishes. Please try again.'**
+  String get dishesLoadError;
+
+  /// No description provided for @dishAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get dishAvailable;
+
+  /// No description provided for @dishHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from customers'**
+  String get dishHidden;
+
+  /// No description provided for @dishToggleError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t update this dish. Please try again.'**
+  String get dishToggleError;
+
+  /// No description provided for @editDishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit dish'**
+  String get editDishTitle;
+
+  /// No description provided for @dishNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This dish could not be found.'**
+  String get dishNotFound;
+
+  /// No description provided for @dishNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish name (English)'**
+  String get dishNameEn;
+
+  /// No description provided for @dishNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish name (Arabic)'**
+  String get dishNameAr;
+
+  /// No description provided for @dishDescEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (English)'**
+  String get dishDescEn;
+
+  /// No description provided for @dishDescAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Arabic)'**
+  String get dishDescAr;
+
+  /// No description provided for @dishPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (EGP)'**
+  String get dishPrice;
+
+  /// No description provided for @dishServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get dishServings;
+
+  /// No description provided for @dishAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to order'**
+  String get dishAvailability;
+
+  /// No description provided for @dishAvailabilitySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers can only see and order available dishes.'**
+  String get dishAvailabilitySub;
+
+  /// No description provided for @dishNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a dish name in at least one language'**
+  String get dishNameRequired;
+
+  /// No description provided for @dishPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price greater than 0'**
+  String get dishPriceInvalid;
+
+  /// No description provided for @dishServingsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of at least 1'**
+  String get dishServingsInvalid;
+
+  /// No description provided for @dishSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save dish'**
+  String get dishSave;
+
+  /// No description provided for @dishSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish updated'**
+  String get dishSaved;
+
+  /// No description provided for @dishSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save this dish. Please try again.'**
+  String get dishSaveError;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepOf(int current, int total);
+
+  /// No description provided for @onboardingStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen'**
+  String get onboardingStep1Title;
+
+  /// No description provided for @onboardingStep1Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell customers about your home kitchen.'**
+  String get onboardingStep1Sub;
+
+  /// No description provided for @kitchenNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen name'**
+  String get kitchenNameLabel;
+
+  /// No description provided for @kitchenNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Umm Karim\'s Kitchen'**
+  String get kitchenNameHint;
+
+  /// No description provided for @kitchenBioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About your kitchen (optional)'**
+  String get kitchenBioLabel;
+
+  /// No description provided for @kitchenBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you love to cook?'**
+  String get kitchenBioHint;
+
+  /// No description provided for @kitchenAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen address'**
+  String get kitchenAddressLabel;
+
+  /// No description provided for @kitchenAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Street, area, city'**
+  String get kitchenAddressHint;
+
+  /// No description provided for @kitchenAddressNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to show you to customers nearby. Only the area is shown, never your door.'**
+  String get kitchenAddressNote;
+
+  /// No description provided for @kitchenNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your kitchen name'**
+  String get kitchenNameRequired;
+
+  /// No description provided for @addressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your kitchen address'**
+  String get addressRequired;
+
+  /// No description provided for @addressNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find this address. Check it and try again.'**
+  String get addressNotFound;
+
+  /// No description provided for @addressLookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check the address. Check your connection and try again.'**
+  String get addressLookupFailed;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID'**
+  String get onboardingStep2Title;
+
+  /// No description provided for @onboardingStep2Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'We check your ID once to keep the community safe. Only you and our review team can see it.'**
+  String get onboardingStep2Sub;
+
+  /// No description provided for @idPhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a clear photo of your ID'**
+  String get idPhotoRequired;
+
+  /// No description provided for @idPhotoPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private: never shown to customers'**
+  String get idPhotoPrivate;
+
+  /// No description provided for @photoTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoTake;
+
+  /// No description provided for @photoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get photoChoose;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoRemove;
+
+  /// No description provided for @photoReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace photo'**
+  String get photoReplace;
+
+  /// No description provided for @photoPickError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open the photo. Please try again.'**
+  String get photoPickError;
+
+  /// No description provided for @onboardingStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen & hygiene'**
+  String get onboardingStep3Title;
+
+  /// No description provided for @onboardingStep3Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Show customers where their food is made.'**
+  String get onboardingStep3Sub;
+
+  /// No description provided for @kitchenPhotosLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen photos (1 to 5)'**
+  String get kitchenPhotosLabel;
+
+  /// No description provided for @kitchenPhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get kitchenPhotoAdd;
+
+  /// No description provided for @kitchenPhotosRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one kitchen photo'**
+  String get kitchenPhotosRequired;
+
+  /// No description provided for @kitchenPhotosMax.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 photos.'**
+  String get kitchenPhotosMax;
+
+  /// No description provided for @hygienePledgeText.
+  ///
+  /// In en, this message translates to:
+  /// **'I promise to cook in a clean kitchen, follow food safety rules and use fresh ingredients.'**
+  String get hygienePledgeText;
+
+  /// No description provided for @hygienePledgeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the hygiene pledge to continue'**
+  String get hygienePledgeRequired;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get submitApplication;
+
+  /// No description provided for @submitApplicationError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t submit your application. Check your connection and try again.'**
+  String get submitApplicationError;
+
+  /// No description provided for @onboardingAlreadySubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already submitted your application.'**
+  String get onboardingAlreadySubmitted;
+
+  /// No description provided for @resubmitPhotosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your ID and kitchen photos again before resubmitting.'**
+  String get resubmitPhotosNote;
+
+  /// No description provided for @snapSpeakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap & Speak'**
+  String get snapSpeakTitle;
+
+  /// No description provided for @snapSpeakIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of your dish and tell us about it. We will write the listing for you; you check it before it goes live.'**
+  String get snapSpeakIntro;
+
+  /// No description provided for @snapPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish photo'**
+  String get snapPhotoLabel;
+
+  /// No description provided for @snapPhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get snapPhotoAdd;
+
+  /// No description provided for @voiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice note'**
+  String get voiceLabel;
+
+  /// No description provided for @voiceRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a voice note'**
+  String get voiceRecord;
+
+  /// No description provided for @voiceRerecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record again'**
+  String get voiceRerecord;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get voiceStop;
+
+  /// No description provided for @voiceRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording... tell us about your dish.'**
+  String get voiceRecording;
+
+  /// No description provided for @voiceRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice note ready'**
+  String get voiceRecorded;
+
+  /// No description provided for @voiceMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. Type a few words about your dish instead, or allow the microphone in your phone settings.'**
+  String get voiceMicDenied;
+
+  /// No description provided for @voiceOrType.
+  ///
+  /// In en, this message translates to:
+  /// **'Or describe it in words'**
+  String get voiceOrType;
+
+  /// No description provided for @voiceTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Stuffed vine leaves with rice, feeds 4'**
+  String get voiceTypeHint;
+
+  /// No description provided for @snapGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my listing'**
+  String get snapGenerate;
+
+  /// No description provided for @snapGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your listing...'**
+  String get snapGenerating;
+
+  /// No description provided for @snapNeedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of your dish.'**
+  String get snapNeedPhoto;
+
+  /// No description provided for @snapNeedVoiceOrText.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a voice note or type a few words.'**
+  String get snapNeedVoiceOrText;
+
+  /// No description provided for @snapErrorGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not create the draft. Check your connection and try again.'**
+  String get snapErrorGenerate;
+
+  /// No description provided for @snapErrorDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached today\'s limit of AI listings. Try again tomorrow.'**
+  String get snapErrorDaily;
+
+  /// No description provided for @snapErrorNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Only verified cooks can add dishes.'**
+  String get snapErrorNotVerified;
+
+  /// No description provided for @snapErrorPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not publish your dish. Check your connection and try again.'**
+  String get snapErrorPublish;
+
+  /// No description provided for @draftResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unfinished listing'**
+  String get draftResumeTitle;
+
+  /// No description provided for @draftResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get draftResume;
+
+  /// No description provided for @draftDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get draftDiscard;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your listing'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafted by AI from your photo and voice. Check everything, especially the price and allergens, before you publish.'**
+  String get reviewAiNote;
+
+  /// No description provided for @reviewPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish dish'**
+  String get reviewPublish;
+
+  /// No description provided for @reviewPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dish is live.'**
+  String get reviewPublished;
+
+  /// No description provided for @reviewNoDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no draft to review.'**
+  String get reviewNoDraft;
+
+  /// No description provided for @allergensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get allergensLabel;
+
+  /// No description provided for @allergenGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get allergenGluten;
+
+  /// No description provided for @allergenDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get allergenDairy;
+
+  /// No description provided for @allergenNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts'**
+  String get allergenNuts;
+
+  /// No description provided for @allergenPeanuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanuts'**
+  String get allergenPeanuts;
+
+  /// No description provided for @allergenEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get allergenEggs;
+
+  /// No description provided for @allergenFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get allergenFish;
+
+  /// No description provided for @allergenShellfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Shellfish'**
+  String get allergenShellfish;
+
+  /// No description provided for @allergenSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy'**
+  String get allergenSoy;
+
+  /// No description provided for @allergenSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame'**
+  String get allergenSesame;
+
+  /// No description provided for @addDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dish'**
+  String get addDish;
 }
 
 class _AppLocalizationsDelegate
