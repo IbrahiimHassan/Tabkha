@@ -27,6 +27,8 @@ class AppTextField extends StatefulWidget {
     this.autofillHints,
     this.textInputAction,
     this.onSubmitted,
+    this.readOnly = false,
+    this.maxLines = 1,
   });
 
   final TextEditingController controller;
@@ -38,6 +40,10 @@ class AppTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;
+
+  /// Shows a locked, greyed-out value (e.g. the account email).
+  final bool readOnly;
+  final int maxLines;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -51,6 +57,9 @@ class _AppTextFieldState extends State<AppTextField> {
     return TextFormField(
       controller: widget.controller,
       obscureText: _hidden,
+      readOnly: widget.readOnly,
+      maxLines: widget.obscure ? 1 : widget.maxLines,
+      style: widget.readOnly ? const TextStyle(color: AppColors.outline) : null,
       keyboardType: widget.keyboardType,
       validator: widget.validator,
       autofillHints: widget.autofillHints,

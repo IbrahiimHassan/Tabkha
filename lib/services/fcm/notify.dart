@@ -1,5 +1,8 @@
 /// Notification helper stub.
 ///
+/// The real sender lives server-side: functions/src/notify.js (used by the
+/// vendor-status trigger). Device tokens are saved by PushTokenRegistrar.
+///
 /// TODO(blaze): Real FCM sends require the server key / Admin SDK, so they
 /// must run from a Cloud Function (needs the Blaze plan). Once Blaze is
 /// linked, call [Notifier.notify] from Cloud Functions triggers (e.g. on
@@ -24,5 +27,9 @@ Future<void> notify({
   required String title,
   required String body,
   Map<String, String> data = const {},
-}) =>
-    const Notifier().notify(userId: userId, title: title, body: body, data: data);
+}) => const Notifier().notify(
+  userId: userId,
+  title: title,
+  body: body,
+  data: data,
+);

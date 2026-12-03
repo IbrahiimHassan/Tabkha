@@ -8,8 +8,17 @@ import '../../features/auth/screens/placeholder_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/cart/screens/cart_screen.dart';
+import '../../features/dishes/screens/edit_dish_screen.dart';
+import '../../features/dishes/screens/my_dishes_screen.dart';
+import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
+import '../../features/vendor_onboarding/screens/onboarding_step1_screen.dart';
+import '../../features/vendor_onboarding/screens/onboarding_step2_screen.dart';
+import '../../features/vendor_onboarding/screens/onboarding_step3_screen.dart';
 import '../../features/vendor_onboarding/screens/rejected_screen.dart';
+import '../../features/snap_speak/screens/review_listing_screen.dart';
+import '../../features/snap_speak/screens/snap_speak_screen.dart';
 import '../../features/vendor_onboarding/screens/suspended_screen.dart';
 import '../../features/vendor_onboarding/screens/under_review_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -23,7 +32,7 @@ GoRouter buildRouter(AuthController auth) {
 
   return GoRouter(
     initialLocation: AppPaths.splash,
-    refreshListenable: auth,
+    refreshListenable: RouteRefresh(auth, () => auth.session),
     redirect: (context, state) => resolveRedirect(auth.session, state.uri.path),
     routes: [
       GoRoute(
@@ -55,6 +64,36 @@ GoRouter buildRouter(AuthController auth) {
         path: AppPaths.cookSettings,
         name: AppRoutes.cookSettings,
         builder: (_, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.profile,
+        name: AppRoutes.profile,
+        builder: (_, _) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.editProfile,
+        name: AppRoutes.editProfile,
+        builder: (_, _) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.myDishes,
+        name: AppRoutes.myDishes,
+        builder: (_, _) => const MyDishesScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.snapCapture,
+        name: AppRoutes.snapCapture,
+        builder: (_, _) => const SnapSpeakScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.snapReview,
+        name: AppRoutes.snapReview,
+        builder: (_, _) => const ReviewListingScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.editDish,
+        name: AppRoutes.editDish,
+        builder: (_, state) => EditDishScreen(dishId: state.pathParameters['dishId']!),
       ),
       GoRoute(
         path: AppPaths.cart,
@@ -95,7 +134,17 @@ GoRouter buildRouter(AuthController auth) {
       GoRoute(
         path: AppPaths.onboardingStep1,
         name: AppRoutes.onboardingStep1,
-        builder: (_, _) => placeholder((l) => l.onboardingTitle),
+        builder: (_, _) => const OnboardingStep1Screen(),
+      ),
+      GoRoute(
+        path: AppPaths.onboardingStep2,
+        name: AppRoutes.onboardingStep2,
+        builder: (_, _) => const OnboardingStep2Screen(),
+      ),
+      GoRoute(
+        path: AppPaths.onboardingStep3,
+        name: AppRoutes.onboardingStep3,
+        builder: (_, _) => const OnboardingStep3Screen(),
       ),
       GoRoute(
         path: AppPaths.adminQueue,

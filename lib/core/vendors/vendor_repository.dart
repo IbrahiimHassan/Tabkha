@@ -15,5 +15,14 @@ abstract class VendorRepository {
   Future<void> update(Vendor vendor);
 
   /// The single cross-owner write: admin sets verificationStatus/rejectionReason.
-  Future<void> setVerification(String uid, VerificationStatus status, {String? rejectionReason});
+  Future<void> setVerification(
+    String uid,
+    VerificationStatus status, {
+    String? rejectionReason,
+  });
+
+  /// A rejected cook puts her corrected application back in the admin queue
+  /// (rejected -> pending). Server-side because verificationStatus is
+  /// server-owned in firestore.rules; fails for any other status.
+  Future<void> resubmit(String uid);
 }

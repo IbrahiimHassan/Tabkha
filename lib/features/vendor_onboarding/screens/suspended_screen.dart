@@ -21,15 +21,21 @@ class SuspendedScreen extends StatelessWidget {
       children: [
         InfoCard(
           color: AppColors.surface,
-          child: Row(children: [
-            const CircleAvatar(
-              radius: 18,
-              backgroundColor: AppColors.saffronContainer,
-              child: Icon(Icons.support_agent, size: 18, color: AppColors.onSurface),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(l.suspendedHelp)),
-          ]),
+          child: Row(
+            children: [
+              const CircleAvatar(
+                radius: 18,
+                backgroundColor: AppColors.saffronContainer,
+                child: Icon(
+                  Icons.support_agent,
+                  size: 18,
+                  color: AppColors.onSurface,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(l.suspendedHelp)),
+            ],
+          ),
         ),
       ],
     );

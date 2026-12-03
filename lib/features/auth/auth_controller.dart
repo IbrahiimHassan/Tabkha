@@ -120,6 +120,20 @@ class AuthController extends ChangeNotifier {
     _set(SessionState.signedIn(updated, vendor: _session.vendor));
   }
 
+  /// Email of the signed-in account (read-only; it is not stored in Firestore).
+  String? get email => _auth.currentEmail;
+
+  /// Saves name, phone and language on the signed-in user's profile (IB-8).
+  /// Role and isAdmin are never touched. Throws if the write fails; the session
+  /// only changes after the write succeeds.
+  Future<void> updateProfile({required String name, required String phone, String? language}) async {
+    final user = _session.user;
+    if (user == null) throw StateError('not signed in');
+    final updated = user.copyWith(name: name.trim(), phone: phone.trim(), language: language);
+    await _users.update(updated);
+    _set(SessionState.signedIn(updated, vendor: _session.vendor));
+  }
+
   Future<void> sendPasswordReset(String email) => _auth.sendPasswordReset(email.trim());
 
   @override

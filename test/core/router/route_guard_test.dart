@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabkha/core/models/models.dart';
 import 'package:tabkha/core/router/app_routes.dart';
@@ -174,6 +175,31 @@ void main() {
   group('route contract', () {
     test('a cook profile path never collides with the cook area', () {
       expect(AppPaths.cookProfile.startsWith('/cook/'), isFalse);
+    });
+  });
+
+  group('router refresh', () {
+    test('ignores profile-only changes but reacts to routing changes', () {
+      final source = ValueNotifier<SessionState>(SessionState.signedIn(_cook, vendor: _vendor(VerificationStatus.pending)));
+      final refresh = RouteRefresh(source, () => source.value);
+      var calls = 0;
+      refresh.addListener(() => calls++);
+
+      // Name / language edit: same user, role and kitchen status.
+      source.value = SessionState.signedIn(_cook.copyWith(name: 'New', language: 'ar'),
+          vendor: _vendor(VerificationStatus.pending));
+      expect(calls, 0);
+
+      // Approval changes where the cook belongs.
+      source.value = SessionState.signedIn(_cook, vendor: _vendor(VerificationStatus.verified));
+      expect(calls, 1);
+
+      // Signing out too.
+      source.value = const SessionState.signedOut();
+      expect(calls, 2);
+
+      refresh.dispose();
+      source.dispose();
     });
   });
 }

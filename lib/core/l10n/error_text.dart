@@ -27,6 +27,22 @@ String? validationMessage(AppLocalizations l, String? key) {
       return l.confirmMismatch;
     case 'termsRequired':
       return l.termsRequired;
+    case 'kitchenNameRequired':
+      return l.kitchenNameRequired;
+    case 'addressRequired':
+      return l.addressRequired;
+    case 'idPhotoRequired':
+      return l.idPhotoRequired;
+    case 'kitchenPhotosRequired':
+      return l.kitchenPhotosRequired;
+    case 'hygienePledgeRequired':
+      return l.hygienePledgeRequired;
+    case 'dishNameRequired':
+      return l.dishNameRequired;
+    case 'dishPriceInvalid':
+      return l.dishPriceInvalid;
+    case 'dishServingsInvalid':
+      return l.dishServingsInvalid;
     default:
       return l.errGeneric;
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/l10n/app_localizations.dart';
+import 'core/dishes/dish_repository.dart';
+import 'core/dishes/mock_dish_repository.dart';
 import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
@@ -23,10 +26,26 @@ import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
 import 'features/cart/cart_demo_data.dart';
 import 'features/cart/cart_storage.dart';
+import 'features/snap_speak/draft_storage.dart';
+import 'features/snap_speak/image_labeler.dart';
+import 'features/snap_speak/listing_service.dart';
+import 'features/snap_speak/snap_speak_controller.dart';
+import 'features/snap_speak/voice_recorder.dart';
+import 'features/vendor_onboarding/onboarding_controller.dart';
+import 'features/vendor_onboarding/onboarding_storage.dart';
+import 'features/vendor_onboarding/photo_picker.dart';
 import 'firebase_options.dart';
+import 'services/fcm/push_token_registrar.dart';
+import 'services/functions/firebase_listing_service.dart';
+import 'services/media/mlkit_image_labeler.dart';
+import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
+import 'services/firestore/firestore_dish_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
+import 'services/location/geocoding_service.dart';
+import 'services/media/image_picker_photo_picker.dart';
+import 'services/storage/firebase_onboarding_storage.dart';
 
 /// Run with `--dart-define=MOCK=true` to use in-memory data (no Firebase).
 const bool kUseMockBackend = bool.fromEnvironment('MOCK');
@@ -37,10 +56,14 @@ Future<void> main() async {
   final AuthRepository auth;
   final UserRepository users;
   final VendorRepository vendors;
+  final DishRepository dishes;
+  final OnboardingStorage onboardingStorage;
   if (kUseMockBackend) {
     auth = MockAuthRepository(seeded: true);
     users = MockUserRepository();
     vendors = MockVendorRepository();
+    dishes = MockDishRepository();
+    onboardingStorage = MockOnboardingStorage();
   } else {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -48,12 +71,17 @@ Future<void> main() async {
     auth = FirebaseAuthRepository();
     users = FirestoreUserRepository();
     vendors = FirestoreVendorRepository();
+    dishes = FirestoreDishRepository();
+    onboardingStorage = FirebaseOnboardingStorage();
   }
 
   final prefs = await SharedPreferences.getInstance();
   await Hive.initFlutter();
   final cartBox = await Hive.openBox<dynamic>(
     kUseMockBackend ? 'tabkha_mock_carts' : 'tabkha_carts',
+  );
+  final snapBox = await Hive.openBox<dynamic>(
+    kUseMockBackend ? 'tabkha_mock_snap_drafts' : 'tabkha_snap_drafts',
   );
   runApp(
     TabkhaApp(
@@ -64,6 +92,17 @@ Future<void> main() async {
         minSplash: const Duration(seconds: 10),
       ),
       settings: SettingsController(prefs),
+      dishes: dishes,
+      vendors: vendors,
+      onboardingStorage: onboardingStorage,
+      photoPicker: ImagePickerPhotoPicker(),
+      listingService: kUseMockBackend ? null : FirebaseListingService(),
+      voiceRecorder: RecordVoiceRecorder(),
+      imageLabeler: MlKitImageLabeler(),
+      draftStorage: HiveSnapDraftStorage(snapBox),
+      pushTokens: kUseMockBackend
+          ? const NoopPushTokenRegistrar()
+          : FirebasePushTokenRegistrar(),
       cartStorage: HiveCartStorage(cartBox),
       useMockCartData: kUseMockBackend,
     ),
@@ -75,12 +114,40 @@ class TabkhaApp extends StatefulWidget {
     super.key,
     required this.auth,
     this.settings,
+    this.dishes,
+    this.vendors,
+    this.onboardingStorage,
+    this.photoPicker,
+    this.geocoder,
+    this.pushTokens,
+    this.listingService,
+    this.voiceRecorder,
+    this.imageLabeler,
+    this.draftStorage,
     this.useGoogleFonts = true,
     this.cartStorage,
     this.useMockCartData = false,
   });
   final AuthController auth;
   final SettingsController? settings;
+
+  /// Defaults to in-memory seed dishes when not supplied (tests).
+  final DishRepository? dishes;
+
+  /// Cook onboarding (IB-9). Default to in-memory fakes when not supplied (tests).
+  final VendorRepository? vendors;
+  final OnboardingStorage? onboardingStorage;
+  final PhotoPicker? photoPicker;
+  final GeocodingService? geocoder;
+
+  /// Saves the device push token for the signed-in user. No-op when omitted.
+  final PushTokenRegistrar? pushTokens;
+
+  /// Snap & Speak (IB-10/11). Default to in-memory fakes when not supplied.
+  final ListingService? listingService;
+  final VoiceRecorder? voiceRecorder;
+  final DishImageLabeler? imageLabeler;
+  final SnapDraftStorage? draftStorage;
   final bool useGoogleFonts;
   final CartStorage? cartStorage;
   final bool useMockCartData;
@@ -93,6 +160,20 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final _router = buildRouter(widget.auth);
   late final SettingsController _settings =
       widget.settings ?? SettingsController();
+  late final DishRepository _dishes = widget.dishes ?? MockDishRepository();
+  late final OnboardingController _onboarding = OnboardingController(
+    vendors: widget.vendors ?? MockVendorRepository(),
+    storage: widget.onboardingStorage ?? MockOnboardingStorage(),
+    geocoder: widget.geocoder,
+  );
+  late final SnapSpeakController _snap = SnapSpeakController(
+    service:
+        widget.listingService ??
+        MockListingService(_dishes, uid: () => widget.auth.session.user!.uid),
+    recorder: widget.voiceRecorder ?? _NoVoiceRecorder(),
+    storage: widget.draftStorage ?? MemorySnapDraftStorage(),
+    labeler: widget.imageLabeler ?? const NoImageLabeler(),
+  );
   late final CartController _cart = CartController(
     storage: widget.cartStorage ?? MemoryCartStorage(),
     promos: widget.useMockCartData ? MockPromoCodeRepository() : null,
@@ -104,6 +185,12 @@ class _TabkhaAppState extends State<TabkhaApp> {
     super.initState();
     widget.auth.addListener(_syncCartCustomer);
     _syncCartCustomer();
+    widget.auth.addListener(_syncOnboardingUser);
+    _syncOnboardingUser();
+    widget.auth.addListener(_syncPushToken);
+    _syncPushToken();
+    widget.auth.addListener(_syncSnapUser);
+    _syncSnapUser();
   }
 
   void _syncCartCustomer() {
@@ -113,9 +200,37 @@ class _TabkhaAppState extends State<TabkhaApp> {
     );
   }
 
+  void _syncSnapUser() {
+    final user = widget.auth.session.user;
+    unawaited(_snap.setUser(user?.role == UserRole.cook ? user!.uid : null));
+  }
+
+  String? _pushTokenFor;
+
+  void _syncPushToken() {
+    final uid = widget.auth.session.user?.uid;
+    if (uid == _pushTokenFor) return;
+    _pushTokenFor = uid;
+    if (uid != null) {
+      unawaited((widget.pushTokens ?? const NoopPushTokenRegistrar()).register(uid));
+    }
+  }
+
+  void _syncOnboardingUser() {
+    final session = widget.auth.session;
+    _onboarding
+      ..setUser(session.user?.uid)
+      ..prefillFrom(session.vendor);
+  }
+
   @override
   void dispose() {
     widget.auth.removeListener(_syncCartCustomer);
+    widget.auth.removeListener(_syncOnboardingUser);
+    widget.auth.removeListener(_syncPushToken);
+    widget.auth.removeListener(_syncSnapUser);
+    _snap.dispose();
+    _onboarding.dispose();
     _cart.dispose();
     _router.dispose();
     if (widget.settings == null) _settings.dispose();
@@ -126,6 +241,10 @@ class _TabkhaAppState extends State<TabkhaApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<DishRepository>.value(value: _dishes),
+        Provider<PhotoPicker>.value(value: widget.photoPicker ?? _NoPhotoPicker()),
+        ChangeNotifierProvider.value(value: _onboarding),
+        ChangeNotifierProvider.value(value: _snap),
         ChangeNotifierProvider.value(value: widget.auth),
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _settings),
@@ -150,4 +269,22 @@ class _TabkhaAppState extends State<TabkhaApp> {
       ),
     );
   }
+}
+
+/// Used only when no picker is supplied (widget tests that never pick photos).
+class _NoPhotoPicker implements PhotoPicker {
+  @override
+  Future<Uint8List?> pick(PhotoSource source) async => null;
+}
+
+/// Used only when no recorder is supplied (widget tests that never record).
+class _NoVoiceRecorder implements VoiceRecorder {
+  @override
+  Future<bool> start() async => false;
+  @override
+  Future<VoiceClip?> stop() async => null;
+  @override
+  Future<void> cancel() async {}
+  @override
+  Future<void> dispose() async {}
 }

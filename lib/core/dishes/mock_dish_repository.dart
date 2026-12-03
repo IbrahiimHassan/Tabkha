@@ -15,7 +15,15 @@ class MockDishRepository implements DishRepository {
   @override
   Future<void> create(Dish dish) async => _s.put(dish);
   @override
-  Future<void> update(Dish dish) async => _s.put(dish);
+  Future<void> update(Dish dish) async {
+    // Mirrors security rules: owner and verification copy are not client-editable.
+    final old = _s.get(dish.id);
+    if (old == null) throw StateError('dish not found');
+    if (old.vendorId != dish.vendorId || old.vendorVerified != dish.vendorVerified) {
+      throw StateError('vendorId and vendorVerified are immutable');
+    }
+    _s.put(dish);
+  }
   @override
   Future<void> delete(String id) async => _s.remove(id);
 }
