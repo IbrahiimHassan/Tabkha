@@ -1,8 +1,9 @@
-# Tabkha checkout backend
+# Tabkha checkout and order backend
 
 This codebase is registered in the root `firebase.json`, linked to Firebase project
 `tabkha-9f4cd`, and deployed to `europe-west1` using Node.js 22 and second-generation
-Functions. It uses no Firebase emulator. Each endpoint has zero minimum instances,
+Functions. The app uses Firebase services; local integration tests use emulators.
+Each endpoint has zero minimum instances,
 one maximum instance, 256 MiB memory, concurrency 1, and a 30-second timeout.
 
 ## Endpoints
@@ -13,10 +14,12 @@ one maximum instance, 256 MiB memory, concurrency 1, and a 30-second timeout.
 | `placeCashOrder` | Authenticated callable | Atomically create an order, redeem the promo, and update daily capacity |
 | `createPaymobIntention` | Authenticated callable | Request a Paymob sandbox intention from a server-calculated quote |
 | `getCheckoutStatus` | Authenticated callable | Return only the signed-in customer's checkout/payment status |
+| `updateOrderStatus` | Authenticated callable | Validate ownership, role and workflow; atomically save status and history |
 | `paymobWebhook` | HTTP POST | Verify the HMAC and match payment amount, currency, integration and Paymob order before finalizing |
 
-Callable endpoints require Firebase Authentication and a `users/<uid>` document
-with `role: "customer"`. The app signs in through Firebase Authentication.
+Checkout callables require Firebase Authentication and a `users/<uid>` document
+with `role: "customer"`. Order updates permit the owning customer or owning,
+verified cook, according to the action. The app signs in through Firebase Authentication.
 
 ## Build and deploy
 
@@ -33,7 +36,9 @@ The root Firebase configuration compiles TypeScript before deployment. The
 `functions/accounts/` with its own package, dependencies and entry point. This
 preserves both the checkout/Paymob exports and the account/onboarding/listing
 exports from main. `deploy:checkout` and `deploy:paymob` deploy the two checkout
-groups separately.
+groups separately. `deploy:orders` deploys only `updateOrderStatus`; its order-read
+rules also require a separate `firebase deploy --only firestore:rules` from the
+project root. Deploy only when the release is ready.
 Deploying may enable the Cloud Functions, Cloud Build, Artifact Registry, and
 Cloud Run APIs. Firebase project billing must already support Functions.
 
@@ -113,6 +118,59 @@ history dates use ISO strings, which the Dart adapter converts before parsing.
 
 ## Data and consistency
 
+### Order status (IS-10)
+
+The Flutter `OrderRepository` in Firebase mode uses `FirebaseOrderRepository`:
+`get`/`watch` read Firestore, customer/vendor streams filter by the owner ID, and
+`updateStatus` invokes `updateOrderStatus` in `europe-west1`. Receipt caching
+remains separate. There is no local-write fallback for failed status requests.
+
+```dart
+await orders.updateStatus(
+  order.id,
+  OrderStatus.accepted,
+  expectedStatus: order.status,
+);
+```
+
+The callable accepts only the following authoritative inputs:
+
+```json
+{"orderId": "ORDER_ID", "status": "accepted", "expectedStatus": "placed"}
+```
+
+It reads the order, caller profile and (for cooks) kitchen inside one transaction.
+It writes only `status`, `updatedAt`, and an appended `{status, at, by}` history
+entry; `at` is server-generated and `by` is the authenticated Firebase UID.
+Client-supplied role, verification, actor, timestamp and prices are never trusted.
+
+- The owning customer can cancel only a `placed` order.
+- The owning cook must have both `isVerified: true` and
+  `verificationStatus: "verified"`. They can accept/reject a placed order, then
+  advance `accepted -> preparing -> ready`.
+- Delivery continues `ready -> out_for_delivery -> delivered`; pickup continues
+  `ready -> picked_up -> delivered`. There are no skipped steps or backwards moves.
+- `rejected`, `cancelled`, and `rated` are terminal. `delivered -> rated` is
+  reserved for the review workflow and cannot be invoked through this endpoint.
+- An identical retry of the last successful transition returns `changed: false`
+  without another history entry. Other stale requests fail with
+  `failed-precondition`, including the latest status in error details.
+- Admins can read orders but have no status override. All direct client order
+  writes are denied, including admin writes. Payment and checkout internals stay
+  server-only.
+
+Responses are `{orderId, status, changed}`. The UI should use its Firestore stream
+for the latest order and refresh after a stale-status error. Unauthenticated,
+unauthorized, missing-order and malformed-input requests fail with the standard
+callable error codes. Local/mock repositories support the same expected-status
+and retry contract but do not implement backend authorization.
+
+Status updates do not refund payments, release capacity, undo promo usage, send
+notifications, or create ledger entries. Those operations belong to their own
+workflows; a cancelled/rejected card order does not indicate a payment refund.
+
+### Checkout records
+
 - `orders/<quoteId>` uses the existing shared Order contract without changing the
   Dart model. The stable ID prevents duplicate order/promo/capacity writes on retry.
 - `checkoutDetails/<quoteId>` stores address, delivery time, discount, fee and
@@ -145,6 +203,14 @@ the Admin SDK, so its data validation cannot rely on client security rules.
 Firestore double; they do not start an emulator, contact Paymob, or write cloud
 data. They cover pricing, promo limits, ownership, cutoff/capacity, idempotency,
 transaction boundaries, payment result handling and HMAC field ordering/tampering.
+Order tests cover every status pair for pickup and delivery, role/verification
+checks, spoofed input, stale actions, retry history and unauthenticated callables.
+
+From `rules_tests/`, run `npm ci` once and `npm run test:orders` for order security
+rules, real competing transactions, concurrent duplicate actions, and customer/
+cook live listeners against the local Firestore emulator. `npm test` there also
+runs the existing accounts/dishes/Storage rules suite. These commands use
+`demo-tabkha`; the Admin SDK suite refuses to run without an emulator host.
 
 The account Functions keep their existing Firestore-emulator tests in
 `accounts/test/`. From `functions/accounts/`, run `npm ci` and then `npm test`

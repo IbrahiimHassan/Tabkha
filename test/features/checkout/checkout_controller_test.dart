@@ -261,6 +261,7 @@ void main() {
       await restored.updateStatus(
         receipt.order.id,
         OrderStatus.accepted,
+        expectedStatus: OrderStatus.placed,
         by: receipt.order.vendorId,
       );
       expect((await update)!.statusHistory, hasLength(2));

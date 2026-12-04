@@ -1,5 +1,5 @@
 rules_version = '2';
-// IB-4: Firestore security rules for the accounts / cook-onboarding domain.
+// Accounts, cook onboarding, dishes, and server-owned orders.
 // Cloud Functions use the Admin SDK and bypass these rules, so server-owned
 // fields below are writable only by functions or by an admin account.
 // Deploy with: firebase deploy --only firestore:rules
@@ -46,6 +46,16 @@ service cloud.firestore {
                         && !changed().hasAny(['uid', 'verificationStatus', 'isVerified', 'rejectionReason']))
                     || (isAdmin() && !changed().hasAny(['uid']));
       allow delete: if false;
+    }
+
+    // IS-10: owners can subscribe to orders. Checkout and status changes are
+    // written only by Cloud Functions, including for admin clients.
+    match /orders/{orderId} {
+      allow read: if signedIn()
+                  && (resource.data.customerId == request.auth.uid
+                      || resource.data.vendorId == request.auth.uid
+                      || isAdmin());
+      allow create, update, delete: if false;
     }
 
     // IB-5: dishes. vendorVerified is a server-maintained copy of the cook's
