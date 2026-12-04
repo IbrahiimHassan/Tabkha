@@ -295,7 +295,7 @@ void main() {
   );
 
   testWidgets(
-    'custom card fields validate, mask the preview, and flip on CVV focus',
+    'custom card fields validate, show the CVV, and flip on CVV focus',
     (tester) async {
       final (cart, checkout, _) = await pumpCheckout(tester);
       await reveal(tester, find.byKey(const Key('checkout-payment-card')));
@@ -321,6 +321,18 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('payment-card-back')), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('payment-card-cvv'))).data,
+        '123',
+      );
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(of: cvv, matching: find.byType(EditableText)),
+            )
+            .obscureText,
+        isFalse,
+      );
       await preview(tester, 'checkout-custom-card-back');
       expect(find.byKey(const Key('payment-card-front')), findsNothing);
       FocusManager.instance.primaryFocus?.unfocus();

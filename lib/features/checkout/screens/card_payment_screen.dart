@@ -273,14 +273,12 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
                   ],
                   Center(
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: compactCard ? 210 : 568,
-                      ),
+                      constraints: BoxConstraints(maxWidth: 568),
                       child: PaymentCardPreview(
                         number: _number.text,
                         holder: _holder.text,
                         expiry: _expiry.text,
-                        cvvLength: cardDigits(_cvv.text).length,
+                        cvv: cardDigits(_cvv.text),
                         showBack: _cvvFocus.hasFocus,
                       ),
                     ),
@@ -369,8 +367,7 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
                             controller: _cvv,
                             focusNode: _cvvFocus,
                             icon: Icons.lock_outline,
-                            hint: '•••',
-                            obscure: true,
+                            hint: '123',
                             action: TextInputAction.done,
                             onSubmitted: () => unawaited(_pay()),
                             keyboardType: TextInputType.number,

@@ -11,14 +11,14 @@ class PaymentCardPreview extends StatelessWidget {
     required this.number,
     required this.holder,
     required this.expiry,
-    required this.cvvLength,
+    required this.cvv,
     required this.showBack,
   });
 
   final String number;
   final String holder;
   final String expiry;
-  final int cvvLength;
+  final String cvv;
   final bool showBack;
 
   @override
@@ -113,10 +113,10 @@ class PaymentCardPreview extends StatelessWidget {
                                               ),
                                             ),
                                             Text(
-                                              List.filled(
-                                                cvvLength.clamp(0, 4),
-                                                '•',
-                                              ).join().padRight(3, '•'),
+                                              cvv.isEmpty ? '---' : cvv,
+                                              key: const Key(
+                                                'payment-card-cvv',
+                                              ),
                                               style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 21,
