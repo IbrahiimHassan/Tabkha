@@ -26,8 +26,11 @@ The test cart references actual verified Firestore records:
 
 The cart contains one zucchini dish and two puddings, with no promo: 255 EGP for
 pickup or 270 EGP for delivery. Choose pickup, or enter a delivery address, then
-select **Card** and continue. The payment screen opens Paymob's native sandbox
-checkout. Its test card is shown in the app: `5123 4567 8901 2346`, expiry `12/30`,
+select **Card** and continue. The app prepares a payment session, then shows its
+own card-entry form with an animated card preview. Focusing CVV flips the card
+to its back. Card details are sent directly to Paymob over HTTPS; Firebase never
+receives them. A bank verification screen opens only if authentication is needed.
+The test card is shown in the app: `5123 4567 8901 2346`, expiry `12/30`,
 CVV `123` ([Paymob SDK instructions](https://github.com/PaymobAccept/flutter_sdk)).
 These are sandbox payments; use test card details only.
 
@@ -80,7 +83,7 @@ when switching modes; hot reload does not change the build flag.
 - Main's profile, cook onboarding, dish management, Snap & Speak, and push-token
   wiring are included alongside checkout. Their account Functions are in
   `functions/accounts/`, registered as the separate `accounts` codebase.
-- Complete a Paymob sandbox transaction on a device to verify the SDK, webhook,
+- Complete a Paymob sandbox transaction on a device to verify card entry, bank authentication, webhook,
   receipt and cart clearing together; automated tests do not contact Paymob.
 
 ## Checkout Functions

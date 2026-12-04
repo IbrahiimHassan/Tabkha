@@ -7,8 +7,8 @@ abstract class CheckoutRepository {
 }
 
 class PaymentDeclinedException implements Exception {
-  const PaymentDeclinedException(this.message);
-  final String message;
+  const PaymentDeclinedException([this.message]);
+  final String? message;
 }
 
 class UnavailableCheckoutRepository implements CheckoutRepository {

@@ -894,7 +894,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkoutSecureBody =>
-      'ستُدخل بيانات بطاقتك في صفحة الدفع الآمنة لباي موب.';
+      'أدخل بيانات بطاقتك أدناه. تعالج باي موب عملية الدفع بأمان.';
 
   @override
   String get checkoutPaymentProcessing => 'جارٍ معالجة الدفع…';
@@ -972,4 +972,72 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get checkoutTestCardDetails =>
       'تاريخ الانتهاء: 12/30 · رمز الأمان: 123';
+
+  @override
+  String get cardNumber => 'رقم البطاقة';
+
+  @override
+  String get cardHolder => 'الاسم على البطاقة';
+
+  @override
+  String get cardHolderPlaceholder => 'اسمك على البطاقة';
+
+  @override
+  String get cardExpiry => 'تاريخ الانتهاء (MM/YY)';
+
+  @override
+  String get cardExpires => 'تنتهي في';
+
+  @override
+  String get cardCvv => 'رمز الأمان CVV';
+
+  @override
+  String get cardNumberInvalid => 'أدخل رقم بطاقة صحيحًا.';
+
+  @override
+  String get cardHolderRequired => 'أدخل الاسم المكتوب على بطاقتك.';
+
+  @override
+  String get cardExpiryInvalid => 'أدخل تاريخ انتهاء صحيحًا لم يمر بعد.';
+
+  @override
+  String get cardCvvInvalid => 'أدخل رمز الأمان الموجود على بطاقتك.';
+
+  @override
+  String get cardPreparing => 'جارٍ تجهيز الدفع الآمن…';
+
+  @override
+  String get cardPrepareFailed => 'تعذّر تجهيز الدفع بالبطاقة. حاول مرة أخرى.';
+
+  @override
+  String get cardRetryPrepare => 'تجهيز الدفع بالبطاقة';
+
+  @override
+  String get cardCheckStatus => 'التحقق من حالة الدفع';
+
+  @override
+  String get cardConfirmationPending =>
+      'الدفع في انتظار التأكيد. تحقق من حالته قبل محاولة الدفع مرة أخرى.';
+
+  @override
+  String get cardSecurityNote => 'تُرسل بيانات بطاقتك مباشرة إلى باي موب.';
+
+  @override
+  String get cardSessionExpired =>
+      'انتهت صلاحية جلسة الدفع. جهّز جلسة جديدة للمتابعة.';
+
+  @override
+  String get cardBankVerification => 'التحقق لدى البنك';
+
+  @override
+  String get cardBankVerificationHint =>
+      'أكمل التحقق لدى البنك، ثم عُد للتحقق من حالة الدفع.';
+
+  @override
+  String get cardBankLoadFailed =>
+      'تعذّر تحميل التحقق لدى البنك. عُد للتحقق من حالة الدفع.';
+
+  @override
+  String get cardPaymentReview =>
+      'تم استلام الدفع، لكن الطلب يحتاج إلى مراجعة. يُرجى عدم الدفع مرة أخرى.';
 }

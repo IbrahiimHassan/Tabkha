@@ -24,6 +24,7 @@ import 'package:tabkha/features/checkout/checkout_repository.dart';
 import 'package:tabkha/features/checkout/screens/card_payment_screen.dart';
 import 'package:tabkha/features/checkout/screens/checkout_screen.dart';
 import 'package:tabkha/features/checkout/screens/order_placed_screen.dart';
+import 'package:tabkha/features/checkout/widgets/payment_card_preview.dart';
 
 import '../../support/test_app.dart' as support;
 
@@ -179,6 +180,21 @@ Future<void> reveal(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> fillCard(WidgetTester tester) async {
+  for (final entry in {
+    'card-number': '5123456789012346',
+    'card-holder': 'Sara Ali',
+    'card-expiry': '1230',
+    'card-cvv': '123',
+  }.entries) {
+    final field = find.byKey(Key(entry.key));
+    await reveal(tester, field);
+    await tester.enterText(field, entry.value);
+  }
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets(
     'app providers connect Sara login, cart, checkout and confirmation',
@@ -278,6 +294,46 @@ void main() {
     },
   );
 
+  testWidgets(
+    'custom card fields validate, mask the preview, and flip on CVV focus',
+    (tester) async {
+      final (cart, checkout, _) = await pumpCheckout(tester);
+      await reveal(tester, find.byKey(const Key('checkout-payment-card')));
+      await tester.tap(find.byKey(const Key('checkout-payment-card')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('checkout-submit')));
+      await tester.pumpAndSettle();
+      expect(checkout.cardSession, isNotNull);
+      await tester.tap(find.byKey(const Key('card-pay')));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter a valid card number.'), findsOneWidget);
+      expect(cart.state.isEmpty, false);
+      await fillCard(tester);
+      final cvv = find.byKey(const Key('card-cvv'));
+      await reveal(tester, cvv);
+      await tester.tap(cvv);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 600);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.byType(PaymentCardPreview)).top,
+        greaterThanOrEqualTo(0),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('payment-card-back')), findsOneWidget);
+      await preview(tester, 'checkout-custom-card-back');
+      expect(find.byKey(const Key('payment-card-front')), findsNothing);
+      FocusManager.instance.primaryFocus?.unfocus();
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('payment-card-front')), findsOneWidget);
+      expect(find.text('••••  ••••  ••••  2346'), findsOneWidget);
+      expect(find.text('SARA ALI'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await preview(tester, 'checkout-custom-card');
+    },
+  );
+
   testWidgets('cash order saves, clears cart and system back returns Home', (
     tester,
   ) async {
@@ -321,6 +377,7 @@ void main() {
     expect(cart.state.isEmpty, isFalse);
     await tester.tap(find.byKey(const Key('checkout-submit')));
     await tester.pumpAndSettle();
+    await fillCard(tester);
     (checkout.repository as FakeCheckoutRepository).declineNextPayment = true;
     await tester.tap(find.byKey(const Key('card-pay')));
     await tester.pump(const Duration(milliseconds: 20));
@@ -329,6 +386,9 @@ void main() {
     expect(find.text('Payment declined'), findsOneWidget);
     expect(cart.state.isEmpty, isFalse);
     await preview(tester, 'checkout-card-declined');
+    await tester.tap(find.byKey(const Key('card-pay')));
+    await tester.pumpAndSettle();
+    await fillCard(tester);
     await tester.tap(find.byKey(const Key('card-pay')));
     await tester.pumpAndSettle();
     expect(find.text('Order placed!'), findsOneWidget);
@@ -349,6 +409,7 @@ void main() {
       await tester.tap(find.byKey(const Key('checkout-submit')));
       await tester.pumpAndSettle();
       await preview(tester, 'checkout-arabic-card');
+      await fillCard(tester);
       await tester.tap(find.byKey(const Key('card-pay')));
       await tester.pumpAndSettle();
       await preview(tester, 'checkout-arabic-confirmation');

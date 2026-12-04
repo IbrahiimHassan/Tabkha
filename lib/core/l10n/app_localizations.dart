@@ -1769,7 +1769,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkoutSecureBody.
   ///
   /// In en, this message translates to:
-  /// **'Your card details will be entered in Paymob’s secure checkout.'**
+  /// **'Enter your card details below. Paymob securely processes your payment.'**
   String get checkoutSecureBody;
 
   /// No description provided for @checkoutPaymentProcessing.
@@ -1909,6 +1909,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expiry: 12/30 · CVV: 123'**
   String get checkoutTestCardDetails;
+
+  /// No description provided for @cardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get cardNumber;
+
+  /// No description provided for @cardHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on card'**
+  String get cardHolder;
+
+  /// No description provided for @cardHolderPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR NAME'**
+  String get cardHolderPlaceholder;
+
+  /// No description provided for @cardExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date (MM/YY)'**
+  String get cardExpiry;
+
+  /// No description provided for @cardExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get cardExpires;
+
+  /// No description provided for @cardCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// No description provided for @cardNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid card number.'**
+  String get cardNumberInvalid;
+
+  /// No description provided for @cardHolderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name on your card.'**
+  String get cardHolderRequired;
+
+  /// No description provided for @cardExpiryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid future expiry date.'**
+  String get cardExpiryInvalid;
+
+  /// No description provided for @cardCvvInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the security code on your card.'**
+  String get cardCvvInvalid;
+
+  /// No description provided for @cardPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your secure payment…'**
+  String get cardPreparing;
+
+  /// No description provided for @cardPrepareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t prepare card payment. Please try again.'**
+  String get cardPrepareFailed;
+
+  /// No description provided for @cardRetryPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare card payment'**
+  String get cardRetryPrepare;
+
+  /// No description provided for @cardCheckStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check payment status'**
+  String get cardCheckStatus;
+
+  /// No description provided for @cardConfirmationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is awaiting confirmation. Check its status before trying another payment.'**
+  String get cardConfirmationPending;
+
+  /// No description provided for @cardSecurityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card details are sent directly to Paymob.'**
+  String get cardSecurityNote;
+
+  /// No description provided for @cardSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment session has expired. Prepare a new session to continue.'**
+  String get cardSessionExpired;
+
+  /// No description provided for @cardBankVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank verification'**
+  String get cardBankVerification;
+
+  /// No description provided for @cardBankVerificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your bank’s verification, then return to check your payment.'**
+  String get cardBankVerificationHint;
+
+  /// No description provided for @cardBankLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load bank verification. Return to check your payment status.'**
+  String get cardBankLoadFailed;
+
+  /// No description provided for @cardPaymentReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment was received, but the order needs review. Please do not pay again.'**
+  String get cardPaymentReview;
 }
 
 class _AppLocalizationsDelegate

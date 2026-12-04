@@ -9,8 +9,17 @@ import '../../core/models/order.dart';
 import '../cart/cart_controller.dart';
 import '../cart/cart_state.dart';
 import 'checkout_repository.dart';
+import 'card_payment.dart';
 
-enum CheckoutError { addressRequired, unavailable, paymentDeclined, saveFailed }
+enum CheckoutError {
+  addressRequired,
+  unavailable,
+  paymentDeclined,
+  saveFailed,
+  cardUnavailable,
+  paymentPending,
+  paymentReview,
+}
 
 class CheckoutController extends ChangeNotifier {
   CheckoutController({required this.cart, required this.repository}) {
@@ -27,6 +36,13 @@ class CheckoutController extends ChangeNotifier {
   CartState? _lastCart;
   bool _disposed = false;
   bool isSubmitting = false;
+  bool isPreparingCard = false;
+  CardPaymentSession? cardSession;
+  CheckoutReceipt? _pendingCardRequest;
+  CartState? _pendingCardCart;
+  bool get cardConfirmationPending => _pendingCardRequest != null;
+  bool get isBusy => isSubmitting || isPreparingCard;
+  CheckoutQuote get paymentQuote => _pendingCardRequest?.quote ?? quote;
   CheckoutError? error;
   String? backendError;
   CheckoutReceipt? receipt;
@@ -48,7 +64,8 @@ class CheckoutController extends ChangeNotifier {
   void _cartChanged() {
     if (!identical(_lastCart, cart.state)) {
       _lastCart = cart.state;
-      _attemptId = null;
+      if (!cardConfirmationPending) _attemptId = null;
+      cardSession = null;
     }
     if (_customerId != cart.customerId || _vendorId != cart.state.vendor?.uid) {
       final accountChanged = _customerId != cart.customerId;
@@ -59,6 +76,9 @@ class CheckoutController extends ChangeNotifier {
       backendError = null;
       if (accountChanged) {
         receipt = null;
+        cardSession = null;
+        _pendingCardRequest = null;
+        _pendingCardCart = null;
         _draft = const CheckoutDraft();
       }
     }
@@ -72,7 +92,7 @@ class CheckoutController extends ChangeNotifier {
     DateTime? scheduledFor,
     bool asSoonAsPossible = false,
   }) {
-    if (isSubmitting) return;
+    if (isBusy || cardConfirmationPending) return;
     _draft = CheckoutDraft(
       deliveryMethod: deliveryMethod ?? _draft.deliveryMethod,
       paymentMethod: paymentMethod ?? _draft.paymentMethod,
@@ -82,6 +102,7 @@ class CheckoutController extends ChangeNotifier {
           : scheduledFor ?? _draft.scheduledFor,
     );
     error = null;
+    cardSession = null;
     _attemptId = null;
     backendError = null;
     _notify();
@@ -103,75 +124,156 @@ class CheckoutController extends ChangeNotifier {
     return error == null;
   }
 
-  Future<CheckoutReceipt?> submit() async {
-    if (isSubmitting || !validate()) return null;
-    final customerId = cart.customerId!;
-    final snapshot = cart.state;
-    final submittedDraft = _draft;
-    final submittedQuote = quote;
+  CheckoutReceipt _request() {
     _attemptId ??=
         'TK-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}-'
         '${Random().nextInt(65536).toRadixString(36)}';
-    final attemptId = _attemptId!;
+    final customerId = cart.customerId!;
+    final snapshot = cart.state;
+    final now = DateTime.now();
+    final totals = quote;
+    return CheckoutReceipt(
+      order: Order(
+        id: _attemptId!,
+        customerId: customerId,
+        vendorId: snapshot.vendor!.uid,
+        items: [
+          for (final item in snapshot.items)
+            OrderItem(
+              dishId: item.dish.id,
+              name: item.dish.titleEn,
+              price: item.unitPriceCents / 100,
+              quantity: item.quantity,
+            ),
+        ],
+        subtotal: totals.subtotalCents / 100,
+        commission: totals.commissionCents / 100,
+        total: totals.totalCents / 100,
+        promoCode: snapshot.promoCode,
+        paymentMethod: _draft.paymentMethod.name,
+        deliveryType: _draft.deliveryMethod.name,
+        status: OrderStatus.placed,
+        statusHistory: [
+          StatusEntry(status: OrderStatus.placed, at: now, by: customerId),
+        ],
+        createdAt: now,
+        updatedAt: now,
+      ),
+      kitchenName: snapshot.vendor!.kitchenName,
+      draft: _draft,
+      quote: totals,
+    );
+  }
+
+  void _failure(Object failure) {
+    error = switch (failure) {
+      PaymentDeclinedException() => CheckoutError.paymentDeclined,
+      PaymentConfirmationPending() => CheckoutError.paymentPending,
+      CardPaymentUnavailable() => CheckoutError.cardUnavailable,
+      PaymentReviewRequired() => CheckoutError.paymentReview,
+      _ => CheckoutError.saveFailed,
+    };
+    backendError = failure is PaymentDeclinedException
+        ? failure.message
+        : failure is FirebaseFunctionsException
+        ? failure.message
+        : failure is StateError
+        ? failure.message.toString()
+        : null;
+  }
+
+  Future<void> prepareCardPayment() async {
+    if (isBusy || (!cardConfirmationPending && !validate())) return;
+    final repository = this.repository;
+    if (repository is! CardCheckoutRepository) {
+      error = CheckoutError.cardUnavailable;
+      _notify();
+      return;
+    }
+    final request = _pendingCardRequest ?? _request();
+    final snapshot = cart.state;
+    isPreparingCard = true;
+    error = null;
+    backendError = null;
+    _notify();
+    try {
+      final session = await (repository as CardCheckoutRepository)
+          .prepareCardPayment(request);
+      if (_disposed ||
+          request.order.customerId != cart.customerId ||
+          (!cardConfirmationPending && !identical(snapshot, cart.state))) {
+        return;
+      }
+      cardSession = session;
+      if (session.confirmationPending) {
+        _pendingCardRequest = request;
+        _pendingCardCart ??= snapshot;
+      }
+    } catch (failure) {
+      if (!_disposed && request.order.customerId == cart.customerId) {
+        if (failure is PaymentReviewRequired) {
+          _pendingCardRequest = request;
+          _pendingCardCart = snapshot;
+        }
+        _failure(failure);
+      }
+    } finally {
+      isPreparingCard = false;
+      _notify();
+    }
+  }
+
+  Future<CheckoutReceipt?> submit({
+    CardPaymentDetails? card,
+    CardAuthentication? authenticate,
+  }) async {
+    if (isBusy || (!cardConfirmationPending && !validate())) return null;
+    final request = _pendingCardRequest ?? _request();
+    final customerId = request.order.customerId;
+    if (customerId != cart.customerId) return null;
+    final snapshot = _pendingCardCart ?? cart.state;
+    final repository = this.repository;
     isSubmitting = true;
+    error = null;
+    backendError = null;
     _notify();
     try {
       await Future<void>.value();
       if (_disposed ||
           customerId != cart.customerId ||
-          !identical(snapshot, cart.state)) {
+          (!cardConfirmationPending && !identical(snapshot, cart.state))) {
         return null;
       }
-      final now = DateTime.now();
-      final result = await repository.placeOrder(
-        CheckoutReceipt(
-          order: Order(
-            id: attemptId,
-            customerId: customerId,
-            vendorId: snapshot.vendor!.uid,
-            items: [
-              for (final item in snapshot.items)
-                OrderItem(
-                  dishId: item.dish.id,
-                  name: item.dish.titleEn,
-                  price: item.unitPriceCents / 100,
-                  quantity: item.quantity,
-                ),
-            ],
-            subtotal: submittedQuote.subtotalCents / 100,
-            commission: submittedQuote.commissionCents / 100,
-            total: submittedQuote.totalCents / 100,
-            promoCode: snapshot.promoCode,
-            paymentMethod: submittedDraft.paymentMethod.name,
-            deliveryType: submittedDraft.deliveryMethod.name,
-            status: OrderStatus.placed,
-            statusHistory: [
-              StatusEntry(status: OrderStatus.placed, at: now, by: customerId),
-            ],
-            createdAt: now,
-            updatedAt: now,
-          ),
-          kitchenName: snapshot.vendor!.kitchenName,
-          draft: submittedDraft,
-          quote: submittedQuote,
-        ),
-      );
+      final result =
+          request.draft.paymentMethod == CheckoutPaymentMethod.card &&
+              repository is CardCheckoutRepository
+          ? await (repository as CardCheckoutRepository).placeCardOrder(
+              request,
+              card: card,
+              authenticate: authenticate ?? (_) async {},
+            )
+          : await repository.placeOrder(request);
       if (_disposed || customerId != cart.customerId) return null;
       receipt = result;
+      _pendingCardRequest = null;
+      _pendingCardCart = null;
+      cardSession = null;
       if (identical(snapshot, cart.state)) await cart.clear();
       return result;
     } catch (failure) {
       if (!_disposed && customerId == cart.customerId) {
-        error = failure is PaymentDeclinedException
-            ? CheckoutError.paymentDeclined
-            : CheckoutError.saveFailed;
-        backendError = failure is PaymentDeclinedException
-            ? failure.message
-            : failure is FirebaseFunctionsException
-            ? failure.message
-            : failure is StateError
-            ? failure.message.toString()
-            : null;
+        if ((failure is PaymentConfirmationPending ||
+                failure is PaymentReviewRequired) &&
+            request.draft.paymentMethod == CheckoutPaymentMethod.card) {
+          _pendingCardRequest = request;
+          _pendingCardCart = snapshot;
+        } else if (failure is PaymentDeclinedException ||
+            failure is CardPaymentUnavailable) {
+          _pendingCardRequest = null;
+          _pendingCardCart = null;
+          cardSession = null;
+        }
+        _failure(failure);
       }
       return null;
     } finally {

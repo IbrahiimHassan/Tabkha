@@ -91,12 +91,22 @@ Commission is 10% of the subtotal, recorded separately from the customer's total
 
 Pass `{"quoteId": "..."}` to `placeCashOrder` or `createPaymobIntention`.
 Cash returns `orderId`. Paymob returns `paymentAttemptId`, `publicKey`, and
-`clientSecret`; launch the SDK with the last two. Poll `getCheckoutStatus` with
-the same quote ID after the SDK returns, and confirm only when `orderId` exists.
-An SDK success result is not proof that the backend has created the order.
+`clientSecret`. The app uses these to retrieve the Intention's sandbox card
+payment token from Paymob, then enables its custom Flutter card form. Card data
+is submitted directly to Paymob's card API; none is sent to these Functions.
+If required, the app opens the bank authentication URL returned by Paymob.
+Poll `getCheckoutStatus` with the same quote ID and confirm only when `orderId`
+exists. A successful card API response is not proof of a completed server order.
 
 The Flutter caller must use `FirebaseFunctions.instanceFor(region: 'europe-west1')`.
-Flutter's Firebase adapter and Paymob SDK are connected in the app.
+Flutter's Firebase adapter and direct Paymob card adapter are connected in the app.
+The app's Intention retrieval and card submission follow the requests in Paymob's
+Android SDK 1.10.1, including `payment_keys.card`, the sandbox marker and the
+server-priced amount. A timeout after card submission checks the existing
+payment instead of submitting again. Card entries and gateway credentials stay
+in memory and are never serialized into checkout drafts, Hive, or receipts.
+The custom form replaces the standalone native checkout SDK; the existing
+five Cloud Functions and their deployment/configuration remain unchanged.
 A completed status response additionally
 contains the canonical `order` and checkout `details`; order dates and status
 history dates use ISO strings, which the Dart adapter converts before parsing.
