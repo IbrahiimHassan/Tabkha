@@ -46,6 +46,7 @@ import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firebase_checkout_repository.dart';
+import 'services/firestore/firebase_order_repository.dart';
 import 'services/firestore/firestore_dish_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
@@ -116,6 +117,7 @@ Future<void> main() async {
       cartStorage: HiveCartStorage(cartBox),
       initialCart: kDebugMode ? demoCart : null,
       orderCache: orders,
+      orders: kUseMockBackend ? orders : FirebaseOrderRepository(),
       checkoutRepository: kUseMockBackend
           ? const UnavailableCheckoutRepository()
           : FirebaseCheckoutRepository(cache: orders),
@@ -142,6 +144,7 @@ class TabkhaApp extends StatefulWidget {
     this.cartStorage,
     this.initialCart,
     this.orderCache,
+    this.orders,
     this.checkoutRepository,
   });
   final AuthController auth;
@@ -168,6 +171,7 @@ class TabkhaApp extends StatefulWidget {
   final CartStorage? cartStorage;
   final CartState? initialCart;
   final LocalOrderRepository? orderCache;
+  final OrderRepository? orders;
   final CheckoutRepository? checkoutRepository;
 
   @override
@@ -197,8 +201,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
     initialCart: widget.initialCart,
   );
 
-  late final LocalOrderRepository _orders =
+  late final LocalOrderRepository _orderCache =
       widget.orderCache ?? LocalOrderRepository();
+  late final OrderRepository _orders = widget.orders ?? _orderCache;
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
@@ -260,7 +265,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
     _onboarding.dispose();
     _checkout.dispose();
     _cart.dispose();
-    if (widget.orderCache == null) _orders.dispose();
+    if (widget.orderCache == null) _orderCache.dispose();
     _router.dispose();
     if (widget.settings == null) _settings.dispose();
     super.dispose();

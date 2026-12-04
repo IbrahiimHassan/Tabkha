@@ -96,10 +96,23 @@ class LocalOrderRepository implements OrderRepository {
   Future<void> updateStatus(
     String orderId,
     OrderStatus status, {
+    required OrderStatus expectedStatus,
     String? by,
   }) async {
     final order = _read(orderId);
-    if (order == null) return;
+    if (order == null) throw StateError('Order not found.');
+    if (order.status == status &&
+        order.statusHistory.length >= 2 &&
+        order.statusHistory.last.by == by &&
+        order.statusHistory[order.statusHistory.length - 2].status ==
+            expectedStatus) {
+      return;
+    }
+    if (order.status != expectedStatus) {
+      throw StateError(
+        'The order has changed. Refresh it before trying again.',
+      );
+    }
     final now = DateTime.now();
     await create(
       order.copyWith(
