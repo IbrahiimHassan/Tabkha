@@ -8,6 +8,9 @@ import '../../features/auth/screens/placeholder_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/cart/screens/cart_screen.dart';
+import '../../features/checkout/screens/card_payment_screen.dart';
+import '../../features/checkout/screens/checkout_screen.dart';
+import '../../features/checkout/screens/order_placed_screen.dart';
 import '../../features/dishes/screens/edit_dish_screen.dart';
 import '../../features/dishes/screens/my_dishes_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
@@ -93,7 +96,8 @@ GoRouter buildRouter(AuthController auth) {
       GoRoute(
         path: AppPaths.editDish,
         name: AppRoutes.editDish,
-        builder: (_, state) => EditDishScreen(dishId: state.pathParameters['dishId']!),
+        builder: (_, state) =>
+            EditDishScreen(dishId: state.pathParameters['dishId']!),
       ),
       GoRoute(
         path: AppPaths.cart,
@@ -103,7 +107,18 @@ GoRouter buildRouter(AuthController auth) {
       GoRoute(
         path: AppPaths.checkout,
         name: AppRoutes.checkout,
-        builder: (_, _) => placeholder((l) => l.checkoutTitle),
+        builder: (_, _) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.cardPayment,
+        name: AppRoutes.cardPayment,
+        builder: (_, _) => const CardPaymentScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.orderPlaced,
+        name: AppRoutes.orderPlaced,
+        builder: (_, state) =>
+            OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
       ),
       // Destinations owned by other stories: placeholders until they are built.
       GoRoute(

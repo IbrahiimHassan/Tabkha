@@ -2,15 +2,62 @@
 
 Flutter + Firebase mobile app.
 
-## Develop with the sample accounts
+## Develop and test checkout
 
 From this directory, run:
+
+```powershell
+flutter run
+```
+
+Sign in with a registered Firebase customer account. Debug builds provide
+**Load test cart** on Home; this also restores the cart after a completed order.
+Saved carts remain separate for each customer in Hive, including empty carts.
+By default the app uses Firebase Authentication and the deployed checkout
+Functions. Simulated payment controls have been removed.
+
+The test cart references actual verified Firestore records:
+
+| Record | ID | Price |
+| --- | --- | --- |
+| Cook / kitchen | `stitch_om_ahmed` | Om Ahmed |
+| Stuffed zucchini | `stitch_zucchini` | 95 EGP |
+| Rice pudding | `stitch_rice_pudding` | 80 EGP |
+
+The cart contains one zucchini dish and two puddings, with no promo: 255 EGP for
+pickup or 270 EGP for delivery. Choose pickup, or enter a delivery address, then
+select **Card** and continue. The payment screen opens Paymob's native sandbox
+checkout. Its test card is shown in the app: `5123 4567 8901 2346`, expiry `12/30`,
+CVV `123` ([Paymob SDK instructions](https://github.com/PaymobAccept/flutter_sdk)).
+These are sandbox payments; use test card details only.
+
+The backend calculates prices and waits for the verified Paymob callback before
+creating the order. Confirmed orders are cached in the `tabkha_orders` Hive box
+for future history and tracking screens. Checkout details are stored alongside
+the existing Order map, without changing the shared Order model.
+
+The kitchen and dishes are already seeded in `tabkha-9f4cd`. To recreate missing
+fixtures, sign in to the Firebase CLI as the project owner and run:
+
+```powershell
+npx --yes --package firebase-tools@15.37.0 --call "node tool/seed_test_vendor.cjs"
+```
+
+This one-time script creates the cook's Auth identity, user/kitchen documents and
+two dishes, then verifies the IDs and prices. It does not create cook login
+credentials. The test kitchen is verified, has a high capacity and closes at
+23:59 Cairo time. No extra backend endpoint or Firebase emulator is needed.
+Private merchant credentials stay on the backend; card details go to Paymob.
+
+## Optional mock mode for team development
+
+Run the app with seeded, in-memory users and kitchens:
 
 ```powershell
 flutter run --dart-define=MOCK=true
 ```
 
-All sample accounts use the password `password123`:
+All dummy accounts use `password123`:
 
 | Role | Email |
 | --- | --- |
@@ -22,19 +69,25 @@ All sample accounts use the password `password123`:
 | Suspended cook | `suspended@tabkha.test` |
 | Admin | `admin@tabkha.test` |
 
-These accounts exist only in the mock backend; they are not seeded into Firebase
-Authentication. Live accounts need to be registered separately. To promote a live
-account to admin, set both `role: "admin"` and `isAdmin: true` on its
-`users/<Firebase Auth UID>` document using the Firebase console.
-
-Sign in as Sara and tap **Your Cart** on Home to preview the Stitch cart. The first
-mock cart contains sample dishes; edits are saved locally with Hive, separately
-for each customer. Removing every item keeps the cart empty after a restart.
-Mock and live carts use separate storage boxes. Sample promo validation is a local
-preview; live checkout must validate prices and redeem promos on the server.
-Checkout currently opens a placeholder while its screen is being built.
+Mock mode skips Firebase initialization. User and kitchen edits reset on a full
+restart; cart and order storage use separate mock Hive boxes. Checkout submission
+is unavailable in this mode. Use plain `flutter run` with a Firebase customer
+account to test cash orders or Paymob sandbox payments. Stop and relaunch the app
+when switching modes; hot reload does not change the build flag.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.
-- TODO (Blaze): wire `lib/services/fcm/notify.dart` to Cloud Functions.
-- Gemini / Cloud Functions / Cloud Storage deliberately deferred.
+- Main's profile, cook onboarding, dish management, Snap & Speak, and push-token
+  wiring are included alongside checkout. Their account Functions are in
+  `functions/accounts/`, registered as the separate `accounts` codebase.
+- Complete a Paymob sandbox transaction on a device to verify the SDK, webhook,
+  receipt and cart clearing together; automated tests do not contact Paymob.
+
+## Checkout Functions
+
+The TypeScript backend is registered under the `checkout` codebase in
+`firebase.json` and linked to project `tabkha-9f4cd`. See
+[functions/README.md](functions/README.md) for endpoint contracts, deployment,
+Paymob test credentials, region settings, and current integration limits.
+Paymob's test configuration and Secret Manager credentials are set in the current
+project. New environments must configure those credentials before card testing.

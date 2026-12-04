@@ -1549,6 +1549,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add dish'**
   String get addDish;
+
+  /// No description provided for @checkoutDeliveryMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Method'**
+  String get checkoutDeliveryMethod;
+
+  /// No description provided for @checkoutFreshKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh from kitchen'**
+  String get checkoutFreshKitchen;
+
+  /// No description provided for @checkoutPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get checkoutPickup;
+
+  /// No description provided for @checkoutCookDelivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivers'**
+  String get checkoutCookDelivers;
+
+  /// No description provided for @checkoutDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get checkoutDeliveryAddress;
+
+  /// No description provided for @checkoutAddAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add delivery address'**
+  String get checkoutAddAddress;
+
+  /// No description provided for @checkoutAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Street, building, neighborhood'**
+  String get checkoutAddressHint;
+
+  /// No description provided for @checkoutAddressDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor, apartment, delivery instructions'**
+  String get checkoutAddressDetails;
+
+  /// No description provided for @checkoutAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your delivery address.'**
+  String get checkoutAddressRequired;
+
+  /// No description provided for @checkoutAddressInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a complete street and building address.'**
+  String get checkoutAddressInvalid;
+
+  /// No description provided for @checkoutSaveAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save address'**
+  String get checkoutSaveAddress;
+
+  /// No description provided for @checkoutKitchenAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen address'**
+  String get checkoutKitchenAddress;
+
+  /// No description provided for @checkoutPickupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect your order directly from the kitchen.'**
+  String get checkoutPickupNote;
+
+  /// No description provided for @checkoutPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation & Time'**
+  String get checkoutPreparation;
+
+  /// No description provided for @checkoutAsap.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as possible'**
+  String get checkoutAsap;
+
+  /// No description provided for @checkoutCutoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders close at {time}'**
+  String checkoutCutoff(String time);
+
+  /// No description provided for @checkoutPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get checkoutPaymentMethod;
+
+  /// No description provided for @checkoutCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get checkoutCash;
+
+  /// No description provided for @checkoutCashPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at pickup'**
+  String get checkoutCashPickup;
+
+  /// No description provided for @checkoutCashDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you receive your order'**
+  String get checkoutCashDescription;
+
+  /// No description provided for @checkoutCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get checkoutCard;
+
+  /// No description provided for @checkoutCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit or credit card'**
+  String get checkoutCardDescription;
+
+  /// No description provided for @checkoutTestBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get checkoutTestBadge;
+
+  /// No description provided for @checkoutUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout is not connected yet. You can review your order and return to your cart.'**
+  String get checkoutUnavailable;
+
+  /// No description provided for @checkoutTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get checkoutTotal;
+
+  /// No description provided for @checkoutFeesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes kitchen fees'**
+  String get checkoutFeesNote;
+
+  /// No description provided for @checkoutCookConfirms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cook confirms the order after you place it.'**
+  String get checkoutCookConfirms;
+
+  /// No description provided for @checkoutPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get checkoutPlaceOrder;
+
+  /// No description provided for @checkoutContinueCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to card payment'**
+  String get checkoutContinueCard;
+
+  /// No description provided for @checkoutProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Placing your order…'**
+  String get checkoutProcessing;
+
+  /// No description provided for @checkoutSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order could not be saved. Your cart is still here. Please try again.'**
+  String get checkoutSaveFailed;
+
+  /// No description provided for @checkoutViewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to cart'**
+  String get checkoutViewCart;
+
+  /// No description provided for @checkoutCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get checkoutCancel;
+
+  /// No description provided for @checkoutPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a promo code'**
+  String get checkoutPromo;
+
+  /// No description provided for @checkoutPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by card'**
+  String get checkoutPaymentTitle;
+
+  /// No description provided for @checkoutSecureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure card checkout'**
+  String get checkoutSecureTitle;
+
+  /// No description provided for @checkoutSecureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card details will be entered in Paymob’s secure checkout.'**
+  String get checkoutSecureBody;
+
+  /// No description provided for @checkoutPaymentProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing payment…'**
+  String get checkoutPaymentProcessing;
+
+  /// No description provided for @checkoutPaymentProcessingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please keep this screen open.'**
+  String get checkoutPaymentProcessingBody;
+
+  /// No description provided for @checkoutPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment declined'**
+  String get checkoutPaymentFailed;
+
+  /// No description provided for @checkoutPaymentFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.'**
+  String get checkoutPaymentFailedBody;
+
+  /// No description provided for @checkoutReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to checkout'**
+  String get checkoutReturn;
+
+  /// No description provided for @checkoutOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed!'**
+  String get checkoutOrderPlaced;
+
+  /// No description provided for @checkoutBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'FRESH & HOMEMADE'**
+  String get checkoutBrand;
+
+  /// No description provided for @checkoutOrderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} will confirm it shortly'**
+  String checkoutOrderPending(String kitchen);
+
+  /// No description provided for @checkoutOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{reference}'**
+  String checkoutOrderLabel(String reference);
+
+  /// No description provided for @checkoutAwaitingCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for cook confirmation'**
+  String get checkoutAwaitingCook;
+
+  /// No description provided for @checkoutViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View order details'**
+  String get checkoutViewDetails;
+
+  /// No description provided for @checkoutBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get checkoutBackHome;
+
+  /// No description provided for @checkoutMissingOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t find this order.'**
+  String get checkoutMissingOrder;
+
+  /// No description provided for @checkoutScheduledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested time'**
+  String get checkoutScheduledFor;
+
+  /// No description provided for @checkoutDeliveryFeeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup is free. Delivery is 15 EGP.'**
+  String get checkoutDeliveryFeeNote;
+
+  /// No description provided for @checkoutReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get checkoutReceiptTitle;
+
+  /// No description provided for @checkoutEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dish to your cart before checking out.'**
+  String get checkoutEmptyBody;
+
+  /// No description provided for @checkoutLoadTestCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Load test cart'**
+  String get checkoutLoadTestCart;
+
+  /// No description provided for @checkoutSandboxMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test mode'**
+  String get checkoutSandboxMode;
+
+  /// No description provided for @checkoutSandboxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This uses Paymob’s test gateway. No real money is charged.'**
+  String get checkoutSandboxBody;
+
+  /// No description provided for @checkoutTestCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test card'**
+  String get checkoutTestCardLabel;
+
+  /// No description provided for @checkoutCopyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy test card number'**
+  String get checkoutCopyCard;
+
+  /// No description provided for @checkoutTestCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry: 12/30 · CVV: 123'**
+  String get checkoutTestCardDetails;
 }
 
 class _AppLocalizationsDelegate

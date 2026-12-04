@@ -1,12 +1,50 @@
 {
-  "firestore": { "rules": "firestore.rules" },
-  "storage": { "rules": "storage.rules" },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
   "functions": [
-    { "source": "functions", "codebase": "accounts", "ignore": ["node_modules", "test", "*.log"] }
+    {
+      "source": "functions/accounts",
+      "codebase": "accounts",
+      "ignore": [
+        "node_modules",
+        "test",
+        "*.log",
+        ".env*",
+        ".secret*"
+      ]
+    },
+    {
+      "source": "functions",
+      "codebase": "checkout",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        ".env*",
+        ".secret*",
+        "test",
+        "accounts"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
   ],
   "emulators": {
-    "firestore": { "port": 8080 },
-    "storage": { "port": 9199 },
-    "ui": { "enabled": false }
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "ui": {
+      "enabled": false
+    }
   }
 }

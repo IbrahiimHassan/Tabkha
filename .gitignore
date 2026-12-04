@@ -43,8 +43,25 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/.kotlin/
 
 # Widget Preview related
 .widget_preview/
 
+# Firebase Functions build output and local credentials.
+/functions/node_modules/
+/functions/lib/
+/functions/.env
+/functions/.env.*
+!/functions/.env.example
+/functions/.secret*
+!/functions/.secrets.example
+/firebase-debug.log
+/firebase-debug.*.log
+/functions/firebase-debug.log
+
 rules_tests/node_modules/
+
+# Accounts Functions local configuration.
+/functions/accounts/.env*
+/functions/accounts/.secret*

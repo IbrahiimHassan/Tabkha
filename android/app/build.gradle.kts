@@ -8,6 +8,7 @@ plugins {
 }
 
 android {
+    buildFeatures { dataBinding = true }
     namespace = "com.tabkha.tabkha"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

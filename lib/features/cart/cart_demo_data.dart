@@ -3,7 +3,7 @@ import '../../core/models/enums.dart';
 import '../../core/models/vendor.dart';
 import 'cart_state.dart';
 
-/// Stitch reference data, used only for Sara's first cart in mock builds.
+/// Development cart whose IDs/prices match tool/seed_test_vendor.cjs in Firebase.
 const demoCart = CartState(
   vendor: Vendor(
     uid: 'stitch_om_ahmed',
@@ -13,6 +13,8 @@ const demoCart = CartState(
     geo: GeoData(lat: 29.96, lng: 31.26, geohash: 'stq4s'),
     isVerified: true,
     verificationStatus: VerificationStatus.verified,
+    dailyCapacity: 1000000,
+    cutoffTime: '23:59',
   ),
   items: [
     CartItem(

@@ -60,7 +60,7 @@ Future<CartController> _pumpCart(
   final cart = CartController(
     storage: MemoryCartStorage(),
     promos: MockPromoCodeRepository(),
-    demoCart: empty ? null : demoCart,
+    initialCart: empty ? null : demoCart,
   );
   addTearDown(cart.dispose);
   await cart.setCustomer('cust_1');

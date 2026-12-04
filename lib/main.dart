@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,8 @@ import 'core/dishes/dish_repository.dart';
 import 'core/dishes/mock_dish_repository.dart';
 import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
-import 'core/promo_codes/mock_promo_code_repository.dart';
+import 'core/orders/local_order_repository.dart';
+import 'core/orders/order_repository.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -26,6 +28,9 @@ import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
 import 'features/cart/cart_demo_data.dart';
 import 'features/cart/cart_storage.dart';
+import 'features/cart/cart_state.dart';
+import 'features/checkout/checkout_controller.dart';
+import 'features/checkout/checkout_repository.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
 import 'features/snap_speak/listing_service.dart';
@@ -40,6 +45,7 @@ import 'services/functions/firebase_listing_service.dart';
 import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
+import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firestore_dish_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
@@ -83,6 +89,10 @@ Future<void> main() async {
   final snapBox = await Hive.openBox<dynamic>(
     kUseMockBackend ? 'tabkha_mock_snap_drafts' : 'tabkha_snap_drafts',
   );
+  final orderBox = await Hive.openBox<dynamic>(
+    kUseMockBackend ? 'tabkha_mock_orders' : 'tabkha_orders',
+  );
+  final orders = LocalOrderRepository(box: orderBox);
   runApp(
     TabkhaApp(
       auth: AuthController(
@@ -104,7 +114,11 @@ Future<void> main() async {
           ? const NoopPushTokenRegistrar()
           : FirebasePushTokenRegistrar(),
       cartStorage: HiveCartStorage(cartBox),
-      useMockCartData: kUseMockBackend,
+      initialCart: kDebugMode ? demoCart : null,
+      orderCache: orders,
+      checkoutRepository: kUseMockBackend
+          ? const UnavailableCheckoutRepository()
+          : FirebaseCheckoutRepository(cache: orders),
     ),
   );
 }
@@ -126,7 +140,9 @@ class TabkhaApp extends StatefulWidget {
     this.draftStorage,
     this.useGoogleFonts = true,
     this.cartStorage,
-    this.useMockCartData = false,
+    this.initialCart,
+    this.orderCache,
+    this.checkoutRepository,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -150,7 +166,9 @@ class TabkhaApp extends StatefulWidget {
   final SnapDraftStorage? draftStorage;
   final bool useGoogleFonts;
   final CartStorage? cartStorage;
-  final bool useMockCartData;
+  final CartState? initialCart;
+  final LocalOrderRepository? orderCache;
+  final CheckoutRepository? checkoutRepository;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -176,8 +194,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
   );
   late final CartController _cart = CartController(
     storage: widget.cartStorage ?? MemoryCartStorage(),
-    promos: widget.useMockCartData ? MockPromoCodeRepository() : null,
-    demoCart: widget.useMockCartData ? demoCart : null,
+    initialCart: widget.initialCart,
+  );
+
+  late final LocalOrderRepository _orders =
+      widget.orderCache ?? LocalOrderRepository();
+  late final CheckoutController _checkout = CheckoutController(
+    cart: _cart,
+    repository:
+        widget.checkoutRepository ?? const UnavailableCheckoutRepository(),
   );
 
   @override
@@ -212,7 +237,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
     if (uid == _pushTokenFor) return;
     _pushTokenFor = uid;
     if (uid != null) {
-      unawaited((widget.pushTokens ?? const NoopPushTokenRegistrar()).register(uid));
+      unawaited(
+        (widget.pushTokens ?? const NoopPushTokenRegistrar()).register(uid),
+      );
     }
   }
 
@@ -231,7 +258,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
     widget.auth.removeListener(_syncSnapUser);
     _snap.dispose();
     _onboarding.dispose();
+    _checkout.dispose();
     _cart.dispose();
+    if (widget.orderCache == null) _orders.dispose();
     _router.dispose();
     if (widget.settings == null) _settings.dispose();
     super.dispose();
@@ -242,11 +271,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
     return MultiProvider(
       providers: [
         Provider<DishRepository>.value(value: _dishes),
-        Provider<PhotoPicker>.value(value: widget.photoPicker ?? _NoPhotoPicker()),
+        Provider<PhotoPicker>.value(
+          value: widget.photoPicker ?? _NoPhotoPicker(),
+        ),
         ChangeNotifierProvider.value(value: _onboarding),
         ChangeNotifierProvider.value(value: _snap),
         ChangeNotifierProvider.value(value: widget.auth),
         ChangeNotifierProvider.value(value: _cart),
+        ChangeNotifierProvider.value(value: _checkout),
+        Provider<OrderRepository>.value(value: _orders),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

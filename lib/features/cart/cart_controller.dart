@@ -12,11 +12,11 @@ enum AddToCartResult { added, differentCook, unavailable, limitReached }
 enum ApplyPromoResult { applied, invalid, unavailable }
 
 class CartController extends ChangeNotifier {
-  CartController({required this.storage, this.promos, this.demoCart});
+  CartController({required this.storage, this.promos, this.initialCart});
 
   final CartStorage storage;
   final PromoCodeRepository? promos;
-  final CartState? demoCart;
+  final CartState? initialCart;
   CartState _state = const CartState();
   String? _customerId;
   Future<void> _writes = Future.value();
@@ -48,7 +48,7 @@ class CartController extends ChangeNotifier {
       final saved = await storage.read(customerId);
       if (_disposed || revision != _revision) return;
       _state = saved == null
-          ? (customerId == 'cust_1' ? demoCart : null) ?? const CartState()
+          ? initialCart ?? const CartState()
           : CartState.fromMap(saved);
       // A saved promo is an estimate, never proof of redemption eligibility.
       if (_state.promoCode != null && promos == null) {
@@ -159,6 +159,22 @@ class CartController extends ChangeNotifier {
 
   Future<void> removePromo() async {
     _state = CartState(vendor: _state.vendor, items: _state.items);
+    await _persist();
+  }
+
+  Future<void> clear() async {
+    _state = const CartState();
+    await _persist();
+  }
+
+  Future<void> loadTestCart() async {
+    if (initialCart == null ||
+        _customerId == null ||
+        isLoading ||
+        _restoreFailed) {
+      return;
+    }
+    _state = CartState(vendor: initialCart!.vendor, items: initialCart!.items);
     await _persist();
   }
 

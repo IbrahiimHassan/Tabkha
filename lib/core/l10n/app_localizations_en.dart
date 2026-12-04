@@ -785,4 +785,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addDish => 'Add dish';
+
+  @override
+  String get checkoutDeliveryMethod => 'Delivery Method';
+
+  @override
+  String get checkoutFreshKitchen => 'Fresh from kitchen';
+
+  @override
+  String get checkoutPickup => 'Pickup';
+
+  @override
+  String get checkoutCookDelivers => 'Cook delivers';
+
+  @override
+  String get checkoutDeliveryAddress => 'Delivery address';
+
+  @override
+  String get checkoutAddAddress => 'Add delivery address';
+
+  @override
+  String get checkoutAddressHint => 'Street, building, neighborhood';
+
+  @override
+  String get checkoutAddressDetails =>
+      'Floor, apartment, delivery instructions';
+
+  @override
+  String get checkoutAddressRequired => 'Please add your delivery address.';
+
+  @override
+  String get checkoutAddressInvalid =>
+      'Enter a complete street and building address.';
+
+  @override
+  String get checkoutSaveAddress => 'Save address';
+
+  @override
+  String get checkoutKitchenAddress => 'Kitchen address';
+
+  @override
+  String get checkoutPickupNote =>
+      'Collect your order directly from the kitchen.';
+
+  @override
+  String get checkoutPreparation => 'Preparation & Time';
+
+  @override
+  String get checkoutAsap => 'As soon as possible';
+
+  @override
+  String checkoutCutoff(String time) {
+    return 'Orders close at $time';
+  }
+
+  @override
+  String get checkoutPaymentMethod => 'Payment Method';
+
+  @override
+  String get checkoutCash => 'Cash on delivery';
+
+  @override
+  String get checkoutCashPickup => 'Cash at pickup';
+
+  @override
+  String get checkoutCashDescription => 'Pay when you receive your order';
+
+  @override
+  String get checkoutCard => 'Card';
+
+  @override
+  String get checkoutCardDescription => 'Debit or credit card';
+
+  @override
+  String get checkoutTestBadge => 'Test';
+
+  @override
+  String get checkoutUnavailable =>
+      'Checkout is not connected yet. You can review your order and return to your cart.';
+
+  @override
+  String get checkoutTotal => 'Total Amount';
+
+  @override
+  String get checkoutFeesNote => 'Includes kitchen fees';
+
+  @override
+  String get checkoutCookConfirms =>
+      'Your cook confirms the order after you place it.';
+
+  @override
+  String get checkoutPlaceOrder => 'Place order';
+
+  @override
+  String get checkoutContinueCard => 'Continue to card payment';
+
+  @override
+  String get checkoutProcessing => 'Placing your order…';
+
+  @override
+  String get checkoutSaveFailed =>
+      'Your order could not be saved. Your cart is still here. Please try again.';
+
+  @override
+  String get checkoutViewCart => 'Back to cart';
+
+  @override
+  String get checkoutCancel => 'Cancel';
+
+  @override
+  String get checkoutPromo => 'Add a promo code';
+
+  @override
+  String get checkoutPaymentTitle => 'Pay by card';
+
+  @override
+  String get checkoutSecureTitle => 'Secure card checkout';
+
+  @override
+  String get checkoutSecureBody =>
+      'Your card details will be entered in Paymob’s secure checkout.';
+
+  @override
+  String get checkoutPaymentProcessing => 'Processing payment…';
+
+  @override
+  String get checkoutPaymentProcessingBody => 'Please keep this screen open.';
+
+  @override
+  String get checkoutPaymentFailed => 'Payment declined';
+
+  @override
+  String get checkoutPaymentFailedBody =>
+      'Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.';
+
+  @override
+  String get checkoutReturn => 'Return to checkout';
+
+  @override
+  String get checkoutOrderPlaced => 'Order placed!';
+
+  @override
+  String get checkoutBrand => 'FRESH & HOMEMADE';
+
+  @override
+  String checkoutOrderPending(String kitchen) {
+    return '$kitchen will confirm it shortly';
+  }
+
+  @override
+  String checkoutOrderLabel(String reference) {
+    return 'Order #$reference';
+  }
+
+  @override
+  String get checkoutAwaitingCook => 'Waiting for cook confirmation';
+
+  @override
+  String get checkoutViewDetails => 'View order details';
+
+  @override
+  String get checkoutBackHome => 'Back to home';
+
+  @override
+  String get checkoutMissingOrder => 'We couldn’t find this order.';
+
+  @override
+  String get checkoutScheduledFor => 'Requested time';
+
+  @override
+  String get checkoutDeliveryFeeNote => 'Pickup is free. Delivery is 15 EGP.';
+
+  @override
+  String get checkoutReceiptTitle => 'Order details';
+
+  @override
+  String get checkoutEmptyBody =>
+      'Add a dish to your cart before checking out.';
+
+  @override
+  String get checkoutLoadTestCart => 'Load test cart';
+
+  @override
+  String get checkoutSandboxMode => 'Paymob test mode';
+
+  @override
+  String get checkoutSandboxBody =>
+      'This uses Paymob’s test gateway. No real money is charged.';
+
+  @override
+  String get checkoutTestCardLabel => 'Paymob test card';
+
+  @override
+  String get checkoutCopyCard => 'Copy test card number';
+
+  @override
+  String get checkoutTestCardDetails => 'Expiry: 12/30 · CVV: 123';
 }

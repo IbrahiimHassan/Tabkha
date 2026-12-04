@@ -300,5 +300,86 @@
   "allergenShellfish": "المأكولات البحرية",
   "allergenSoy": "الصويا",
   "allergenSesame": "السمسم",
-  "addDish": "إضافة طبق"
+  "addDish": "إضافة طبق",
+  "checkoutDeliveryMethod": "طريقة الاستلام",
+  "checkoutFreshKitchen": "طازج من المطبخ",
+  "checkoutPickup": "استلام من المطبخ",
+  "checkoutCookDelivers": "توصيل من المطبخ",
+  "checkoutDeliveryAddress": "عنوان التوصيل",
+  "checkoutAddAddress": "إضافة عنوان التوصيل",
+  "checkoutAddressHint": "الشارع والمبنى والمنطقة",
+  "checkoutAddressDetails": "الدور والشقة وتعليمات التوصيل",
+  "checkoutAddressRequired": "أضف عنوان التوصيل أولاً.",
+  "checkoutAddressInvalid": "أدخل عنوان الشارع والمبنى بالكامل.",
+  "checkoutSaveAddress": "حفظ العنوان",
+  "checkoutKitchenAddress": "عنوان المطبخ",
+  "checkoutPickupNote": "استلم طلبك مباشرةً من المطبخ.",
+  "checkoutPreparation": "التحضير والوقت",
+  "checkoutAsap": "في أقرب وقت",
+  "checkoutCutoff": "يغلق استقبال الطلبات الساعة {time}",
+  "checkoutPaymentMethod": "طريقة الدفع",
+  "checkoutCash": "الدفع نقداً عند التوصيل",
+  "checkoutCashPickup": "الدفع نقداً عند الاستلام",
+  "checkoutCashDescription": "ادفع عند استلام طلبك",
+  "checkoutCard": "بطاقة",
+  "checkoutCardDescription": "بطاقة خصم أو ائتمان",
+  "checkoutTestBadge": "تجريبي",
+  "checkoutUnavailable": "لم يتم ربط إتمام الطلب بعد. يمكنك مراجعة الطلب والعودة إلى السلة.",
+  "checkoutTotal": "المبلغ الإجمالي",
+  "checkoutFeesNote": "شامل رسوم المطبخ",
+  "checkoutCookConfirms": "يؤكد المطبخ طلبك بعد إرساله.",
+  "checkoutPlaceOrder": "إرسال الطلب",
+  "checkoutContinueCard": "المتابعة للدفع بالبطاقة",
+  "checkoutProcessing": "جارٍ إرسال الطلب…",
+  "checkoutSaveFailed": "تعذّر حفظ الطلب. سلتك ما زالت موجودة، حاول مرة أخرى.",
+  "checkoutViewCart": "العودة إلى السلة",
+  "checkoutCancel": "إلغاء",
+  "checkoutPromo": "إضافة كود خصم",
+  "checkoutPaymentTitle": "الدفع بالبطاقة",
+  "checkoutSecureTitle": "الدفع الآمن بالبطاقة",
+  "checkoutSecureBody": "ستُدخل بيانات بطاقتك في صفحة الدفع الآمنة لباي موب.",
+  "checkoutPaymentProcessing": "جارٍ معالجة الدفع…",
+  "checkoutPaymentProcessingBody": "يرجى إبقاء هذه الشاشة مفتوحة.",
+  "checkoutPaymentFailed": "تم رفض الدفع",
+  "checkoutPaymentFailedBody": "لم يُخصم أي مبلغ. سلتك وبيانات الطلب محفوظة. حاول مجدداً أو اختر الدفع نقداً.",
+  "checkoutReturn": "العودة لإتمام الطلب",
+  "checkoutOrderPlaced": "تم إرسال الطلب!",
+  "checkoutBrand": "أكل بيتي طازج",
+  "checkoutOrderPending": "سيؤكد {kitchen} طلبك قريباً",
+  "checkoutOrderLabel": "طلب #{reference}",
+  "checkoutAwaitingCook": "في انتظار تأكيد المطبخ",
+  "checkoutViewDetails": "عرض تفاصيل الطلب",
+  "checkoutBackHome": "العودة للرئيسية",
+  "checkoutMissingOrder": "لم نتمكن من العثور على هذا الطلب.",
+  "checkoutScheduledFor": "الوقت المطلوب",
+  "checkoutDeliveryFeeNote": "الاستلام من المطبخ مجاني. التوصيل مقابل ١٥ جنيهاً.",
+  "checkoutReceiptTitle": "تفاصيل الطلب",
+  "checkoutEmptyBody": "أضف طبقاً إلى السلة قبل إتمام الطلب.",
+  "@checkoutCutoff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderPending": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderLabel": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutLoadTestCart": "تحميل السلة التجريبية",
+  "checkoutSandboxMode": "وضع باي موب التجريبي",
+  "checkoutSandboxBody": "يستخدم هذا الدفع بوابة باي موب التجريبية، دون خصم أموال حقيقية.",
+  "checkoutTestCardLabel": "بطاقة باي موب التجريبية",
+  "checkoutCopyCard": "نسخ رقم البطاقة التجريبية",
+  "checkoutTestCardDetails": "تاريخ الانتهاء: 12/30 · رمز الأمان: 123"
 }

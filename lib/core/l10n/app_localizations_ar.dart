@@ -779,4 +779,197 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addDish => 'إضافة طبق';
+
+  @override
+  String get checkoutDeliveryMethod => 'طريقة الاستلام';
+
+  @override
+  String get checkoutFreshKitchen => 'طازج من المطبخ';
+
+  @override
+  String get checkoutPickup => 'استلام من المطبخ';
+
+  @override
+  String get checkoutCookDelivers => 'توصيل من المطبخ';
+
+  @override
+  String get checkoutDeliveryAddress => 'عنوان التوصيل';
+
+  @override
+  String get checkoutAddAddress => 'إضافة عنوان التوصيل';
+
+  @override
+  String get checkoutAddressHint => 'الشارع والمبنى والمنطقة';
+
+  @override
+  String get checkoutAddressDetails => 'الدور والشقة وتعليمات التوصيل';
+
+  @override
+  String get checkoutAddressRequired => 'أضف عنوان التوصيل أولاً.';
+
+  @override
+  String get checkoutAddressInvalid => 'أدخل عنوان الشارع والمبنى بالكامل.';
+
+  @override
+  String get checkoutSaveAddress => 'حفظ العنوان';
+
+  @override
+  String get checkoutKitchenAddress => 'عنوان المطبخ';
+
+  @override
+  String get checkoutPickupNote => 'استلم طلبك مباشرةً من المطبخ.';
+
+  @override
+  String get checkoutPreparation => 'التحضير والوقت';
+
+  @override
+  String get checkoutAsap => 'في أقرب وقت';
+
+  @override
+  String checkoutCutoff(String time) {
+    return 'يغلق استقبال الطلبات الساعة $time';
+  }
+
+  @override
+  String get checkoutPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get checkoutCash => 'الدفع نقداً عند التوصيل';
+
+  @override
+  String get checkoutCashPickup => 'الدفع نقداً عند الاستلام';
+
+  @override
+  String get checkoutCashDescription => 'ادفع عند استلام طلبك';
+
+  @override
+  String get checkoutCard => 'بطاقة';
+
+  @override
+  String get checkoutCardDescription => 'بطاقة خصم أو ائتمان';
+
+  @override
+  String get checkoutTestBadge => 'تجريبي';
+
+  @override
+  String get checkoutUnavailable =>
+      'لم يتم ربط إتمام الطلب بعد. يمكنك مراجعة الطلب والعودة إلى السلة.';
+
+  @override
+  String get checkoutTotal => 'المبلغ الإجمالي';
+
+  @override
+  String get checkoutFeesNote => 'شامل رسوم المطبخ';
+
+  @override
+  String get checkoutCookConfirms => 'يؤكد المطبخ طلبك بعد إرساله.';
+
+  @override
+  String get checkoutPlaceOrder => 'إرسال الطلب';
+
+  @override
+  String get checkoutContinueCard => 'المتابعة للدفع بالبطاقة';
+
+  @override
+  String get checkoutProcessing => 'جارٍ إرسال الطلب…';
+
+  @override
+  String get checkoutSaveFailed =>
+      'تعذّر حفظ الطلب. سلتك ما زالت موجودة، حاول مرة أخرى.';
+
+  @override
+  String get checkoutViewCart => 'العودة إلى السلة';
+
+  @override
+  String get checkoutCancel => 'إلغاء';
+
+  @override
+  String get checkoutPromo => 'إضافة كود خصم';
+
+  @override
+  String get checkoutPaymentTitle => 'الدفع بالبطاقة';
+
+  @override
+  String get checkoutSecureTitle => 'الدفع الآمن بالبطاقة';
+
+  @override
+  String get checkoutSecureBody =>
+      'ستُدخل بيانات بطاقتك في صفحة الدفع الآمنة لباي موب.';
+
+  @override
+  String get checkoutPaymentProcessing => 'جارٍ معالجة الدفع…';
+
+  @override
+  String get checkoutPaymentProcessingBody => 'يرجى إبقاء هذه الشاشة مفتوحة.';
+
+  @override
+  String get checkoutPaymentFailed => 'تم رفض الدفع';
+
+  @override
+  String get checkoutPaymentFailedBody =>
+      'لم يُخصم أي مبلغ. سلتك وبيانات الطلب محفوظة. حاول مجدداً أو اختر الدفع نقداً.';
+
+  @override
+  String get checkoutReturn => 'العودة لإتمام الطلب';
+
+  @override
+  String get checkoutOrderPlaced => 'تم إرسال الطلب!';
+
+  @override
+  String get checkoutBrand => 'أكل بيتي طازج';
+
+  @override
+  String checkoutOrderPending(String kitchen) {
+    return 'سيؤكد $kitchen طلبك قريباً';
+  }
+
+  @override
+  String checkoutOrderLabel(String reference) {
+    return 'طلب #$reference';
+  }
+
+  @override
+  String get checkoutAwaitingCook => 'في انتظار تأكيد المطبخ';
+
+  @override
+  String get checkoutViewDetails => 'عرض تفاصيل الطلب';
+
+  @override
+  String get checkoutBackHome => 'العودة للرئيسية';
+
+  @override
+  String get checkoutMissingOrder => 'لم نتمكن من العثور على هذا الطلب.';
+
+  @override
+  String get checkoutScheduledFor => 'الوقت المطلوب';
+
+  @override
+  String get checkoutDeliveryFeeNote =>
+      'الاستلام من المطبخ مجاني. التوصيل مقابل ١٥ جنيهاً.';
+
+  @override
+  String get checkoutReceiptTitle => 'تفاصيل الطلب';
+
+  @override
+  String get checkoutEmptyBody => 'أضف طبقاً إلى السلة قبل إتمام الطلب.';
+
+  @override
+  String get checkoutLoadTestCart => 'تحميل السلة التجريبية';
+
+  @override
+  String get checkoutSandboxMode => 'وضع باي موب التجريبي';
+
+  @override
+  String get checkoutSandboxBody =>
+      'يستخدم هذا الدفع بوابة باي موب التجريبية، دون خصم أموال حقيقية.';
+
+  @override
+  String get checkoutTestCardLabel => 'بطاقة باي موب التجريبية';
+
+  @override
+  String get checkoutCopyCard => 'نسخ رقم البطاقة التجريبية';
+
+  @override
+  String get checkoutTestCardDetails =>
+      'تاريخ الانتهاء: 12/30 · رمز الأمان: 123';
 }

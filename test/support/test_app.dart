@@ -8,6 +8,8 @@ import 'package:http/testing.dart' as http_testing;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tabkha/core/dishes/mock_dish_repository.dart';
 import 'package:tabkha/core/settings/settings_controller.dart';
+import 'package:tabkha/core/orders/local_order_repository.dart';
+import 'package:tabkha/features/cart/cart_demo_data.dart';
 import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/features/auth/auth_controller.dart';
@@ -20,6 +22,8 @@ import 'package:tabkha/features/vendor_onboarding/onboarding_storage.dart';
 import 'package:tabkha/features/vendor_onboarding/photo_picker.dart';
 import 'package:tabkha/main.dart';
 import 'package:tabkha/services/location/geocoding_service.dart';
+
+import 'fake_checkout_repository.dart';
 
 /// Everything a widget test needs to drive the app against in-memory data.
 class TestApp {
@@ -120,13 +124,22 @@ final Uint8List kTestPhoto = base64Decode(
 );
 
 /// Geocoder backed by a canned HTTP response.
-GeocodingService fakeGeocoder({int status = 200, String? body, bool throws = false}) =>
-    GeocodingService(
-      client: http_testing.MockClient((http.Request r) async {
-        if (throws) throw http.ClientException('offline');
-        return http.Response(body ?? jsonEncode([{'lat': '30.0444', 'lon': '31.2357'}]), status);
-      }),
+GeocodingService fakeGeocoder({
+  int status = 200,
+  String? body,
+  bool throws = false,
+}) => GeocodingService(
+  client: http_testing.MockClient((http.Request r) async {
+    if (throws) throw http.ClientException('offline');
+    return http.Response(
+      body ??
+          jsonEncode([
+            {'lat': '30.0444', 'lon': '31.2357'},
+          ]),
+      status,
     );
+  }),
+);
 
 /// Pumps the whole app (seeded mock backend, no network fonts) and waits for
 /// the splash to finish.
@@ -134,6 +147,7 @@ Future<TestApp> pumpTabkha(
   WidgetTester tester, {
   MockAuthRepository? auth,
   Map<String, Object> storedPrefs = const {},
+  bool seedCart = false,
   GeocodingService? geocoder,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
@@ -149,28 +163,38 @@ Future<TestApp> pumpTabkha(
   final controller = AuthController(authRepo, users, vendors);
   addTearDown(controller.dispose);
   final settings = SettingsController(prefs);
+  final orders = LocalOrderRepository();
+  addTearDown(orders.dispose);
   final dishes = MockDishRepository();
   final storage = MockOnboardingStorage();
   final picker = FakePhotoPicker();
-  final listing = MockListingService(dishes, uid: () => controller.session.user!.uid);
+  final listing = MockListingService(
+    dishes,
+    uid: () => controller.session.user!.uid,
+  );
   final recorder = FakeVoiceRecorder();
   final snapStorage = MemorySnapDraftStorage();
   final labeler = FakeImageLabeler();
 
-  await tester.pumpWidget(TabkhaApp(
-    auth: controller,
-    settings: settings,
-    dishes: dishes,
-    vendors: vendors,
-    onboardingStorage: storage,
-    photoPicker: picker,
-    listingService: listing,
-    voiceRecorder: recorder,
-    imageLabeler: labeler,
-    draftStorage: snapStorage,
-    geocoder: geocoder ?? fakeGeocoder(),
-    useGoogleFonts: false,
-  ));
+  await tester.pumpWidget(
+    TabkhaApp(
+      auth: controller,
+      settings: settings,
+      dishes: dishes,
+      vendors: vendors,
+      onboardingStorage: storage,
+      photoPicker: picker,
+      listingService: listing,
+      voiceRecorder: recorder,
+      imageLabeler: labeler,
+      draftStorage: snapStorage,
+      geocoder: geocoder ?? fakeGeocoder(),
+      useGoogleFonts: false,
+      initialCart: seedCart ? demoCart : null,
+      orderCache: orders,
+      checkoutRepository: FakeCheckoutRepository(orders),
+    ),
+  );
   await tester.pumpAndSettle();
   return TestApp(
     auth: authRepo,
@@ -190,7 +214,11 @@ Future<TestApp> pumpTabkha(
 }
 
 /// Logs in through the real login screen.
-Future<void> loginAs(WidgetTester tester, String email, {String password = 'password123'}) async {
+Future<void> loginAs(
+  WidgetTester tester,
+  String email, {
+  String password = 'password123',
+}) async {
   await tester.enterText(find.byType(TextFormField).at(0), email);
   await tester.enterText(find.byType(TextFormField).at(1), password);
   await tester.tap(find.text('Log in'));
