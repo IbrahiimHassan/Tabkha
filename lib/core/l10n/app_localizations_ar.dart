@@ -424,6 +424,363 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get profileTooltip => 'الملف الشخصي';
+
+  @override
+  String get editProfileTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileRoleCustomer => 'عميل';
+
+  @override
+  String get profileRoleCook => 'طاهٍ منزلي';
+
+  @override
+  String get profileRoleAdmin => 'مسؤول';
+
+  @override
+  String get profileEmailProtected => 'محمي';
+
+  @override
+  String get profileEmailNote => 'لا يمكن تغيير البريد الإلكتروني من هنا';
+
+  @override
+  String get profileSave => 'حفظ التغييرات';
+
+  @override
+  String get profileSaved => 'تم تحديث الملف الشخصي';
+
+  @override
+  String get profileSaveError => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
+
+  @override
+  String get profileMyDishes => 'أطباقي';
+
+  @override
+  String get myDishesTitle => 'أطباقي';
+
+  @override
+  String get myDishesTooltip => 'أطباقي';
+
+  @override
+  String get dishesEmptyTitle => 'لا توجد أطباق بعد';
+
+  @override
+  String get dishesEmptyBody =>
+      'ستظهر هنا الأطباق التي تضيفها لتبقي قائمتك محدّثة.';
+
+  @override
+  String get dishesLoadError => 'تعذر تحميل أطباقك. حاول مرة أخرى.';
+
+  @override
+  String get dishAvailable => 'متاح';
+
+  @override
+  String get dishHidden => 'مخفي عن العملاء';
+
+  @override
+  String get dishToggleError => 'تعذر تحديث هذا الطبق. حاول مرة أخرى.';
+
+  @override
+  String get editDishTitle => 'تعديل الطبق';
+
+  @override
+  String get dishNotFound => 'تعذر العثور على هذا الطبق.';
+
+  @override
+  String get dishNameEn => 'اسم الطبق (بالإنجليزية)';
+
+  @override
+  String get dishNameAr => 'اسم الطبق (بالعربية)';
+
+  @override
+  String get dishDescEn => 'الوصف (بالإنجليزية)';
+
+  @override
+  String get dishDescAr => 'الوصف (بالعربية)';
+
+  @override
+  String get dishPrice => 'السعر (جنيه)';
+
+  @override
+  String get dishServings => 'عدد الحصص';
+
+  @override
+  String get dishAvailability => 'متاح للطلب';
+
+  @override
+  String get dishAvailabilitySub =>
+      'يرى العملاء الأطباق المتاحة فقط ويمكنهم طلبها.';
+
+  @override
+  String get dishNameRequired => 'أدخل اسم الطبق بلغة واحدة على الأقل';
+
+  @override
+  String get dishPriceInvalid => 'أدخل سعرًا أكبر من 0';
+
+  @override
+  String get dishServingsInvalid => 'أدخل عددًا صحيحًا لا يقل عن 1';
+
+  @override
+  String get dishSave => 'حفظ الطبق';
+
+  @override
+  String get dishSaved => 'تم تحديث الطبق';
+
+  @override
+  String get dishSaveError => 'تعذر حفظ هذا الطبق. حاول مرة أخرى.';
+
+  @override
+  String onboardingStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get onboardingStep1Title => 'مطبخك';
+
+  @override
+  String get onboardingStep1Sub => 'عرّف العملاء بمطبخك المنزلي.';
+
+  @override
+  String get kitchenNameLabel => 'اسم المطبخ';
+
+  @override
+  String get kitchenNameHint => 'مثال: مطبخ أم كريم';
+
+  @override
+  String get kitchenBioLabel => 'نبذة عن مطبخك (اختياري)';
+
+  @override
+  String get kitchenBioHint => 'ماذا تحب أن تطبخ؟';
+
+  @override
+  String get kitchenAddressLabel => 'عنوان المطبخ';
+
+  @override
+  String get kitchenAddressHint => 'الشارع، المنطقة، المدينة';
+
+  @override
+  String get kitchenAddressNote =>
+      'نستخدمه لإظهارك للعملاء القريبين. تُعرض المنطقة فقط وليس باب منزلك.';
+
+  @override
+  String get kitchenNameRequired => 'أدخل اسم مطبخك';
+
+  @override
+  String get addressRequired => 'أدخل عنوان مطبخك';
+
+  @override
+  String get addressNotFound =>
+      'تعذر العثور على هذا العنوان. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get addressLookupFailed =>
+      'تعذر التحقق من العنوان. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingBack => 'رجوع';
+
+  @override
+  String get onboardingStep2Title => 'هويتك';
+
+  @override
+  String get onboardingStep2Sub =>
+      'نراجع هويتك مرة واحدة للحفاظ على أمان المجتمع. أنت وفريق المراجعة فقط من يراها.';
+
+  @override
+  String get idPhotoRequired => 'أضف صورة واضحة لهويتك';
+
+  @override
+  String get idPhotoPrivate => 'خاصة: لا تُعرض للعملاء أبدًا';
+
+  @override
+  String get photoTake => 'التقاط صورة';
+
+  @override
+  String get photoChoose => 'اختيار من المعرض';
+
+  @override
+  String get photoRemove => 'حذف الصورة';
+
+  @override
+  String get photoReplace => 'استبدال الصورة';
+
+  @override
+  String get photoPickError => 'تعذر فتح الصورة. حاول مرة أخرى.';
+
+  @override
+  String get onboardingStep3Title => 'المطبخ والنظافة';
+
+  @override
+  String get onboardingStep3Sub => 'أرِ العملاء أين يُحضَّر طعامهم.';
+
+  @override
+  String get kitchenPhotosLabel => 'صور المطبخ (من 1 إلى 5)';
+
+  @override
+  String get kitchenPhotoAdd => 'إضافة صورة';
+
+  @override
+  String get kitchenPhotosRequired => 'أضف صورة واحدة على الأقل للمطبخ';
+
+  @override
+  String get kitchenPhotosMax => 'يمكنك إضافة حتى 5 صور.';
+
+  @override
+  String get hygienePledgeText =>
+      'أتعهد بالطبخ في مطبخ نظيف واتباع قواعد سلامة الغذاء واستخدام مكونات طازجة.';
+
+  @override
+  String get hygienePledgeRequired => 'يرجى الموافقة على تعهد النظافة للمتابعة';
+
+  @override
+  String get submitApplication => 'إرسال للمراجعة';
+
+  @override
+  String get submitApplicationError =>
+      'تعذر إرسال طلبك. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get onboardingAlreadySubmitted => 'لقد أرسلت طلبك بالفعل.';
+
+  @override
+  String get resubmitPhotosNote =>
+      'يرجى إضافة صورة هويتك وصور مطبخك مرة أخرى قبل إعادة الإرسال.';
+
+  @override
+  String get snapSpeakTitle => 'صوّر وتكلّم';
+
+  @override
+  String get snapSpeakIntro =>
+      'صوّر طبقك واحكِ لنا عنه. سنكتب لك الإعلان، وأنتِ تراجعينه قبل نشره.';
+
+  @override
+  String get snapPhotoLabel => 'صورة الطبق';
+
+  @override
+  String get snapPhotoAdd => 'أضيفي صورة';
+
+  @override
+  String get voiceLabel => 'رسالة صوتية';
+
+  @override
+  String get voiceRecord => 'سجّلي رسالة صوتية';
+
+  @override
+  String get voiceRerecord => 'سجّلي مرة أخرى';
+
+  @override
+  String get voiceStop => 'إيقاف التسجيل';
+
+  @override
+  String get voiceRecording => 'جارٍ التسجيل... احكي لنا عن طبقك.';
+
+  @override
+  String get voiceRecorded => 'الرسالة الصوتية جاهزة';
+
+  @override
+  String get voiceMicDenied =>
+      'الوصول إلى الميكروفون متوقف. اكتبي بضع كلمات عن طبقك بدلًا من ذلك، أو اسمحي بالميكروفون من إعدادات الهاتف.';
+
+  @override
+  String get voiceOrType => 'أو صِفيه بالكلمات';
+
+  @override
+  String get voiceTypeHint => 'مثال: محشي ورق عنب بالأرز يكفي ٤ أشخاص';
+
+  @override
+  String get snapGenerate => 'اكتبي لي الإعلان';
+
+  @override
+  String get snapGenerating => 'جارٍ كتابة الإعلان...';
+
+  @override
+  String get snapNeedPhoto => 'أضيفي صورة لطبقك.';
+
+  @override
+  String get snapNeedVoiceOrText => 'سجّلي رسالة صوتية أو اكتبي بضع كلمات.';
+
+  @override
+  String get snapErrorGenerate =>
+      'تعذّر إنشاء المسودة. تحققي من اتصالك وحاولي مرة أخرى.';
+
+  @override
+  String get snapErrorDaily =>
+      'وصلتِ إلى الحد اليومي للإعلانات بالذكاء الاصطناعي. حاولي غدًا.';
+
+  @override
+  String get snapErrorNotVerified =>
+      'يمكن للطباخات الموثّقات فقط إضافة الأطباق.';
+
+  @override
+  String get snapErrorPublish =>
+      'تعذّر نشر طبقك. تحققي من اتصالك وحاولي مرة أخرى.';
+
+  @override
+  String get draftResumeTitle => 'لديكِ إعلان غير مكتمل';
+
+  @override
+  String get draftResume => 'متابعة';
+
+  @override
+  String get draftDiscard => 'حذف';
+
+  @override
+  String get reviewTitle => 'راجعي إعلانك';
+
+  @override
+  String get reviewAiNote =>
+      'كُتبت المسودة بالذكاء الاصطناعي من صورتك وصوتك. راجعي كل شيء، خصوصًا السعر ومسببات الحساسية، قبل النشر.';
+
+  @override
+  String get reviewPublish => 'نشر الطبق';
+
+  @override
+  String get reviewPublished => 'تم نشر طبقك.';
+
+  @override
+  String get reviewNoDraft => 'لا توجد مسودة للمراجعة.';
+
+  @override
+  String get allergensLabel => 'مسببات الحساسية';
+
+  @override
+  String get allergenGluten => 'الغلوتين';
+
+  @override
+  String get allergenDairy => 'الألبان';
+
+  @override
+  String get allergenNuts => 'المكسرات';
+
+  @override
+  String get allergenPeanuts => 'الفول السوداني';
+
+  @override
+  String get allergenEggs => 'البيض';
+
+  @override
+  String get allergenFish => 'السمك';
+
+  @override
+  String get allergenShellfish => 'المأكولات البحرية';
+
+  @override
+  String get allergenSoy => 'الصويا';
+
+  @override
+  String get allergenSesame => 'السمسم';
+
+  @override
+  String get addDish => 'إضافة طبق';
+
+  @override
   String get checkoutDeliveryMethod => 'طريقة الاستلام';
 
   @override

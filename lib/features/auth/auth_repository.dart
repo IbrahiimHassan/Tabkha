@@ -22,6 +22,9 @@ abstract class AuthRepository {
   Future<void> signOut();
 
   Future<void> sendPasswordReset(String email);
+
+  /// Email of the signed-in account, or null when signed out.
+  String? get currentEmail;
 }
 
 /// In-memory auth for automated tests and `--dart-define=MOCK=true` builds.
@@ -40,6 +43,14 @@ class MockAuthRepository implements AuthRepository {
   }
 
   final Map<String, _Account> _accounts = {};
+
+  @override
+  String? get currentEmail {
+    for (final e in _accounts.entries) {
+      if (e.value.uid == _uid) return e.key;
+    }
+    return null;
+  }
   final _changes = StreamController<String?>.broadcast();
   String? _uid;
   int _n = 0;

@@ -57,7 +57,10 @@ class StatusPage extends StatelessWidget {
                       child: Container(
                         width: 112,
                         height: 112,
-                        decoration: BoxDecoration(color: iconBackground, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                          color: iconBackground,
+                          shape: BoxShape.circle,
+                        ),
                         child: Icon(icon, size: 56, color: iconColor),
                       ),
                     ),
@@ -66,31 +69,54 @@ class StatusPage extends StatelessWidget {
                       Center(
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 12),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.surface,
                             borderRadius: BorderRadius.circular(999),
                           ),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.lock_outline, size: 14, color: AppColors.onSurfaceVariant),
-                            const SizedBox(width: 4),
-                            Text(badge!, style: t.labelSmall),
-                          ]),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.lock_outline,
+                                size: 14,
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(badge!, style: t.labelSmall),
+                            ],
+                          ),
                         ),
                       ),
-                    Text(title,
-                        textAlign: TextAlign.center,
-                        style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: t.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     if (kitchen != null) ...[
                       const SizedBox(height: 4),
-                      Text(kitchen,
-                          textAlign: TextAlign.center,
-                          style: t.bodyMedium?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                      Text(
+                        kitchen,
+                        textAlign: TextAlign.center,
+                        style: t.bodyMedium?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ],
                     const SizedBox(height: 12),
-                    Text(body,
-                        textAlign: TextAlign.center,
-                        style: t.bodyLarge?.copyWith(color: AppColors.onSurfaceVariant)),
+                    Text(
+                      body,
+                      textAlign: TextAlign.center,
+                      style: t.bodyLarge?.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
                     const SizedBox(height: 24),
                     ...children,
                   ],
@@ -122,12 +148,14 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
-        ),
-        child: child,
-      );
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color: AppColors.outlineVariant.withValues(alpha: 0.5),
+      ),
+    ),
+    child: child,
+  );
 }

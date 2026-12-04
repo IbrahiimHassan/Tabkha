@@ -49,11 +49,16 @@ dependencies:
     sdk: flutter
   firebase_core: ^4.15.2
   google_fonts: ^9.0.0
+  image_picker: ^1.2.4
+  firebase_storage: ^13.6.1
   cloud_functions: ^6.5.1
   flutter_paymob_sdk:
     git:
       url: https://github.com/PaymobAccept/flutter_sdk.git
       ref: b24c58bfdc2c05337da5665f7be1c4d687212136
+  record: ^7.2.0
+  path_provider: ^2.1.6
+  google_mlkit_image_labeling: ^1.0.3
 
 dev_dependencies:
   flutter_test:

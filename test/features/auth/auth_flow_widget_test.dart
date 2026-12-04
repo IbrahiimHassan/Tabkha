@@ -203,7 +203,8 @@ void main() {
       await tester.ensureVisible(find.text('Create account'));
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
-      expect(find.text('Set up your kitchen'), findsOneWidget);
+      expect(find.text('Step 1 of 3'), findsOneWidget);
+      expect(find.text('Your kitchen'), findsOneWidget);
     });
 
     testWidgets('an email that already exists shows an error', (tester) async {

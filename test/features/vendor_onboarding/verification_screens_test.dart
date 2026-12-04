@@ -48,7 +48,7 @@ void main() {
       await loginAs(tester, 'rejected@tabkha.test');
       await tester.tap(find.byKey(const Key('edit-resubmit')));
       await tester.pumpAndSettle();
-      expect(find.text('Set up your kitchen'), findsOneWidget);
+      expect(find.text('Step 1 of 3'), findsOneWidget);
     });
 
     testWidgets('falls back to a message when no reason was written', (tester) async {

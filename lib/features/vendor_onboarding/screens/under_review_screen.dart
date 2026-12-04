@@ -19,20 +19,31 @@ class UnderReviewScreen extends StatelessWidget {
       body: l.underReviewBody,
       children: [
         InfoCard(
-          child: Column(children: [
-            _Step(label: l.statusSubmitted, state: _StepState.done),
-            _Step(label: l.statusInReview, state: _StepState.current),
-            _Step(label: l.statusApproved, state: _StepState.todo, last: true),
-          ]),
+          child: Column(
+            children: [
+              _Step(label: l.statusSubmitted, state: _StepState.done),
+              _Step(label: l.statusInReview, state: _StepState.current),
+              _Step(
+                label: l.statusApproved,
+                state: _StepState.todo,
+                last: true,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
         InfoCard(
           color: AppColors.surface,
-          child: Row(children: [
-            const Icon(Icons.notifications_active_outlined, color: AppColors.primary),
-            const SizedBox(width: 12),
-            Expanded(child: Text(l.underReviewNote)),
-          ]),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.notifications_active_outlined,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(l.underReviewNote)),
+            ],
+          ),
         ),
       ],
     );
@@ -51,31 +62,41 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final done = state == _StepState.done;
     final current = state == _StepState.current;
-    return Row(children: [
-      Container(
-        width: 28,
-        height: 28,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: done ? AppColors.primary : (current ? AppColors.saffronContainer : AppColors.surface),
+    return Row(
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: done
+                ? AppColors.primary
+                : (current ? AppColors.saffronContainer : AppColors.surface),
+          ),
+          child: Icon(
+            done
+                ? Icons.check
+                : (current ? Icons.more_horiz : Icons.circle_outlined),
+            size: 16,
+            color: done ? Colors.white : AppColors.onSurface,
+          ),
         ),
-        child: Icon(
-          done ? Icons.check : (current ? Icons.more_horiz : Icons.circle_outlined),
-          size: 16,
-          color: done ? Colors.white : AppColors.onSurface,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: last ? 0 : 10),
-          child: Text(label,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: last ? 0 : 10),
+            child: Text(
+              label,
               style: TextStyle(
                 fontWeight: current ? FontWeight.w700 : FontWeight.w500,
-                color: state == _StepState.todo ? AppColors.outline : AppColors.onSurface,
-              )),
+                color: state == _StepState.todo
+                    ? AppColors.outline
+                    : AppColors.onSurface,
+              ),
+            ),
+          ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }

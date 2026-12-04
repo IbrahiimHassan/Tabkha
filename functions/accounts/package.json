@@ -1,0 +1,16 @@
+{
+  "name": "tabkha-accounts-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "firebase emulators:exec --config ../../firebase.json --only firestore --project demo-tabkha \"node --test --test-concurrency=1 test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  }
+}

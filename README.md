@@ -77,9 +77,11 @@ when switching modes; hot reload does not change the build flag.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.
-- TODO (Blaze): wire `lib/services/fcm/notify.dart` to Cloud Functions.
-- Gemini and Cloud Storage integration remain deferred; checkout Functions are
-  configured under `functions/`.
+- Main's profile, cook onboarding, dish management, Snap & Speak, and push-token
+  wiring are included alongside checkout. Their account Functions are in
+  `functions/accounts/`, registered as the separate `accounts` codebase.
+- Complete a Paymob sandbox transaction on a device to verify the SDK, webhook,
+  receipt and cart clearing together; automated tests do not contact Paymob.
 
 ## Checkout Functions
 

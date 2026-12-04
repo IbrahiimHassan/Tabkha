@@ -1,14 +1,27 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart' as http_testing;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tabkha/core/dishes/mock_dish_repository.dart';
 import 'package:tabkha/core/settings/settings_controller.dart';
 import 'package:tabkha/core/orders/local_order_repository.dart';
+import 'package:tabkha/features/cart/cart_demo_data.dart';
 import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/features/auth/auth_controller.dart';
 import 'package:tabkha/features/auth/auth_repository.dart';
-import 'package:tabkha/features/cart/cart_demo_data.dart';
+import 'package:tabkha/features/snap_speak/draft_storage.dart';
+import 'package:tabkha/features/snap_speak/image_labeler.dart';
+import 'package:tabkha/features/snap_speak/listing_service.dart';
+import 'package:tabkha/features/snap_speak/voice_recorder.dart';
+import 'package:tabkha/features/vendor_onboarding/onboarding_storage.dart';
+import 'package:tabkha/features/vendor_onboarding/photo_picker.dart';
 import 'package:tabkha/main.dart';
+import 'package:tabkha/services/location/geocoding_service.dart';
 
 import 'fake_checkout_repository.dart';
 
@@ -21,6 +34,13 @@ class TestApp {
     required this.controller,
     required this.settings,
     required this.prefs,
+    required this.dishes,
+    required this.storage,
+    required this.picker,
+    required this.listing,
+    required this.recorder,
+    required this.snapStorage,
+    required this.labeler,
   });
 
   final MockAuthRepository auth;
@@ -29,7 +49,97 @@ class TestApp {
   final AuthController controller;
   final SettingsController settings;
   final SharedPreferences prefs;
+  final MockDishRepository dishes;
+  final MockOnboardingStorage storage;
+  final FakePhotoPicker picker;
+  final MockListingService listing;
+  final FakeVoiceRecorder recorder;
+  final MemorySnapDraftStorage snapStorage;
+  final FakeImageLabeler labeler;
 }
+
+/// Returns canned on-device labels.
+class FakeImageLabeler implements DishImageLabeler {
+  List<String> labels = ['Food', 'Rice'];
+  bool throws = false;
+  int calls = 0;
+
+  @override
+  Future<List<String>> label(Uint8List photo) async {
+    calls++;
+    if (throws) throw StateError('mlkit failed');
+    return labels;
+  }
+}
+
+/// Stands in for the microphone.
+class FakeVoiceRecorder implements VoiceRecorder {
+  /// False simulates a denied microphone permission.
+  bool allowed = true;
+  bool recording = false;
+  int started = 0;
+  int cancelled = 0;
+
+  @override
+  Future<bool> start() async {
+    if (!allowed) return false;
+    recording = true;
+    started++;
+    return true;
+  }
+
+  @override
+  Future<VoiceClip?> stop() async {
+    recording = false;
+    return VoiceClip(Uint8List.fromList([1, 2, 3, 4]));
+  }
+
+  @override
+  Future<void> cancel() async {
+    recording = false;
+    cancelled++;
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+/// Hands out queued photos instead of opening the camera or gallery.
+class FakePhotoPicker implements PhotoPicker {
+  final List<Uint8List?> queue = [];
+  final List<PhotoSource> requested = [];
+  bool throws = false;
+
+  @override
+  Future<Uint8List?> pick(PhotoSource source) async {
+    requested.add(source);
+    if (throws) throw StateError('camera unavailable');
+    return queue.isEmpty ? null : queue.removeAt(0);
+  }
+}
+
+/// A valid 1x1 PNG, so Image.memory can decode it.
+final Uint8List kTestPhoto = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+);
+
+/// Geocoder backed by a canned HTTP response.
+GeocodingService fakeGeocoder({
+  int status = 200,
+  String? body,
+  bool throws = false,
+}) => GeocodingService(
+  client: http_testing.MockClient((http.Request r) async {
+    if (throws) throw http.ClientException('offline');
+    return http.Response(
+      body ??
+          jsonEncode([
+            {'lat': '30.0444', 'lon': '31.2357'},
+          ]),
+      status,
+    );
+  }),
+);
 
 /// Pumps the whole app (seeded mock backend, no network fonts) and waits for
 /// the splash to finish.
@@ -38,6 +148,7 @@ Future<TestApp> pumpTabkha(
   MockAuthRepository? auth,
   Map<String, Object> storedPrefs = const {},
   bool seedCart = false,
+  GeocodingService? geocoder,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 2;
@@ -54,11 +165,30 @@ Future<TestApp> pumpTabkha(
   final settings = SettingsController(prefs);
   final orders = LocalOrderRepository();
   addTearDown(orders.dispose);
+  final dishes = MockDishRepository();
+  final storage = MockOnboardingStorage();
+  final picker = FakePhotoPicker();
+  final listing = MockListingService(
+    dishes,
+    uid: () => controller.session.user!.uid,
+  );
+  final recorder = FakeVoiceRecorder();
+  final snapStorage = MemorySnapDraftStorage();
+  final labeler = FakeImageLabeler();
 
   await tester.pumpWidget(
     TabkhaApp(
       auth: controller,
       settings: settings,
+      dishes: dishes,
+      vendors: vendors,
+      onboardingStorage: storage,
+      photoPicker: picker,
+      listingService: listing,
+      voiceRecorder: recorder,
+      imageLabeler: labeler,
+      draftStorage: snapStorage,
+      geocoder: geocoder ?? fakeGeocoder(),
       useGoogleFonts: false,
       initialCart: seedCart ? demoCart : null,
       orderCache: orders,
@@ -73,6 +203,13 @@ Future<TestApp> pumpTabkha(
     controller: controller,
     settings: settings,
     prefs: prefs,
+    dishes: dishes,
+    storage: storage,
+    picker: picker,
+    listing: listing,
+    recorder: recorder,
+    snapStorage: snapStorage,
+    labeler: labeler,
   );
 }
 

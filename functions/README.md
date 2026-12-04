@@ -29,8 +29,11 @@ npm run deploy
 ```
 
 The root Firebase configuration compiles TypeScript before deployment. The
-`checkout` codebase keeps these exports separate from other teammates' future
-Functions. `deploy:checkout` and `deploy:paymob` deploy the two groups separately.
+`checkout` codebase uses `functions/`; the `accounts` codebase uses
+`functions/accounts/` with its own package, dependencies and entry point. This
+preserves both the checkout/Paymob exports and the account/onboarding/listing
+exports from main. `deploy:checkout` and `deploy:paymob` deploy the two checkout
+groups separately.
 Deploying may enable the Cloud Functions, Cloud Build, Artifact Registry, and
 Cloud Run APIs. Firebase project billing must already support Functions.
 
@@ -132,6 +135,12 @@ the Admin SDK, so its data validation cannot rely on client security rules.
 Firestore double; they do not start an emulator, contact Paymob, or write cloud
 data. They cover pricing, promo limits, ownership, cutoff/capacity, idempotency,
 transaction boundaries, payment result handling and HMAC field ordering/tampering.
+
+The account Functions keep their existing Firestore-emulator tests in
+`accounts/test/`. From `functions/accounts/`, run `npm ci` and then `npm test`
+with the Firebase CLI on PATH. Account-specific environment settings belong in
+`functions/accounts/.env.tabkha-9f4cd`; the existing Paymob settings remain in
+`functions/.env.tabkha-9f4cd`.
 
 References: [Firebase callable functions](https://firebase.google.com/docs/functions/callable),
 [Firebase secrets](https://firebase.google.com/docs/functions/config-env),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/models/enums.dart';
 import '../../cart/cart_controller.dart';
@@ -23,6 +24,21 @@ class PlaceholderScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          if (user?.role == UserRole.cook &&
+              context.watch<AuthController>().session.vendor?.verificationStatus ==
+                  VerificationStatus.verified)
+            IconButton(
+              key: const Key('my-dishes-button'),
+              tooltip: l.myDishesTooltip,
+              icon: const Icon(Icons.restaurant_menu),
+              onPressed: () => context.pushNamed(AppRoutes.myDishes),
+            ),
+          IconButton(
+            key: const Key('profile-button'),
+            tooltip: l.profileTooltip,
+            icon: const Icon(Icons.account_circle_outlined),
+            onPressed: () => context.pushNamed(AppRoutes.profile),
+          ),
           IconButton(
             key: const Key('cart-button'),
             tooltip: l.cartTitle,

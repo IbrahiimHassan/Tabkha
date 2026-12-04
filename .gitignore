@@ -43,6 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/.kotlin/
 
 # Widget Preview related
 .widget_preview/
@@ -58,3 +59,9 @@ app.*.map.json
 /firebase-debug.log
 /firebase-debug.*.log
 /functions/firebase-debug.log
+
+rules_tests/node_modules/
+
+# Accounts Functions local configuration.
+/functions/accounts/.env*
+/functions/accounts/.secret*

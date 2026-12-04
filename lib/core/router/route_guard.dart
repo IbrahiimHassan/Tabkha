@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../features/auth/session.dart';
 import '../models/enums.dart';
 import 'app_routes.dart';
@@ -73,5 +75,36 @@ String? resolveRedirect(SessionState s, String path) {
         case VerificationStatus.suspended:
           return path == AppPaths.suspended ? null : home;
       }
+  }
+}
+
+/// Tells go_router to re-run its redirects only when the session changes in a
+/// way that affects routing (signed in/out, role, kitchen status). Editing a
+/// profile or switching language changes the session too, but must not reset
+/// the pages the user has open.
+class RouteRefresh extends ChangeNotifier {
+  RouteRefresh(this._source, this._session) {
+    _key = _keyOf(_session());
+    _source.addListener(_onChange);
+  }
+
+  final Listenable _source;
+  final SessionState Function() _session;
+  late String _key;
+
+  static String _keyOf(SessionState s) =>
+      '${s.status.name}|${s.user?.uid}|${s.user?.role.name}|${s.vendor == null}|${s.vendor?.verificationStatus.name}';
+
+  void _onChange() {
+    final next = _keyOf(_session());
+    if (next == _key) return;
+    _key = next;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _source.removeListener(_onChange);
+    super.dispose();
   }
 }
