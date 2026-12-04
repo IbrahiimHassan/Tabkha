@@ -1,14 +1,30 @@
 import 'package:tabkha/core/models/checkout.dart';
 import 'package:tabkha/core/orders/local_order_repository.dart';
 import 'package:tabkha/features/checkout/checkout_repository.dart';
+import 'package:tabkha/features/checkout/card_payment.dart';
 
 /// Test double only. Application builds always use the Firebase repository.
-class FakeCheckoutRepository implements CheckoutRepository {
+class FakeCheckoutRepository
+    implements CheckoutRepository, CardCheckoutRepository {
   FakeCheckoutRepository(this.orders);
   final LocalOrderRepository orders;
   bool declineNextPayment = false;
   @override
   bool get isAvailable => true;
+
+  @override
+  Future<CardPaymentSession> prepareCardPayment(
+    CheckoutReceipt request,
+  ) async => CardPaymentSession(
+    expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+  );
+
+  @override
+  Future<CheckoutReceipt> placeCardOrder(
+    CheckoutReceipt request, {
+    CardPaymentDetails? card,
+    required CardAuthentication authenticate,
+  }) => placeOrder(request);
   @override
   Future<CheckoutReceipt> placeOrder(CheckoutReceipt request) async {
     await Future<void>.delayed(const Duration(milliseconds: 80));

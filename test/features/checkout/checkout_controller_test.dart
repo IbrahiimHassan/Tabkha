@@ -1,6 +1,9 @@
 import '../../support/fake_checkout_repository.dart';
 
 import 'dart:io';
+import 'dart:async';
+
+import 'package:tabkha/features/checkout/card_payment.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -55,7 +58,78 @@ class _LostResponseRepository extends FakeCheckoutRepository {
   }
 }
 
+class _PendingRepository extends FakeCheckoutRepository {
+  _PendingRepository(super.orders);
+  final attempts = <String>[];
+  @override
+  Future<CheckoutReceipt> placeCardOrder(
+    CheckoutReceipt request, {
+    CardPaymentDetails? card,
+    required CardAuthentication authenticate,
+  }) async {
+    attempts.add(request.order.id);
+    if (attempts.length == 1) throw const PaymentConfirmationPending();
+    return placeOrder(request);
+  }
+}
+
+class _DelayedPreparation extends FakeCheckoutRepository {
+  _DelayedPreparation(super.orders);
+  final ready = Completer<CardPaymentSession>();
+  @override
+  Future<CardPaymentSession> prepareCardPayment(CheckoutReceipt request) =>
+      ready.future;
+}
+
 void main() {
+  test(
+    'pending card confirmation reuses the original request after cart edits',
+    () async {
+      final orders = LocalOrderRepository();
+      final repository = _PendingRepository(orders);
+      final (cart, checkout, _) = await setup(
+        orders: orders,
+        repository: repository,
+      );
+      checkout.update(paymentMethod: CheckoutPaymentMethod.card);
+      final total = checkout.quote.totalCents;
+      expect(await checkout.submit(), isNull);
+      expect(checkout.cardConfirmationPending, true);
+      await cart.setQuantity('stitch_rice_pudding', 1);
+      checkout.update(paymentMethod: CheckoutPaymentMethod.cash);
+      expect(checkout.draft.paymentMethod, CheckoutPaymentMethod.card);
+      expect(checkout.paymentQuote.totalCents, total);
+      final receipt = await checkout.submit();
+      expect(receipt, isNotNull);
+      expect(repository.attempts.toSet(), hasLength(1));
+      expect(cart.state.isEmpty, false);
+      expect(cart.state.items.last.quantity, 1);
+      expect(checkout.cardConfirmationPending, false);
+    },
+  );
+
+  test('switching accounts discards an in-flight card preparation', () async {
+    final orders = LocalOrderRepository();
+    final repository = _DelayedPreparation(orders);
+    final (cart, checkout, _) = await setup(
+      orders: orders,
+      repository: repository,
+    );
+    checkout.update(paymentMethod: CheckoutPaymentMethod.card);
+    final pending = checkout.prepareCardPayment();
+    expect(checkout.isPreparingCard, true);
+    await cart.setCustomer('cust_2');
+    repository.ready.complete(
+      CardPaymentSession(
+        expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+      ),
+    );
+    await pending;
+    expect(checkout.cardSession, isNull);
+    expect(checkout.isPreparingCard, false);
+    expect(checkout.cardConfirmationPending, false);
+  });
+
   test(
     'delivery and pickup totals preserve quantity, discount and commission',
     () async {

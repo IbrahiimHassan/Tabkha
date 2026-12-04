@@ -23,6 +23,9 @@ String? checkoutErrorText(BuildContext context, CheckoutError? error) {
     CheckoutError.unavailable => l.checkoutUnavailable,
     CheckoutError.paymentDeclined => l.checkoutPaymentFailedBody,
     CheckoutError.saveFailed => l.checkoutSaveFailed,
+    CheckoutError.cardUnavailable => l.cardPrepareFailed,
+    CheckoutError.paymentPending => l.cardConfirmationPending,
+    CheckoutError.paymentReview => l.cardPaymentReview,
     null => null,
   };
 }
@@ -33,6 +36,7 @@ class CheckoutScaffold extends StatelessWidget {
     required this.title,
     required this.children,
     this.footer,
+    this.pinnedHeader,
     this.busy = false,
     this.showBack = true,
   });
@@ -40,6 +44,7 @@ class CheckoutScaffold extends StatelessWidget {
   final String title;
   final List<Widget> children;
   final Widget? footer;
+  final Widget? pinnedHeader;
   final bool busy;
   final bool showBack;
 
@@ -94,13 +99,20 @@ class CheckoutScaffold extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: AbsorbPointer(
-            absorbing: busy,
-            child: ListView(
-              key: const PageStorageKey('checkout-content'),
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
-              children: children,
-            ),
+          child: Column(
+            children: [
+              ?pinnedHeader,
+              Expanded(
+                child: AbsorbPointer(
+                  absorbing: busy,
+                  child: ListView(
+                    key: const PageStorageKey('checkout-content'),
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+                    children: children,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

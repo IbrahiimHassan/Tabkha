@@ -904,7 +904,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkoutSecureBody =>
-      'Your card details will be entered in Paymob’s secure checkout.';
+      'Enter your card details below. Paymob securely processes your payment.';
 
   @override
   String get checkoutPaymentProcessing => 'Processing payment…';
@@ -981,4 +981,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkoutTestCardDetails => 'Expiry: 12/30 · CVV: 123';
+
+  @override
+  String get cardNumber => 'Card number';
+
+  @override
+  String get cardHolder => 'Name on card';
+
+  @override
+  String get cardHolderPlaceholder => 'YOUR NAME';
+
+  @override
+  String get cardExpiry => 'Expiry date (MM/YY)';
+
+  @override
+  String get cardExpires => 'Expires';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get cardNumberInvalid => 'Enter a valid card number.';
+
+  @override
+  String get cardHolderRequired => 'Enter the name on your card.';
+
+  @override
+  String get cardExpiryInvalid => 'Enter a valid future expiry date.';
+
+  @override
+  String get cardCvvInvalid => 'Enter the security code on your card.';
+
+  @override
+  String get cardPreparing => 'Preparing your secure payment…';
+
+  @override
+  String get cardPrepareFailed =>
+      'We couldn’t prepare card payment. Please try again.';
+
+  @override
+  String get cardRetryPrepare => 'Prepare card payment';
+
+  @override
+  String get cardCheckStatus => 'Check payment status';
+
+  @override
+  String get cardConfirmationPending =>
+      'Your payment is awaiting confirmation. Check its status before trying another payment.';
+
+  @override
+  String get cardSecurityNote =>
+      'Your card details are sent directly to Paymob.';
+
+  @override
+  String get cardSessionExpired =>
+      'This payment session has expired. Prepare a new session to continue.';
+
+  @override
+  String get cardBankVerification => 'Bank verification';
+
+  @override
+  String get cardBankVerificationHint =>
+      'Complete your bank’s verification, then return to check your payment.';
+
+  @override
+  String get cardBankLoadFailed =>
+      'We couldn’t load bank verification. Return to check your payment status.';
+
+  @override
+  String get cardPaymentReview =>
+      'Your payment was received, but the order needs review. Please do not pay again.';
 }
