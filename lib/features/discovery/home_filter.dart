@@ -22,9 +22,17 @@ const kAllergenOptions = [
   'sesame',
 ];
 
-const kPriceOptions = <double>[50, 100, 150, 200];
-const kRatingOptions = <double>[3.5, 4, 4.5];
-const kDistanceOptions = <double>[2, 5, 10, 20, 50];
+/// "I prefer" tags on Preferences (AL-5): personalize only, never filter.
+const kPreferredTagOptions = [...kDietOptions, 'dessert'];
+
+/// Price range slider, EGP. The ends mean "no limit".
+const kPriceSliderMin = 20.0;
+const kPriceSliderMax = 300.0;
+const kPriceSliderStep = 10.0;
+
+/// Distance slider, km.
+const kDistanceSliderMin = 1.0;
+const kDistanceSliderMax = 50.0;
 
 /// The filters on Customer Home. Immutable; null means "any".
 class HomeFilters {
@@ -34,6 +42,7 @@ class HomeFilters {
 
   final String? diet;
   final Set<String> avoidAllergens;
+  final double? minPrice;
   final double? maxPrice;
   final double? minRating;
   final double maxDistanceKm;
@@ -42,27 +51,30 @@ class HomeFilters {
   const HomeFilters({
     this.diet,
     this.avoidAllergens = const {},
+    this.minPrice,
     this.maxPrice,
     this.minRating,
     this.maxDistanceKm = defaultDistanceKm,
     this.query = '',
   });
 
-  /// Starts from the customer's saved preferences, when there are any.
+  /// Starts from the customer's saved limits: avoided allergens, budget
+  /// range and distance. Diet and "I prefer" tags never pre-fill a filter.
   factory HomeFilters.fromPreferences(Preferences? p) => p == null
       ? const HomeFilters()
       : HomeFilters(
-          diet: p.diet,
           avoidAllergens: p.avoidAllergens.map(_norm).toSet(),
+          minPrice: p.budgetMin,
           maxPrice: p.budget,
           maxDistanceKm: (p.maxDistance ?? defaultDistanceKm)
-              .clamp(0.5, maxDistanceLimitKm)
+              .clamp(kDistanceSliderMin, maxDistanceLimitKm)
               .toDouble(),
         );
 
   HomeFilters copyWith({
     String? Function()? diet,
     Set<String>? avoidAllergens,
+    double? Function()? minPrice,
     double? Function()? maxPrice,
     double? Function()? minRating,
     double? maxDistanceKm,
@@ -70,6 +82,7 @@ class HomeFilters {
   }) => HomeFilters(
     diet: diet == null ? this.diet : diet(),
     avoidAllergens: avoidAllergens ?? this.avoidAllergens,
+    minPrice: minPrice == null ? this.minPrice : minPrice(),
     maxPrice: maxPrice == null ? this.maxPrice : maxPrice(),
     minRating: minRating == null ? this.minRating : minRating(),
     maxDistanceKm: maxDistanceKm ?? this.maxDistanceKm,
@@ -91,7 +104,24 @@ class HomeFilters {
 
   /// True when a filter narrows the cooks by their dishes.
   bool get filtersDishes =>
-      diet != null || avoidAllergens.isNotEmpty || maxPrice != null;
+      diet != null ||
+      avoidAllergens.isNotEmpty ||
+      minPrice != null ||
+      maxPrice != null;
+
+  bool get hasPriceRange => minPrice != null || maxPrice != null;
+
+  /// For "N active": the diet, each excluded allergen, the price range, the
+  /// rating and a non-default distance each count once.
+  int get activeCount =>
+      (diet != null ? 1 : 0) +
+      avoidAllergens.length +
+      (hasPriceRange ? 1 : 0) +
+      (minRating != null ? 1 : 0) +
+      (maxDistanceKm != defaultDistanceKm ? 1 : 0);
+
+  /// Every filter back to its default; the search text stays.
+  HomeFilters reset() => HomeFilters(query: query);
 
   /// Diet, allergens, price and rating, without distance or search text.
   bool get hasNarrowingFilters => filtersDishes || minRating != null;
@@ -104,6 +134,7 @@ class HomeFilters {
   bool operator ==(Object other) =>
       other is HomeFilters &&
       other.diet == diet &&
+      other.minPrice == minPrice &&
       other.maxPrice == maxPrice &&
       other.minRating == minRating &&
       other.maxDistanceKm == maxDistanceKm &&
@@ -114,6 +145,7 @@ class HomeFilters {
   @override
   int get hashCode => Object.hash(
     diet,
+    minPrice,
     maxPrice,
     minRating,
     maxDistanceKm,
@@ -164,6 +196,30 @@ class CookCard {
       });
     return tags.take(n).toList();
   }
+}
+
+/// Search sort order.
+enum SearchSort { nearest, rating, price }
+
+/// One dish in Search's Dishes tab.
+class DishResult {
+  final Dish dish;
+  final Vendor vendor;
+  final double distanceKm;
+  final double? rating;
+  final int ratingCount;
+
+  /// The dish has one of the customer's "I prefer" tags.
+  final bool matchesTaste;
+
+  const DishResult({
+    required this.dish,
+    required this.vendor,
+    required this.distanceKm,
+    required this.rating,
+    required this.ratingCount,
+    required this.matchesTaste,
+  });
 }
 
 /// One card in the "For You" row.
@@ -239,7 +295,102 @@ class CookFeed {
       d.vendorVerified &&
       matchesDiet(d, f.diet) &&
       isAllergenSafe(d, f.avoidAllergens) &&
+      (f.minPrice == null || d.price >= f.minPrice!) &&
       (f.maxPrice == null || d.price <= f.maxPrice!);
+
+  /// One of the customer's "I prefer" tags (vegan also counts as vegetarian).
+  static bool matchesTaste(Dish d, Set<String> tasteTags) =>
+      tasteTags.isNotEmpty && tasteTags.any((t) => matchesDiet(d, t));
+
+  static bool _dishMatchesQuery(Dish d, Vendor v, String q) =>
+      q.isEmpty ||
+      _norm(d.titleEn).contains(q) ||
+      _norm(d.titleAr).contains(q) ||
+      _norm(v.kitchenName).contains(q) ||
+      d.tags.any((t) => _norm(t).contains(q));
+
+  /// Search's Dishes tab: every dish of a nearby verified cook that passes
+  /// [filters] (name in either language, tag or kitchen name for the text).
+  static List<DishResult> searchDishes({
+    required List<NearbyCook> cooks,
+    required List<Dish> dishes,
+    required Map<String, VendorStats> stats,
+    required HomeFilters filters,
+    Set<String> tasteTags = const {},
+    SearchSort sort = SearchSort.nearest,
+  }) {
+    final cookById = {for (final c in cooks) c.vendor.uid: c};
+    final q = _norm(filters.query);
+    final out = <DishResult>[];
+    for (final d in dishes) {
+      final c = cookById[d.vendorId];
+      if (c == null || !isListable(c.vendor)) continue;
+      if (c.distanceKm > filters.maxDistanceKm) continue;
+      final s = stats[c.vendor.uid];
+      final rated = s != null && s.ratingCount > 0;
+      if (filters.minRating != null &&
+          (!rated || s.ratingAvg < filters.minRating!)) {
+        continue;
+      }
+      if (!dishMatches(d, filters) || !_dishMatchesQuery(d, c.vendor, q)) {
+        continue;
+      }
+      out.add(
+        DishResult(
+          dish: d,
+          vendor: c.vendor,
+          distanceKm: c.distanceKm,
+          rating: rated ? s.ratingAvg : null,
+          ratingCount: rated ? s.ratingCount : 0,
+          matchesTaste: matchesTaste(d, tasteTags),
+        ),
+      );
+    }
+    int tieBreak(DishResult a, DishResult b) {
+      final t = (b.matchesTaste ? 1 : 0) - (a.matchesTaste ? 1 : 0);
+      if (t != 0) return t;
+      final dist = a.distanceKm.compareTo(b.distanceKm);
+      if (dist != 0) return dist;
+      return a.dish.id.compareTo(b.dish.id);
+    }
+
+    out.sort((a, b) {
+      final primary = switch (sort) {
+        SearchSort.nearest => a.distanceKm.compareTo(b.distanceKm),
+        SearchSort.rating => (b.rating ?? -1).compareTo(a.rating ?? -1),
+        SearchSort.price => a.dish.price.compareTo(b.dish.price),
+      };
+      return primary != 0 ? primary : tieBreak(a, b);
+    });
+    return out;
+  }
+
+  /// Search's Cooks tab order. "Matches your taste" breaks ties.
+  static List<CookCard> sortCooks(
+    List<CookCard> cards,
+    SearchSort sort, {
+    Set<String> tasteTags = const {},
+  }) {
+    bool taste(CookCard c) => c.dishes.any((d) => matchesTaste(d, tasteTags));
+    double cheapest(CookCard c) => c.dishes.isEmpty
+        ? double.infinity
+        : c.dishes.map((d) => d.price).reduce(math.min);
+    final out = [...cards];
+    out.sort((a, b) {
+      final primary = switch (sort) {
+        SearchSort.nearest => a.distanceKm.compareTo(b.distanceKm),
+        SearchSort.rating => (b.rating ?? -1).compareTo(a.rating ?? -1),
+        SearchSort.price => cheapest(a).compareTo(cheapest(b)),
+      };
+      if (primary != 0) return primary;
+      final t = (taste(b) ? 1 : 0) - (taste(a) ? 1 : 0);
+      if (t != 0) return t;
+      final d = a.distanceKm.compareTo(b.distanceKm);
+      if (d != 0) return d;
+      return a.vendor.kitchenName.compareTo(b.vendor.kitchenName);
+    });
+    return out;
+  }
 
   static bool _matchesQuery(Vendor v, List<Dish> dishes, String query) {
     final q = _norm(query);

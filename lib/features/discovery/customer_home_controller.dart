@@ -131,6 +131,14 @@ class CustomerHomeController extends ChangeNotifier {
 
   Future<void> retry() => load(relocate: usingDefaultLocation);
 
+  /// After the customer saves Preferences: start again from her saved
+  /// limits (allergens, budget, distance) and reload.
+  Future<void> reapplyPreferences() {
+    _prefsLoaded = false;
+    _filters = HomeFilters(query: _filters.query);
+    return load();
+  }
+
   void setFilters(HomeFilters next) {
     if (next == _filters) return;
     final needsFetch = _hasData && next.maxDistanceKm > _fetchedRadius;

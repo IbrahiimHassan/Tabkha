@@ -18,6 +18,7 @@ import '../customer_home_controller.dart';
 import '../location_source.dart';
 import '../nearby_cooks_source.dart';
 import '../recommendation_refresher.dart';
+import '../search_controller.dart' show SearchArgs;
 import '../widgets/filter_sheet.dart';
 import '../widgets/home_labels.dart';
 import '../widgets/home_widgets.dart';
@@ -35,8 +36,6 @@ class CustomerHomeScreen extends StatefulWidget {
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   late final CustomerHomeController _home;
-  final _search = TextEditingController();
-  final _searchFocus = FocusNode();
 
   @override
   void initState() {
@@ -63,13 +62,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       uid: context.read<AuthController>().session.user?.uid,
       refresher: refresher,
     )..load();
-    _search.addListener(() => _home.setQuery(_search.text));
   }
 
   @override
   void dispose() {
-    _search.dispose();
-    _searchFocus.dispose();
     _home.dispose();
     super.dispose();
   }
@@ -124,7 +120,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             IconButton(
               tooltip: l.homeSearchTooltip,
               icon: const Icon(Icons.search),
-              onPressed: _searchFocus.requestFocus,
+              onPressed: () => openSearch(context, _home),
             ),
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 12),
@@ -145,16 +141,33 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
           ],
         ),
-        body: _HomeBody(search: _search, searchFocus: _searchFocus),
+        body: const _HomeBody(),
       ),
     );
   }
 }
 
+/// Opens Search (AL-5) with Home's current filters.
+void openSearch(
+  BuildContext context,
+  CustomerHomeController home, {
+  bool openFilters = false,
+}) => context.pushNamed(
+  AppRoutes.search,
+  extra: SearchArgs(filters: home.filters, openFilters: openFilters),
+);
+
+/// Opens Preferences; saved changes are applied to Home when it returns.
+Future<void> openPreferences(
+  BuildContext context,
+  CustomerHomeController home,
+) async {
+  final saved = await context.pushNamed<bool>(AppRoutes.preferences);
+  if (saved == true) await home.reapplyPreferences();
+}
+
 class _HomeBody extends StatelessWidget {
-  const _HomeBody({required this.search, required this.searchFocus});
-  final TextEditingController search;
-  final FocusNode searchFocus;
+  const _HomeBody();
 
   @override
   Widget build(BuildContext context) {
@@ -165,8 +178,17 @@ class _HomeBody extends StatelessWidget {
     final user = context.watch<AuthController>().session.user;
     final firstName = (user?.name ?? '').trim().split(RegExp(r'\s+')).first;
 
-    void openFilters([HomeFilterSection? only]) =>
-        showHomeFilters(context, home, only: only);
+    void openFilters(HomeFilterSection only) => showFiltersSheet(
+      context,
+      listenable: home,
+      filters: () => home.filters,
+      onChanged: home.setFilters,
+      only: only,
+      onOpenPreferences: () {
+        Navigator.of(context).pop();
+        openPreferences(context, home);
+      },
+    );
 
     return Column(
       children: [
@@ -203,12 +225,12 @@ class _HomeBody extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
+                          // Opens Search; Home no longer filters by text.
                           child: TextField(
                             key: const Key('home-search'),
-                            controller: search,
-                            focusNode: searchFocus,
-                            textInputAction: TextInputAction.search,
-                            onTapOutside: (_) => searchFocus.unfocus(),
+                            readOnly: true,
+                            canRequestFocus: false,
+                            onTap: () => openSearch(context, home),
                             decoration: InputDecoration(
                               hintText: l.homeSearchHint,
                               prefixIcon: const Icon(
@@ -230,7 +252,8 @@ class _HomeBody extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          onPressed: openFilters,
+                          onPressed: () =>
+                              openSearch(context, home, openFilters: true),
                           icon: Badge(
                             isLabelVisible: f.hasNarrowingFilters,
                             backgroundColor: AppColors.primary,
@@ -259,7 +282,7 @@ class _HomeBody extends StatelessWidget {
                             (
                               HomeFilterSection.price,
                               priceChipLabel(l, f),
-                              f.maxPrice != null,
+                              f.hasPriceRange,
                             ),
                             (
                               HomeFilterSection.rating,
@@ -288,6 +311,12 @@ class _HomeBody extends StatelessWidget {
                     _SectionHeader(
                       title: l.homeForYou,
                       icon: Icons.auto_awesome,
+                      trailing: TextButton.icon(
+                        key: const Key('home-personalize'),
+                        onPressed: () => openPreferences(context, home),
+                        icon: const Icon(Icons.tune, size: 18),
+                        label: Text(l.homePersonalize),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     _ForYouRow(home: home),
@@ -445,7 +474,13 @@ class _TopRow extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, this.subtitle, this.icon});
+  const _SectionHeader({
+    required this.title,
+    this.subtitle,
+    this.icon,
+    this.trailing,
+  });
+  final Widget? trailing;
   final String title;
   final String? subtitle;
   final IconData? icon;
@@ -453,7 +488,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Semantics(
+    final heading = Semantics(
       header: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -483,6 +518,13 @@ class _SectionHeader extends StatelessWidget {
             ),
         ],
       ),
+    );
+    if (trailing == null) return heading;
+    return Row(
+      children: [
+        Expanded(child: heading),
+        trailing!,
+      ],
     );
   }
 }

@@ -162,3 +162,62 @@ describe('reviews', () => {
     await assertFails(setDoc(doc(db('admin'), 'reviews/o2'), review));
   });
 });
+
+// AL-5: preferences/{uid} is the customer's own, with validated fields.
+describe('preferences', () => {
+  const prefs = (uid, over = {}) => ({
+    uid,
+    diet: null,
+    preferredTags: ['healthy', 'spicy'],
+    avoidAllergens: ['nuts'],
+    budgetMin: 40,
+    budget: 150,
+    maxDistance: 5,
+    ...over,
+  });
+
+  test('a customer creates, reads and updates her own preferences', async () => {
+    const ref = doc(db('cust'), 'preferences/cust');
+    await assertSucceeds(setDoc(ref, prefs('cust')));
+    await assertSucceeds(getDoc(ref));
+    await assertSucceeds(setDoc(ref, prefs('cust', { budgetMin: null, budget: null, maxDistance: 50 })));
+    await assertSucceeds(updateDoc(ref, { preferredTags: [] }));
+  });
+
+  test('an older doc with only diet and budget is still valid', async () => {
+    await assertSucceeds(
+      setDoc(doc(db('cust'), 'preferences/cust'), { uid: 'cust', diet: 'vegetarian', avoidAllergens: [], budget: 120, maxDistance: 10 }),
+    );
+  });
+
+  test('nobody else reads or writes it', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'preferences/cust'), prefs('cust')));
+    for (const uid of ['other', 'cook', 'admin']) {
+      await assertFails(getDoc(doc(db(uid), 'preferences/cust')));
+      await assertFails(setDoc(doc(db(uid), 'preferences/cust'), prefs('cust')));
+    }
+    await assertFails(getDoc(doc(anon(), 'preferences/cust')));
+    await assertFails(deleteDoc(doc(db('cust'), 'preferences/cust')));
+  });
+
+  test('invalid fields are refused', async () => {
+    const ref = doc(db('cust'), 'preferences/cust');
+    for (const bad of [
+      prefs('other'),
+      prefs('cust', { extra: true }),
+      prefs('cust', { diet: 'x'.repeat(31) }),
+      prefs('cust', { preferredTags: 'healthy' }),
+      prefs('cust', { preferredTags: Array.from({ length: 11 }, (_, i) => `t${i}`) }),
+      prefs('cust', { avoidAllergens: Array.from({ length: 11 }, (_, i) => `a${i}`) }),
+      prefs('cust', { budgetMin: -1 }),
+      prefs('cust', { budget: 10001 }),
+      prefs('cust', { budgetMin: 200, budget: 100 }),
+      prefs('cust', { maxDistance: 0 }),
+      prefs('cust', { maxDistance: 51 }),
+      prefs('cust', { maxDistance: '5' }),
+    ]) {
+      await assertFails(setDoc(ref, bad), JSON.stringify(bad));
+    }
+  });
+});
+

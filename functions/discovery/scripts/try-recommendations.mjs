@@ -30,8 +30,10 @@ const profile = {
     { dishId: 'd7', name: 'Molokhia with Rice', times: 2 },
   ],
   reorderedCookIds: ['omahmed'],
-  diet: 'healthy',
+  diet: null,
+  preferredTags: ['healthy', 'spicy'],
   avoidAllergens: ['nuts'],
+  budgetMin: 40,
   budget: 150,
   maxDistanceKm: 10,
 };

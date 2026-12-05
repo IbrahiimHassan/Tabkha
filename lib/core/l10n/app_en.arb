@@ -1064,5 +1064,151 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeDietDessert": "Desserts",
+  "homePersonalize": "Personalize",
+  "filtersTitle": "Filters",
+  "filtersActive": "{count, plural, =0{None active} =1{1 active} other{{count} active}}",
+  "@filtersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersReset": "Reset",
+  "filtersExclude": "Exclude allergens",
+  "filtersExcluded": "{count, plural, =1{1 excluded} other{{count} excluded}}",
+  "@filtersExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersPriceAny": "Any price",
+  "filtersPriceFrom": "From {min} EGP",
+  "@filtersPriceFrom": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceBetween": "{min} to {max} EGP",
+  "@filtersPriceBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceMaxEnd": "{price}+ EGP",
+  "@filtersPriceMaxEnd": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersMinRating": "Minimum rating",
+  "filtersRatingAny": "Any rating",
+  "filtersRatingAtLeast": "{rating} & above",
+  "@filtersRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersStarLabel": "{count, plural, =1{1 star and up} other{{count} stars and up}}",
+  "@filtersStarLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMaxDistance": "Max distance",
+  "filtersShowResults": "{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}",
+  "@filtersShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMyPreferences": "Dietary preferences",
+  "searchTitle": "Search & Filters",
+  "searchClear": "Clear search",
+  "searchTabDishes": "Dishes",
+  "searchTabCooks": "Cooks",
+  "searchFiltersButton": "{count, plural, =0{Filters} other{Filters ({count})}}",
+  "@searchFiltersButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSort": "Sort: {order}",
+  "@searchSort": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortNearest": "Nearest",
+  "searchSortRating": "Top rated",
+  "searchSortPrice": "Lowest price",
+  "searchMatchesTaste": "Matches your taste",
+  "searchEmptyTitle": "No results",
+  "searchEmptyBody": "Try another word or reset the filters.",
+  "searchError": "Unable to search right now",
+  "searchLoading": "Searching",
+  "searchResultsCount": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsTitle": "Dietary Preferences",
+  "prefsHeaderBadge": "Custom curation",
+  "prefsHeaderTitle": "Personalize your kitchen table",
+  "prefsHeaderBody": "We use this to personalize your For You picks and filter verified dishes to your lifestyle.",
+  "prefsPreferTitle": "I prefer",
+  "prefsPreferBody": "Select dishes you often crave. These only personalize your picks.",
+  "prefsSelected": "{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}",
+  "@prefsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsAvoidTitle": "Avoid allergens",
+  "prefsAvoidBody": "Dishes containing these are hidden.",
+  "prefsFlagged": "{count, plural, =0{None} =1{1 flagged} other{{count} flagged}}",
+  "@prefsFlagged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsBudgetTitle": "Budget per meal",
+  "prefsBudgetBody": "Shows dishes in this price range.",
+  "prefsDistanceTitle": "How far I will travel",
+  "prefsDistanceBody": "Cooks further away are hidden by default.",
+  "prefsSave": "Save preferences",
+  "prefsSaved": "Preferences saved",
+  "prefsSaveFailed": "Couldn't save your preferences. Please try again.",
+  "prefsLoadError": "Unable to load your preferences",
+  "prefsLoading": "Loading preferences"
 }

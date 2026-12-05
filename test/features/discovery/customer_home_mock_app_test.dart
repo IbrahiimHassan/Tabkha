@@ -131,8 +131,13 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('home-chip-distance')));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Within 50 km'));
+        // Drag the distance slider to its 50 km end.
+        await tester.drag(
+          find.byKey(const Key('filter-distance-slider')),
+          const Offset(2000, 0),
+        );
         await tester.pumpAndSettle();
+        expect(find.text('Within 50 km'), findsOneWidget);
         await tester.tap(find.byKey(const Key('home-filters-done')));
         await tester.pumpAndSettle();
         await _scrollTo(tester, _ummKarim);

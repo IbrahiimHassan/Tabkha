@@ -1987,4 +1987,242 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminPromoDeactivated(String code) {
     return '$code deactivated';
   }
+
+  @override
+  String get homeDietDessert => 'Desserts';
+
+  @override
+  String get homePersonalize => 'Personalize';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String filtersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active',
+      one: '1 active',
+      zero: 'None active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersReset => 'Reset';
+
+  @override
+  String get filtersExclude => 'Exclude allergens';
+
+  @override
+  String filtersExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count excluded',
+      one: '1 excluded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersPriceAny => 'Any price';
+
+  @override
+  String filtersPriceFrom(String min) {
+    return 'From $min EGP';
+  }
+
+  @override
+  String filtersPriceBetween(String min, String max) {
+    return '$min to $max EGP';
+  }
+
+  @override
+  String filtersPriceMaxEnd(String price) {
+    return '$price+ EGP';
+  }
+
+  @override
+  String get filtersMinRating => 'Minimum rating';
+
+  @override
+  String get filtersRatingAny => 'Any rating';
+
+  @override
+  String filtersRatingAtLeast(String rating) {
+    return '$rating & above';
+  }
+
+  @override
+  String filtersStarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars and up',
+      one: '1 star and up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMaxDistance => 'Max distance';
+
+  @override
+  String filtersShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count results',
+      one: 'Show 1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMyPreferences => 'Dietary preferences';
+
+  @override
+  String get searchTitle => 'Search & Filters';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchTabDishes => 'Dishes';
+
+  @override
+  String get searchTabCooks => 'Cooks';
+
+  @override
+  String searchFiltersButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters ($count)',
+      zero: 'Filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchSort(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get searchSortNearest => 'Nearest';
+
+  @override
+  String get searchSortRating => 'Top rated';
+
+  @override
+  String get searchSortPrice => 'Lowest price';
+
+  @override
+  String get searchMatchesTaste => 'Matches your taste';
+
+  @override
+  String get searchEmptyTitle => 'No results';
+
+  @override
+  String get searchEmptyBody => 'Try another word or reset the filters.';
+
+  @override
+  String get searchError => 'Unable to search right now';
+
+  @override
+  String get searchLoading => 'Searching';
+
+  @override
+  String searchResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsTitle => 'Dietary Preferences';
+
+  @override
+  String get prefsHeaderBadge => 'Custom curation';
+
+  @override
+  String get prefsHeaderTitle => 'Personalize your kitchen table';
+
+  @override
+  String get prefsHeaderBody =>
+      'We use this to personalize your For You picks and filter verified dishes to your lifestyle.';
+
+  @override
+  String get prefsPreferTitle => 'I prefer';
+
+  @override
+  String get prefsPreferBody =>
+      'Select dishes you often crave. These only personalize your picks.';
+
+  @override
+  String prefsSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsAvoidTitle => 'Avoid allergens';
+
+  @override
+  String get prefsAvoidBody => 'Dishes containing these are hidden.';
+
+  @override
+  String prefsFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flagged',
+      one: '1 flagged',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsBudgetTitle => 'Budget per meal';
+
+  @override
+  String get prefsBudgetBody => 'Shows dishes in this price range.';
+
+  @override
+  String get prefsDistanceTitle => 'How far I will travel';
+
+  @override
+  String get prefsDistanceBody => 'Cooks further away are hidden by default.';
+
+  @override
+  String get prefsSave => 'Save preferences';
+
+  @override
+  String get prefsSaved => 'Preferences saved';
+
+  @override
+  String get prefsSaveFailed =>
+      'Couldn\'t save your preferences. Please try again.';
+
+  @override
+  String get prefsLoadError => 'Unable to load your preferences';
+
+  @override
+  String get prefsLoading => 'Loading preferences';
 }

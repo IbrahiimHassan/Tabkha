@@ -16,6 +16,8 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
+import 'core/preferences/mock_preferences_repository.dart';
+import 'core/preferences/preferences_repository.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/promo_codes/promo_code_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
@@ -64,6 +66,7 @@ import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
 import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
+import 'services/firestore/firestore_preferences_repository.dart';
 import 'services/firestore/firestore_promo_code_repository.dart';
 import 'services/firestore/firestore_review_repository.dart';
 import 'services/firestore/firestore_recommendation_repository.dart';
@@ -147,6 +150,7 @@ Future<void> main() async {
       verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
+      preferences: kUseMockBackend ? null : FirestorePreferencesRepository(),
       recommendationRefresher: kUseMockBackend
           ? null
           : FirebaseRecommendationRefresher(),
@@ -204,6 +208,7 @@ class TabkhaApp extends StatefulWidget {
     this.mockVendorTrigger = true,
     this.promoCodes,
     this.recommendationRefresher,
+    this.preferences,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -257,6 +262,9 @@ class TabkhaApp extends StatefulWidget {
   /// AL-10 background refresh of For You. No-op by default (MOCK, tests).
   final RecommendationRefresher? recommendationRefresher;
 
+  /// Saved customer preferences (AL-5). In-memory seed data by default.
+  final PreferencesRepository? preferences;
+
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
 }
@@ -305,6 +313,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final IdPhotoSource _idPhotos =
       widget.idPhotos ?? MemoryIdPhotoSource();
   MockVendorStatusTrigger? _vendorTrigger;
+  late final PreferencesRepository _preferences =
+      widget.preferences ?? MockPreferencesRepository();
   late final PromoCodeRepository _promoCodes =
       widget.promoCodes ?? MockPromoCodeRepository();
   late final CheckoutController _checkout = CheckoutController(
@@ -405,6 +415,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<VerificationWriter>.value(value: _verificationWriter),
         Provider<IdPhotoSource>.value(value: _idPhotos),
         Provider<PromoCodeRepository>.value(value: _promoCodes),
+        Provider<PreferencesRepository>.value(value: _preferences),
         Provider<RecommendationRefresher>.value(
           value:
               widget.recommendationRefresher ??

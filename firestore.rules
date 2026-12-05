@@ -112,6 +112,26 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // AL-5: a customer's saved preferences. Only she reads and writes her own
+    // doc; getRecommendations reads it with the Admin SDK. Rules check the
+    // fields and list sizes; the app checks list entries.
+    function validPreferences(d, uid) {
+      return d.keys().hasOnly(['uid', 'diet', 'preferredTags', 'avoidAllergens', 'budgetMin', 'budget', 'maxDistance'])
+          && d.uid == uid
+          && (!('diet' in d) || d.diet == null || (d.diet is string && d.diet.size() <= 30))
+          && (!('preferredTags' in d) || (d.preferredTags is list && d.preferredTags.size() <= 10))
+          && (!('avoidAllergens' in d) || (d.avoidAllergens is list && d.avoidAllergens.size() <= 10))
+          && (!('budgetMin' in d) || d.budgetMin == null || (d.budgetMin is number && d.budgetMin >= 0 && d.budgetMin <= 10000))
+          && (!('budget' in d) || d.budget == null || (d.budget is number && d.budget >= 0 && d.budget <= 10000))
+          && (!('budgetMin' in d) || !('budget' in d) || d.budgetMin == null || d.budget == null || d.budgetMin <= d.budget)
+          && (!('maxDistance' in d) || d.maxDistance == null || (d.maxDistance is number && d.maxDistance >= 1 && d.maxDistance <= 50));
+    }
+    match /preferences/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validPreferences(request.resource.data, uid);
+      allow delete: if false;
+    }
+
     // AL-6: reviews are shown on Cook Profile to any signed-in user. Doc id
     // == order id. Client writes (once per delivered order) arrive with AL-8.
     match /reviews/{orderId} {

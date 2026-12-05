@@ -56,6 +56,15 @@ function buildProfile({ orders, dishesById = new Map(), prefs = null }) {
   }
 
   const maxDistance = Number(prefs?.maxDistance);
+  const num = (v) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
+  // AL-5 "I prefer" tags; an older single diet counts as one of them.
+  const preferredTags = [
+    ...new Set(
+      [...(Array.isArray(prefs?.preferredTags) ? prefs.preferredTags : []), ...(prefs?.diet ? [prefs.diet] : [])]
+        .filter((t) => typeof t === 'string' && t.trim())
+        .map(norm),
+    ),
+  ].slice(0, 10);
   return {
     orderCount: placed.length,
     favoriteTags: topCounts(tagCounts, 5).map(([t]) => t),
@@ -65,8 +74,10 @@ function buildProfile({ orders, dishesById = new Map(), prefs = null }) {
     ),
     reorderedCookIds: topCounts(cookOrders, 5, 2).map(([id]) => id),
     diet: typeof prefs?.diet === 'string' && prefs.diet ? norm(prefs.diet) : null,
+    preferredTags,
     avoidAllergens: (Array.isArray(prefs?.avoidAllergens) ? prefs.avoidAllergens : []).map(norm),
-    budget: Number.isFinite(Number(prefs?.budget)) && prefs?.budget != null ? Number(prefs.budget) : null,
+    budgetMin: num(prefs?.budgetMin),
+    budget: num(prefs?.budget),
     maxDistanceKm: Number.isFinite(maxDistance) && maxDistance > 0
       ? Math.min(maxDistance, MAX_DISTANCE_KM)
       : DEFAULT_DISTANCE_KM,

@@ -3529,6 +3529,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code} deactivated'**
   String adminPromoDeactivated(String code);
+
+  /// No description provided for @homeDietDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Desserts'**
+  String get homeDietDessert;
+
+  /// No description provided for @homePersonalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize'**
+  String get homePersonalize;
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersTitle;
+
+  /// No description provided for @filtersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None active} =1{1 active} other{{count} active}}'**
+  String filtersActive(int count);
+
+  /// No description provided for @filtersReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filtersReset;
+
+  /// No description provided for @filtersExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude allergens'**
+  String get filtersExclude;
+
+  /// No description provided for @filtersExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 excluded} other{{count} excluded}}'**
+  String filtersExcluded(int count);
+
+  /// No description provided for @filtersPriceAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any price'**
+  String get filtersPriceAny;
+
+  /// No description provided for @filtersPriceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} EGP'**
+  String filtersPriceFrom(String min);
+
+  /// No description provided for @filtersPriceBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} EGP'**
+  String filtersPriceBetween(String min, String max);
+
+  /// No description provided for @filtersPriceMaxEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}+ EGP'**
+  String filtersPriceMaxEnd(String price);
+
+  /// No description provided for @filtersMinRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rating'**
+  String get filtersMinRating;
+
+  /// No description provided for @filtersRatingAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any rating'**
+  String get filtersRatingAny;
+
+  /// No description provided for @filtersRatingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} & above'**
+  String filtersRatingAtLeast(String rating);
+
+  /// No description provided for @filtersStarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star and up} other{{count} stars and up}}'**
+  String filtersStarLabel(int count);
+
+  /// No description provided for @filtersMaxDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Max distance'**
+  String get filtersMaxDistance;
+
+  /// No description provided for @filtersShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}'**
+  String filtersShowResults(int count);
+
+  /// No description provided for @filtersMyPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary preferences'**
+  String get filtersMyPreferences;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search & Filters'**
+  String get searchTitle;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchTabDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get searchTabDishes;
+
+  /// No description provided for @searchTabCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks'**
+  String get searchTabCooks;
+
+  /// No description provided for @searchFiltersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filters} other{Filters ({count})}}'**
+  String searchFiltersButton(int count);
+
+  /// No description provided for @searchSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String searchSort(String order);
+
+  /// No description provided for @searchSortNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get searchSortNearest;
+
+  /// No description provided for @searchSortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get searchSortRating;
+
+  /// No description provided for @searchSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get searchSortPrice;
+
+  /// No description provided for @searchMatchesTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your taste'**
+  String get searchMatchesTaste;
+
+  /// No description provided for @searchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get searchEmptyTitle;
+
+  /// No description provided for @searchEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or reset the filters.'**
+  String get searchEmptyBody;
+
+  /// No description provided for @searchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to search right now'**
+  String get searchError;
+
+  /// No description provided for @searchLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get searchLoading;
+
+  /// No description provided for @searchResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String searchResultsCount(int count);
+
+  /// No description provided for @prefsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary Preferences'**
+  String get prefsTitle;
+
+  /// No description provided for @prefsHeaderBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom curation'**
+  String get prefsHeaderBadge;
+
+  /// No description provided for @prefsHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize your kitchen table'**
+  String get prefsHeaderTitle;
+
+  /// No description provided for @prefsHeaderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to personalize your For You picks and filter verified dishes to your lifestyle.'**
+  String get prefsHeaderBody;
+
+  /// No description provided for @prefsPreferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I prefer'**
+  String get prefsPreferTitle;
+
+  /// No description provided for @prefsPreferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Select dishes you often crave. These only personalize your picks.'**
+  String get prefsPreferBody;
+
+  /// No description provided for @prefsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}'**
+  String prefsSelected(int count);
+
+  /// No description provided for @prefsAvoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid allergens'**
+  String get prefsAvoidTitle;
+
+  /// No description provided for @prefsAvoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes containing these are hidden.'**
+  String get prefsAvoidBody;
+
+  /// No description provided for @prefsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None} =1{1 flagged} other{{count} flagged}}'**
+  String prefsFlagged(int count);
+
+  /// No description provided for @prefsBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget per meal'**
+  String get prefsBudgetTitle;
+
+  /// No description provided for @prefsBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows dishes in this price range.'**
+  String get prefsBudgetBody;
+
+  /// No description provided for @prefsDistanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How far I will travel'**
+  String get prefsDistanceTitle;
+
+  /// No description provided for @prefsDistanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks further away are hidden by default.'**
+  String get prefsDistanceBody;
+
+  /// No description provided for @prefsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preferences'**
+  String get prefsSave;
+
+  /// No description provided for @prefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved'**
+  String get prefsSaved;
+
+  /// No description provided for @prefsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your preferences. Please try again.'**
+  String get prefsSaveFailed;
+
+  /// No description provided for @prefsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your preferences'**
+  String get prefsLoadError;
+
+  /// No description provided for @prefsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading preferences'**
+  String get prefsLoading;
 }
 
 class _AppLocalizationsDelegate

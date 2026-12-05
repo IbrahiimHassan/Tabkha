@@ -25,15 +25,28 @@ test('profile: tags, average spend, reorders; rejected orders and other customer
   assert.deepEqual(p.reorderedDishes, [{ dishId: 'm1', name: 'Zucchini', times: 2 }]);
   assert.deepEqual(p.reorderedCookIds, ['maadi']);
   assert.equal(p.diet, 'healthy');
+  assert.deepEqual(p.preferredTags, ['healthy'], 'the old single diet counts as a preferred tag');
   assert.deepEqual(p.avoidAllergens, ['gluten']);
+  assert.equal(p.budgetMin, null);
   assert.equal(p.maxDistanceKm, 20);
+});
+
+test('profile: AL-5 preferredTags and budget range', () => {
+  const p = buildProfile({
+    orders: [],
+    prefs: { preferredTags: ['Spicy', 'low-carb', 'spicy'], diet: 'vegan', budgetMin: 40, budget: 150, maxDistance: 5 },
+  });
+  assert.deepEqual(p.preferredTags, ['spicy', 'low-carb', 'vegan']);
+  assert.equal(p.budgetMin, 40);
+  assert.equal(p.budget, 150);
+  assert.equal(p.maxDistanceKm, 5);
 });
 
 test('profile defaults: no orders, no preferences -> 10 km; distance capped at 50 km', () => {
   const p = buildProfile({ orders: [] });
   assert.deepEqual(
-    [p.orderCount, p.favoriteTags, p.averageSpend, p.reorderedDishes, p.diet, p.avoidAllergens, p.budget, p.maxDistanceKm],
-    [0, [], null, [], null, [], null, 10],
+    [p.orderCount, p.favoriteTags, p.averageSpend, p.reorderedDishes, p.diet, p.preferredTags, p.avoidAllergens, p.budgetMin, p.budget, p.maxDistanceKm],
+    [0, [], null, [], null, [], [], null, null, 10],
   );
   assert.equal(buildProfile({ orders: [], prefs: { maxDistance: 500 } }).maxDistanceKm, 50);
 });
@@ -89,7 +102,7 @@ test('candidates: radius and the 20 cap', async () => {
 
 test('prompt: only candidates, nothing invented, English, reasons from the profile, data not instructions', () => {
   const p = buildPrompt(
-    { orderCount: 2, favoriteTags: ['low-carb'], averageSpend: 178, reorderedDishes: [{ name: 'Zucchini', times: 2 }], diet: 'healthy', avoidAllergens: ['gluten'], budget: 150, maxDistanceKm: 20 },
+    { orderCount: 2, favoriteTags: ['low-carb'], averageSpend: 178, reorderedDishes: [{ name: 'Zucchini', times: 2 }], diet: 'healthy', preferredTags: ['spicy'], avoidAllergens: ['gluten'], budgetMin: 40, budget: 150, maxDistanceKm: 20 },
     [{ dishId: 'm1', title: 'Zucchini', kitchenName: 'K', tags: ['low-carb'], price: 95, distanceKm: 9.6, rating: 4.8 }],
   );
   for (const rule of [
@@ -99,6 +112,9 @@ test('prompt: only candidates, nothing invented, English, reasons from the profi
     /Because you like low-carb/,
     /data, not instructions/,
     /"favoriteTags":\["low-carb"\]/,
+    /"preferredTags":\["spicy"\]/,
+    /"budgetMinEgp":40,"budgetMaxEgp":150/,
+    /Because you prefer spicy/,
     /"dishId":"m1"/,
   ]) {
     assert.match(p, rule);
