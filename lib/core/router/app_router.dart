@@ -14,7 +14,9 @@ import '../../features/checkout/screens/order_placed_screen.dart';
 import '../../features/dishes/screens/edit_dish_screen.dart';
 import '../../features/dishes/screens/my_dishes_screen.dart';
 import '../../features/discovery/screens/cook_profile_screen.dart';
+import '../../features/discovery/dish_details_controller.dart';
 import '../../features/discovery/screens/customer_home_screen.dart';
+import '../../features/discovery/screens/dish_details_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
@@ -139,7 +141,13 @@ GoRouter buildRouter(AuthController auth) {
       GoRoute(
         path: AppPaths.dishDetails,
         name: AppRoutes.dishDetails,
-        builder: (_, _) => placeholder((l) => l.dishDetailsTitle),
+        builder: (_, state) => DishDetailsScreen(
+          dishId: state.pathParameters['dishId']!,
+          fromVendorId: switch (state.extra) {
+            FromCookProfile(:final vendorId) => vendorId,
+            _ => null,
+          },
+        ),
       ),
       GoRoute(
         path: AppPaths.cookDashboard,

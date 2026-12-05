@@ -2399,7 +2399,7 @@ abstract class AppLocalizations {
   /// No description provided for @dishDetailsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Dish'**
+  /// **'Dish details'**
   String get dishDetailsTitle;
 
   /// No description provided for @cookReviewsCount.
@@ -2653,6 +2653,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label} ({count})'**
   String cookTabWithCount(String label, int count);
+
+  /// No description provided for @dishServingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String dishServingsCount(int count);
+
+  /// No description provided for @dishOpenCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {kitchen}'**
+  String dishOpenCook(String kitchen);
+
+  /// No description provided for @dishTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get dishTags;
+
+  /// No description provided for @dishAllergenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergen notice'**
+  String get dishAllergenTitle;
+
+  /// No description provided for @dishAllergenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Always check allergens before ordering. Prepared in a home kitchen.'**
+  String get dishAllergenBody;
+
+  /// No description provided for @dishNoAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook listed no allergens.'**
+  String get dishNoAllergens;
+
+  /// No description provided for @dishAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart • {total}'**
+  String dishAddToCart(String total);
+
+  /// No description provided for @dishSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out for today'**
+  String get dishSoldOut;
+
+  /// No description provided for @dishDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get dishDecrease;
+
+  /// No description provided for @dishIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get dishIncrease;
+
+  /// No description provided for @dishQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {count}'**
+  String dishQuantity(int count);
+
+  /// No description provided for @dishAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{dish} added to cart} other{{count} × {dish} added to cart}}'**
+  String dishAdded(int count, String dish);
+
+  /// No description provided for @dishUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish unavailable'**
+  String get dishUnavailableTitle;
+
+  /// No description provided for @dishUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This dish isn\'t available to order right now.'**
+  String get dishUnavailableBody;
+
+  /// No description provided for @dishErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this dish'**
+  String get dishErrorBody;
+
+  /// No description provided for @dishLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading dish'**
+  String get dishLoading;
 }
 
 class _AppLocalizationsDelegate

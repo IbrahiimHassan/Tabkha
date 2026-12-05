@@ -1277,7 +1277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cookProfileTitle => 'Cook Profile';
 
   @override
-  String get dishDetailsTitle => 'Dish';
+  String get dishDetailsTitle => 'Dish details';
 
   @override
   String cookReviewsCount(int count) {
@@ -1445,4 +1445,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String cookTabWithCount(String label, int count) {
     return '$label ($count)';
   }
+
+  @override
+  String dishServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dishOpenCook(String kitchen) {
+    return 'Open $kitchen';
+  }
+
+  @override
+  String get dishTags => 'Tags';
+
+  @override
+  String get dishAllergenTitle => 'Allergen notice';
+
+  @override
+  String get dishAllergenBody =>
+      'Always check allergens before ordering. Prepared in a home kitchen.';
+
+  @override
+  String get dishNoAllergens => 'The cook listed no allergens.';
+
+  @override
+  String dishAddToCart(String total) {
+    return 'Add to cart • $total';
+  }
+
+  @override
+  String get dishSoldOut => 'Sold out for today';
+
+  @override
+  String get dishDecrease => 'Decrease quantity';
+
+  @override
+  String get dishIncrease => 'Increase quantity';
+
+  @override
+  String dishQuantity(int count) {
+    return 'Quantity $count';
+  }
+
+  @override
+  String dishAdded(int count, String dish) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $dish added to cart',
+      one: '$dish added to cart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dishUnavailableTitle => 'Dish unavailable';
+
+  @override
+  String get dishUnavailableBody =>
+      'This dish isn\'t available to order right now.';
+
+  @override
+  String get dishErrorBody => 'Unable to load this dish';
+
+  @override
+  String get dishLoading => 'Loading dish';
 }

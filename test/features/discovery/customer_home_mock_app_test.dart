@@ -187,6 +187,17 @@ void main() {
         expect(find.text('0.1 km away'), findsOneWidget);
         await _scrollTo(tester, find.byKey(const ValueKey('menu-dish_1')));
         expect(find.text('Stuffed Cabbage'), findsOneWidget);
+
+        // Profile -> dish -> cook card returns to the same profile.
+        await tester.tap(find.text('Stuffed Cabbage'));
+        await tester.pumpAndSettle();
+        expect(find.text('Dish details'), findsOneWidget);
+        expect(find.text('محشي كرنب'), findsOneWidget);
+        await _scrollTo(tester, find.byKey(const Key('dish-cook-card')));
+        await tester.tap(find.byKey(const Key('dish-cook-card')));
+        await tester.pumpAndSettle();
+        expect(find.text('Cook Profile'), findsOneWidget);
+        expect(find.text('Dish details'), findsNothing);
       },
     );
   });

@@ -13,6 +13,7 @@ import '../../../services/location/device_location_source.dart';
 import '../../cart/cart_controller.dart';
 import '../../cart/screens/cart_screen.dart' show addDishToCart;
 import '../cook_profile_controller.dart';
+import '../dish_details_controller.dart' show FromCookProfile;
 import '../kitchen_hours.dart';
 import '../kitchen_source.dart';
 import '../location_source.dart';
@@ -457,6 +458,7 @@ class _Loaded extends StatelessWidget {
             onTap: () => context.pushNamed(
               AppRoutes.dishDetails,
               pathParameters: {'dishId': d.id},
+              extra: FromCookProfile(p.vendor!.uid),
             ),
             onAdd: () => _add(context, d, p.vendor!),
           ),

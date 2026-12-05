@@ -563,7 +563,7 @@
   "homeErrorBody": "Unable to load fresh kitchen listings",
   "homeRetry": "Try again",
   "cookProfileTitle": "Cook Profile",
-  "dishDetailsTitle": "Dish",
+  "dishDetailsTitle": "Dish details",
   "cookReviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
   "@cookReviewsCount": {
     "placeholders": {
@@ -681,5 +681,59 @@
         "type": "int"
       }
     }
-  }
+  },
+  "dishServingsCount": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "@dishServingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dishOpenCook": "Open {kitchen}",
+  "@dishOpenCook": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "dishTags": "Tags",
+  "dishAllergenTitle": "Allergen notice",
+  "dishAllergenBody": "Always check allergens before ordering. Prepared in a home kitchen.",
+  "dishNoAllergens": "The cook listed no allergens.",
+  "dishAddToCart": "Add to cart • {total}",
+  "@dishAddToCart": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dishSoldOut": "Sold out for today",
+  "dishDecrease": "Decrease quantity",
+  "dishIncrease": "Increase quantity",
+  "dishQuantity": "Quantity {count}",
+  "@dishQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dishAdded": "{count, plural, =1{{dish} added to cart} other{{count} × {dish} added to cart}}",
+  "@dishAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "dishUnavailableTitle": "Dish unavailable",
+  "dishUnavailableBody": "This dish isn't available to order right now.",
+  "dishErrorBody": "Unable to load this dish",
+  "dishLoading": "Loading dish"
 }

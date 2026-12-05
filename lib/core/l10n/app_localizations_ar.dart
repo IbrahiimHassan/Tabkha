@@ -1274,7 +1274,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cookProfileTitle => 'ملف الطباخ';
 
   @override
-  String get dishDetailsTitle => 'الطبق';
+  String get dishDetailsTitle => 'تفاصيل الطبق';
 
   @override
   String cookReviewsCount(int count) {
@@ -1451,4 +1451,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String cookTabWithCount(String label, int count) {
     return '$label ($count)';
   }
+
+  @override
+  String dishServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة',
+      many: '$count حصة',
+      few: '$count حصص',
+      two: 'حصتان',
+      one: 'حصة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dishOpenCook(String kitchen) {
+    return 'افتح $kitchen';
+  }
+
+  @override
+  String get dishTags => 'التصنيفات';
+
+  @override
+  String get dishAllergenTitle => 'تنبيه مسببات الحساسية';
+
+  @override
+  String get dishAllergenBody =>
+      'تحقق دائمًا من مسببات الحساسية قبل الطلب. يُحضَّر في مطبخ منزلي.';
+
+  @override
+  String get dishNoAllergens => 'لم يذكر الطباخ أي مسببات للحساسية.';
+
+  @override
+  String dishAddToCart(String total) {
+    return 'أضف إلى السلة • $total';
+  }
+
+  @override
+  String get dishSoldOut => 'نفدت الكمية اليوم';
+
+  @override
+  String get dishDecrease => 'إنقاص الكمية';
+
+  @override
+  String get dishIncrease => 'زيادة الكمية';
+
+  @override
+  String dishQuantity(int count) {
+    return 'الكمية $count';
+  }
+
+  @override
+  String dishAdded(int count, String dish) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count × $dish إلى السلة',
+      one: 'تمت إضافة $dish إلى السلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dishUnavailableTitle => 'الطبق غير متاح';
+
+  @override
+  String get dishUnavailableBody => 'هذا الطبق غير متاح للطلب حاليًا.';
+
+  @override
+  String get dishErrorBody => 'تعذّر تحميل هذا الطبق';
+
+  @override
+  String get dishLoading => 'جارٍ تحميل الطبق';
 }
