@@ -2393,8 +2393,266 @@ abstract class AppLocalizations {
   /// No description provided for @cookProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kitchen'**
+  /// **'Cook Profile'**
   String get cookProfileTitle;
+
+  /// No description provided for @dishDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish'**
+  String get dishDetailsTitle;
+
+  /// No description provided for @cookReviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String cookReviewsCount(int count);
+
+  /// No description provided for @cookDistanceAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String cookDistanceAway(String km);
+
+  /// No description provided for @cookAcceptingOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting orders'**
+  String get cookAcceptingOrders;
+
+  /// No description provided for @cookClosedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for today'**
+  String get cookClosedToday;
+
+  /// No description provided for @cookCapacityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily capacity'**
+  String get cookCapacityTitle;
+
+  /// No description provided for @cookCapacityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked fresh daily in limited portions'**
+  String get cookCapacityBody;
+
+  /// No description provided for @cookDeadlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order deadline'**
+  String get cookDeadlineTitle;
+
+  /// No description provided for @cookDeadlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order before {time}'**
+  String cookDeadlineBody(String time);
+
+  /// No description provided for @cookClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for today, order tomorrow'**
+  String get cookClosedBody;
+
+  /// No description provided for @cookDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery & pickup'**
+  String get cookDeliveryTitle;
+
+  /// No description provided for @cookDeliveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pickup or delivery at checkout'**
+  String get cookDeliveryBody;
+
+  /// No description provided for @cookSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI review summary'**
+  String get cookSummaryTitle;
+
+  /// No description provided for @cookSummaryFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{From 1 verified order} other{From {count} verified orders}}'**
+  String cookSummaryFrom(int count);
+
+  /// No description provided for @cookNoSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary yet'**
+  String get cookNoSummaryTitle;
+
+  /// No description provided for @cookNoSummaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll summarize reviews once a few customers have rated this kitchen.'**
+  String get cookNoSummaryBody;
+
+  /// No description provided for @cookTabMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get cookTabMenu;
+
+  /// No description provided for @cookTabReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get cookTabReviews;
+
+  /// No description provided for @cookTabAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get cookTabAbout;
+
+  /// No description provided for @cookMenuEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dishes available today'**
+  String get cookMenuEmptyTitle;
+
+  /// No description provided for @cookMenuEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back tomorrow.'**
+  String get cookMenuEmptyBody;
+
+  /// No description provided for @cookAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {dish} to cart'**
+  String cookAddToCart(String dish);
+
+  /// No description provided for @cookAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{dish} added to cart'**
+  String cookAdded(String dish);
+
+  /// No description provided for @cookAddLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit for this dish'**
+  String get cookAddLimit;
+
+  /// No description provided for @cookAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add this dish. Please try again.'**
+  String get cookAddFailed;
+
+  /// No description provided for @cookContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {allergen}'**
+  String cookContains(String allergen);
+
+  /// No description provided for @cookReviewsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get cookReviewsEmptyTitle;
+
+  /// No description provided for @cookReviewsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to order and rate this kitchen.'**
+  String get cookReviewsEmptyBody;
+
+  /// No description provided for @cookReviewsError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load reviews.'**
+  String get cookReviewsError;
+
+  /// No description provided for @cookCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get cookCustomer;
+
+  /// No description provided for @cookStarsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String cookStarsLabel(int rating);
+
+  /// No description provided for @cookAboutBio.
+  ///
+  /// In en, this message translates to:
+  /// **'About the kitchen'**
+  String get cookAboutBio;
+
+  /// No description provided for @cookAboutAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen location'**
+  String get cookAboutAddress;
+
+  /// No description provided for @cookAboutVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen verified by Tabkha'**
+  String get cookAboutVerified;
+
+  /// No description provided for @cookAboutPledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Took the Tabkha hygiene pledge'**
+  String get cookAboutPledge;
+
+  /// No description provided for @cookViewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'View cart'**
+  String get cookViewCart;
+
+  /// No description provided for @cookViewCartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{View cart, 1 item, {total}} other{View cart, {count} items, {total}}}'**
+  String cookViewCartLabel(int count, String total);
+
+  /// No description provided for @cookUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen unavailable'**
+  String get cookUnavailableTitle;
+
+  /// No description provided for @cookUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This kitchen isn\'t taking orders on Tabkha right now.'**
+  String get cookUnavailableBody;
+
+  /// No description provided for @cookBrowseCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cooks'**
+  String get cookBrowseCooks;
+
+  /// No description provided for @cookErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this kitchen'**
+  String get cookErrorBody;
+
+  /// No description provided for @cookLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading kitchen'**
+  String get cookLoading;
+
+  /// No description provided for @cookTabWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String cookTabWithCount(String label, int count);
 }
 
 class _AppLocalizationsDelegate

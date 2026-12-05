@@ -4,8 +4,9 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../home_filter.dart';
 import 'home_labels.dart';
+import 'shared_widgets.dart';
 
-const _cardRadius = BorderRadius.all(Radius.circular(16));
+const _cardRadius = kCardRadius;
 
 /// Shown above the content when the data comes from cache or is stale.
 class OfflineBanner extends StatelessWidget {
@@ -104,82 +105,6 @@ class HomeFilterChip extends StatelessWidget {
   }
 }
 
-class _Thumb extends StatelessWidget {
-  const _Thumb({
-    required this.url,
-    required this.width,
-    required this.height,
-    this.icon = Icons.soup_kitchen_outlined,
-  });
-  final String? url;
-  final double width;
-  final double height;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final placeholder = Container(
-      width: width,
-      height: height,
-      color: AppColors.surface,
-      alignment: Alignment.center,
-      child: Icon(icon, color: AppColors.herb, size: height * 0.4),
-    );
-    return SizedBox(
-      width: width,
-      height: height,
-      child: url == null || url!.isEmpty
-          ? placeholder
-          : Image.network(
-              url!,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => placeholder,
-            ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({
-    required this.text,
-    this.icon,
-    this.background = AppColors.mint,
-    this.foreground = AppColors.primary,
-  });
-  final String text;
-  final IconData? icon;
-  final Color background;
-  final Color foreground;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(
-      color: background,
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: 14, color: foreground),
-          const SizedBox(width: 4),
-        ],
-        Flexible(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: foreground,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
 /// One verified cook in the list.
 class CookTile extends StatelessWidget {
   const CookTile({super.key, required this.card, required this.onTap});
@@ -208,7 +133,7 @@ class CookTile extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: _Thumb(
+                child: PhotoThumb(
                   url: v.kitchenPhotoUrls.isEmpty
                       ? null
                       : v.kitchenPhotoUrls.first,
@@ -235,7 +160,7 @@ class CookTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        _Pill(text: l.homeVerified, icon: Icons.check),
+                        InfoPill(text: l.homeVerified, icon: Icons.check),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -280,7 +205,7 @@ class CookTile extends StatelessWidget {
                       Text(tags, style: muted),
                     ],
                     const SizedBox(height: 6),
-                    _Pill(
+                    InfoPill(
                       text: l.homeCapacity(v.dailyCapacity),
                       background: AppColors.surfaceLow,
                       foreground: AppColors.herb,
@@ -319,7 +244,7 @@ class ForYouCard extends StatelessWidget {
             children: [
               Stack(
                 children: [
-                  _Thumb(
+                  PhotoThumb(
                     url: item.dish.photoUrl,
                     width: 220,
                     height: 130,
@@ -384,7 +309,7 @@ class ForYouCard extends StatelessWidget {
                     ],
                     if (item.reason.isNotEmpty) ...[
                       const SizedBox(height: 8),
-                      _Pill(
+                      InfoPill(
                         text: item.reason,
                         icon: Icons.eco_outlined,
                         background: AppColors.surfaceLow,

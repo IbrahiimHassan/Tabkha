@@ -47,6 +47,10 @@ beforeEach(async () => {
     });
     await setDoc(doc(db, 'vendorStats/cook'), stats('cook'));
     await setDoc(doc(db, 'recommendations/cust'), ranking('cust'));
+    await setDoc(doc(db, 'reviews/o1'), {
+      id: 'o1', orderId: 'o1', customerId: 'other', vendorId: 'cook', rating: 5,
+      comment: 'Lovely', createdAt: null, customerName: 'Omar',
+    });
   });
 });
 
@@ -130,5 +134,31 @@ describe('nearby cooks query (vendors.geo.geohash)', () => {
 
   test('anonymous clients cannot run it', async () => {
     await assertFails(getDocs(nearby(anon())));
+  });
+});
+
+describe('reviews', () => {
+  test("any signed-in user can read a review and a cook's reviews", async () => {
+    for (const uid of ['cust', 'other', 'cook', 'admin']) {
+      await assertSucceeds(getDoc(doc(db(uid), 'reviews/o1')));
+    }
+    await assertSucceeds(
+      getDocs(query(collection(db('cust'), 'reviews'), where('vendorId', '==', 'cook'))),
+    );
+  });
+
+  test('anonymous clients cannot read', async () => {
+    await assertFails(getDoc(doc(anon(), 'reviews/o1')));
+    await assertFails(getDocs(collection(anon(), 'reviews')));
+  });
+
+  test('no client writes until AL-8 adds the rate-order rule', async () => {
+    const review = {
+      id: 'o2', orderId: 'o2', customerId: 'cust', vendorId: 'cook', rating: 4, comment: '',
+    };
+    await assertFails(setDoc(doc(db('cust'), 'reviews/o2'), review));
+    await assertFails(updateDoc(doc(db('other'), 'reviews/o1'), { rating: 1 }));
+    await assertFails(deleteDoc(doc(db('other'), 'reviews/o1')));
+    await assertFails(setDoc(doc(db('admin'), 'reviews/o2'), review));
   });
 });

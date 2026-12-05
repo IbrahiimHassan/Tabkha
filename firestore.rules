@@ -86,5 +86,12 @@ service cloud.firestore {
       allow read: if isOwner(uid);
       allow write: if false;
     }
+
+    // AL-6: reviews are shown on Cook Profile to any signed-in user. Doc id
+    // == order id. Client writes (once per delivered order) arrive with AL-8.
+    match /reviews/{orderId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
   }
 }

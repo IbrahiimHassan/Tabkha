@@ -173,5 +173,21 @@ void main() {
       await _scrollTo(tester, _ummKarim);
       expect(find.text('0.1 km'), findsOneWidget);
     });
+
+    testWidgets(
+      'tapping Umm Karim opens her Cook Profile with the distance from Home',
+      (tester) async {
+        await _useGeolocator(_EmulatorGeolocator(gpsFix: _position(_maadi)));
+        await _openHome(tester);
+        await _scrollTo(tester, _ummKarim);
+        await tester.tap(_ummKarim);
+        await tester.pumpAndSettle();
+        expect(find.text('Cook Profile'), findsOneWidget);
+        expect(find.text("Umm Karim's Kitchen"), findsOneWidget);
+        expect(find.text('0.1 km away'), findsOneWidget);
+        await _scrollTo(tester, find.byKey(const ValueKey('menu-dish_1')));
+        expect(find.text('Stuffed Cabbage'), findsOneWidget);
+      },
+    );
   });
 }

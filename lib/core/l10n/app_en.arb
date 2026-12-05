@@ -562,5 +562,124 @@
   "homeErrorTitle": "Something went wrong",
   "homeErrorBody": "Unable to load fresh kitchen listings",
   "homeRetry": "Try again",
-  "cookProfileTitle": "Kitchen"
+  "cookProfileTitle": "Cook Profile",
+  "dishDetailsTitle": "Dish",
+  "cookReviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@cookReviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookDistanceAway": "{km} km away",
+  "@cookDistanceAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAcceptingOrders": "Accepting orders",
+  "cookClosedToday": "Closed for today",
+  "cookCapacityTitle": "Daily capacity",
+  "cookCapacityBody": "Cooked fresh daily in limited portions",
+  "cookDeadlineTitle": "Order deadline",
+  "cookDeadlineBody": "Order before {time}",
+  "@cookDeadlineBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookClosedBody": "Closed for today, order tomorrow",
+  "cookDeliveryTitle": "Delivery & pickup",
+  "cookDeliveryBody": "Choose pickup or delivery at checkout",
+  "cookSummaryTitle": "AI review summary",
+  "cookSummaryFrom": "{count, plural, =1{From 1 verified order} other{From {count} verified orders}}",
+  "@cookSummaryFrom": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookNoSummaryTitle": "No summary yet",
+  "cookNoSummaryBody": "We'll summarize reviews once a few customers have rated this kitchen.",
+  "cookTabMenu": "Menu",
+  "cookTabReviews": "Reviews",
+  "cookTabAbout": "About",
+  "cookMenuEmptyTitle": "No dishes available today",
+  "cookMenuEmptyBody": "Check back tomorrow.",
+  "cookAddToCart": "Add {dish} to cart",
+  "@cookAddToCart": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAdded": "{dish} added to cart",
+  "@cookAdded": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAddLimit": "You've reached the limit for this dish",
+  "cookAddFailed": "Couldn't add this dish. Please try again.",
+  "cookContains": "Contains {allergen}",
+  "@cookContains": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "cookReviewsEmptyTitle": "No reviews yet",
+  "cookReviewsEmptyBody": "Be the first to order and rate this kitchen.",
+  "cookReviewsError": "We couldn't load reviews.",
+  "cookCustomer": "Customer",
+  "cookStarsLabel": "Rated {rating} out of 5",
+  "@cookStarsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "cookAboutBio": "About the kitchen",
+  "cookAboutAddress": "Kitchen location",
+  "cookAboutVerified": "Kitchen verified by Tabkha",
+  "cookAboutPledge": "Took the Tabkha hygiene pledge",
+  "cookViewCart": "View cart",
+  "cookViewCartLabel": "{count, plural, =1{View cart, 1 item, {total}} other{View cart, {count} items, {total}}}",
+  "@cookViewCartLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "cookUnavailableTitle": "Kitchen unavailable",
+  "cookUnavailableBody": "This kitchen isn't taking orders on Tabkha right now.",
+  "cookBrowseCooks": "Browse cooks",
+  "cookErrorBody": "Unable to load this kitchen",
+  "cookLoading": "Loading kitchen",
+  "cookTabWithCount": "{label} ({count})",
+  "@cookTabWithCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

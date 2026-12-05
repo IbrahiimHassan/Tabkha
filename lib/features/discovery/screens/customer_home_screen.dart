@@ -330,6 +330,7 @@ class _HomeBody extends StatelessWidget {
                 onTap: () => context.pushNamed(
                   AppRoutes.cookProfile,
                   pathParameters: {'vendorId': c.vendor.uid},
+                  extra: c.distanceKm,
                 ),
               ),
             ),

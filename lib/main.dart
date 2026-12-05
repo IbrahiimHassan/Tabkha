@@ -18,6 +18,8 @@ import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
 import 'core/recommendations/recommendation_repository.dart';
+import 'core/reviews/mock_review_repository.dart';
+import 'core/reviews/review_repository.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -35,6 +37,7 @@ import 'features/cart/cart_storage.dart';
 import 'features/cart/cart_state.dart';
 import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
+import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
@@ -52,7 +55,9 @@ import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
+import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
+import 'services/firestore/firestore_review_repository.dart';
 import 'services/firestore/firestore_recommendation_repository.dart';
 import 'services/firestore/firestore_vendor_stats_repository.dart';
 import 'services/firestore/firestore_dish_repository.dart';
@@ -126,6 +131,10 @@ Future<void> main() async {
       nearbyCooks: nearbyCooks,
       vendorStats: vendorStats,
       recommendations: recommendations,
+      kitchens: kUseMockBackend ? null : FirestoreKitchenSource(),
+      reviews: kUseMockBackend
+          ? MockReviewRepository()
+          : FirestoreReviewRepository(),
       photoPicker: ImagePickerPhotoPicker(),
       listingService: kUseMockBackend ? null : FirebaseListingService(),
       voiceRecorder: RecordVoiceRecorder(),
@@ -169,6 +178,8 @@ class TabkhaApp extends StatefulWidget {
     this.nearbyCooks,
     this.vendorStats,
     this.recommendations,
+    this.kitchens,
+    this.reviews,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -202,6 +213,10 @@ class TabkhaApp extends StatefulWidget {
   final VendorStatsRepository? vendorStats;
   final RecommendationRepository? recommendations;
 
+  /// Cook Profile (AL-6). Defaults read [vendors] and in-memory reviews.
+  final KitchenSource? kitchens;
+  final ReviewRepository? reviews;
+
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
 }
@@ -211,8 +226,10 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final SettingsController _settings =
       widget.settings ?? SettingsController();
   late final DishRepository _dishes = widget.dishes ?? MockDishRepository();
+  late final VendorRepository _vendors =
+      widget.vendors ?? MockVendorRepository();
   late final OnboardingController _onboarding = OnboardingController(
-    vendors: widget.vendors ?? MockVendorRepository(),
+    vendors: _vendors,
     storage: widget.onboardingStorage ?? MockOnboardingStorage(),
     geocoder: widget.geocoder,
   );
@@ -238,6 +255,10 @@ class _TabkhaAppState extends State<TabkhaApp> {
       widget.vendorStats ?? MockVendorStatsRepository();
   late final RecommendationRepository _recommendations =
       widget.recommendations ?? MockRecommendationRepository();
+  late final KitchenSource _kitchens =
+      widget.kitchens ?? VendorKitchenSource(_vendors);
+  late final ReviewRepository _reviews =
+      widget.reviews ?? MockReviewRepository();
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
@@ -322,6 +343,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<NearbyCooksSource>.value(value: _nearbyCooks),
         Provider<VendorStatsRepository>.value(value: _vendorStats),
         Provider<RecommendationRepository>.value(value: _recommendations),
+        Provider<KitchenSource>.value(value: _kitchens),
+        Provider<ReviewRepository>.value(value: _reviews),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

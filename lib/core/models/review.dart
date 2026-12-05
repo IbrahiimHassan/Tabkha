@@ -10,6 +10,10 @@ class Review {
   final String comment;
   final DateTime createdAt;
 
+  /// Reviewer's first name, copied when the review is written (AL-8).
+  /// Null on older reviews: show a generic label instead.
+  final String? customerName;
+
   const Review({
     required this.id,
     required this.orderId,
@@ -18,6 +22,7 @@ class Review {
     required this.rating,
     this.comment = '',
     required this.createdAt,
+    this.customerName,
   });
 
   Map<String, dynamic> toMap() => {
@@ -28,6 +33,7 @@ class Review {
         'rating': rating,
         'comment': comment,
         'createdAt': writeDate(createdAt),
+        'customerName': customerName,
       };
 
   factory Review.fromMap(Map<String, dynamic> m) => Review(
@@ -38,5 +44,6 @@ class Review {
         rating: readInt(m['rating']),
         comment: (m['comment'] ?? '') as String,
         createdAt: readDate(m['createdAt']) ?? DateTime.now(),
+        customerName: m['customerName'] as String?,
       );
 }

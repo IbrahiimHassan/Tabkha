@@ -1271,5 +1271,184 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeRetry => 'حاول مرة أخرى';
 
   @override
-  String get cookProfileTitle => 'المطبخ';
+  String get cookProfileTitle => 'ملف الطباخ';
+
+  @override
+  String get dishDetailsTitle => 'الطبق';
+
+  @override
+  String cookReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييمًا',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا توجد تقييمات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookDistanceAway(String km) {
+    return 'على بعد $km كم';
+  }
+
+  @override
+  String get cookAcceptingOrders => 'يستقبل الطلبات';
+
+  @override
+  String get cookClosedToday => 'مغلق اليوم';
+
+  @override
+  String get cookCapacityTitle => 'الطاقة اليومية';
+
+  @override
+  String get cookCapacityBody => 'يُطهى طازجًا يوميًا بكميات محدودة';
+
+  @override
+  String get cookDeadlineTitle => 'آخر موعد للطلب';
+
+  @override
+  String cookDeadlineBody(String time) {
+    return 'اطلب قبل $time';
+  }
+
+  @override
+  String get cookClosedBody => 'مغلق اليوم، اطلب غدًا';
+
+  @override
+  String get cookDeliveryTitle => 'التوصيل والاستلام';
+
+  @override
+  String get cookDeliveryBody => 'اختر الاستلام أو التوصيل عند الدفع';
+
+  @override
+  String get cookSummaryTitle => 'ملخص التقييمات بالذكاء الاصطناعي';
+
+  @override
+  String cookSummaryFrom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count طلب موثق',
+      many: 'من $count طلبًا موثقًا',
+      few: 'من $count طلبات موثقة',
+      two: 'من طلبين موثقين',
+      one: 'من طلب موثق واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookNoSummaryTitle => 'لا يوجد ملخص بعد';
+
+  @override
+  String get cookNoSummaryBody =>
+      'سنلخص التقييمات بعد أن يقيّم عدد من العملاء هذا المطبخ.';
+
+  @override
+  String get cookTabMenu => 'القائمة';
+
+  @override
+  String get cookTabReviews => 'التقييمات';
+
+  @override
+  String get cookTabAbout => 'نبذة';
+
+  @override
+  String get cookMenuEmptyTitle => 'لا توجد أطباق متاحة اليوم';
+
+  @override
+  String get cookMenuEmptyBody => 'عُد غدًا.';
+
+  @override
+  String cookAddToCart(String dish) {
+    return 'أضف $dish إلى السلة';
+  }
+
+  @override
+  String cookAdded(String dish) {
+    return 'تمت إضافة $dish إلى السلة';
+  }
+
+  @override
+  String get cookAddLimit => 'وصلت إلى الحد الأقصى لهذا الطبق';
+
+  @override
+  String get cookAddFailed => 'تعذّرت إضافة الطبق. حاول مرة أخرى.';
+
+  @override
+  String cookContains(String allergen) {
+    return 'يحتوي على $allergen';
+  }
+
+  @override
+  String get cookReviewsEmptyTitle => 'لا توجد تقييمات بعد';
+
+  @override
+  String get cookReviewsEmptyBody => 'كن أول من يطلب ويقيّم هذا المطبخ.';
+
+  @override
+  String get cookReviewsError => 'تعذّر تحميل التقييمات.';
+
+  @override
+  String get cookCustomer => 'عميل';
+
+  @override
+  String cookStarsLabel(int rating) {
+    return 'التقييم $rating من 5';
+  }
+
+  @override
+  String get cookAboutBio => 'عن المطبخ';
+
+  @override
+  String get cookAboutAddress => 'موقع المطبخ';
+
+  @override
+  String get cookAboutVerified => 'مطبخ موثق من طبخة';
+
+  @override
+  String get cookAboutPledge => 'التزم بتعهد النظافة من طبخة';
+
+  @override
+  String get cookViewCart => 'عرض السلة';
+
+  @override
+  String cookViewCartLabel(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض السلة، $count صنف، $total',
+      many: 'عرض السلة، $count صنفًا، $total',
+      few: 'عرض السلة، $count أصناف، $total',
+      two: 'عرض السلة، صنفان، $total',
+      one: 'عرض السلة، صنف واحد، $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookUnavailableTitle => 'المطبخ غير متاح';
+
+  @override
+  String get cookUnavailableBody =>
+      'هذا المطبخ لا يستقبل طلبات على طبخة حاليًا.';
+
+  @override
+  String get cookBrowseCooks => 'تصفح الطباخين';
+
+  @override
+  String get cookErrorBody => 'تعذّر تحميل هذا المطبخ';
+
+  @override
+  String get cookLoading => 'جارٍ تحميل المطبخ';
+
+  @override
+  String cookTabWithCount(String label, int count) {
+    return '$label ($count)';
+  }
 }

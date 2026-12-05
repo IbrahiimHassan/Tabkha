@@ -1274,5 +1274,175 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRetry => 'Try again';
 
   @override
-  String get cookProfileTitle => 'Kitchen';
+  String get cookProfileTitle => 'Cook Profile';
+
+  @override
+  String get dishDetailsTitle => 'Dish';
+
+  @override
+  String cookReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookDistanceAway(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get cookAcceptingOrders => 'Accepting orders';
+
+  @override
+  String get cookClosedToday => 'Closed for today';
+
+  @override
+  String get cookCapacityTitle => 'Daily capacity';
+
+  @override
+  String get cookCapacityBody => 'Cooked fresh daily in limited portions';
+
+  @override
+  String get cookDeadlineTitle => 'Order deadline';
+
+  @override
+  String cookDeadlineBody(String time) {
+    return 'Order before $time';
+  }
+
+  @override
+  String get cookClosedBody => 'Closed for today, order tomorrow';
+
+  @override
+  String get cookDeliveryTitle => 'Delivery & pickup';
+
+  @override
+  String get cookDeliveryBody => 'Choose pickup or delivery at checkout';
+
+  @override
+  String get cookSummaryTitle => 'AI review summary';
+
+  @override
+  String cookSummaryFrom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count verified orders',
+      one: 'From 1 verified order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookNoSummaryTitle => 'No summary yet';
+
+  @override
+  String get cookNoSummaryBody =>
+      'We\'ll summarize reviews once a few customers have rated this kitchen.';
+
+  @override
+  String get cookTabMenu => 'Menu';
+
+  @override
+  String get cookTabReviews => 'Reviews';
+
+  @override
+  String get cookTabAbout => 'About';
+
+  @override
+  String get cookMenuEmptyTitle => 'No dishes available today';
+
+  @override
+  String get cookMenuEmptyBody => 'Check back tomorrow.';
+
+  @override
+  String cookAddToCart(String dish) {
+    return 'Add $dish to cart';
+  }
+
+  @override
+  String cookAdded(String dish) {
+    return '$dish added to cart';
+  }
+
+  @override
+  String get cookAddLimit => 'You\'ve reached the limit for this dish';
+
+  @override
+  String get cookAddFailed => 'Couldn\'t add this dish. Please try again.';
+
+  @override
+  String cookContains(String allergen) {
+    return 'Contains $allergen';
+  }
+
+  @override
+  String get cookReviewsEmptyTitle => 'No reviews yet';
+
+  @override
+  String get cookReviewsEmptyBody =>
+      'Be the first to order and rate this kitchen.';
+
+  @override
+  String get cookReviewsError => 'We couldn\'t load reviews.';
+
+  @override
+  String get cookCustomer => 'Customer';
+
+  @override
+  String cookStarsLabel(int rating) {
+    return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get cookAboutBio => 'About the kitchen';
+
+  @override
+  String get cookAboutAddress => 'Kitchen location';
+
+  @override
+  String get cookAboutVerified => 'Kitchen verified by Tabkha';
+
+  @override
+  String get cookAboutPledge => 'Took the Tabkha hygiene pledge';
+
+  @override
+  String get cookViewCart => 'View cart';
+
+  @override
+  String cookViewCartLabel(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'View cart, $count items, $total',
+      one: 'View cart, 1 item, $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookUnavailableTitle => 'Kitchen unavailable';
+
+  @override
+  String get cookUnavailableBody =>
+      'This kitchen isn\'t taking orders on Tabkha right now.';
+
+  @override
+  String get cookBrowseCooks => 'Browse cooks';
+
+  @override
+  String get cookErrorBody => 'Unable to load this kitchen';
+
+  @override
+  String get cookLoading => 'Loading kitchen';
+
+  @override
+  String cookTabWithCount(String label, int count) {
+    return '$label ($count)';
+  }
 }
