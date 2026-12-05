@@ -1,5 +1,6 @@
 import '../../core/seed_data.dart';
 import '../../core/models/models.dart';
+import '../../core/vendors/vendor_repository.dart';
 import 'home_filter.dart';
 
 /// Result of a nearby query. [fromCache] is true when the backend answered
@@ -16,11 +17,20 @@ abstract class NearbyCooksSource {
   Future<NearbyResult> fetch(GeoPoint2 center, double radiusKm);
 }
 
-/// In-memory version over the seed vendors (or [vendors] in tests).
+/// In-memory version. [MockNearbyCooksSource.live] reads the app's mock
+/// [VendorRepository], so admin approvals show up on Home in MOCK mode; the
+/// default constructor uses a fixed list (seed vendors) for tests.
 class MockNearbyCooksSource implements NearbyCooksSource {
   MockNearbyCooksSource([List<Vendor>? vendors])
-    : vendors = vendors ?? SeedData.vendors;
-  List<Vendor> vendors;
+    : _fixed = vendors ?? SeedData.vendors,
+      _repository = null;
+
+  MockNearbyCooksSource.live(VendorRepository repository)
+    : _fixed = const [],
+      _repository = repository;
+
+  final List<Vendor> _fixed;
+  final VendorRepository? _repository;
 
   /// Set to make the next fetches fail, as if the network were down.
   Object? error;
@@ -28,6 +38,10 @@ class MockNearbyCooksSource implements NearbyCooksSource {
   @override
   Future<NearbyResult> fetch(GeoPoint2 center, double radiusKm) async {
     if (error != null) throw error!;
+    final repo = _repository;
+    final vendors = repo == null
+        ? _fixed
+        : await repo.list(status: VerificationStatus.verified);
     return NearbyResult(CookFeed.nearby(vendors, center, radiusKm));
   }
 }

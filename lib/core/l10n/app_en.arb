@@ -69,7 +69,7 @@
   "rejectedTitle": "Your application was rejected",
   "suspendedTitle": "Your kitchen is suspended",
   "onboardingTitle": "Set up your kitchen",
-  "adminQueueTitle": "Application queue",
+  "adminQueueTitle": "Applications",
   "settingsTitle": "Settings",
   "languageSection": "Language",
   "languageLabel": "Language",
@@ -735,5 +735,105 @@
   "dishUnavailableTitle": "Dish unavailable",
   "dishUnavailableBody": "This dish isn't available to order right now.",
   "dishErrorBody": "Unable to load this dish",
-  "dishLoading": "Loading dish"
+  "dishLoading": "Loading dish",
+  "adminBrand": "Tabkha Admin",
+  "adminNavApplications": "Applications",
+  "adminNavVendors": "Vendors",
+  "adminNavPromoCodes": "Promo codes",
+  "adminComingSoon": "Coming soon",
+  "adminQueueSubtitle": "Review home kitchens and food safety details",
+  "adminSearchHint": "Search applicant or kitchen name",
+  "adminTabPending": "Pending",
+  "adminTabApproved": "Approved",
+  "adminTabRejected": "Rejected",
+  "adminStatusPending": "Pending review",
+  "adminStatusVerified": "Approved",
+  "adminStatusRejected": "Rejected",
+  "adminStatusSuspended": "Suspended",
+  "adminDishCount": "{count, plural, =0{No dishes yet} =1{1 dish} other{{count} dishes}}",
+  "@adminDishCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminIdUploaded": "ID uploaded",
+  "adminIdMissing": "No ID photo",
+  "adminUnknownApplicant": "Unknown applicant",
+  "adminEmptyPendingTitle": "No pending applications",
+  "adminEmptyPendingBody": "All caught up! Every kitchen submission has been reviewed.",
+  "adminViewApproved": "View approved kitchens",
+  "adminEmptyApproved": "No approved kitchens yet",
+  "adminEmptyRejected": "No rejected applications",
+  "adminNoResults": "No applications match “{query}”",
+  "@adminNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminErrorBody": "Unable to load applications",
+  "adminLoading": "Loading applications",
+  "adminReviewTitle": "Application review",
+  "adminApplicant": "Applicant details",
+  "adminKitchenAddress": "Kitchen address",
+  "adminIdTitle": "National ID",
+  "adminIdPrivate": "Private document",
+  "adminIdTapToReveal": "Tap to reveal the ID photo",
+  "adminIdHide": "Hide ID photo",
+  "adminIdUnavailable": "ID photo unavailable",
+  "adminIdUnavailableBody": "It could not be loaded. Ask the cook to upload it again if needed.",
+  "adminIdNone": "No ID photo uploaded",
+  "adminKitchenPhotos": "Kitchen photos",
+  "adminNoKitchenPhotos": "No kitchen photos uploaded",
+  "adminPledgeTitle": "Hygiene pledge",
+  "adminPledgeSigned": "The cook accepted the hygiene pledge",
+  "adminPledgeMissing": "The cook has not accepted the hygiene pledge",
+  "adminReasonLabel": "Reason (required if rejecting)",
+  "adminReasonHint": "e.g. The ID photo is blurry. Please upload a clear photo.",
+  "adminApprove": "Approve",
+  "adminReject": "Reject",
+  "adminCancel": "Cancel",
+  "adminApproveConfirmTitle": "Approve {kitchen}?",
+  "@adminApproveConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminApproveConfirmBody": "The kitchen and its dishes become visible to customers, and the cook is notified.",
+  "adminRejectConfirmTitle": "Reject {kitchen}?",
+  "@adminRejectConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectConfirmBody": "The cook is notified with your reason and can resubmit.",
+  "adminApproved": "{kitchen} approved",
+  "@adminApproved": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejected": "{kitchen} rejected",
+  "@adminRejected": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionFailed": "Couldn't save the decision. Please try again.",
+  "adminRejectionReason": "Rejection reason",
+  "adminNotFoundTitle": "Application not found",
+  "adminNotFoundBody": "It may have been removed.",
+  "adminBackToQueue": "Back to applications",
+  "adminReviewError": "Unable to load this application"
 }

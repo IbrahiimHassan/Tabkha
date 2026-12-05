@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/screens/admin_queue_screen.dart';
+import '../../features/admin/screens/admin_shell.dart';
+import '../../features/admin/screens/application_review_screen.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
@@ -184,10 +187,51 @@ GoRouter buildRouter(AuthController auth) {
         name: AppRoutes.onboardingStep3,
         builder: (_, _) => const OnboardingStep3Screen(),
       ),
+      // Admin (AL-2): bottom-nav shell; route_guard keeps /admin/* admin-only.
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AdminShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminQueue,
+                name: AppRoutes.adminQueue,
+                builder: (_, _) => const AdminQueueScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminVendors,
+                name: AppRoutes.adminVendors,
+                builder: (context, _) => AdminComingSoon(
+                  title: AppLocalizations.of(context).adminNavVendors,
+                  icon: Icons.storefront_outlined,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminPromoCodes,
+                name: AppRoutes.adminPromoCodes,
+                builder: (context, _) => AdminComingSoon(
+                  title: AppLocalizations.of(context).adminNavPromoCodes,
+                  icon: Icons.local_offer_outlined,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
       GoRoute(
-        path: AppPaths.adminQueue,
-        name: AppRoutes.adminQueue,
-        builder: (_, _) => placeholder((l) => l.adminQueueTitle),
+        path: AppPaths.adminApplicationReview,
+        name: AppRoutes.adminApplicationReview,
+        builder: (_, state) => ApplicationReviewScreen(
+          vendorId: state.pathParameters['vendorId']!,
+        ),
       ),
     ],
   );

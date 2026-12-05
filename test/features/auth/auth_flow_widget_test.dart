@@ -94,7 +94,8 @@ void main() {
       await _enter(tester, 1, 'password123');
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('Application queue'), findsOneWidget);
+      // AL-2: heading and bottom-nav label both read "Applications".
+      expect(find.text('Applications'), findsWidgets);
     });
   });
 

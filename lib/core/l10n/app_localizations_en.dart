@@ -201,7 +201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTitle => 'Set up your kitchen';
 
   @override
-  String get adminQueueTitle => 'Application queue';
+  String get adminQueueTitle => 'Applications';
 
   @override
   String get settingsTitle => 'Settings';
@@ -1517,4 +1517,205 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dishLoading => 'Loading dish';
+
+  @override
+  String get adminBrand => 'Tabkha Admin';
+
+  @override
+  String get adminNavApplications => 'Applications';
+
+  @override
+  String get adminNavVendors => 'Vendors';
+
+  @override
+  String get adminNavPromoCodes => 'Promo codes';
+
+  @override
+  String get adminComingSoon => 'Coming soon';
+
+  @override
+  String get adminQueueSubtitle =>
+      'Review home kitchens and food safety details';
+
+  @override
+  String get adminSearchHint => 'Search applicant or kitchen name';
+
+  @override
+  String get adminTabPending => 'Pending';
+
+  @override
+  String get adminTabApproved => 'Approved';
+
+  @override
+  String get adminTabRejected => 'Rejected';
+
+  @override
+  String get adminStatusPending => 'Pending review';
+
+  @override
+  String get adminStatusVerified => 'Approved';
+
+  @override
+  String get adminStatusRejected => 'Rejected';
+
+  @override
+  String get adminStatusSuspended => 'Suspended';
+
+  @override
+  String adminDishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dishes',
+      one: '1 dish',
+      zero: 'No dishes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminIdUploaded => 'ID uploaded';
+
+  @override
+  String get adminIdMissing => 'No ID photo';
+
+  @override
+  String get adminUnknownApplicant => 'Unknown applicant';
+
+  @override
+  String get adminEmptyPendingTitle => 'No pending applications';
+
+  @override
+  String get adminEmptyPendingBody =>
+      'All caught up! Every kitchen submission has been reviewed.';
+
+  @override
+  String get adminViewApproved => 'View approved kitchens';
+
+  @override
+  String get adminEmptyApproved => 'No approved kitchens yet';
+
+  @override
+  String get adminEmptyRejected => 'No rejected applications';
+
+  @override
+  String adminNoResults(String query) {
+    return 'No applications match “$query”';
+  }
+
+  @override
+  String get adminErrorBody => 'Unable to load applications';
+
+  @override
+  String get adminLoading => 'Loading applications';
+
+  @override
+  String get adminReviewTitle => 'Application review';
+
+  @override
+  String get adminApplicant => 'Applicant details';
+
+  @override
+  String get adminKitchenAddress => 'Kitchen address';
+
+  @override
+  String get adminIdTitle => 'National ID';
+
+  @override
+  String get adminIdPrivate => 'Private document';
+
+  @override
+  String get adminIdTapToReveal => 'Tap to reveal the ID photo';
+
+  @override
+  String get adminIdHide => 'Hide ID photo';
+
+  @override
+  String get adminIdUnavailable => 'ID photo unavailable';
+
+  @override
+  String get adminIdUnavailableBody =>
+      'It could not be loaded. Ask the cook to upload it again if needed.';
+
+  @override
+  String get adminIdNone => 'No ID photo uploaded';
+
+  @override
+  String get adminKitchenPhotos => 'Kitchen photos';
+
+  @override
+  String get adminNoKitchenPhotos => 'No kitchen photos uploaded';
+
+  @override
+  String get adminPledgeTitle => 'Hygiene pledge';
+
+  @override
+  String get adminPledgeSigned => 'The cook accepted the hygiene pledge';
+
+  @override
+  String get adminPledgeMissing =>
+      'The cook has not accepted the hygiene pledge';
+
+  @override
+  String get adminReasonLabel => 'Reason (required if rejecting)';
+
+  @override
+  String get adminReasonHint =>
+      'e.g. The ID photo is blurry. Please upload a clear photo.';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminCancel => 'Cancel';
+
+  @override
+  String adminApproveConfirmTitle(String kitchen) {
+    return 'Approve $kitchen?';
+  }
+
+  @override
+  String get adminApproveConfirmBody =>
+      'The kitchen and its dishes become visible to customers, and the cook is notified.';
+
+  @override
+  String adminRejectConfirmTitle(String kitchen) {
+    return 'Reject $kitchen?';
+  }
+
+  @override
+  String get adminRejectConfirmBody =>
+      'The cook is notified with your reason and can resubmit.';
+
+  @override
+  String adminApproved(String kitchen) {
+    return '$kitchen approved';
+  }
+
+  @override
+  String adminRejected(String kitchen) {
+    return '$kitchen rejected';
+  }
+
+  @override
+  String get adminActionFailed =>
+      'Couldn\'t save the decision. Please try again.';
+
+  @override
+  String get adminRejectionReason => 'Rejection reason';
+
+  @override
+  String get adminNotFoundTitle => 'Application not found';
+
+  @override
+  String get adminNotFoundBody => 'It may have been removed.';
+
+  @override
+  String get adminBackToQueue => 'Back to applications';
+
+  @override
+  String get adminReviewError => 'Unable to load this application';
 }

@@ -29,6 +29,9 @@ import 'core/vendors/mock_vendor_repository.dart';
 import 'core/vendor_stats/mock_vendor_stats_repository.dart';
 import 'core/vendor_stats/vendor_stats_repository.dart';
 import 'core/vendors/vendor_repository.dart';
+import 'features/admin/id_photo_source.dart';
+import 'features/admin/mock_vendor_status_trigger.dart';
+import 'features/admin/verification_writer.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
@@ -62,9 +65,11 @@ import 'services/firestore/firestore_recommendation_repository.dart';
 import 'services/firestore/firestore_vendor_stats_repository.dart';
 import 'services/firestore/firestore_dish_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
+import 'services/firestore/firestore_verification_writer.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
 import 'services/location/geocoding_service.dart';
 import 'services/media/image_picker_photo_picker.dart';
+import 'services/storage/firebase_id_photo_source.dart';
 import 'services/storage/firebase_onboarding_storage.dart';
 
 /// Run with `--dart-define=MOCK=true` to use in-memory data (no Firebase).
@@ -78,7 +83,7 @@ Future<void> main() async {
   final VendorRepository vendors;
   final DishRepository dishes;
   final OnboardingStorage onboardingStorage;
-  final NearbyCooksSource nearbyCooks;
+  final NearbyCooksSource? nearbyCooks;
   final VendorStatsRepository vendorStats;
   final RecommendationRepository recommendations;
   if (kUseMockBackend) {
@@ -87,7 +92,7 @@ Future<void> main() async {
     vendors = MockVendorRepository();
     dishes = MockDishRepository();
     onboardingStorage = MockOnboardingStorage();
-    nearbyCooks = MockNearbyCooksSource();
+    nearbyCooks = null; // TabkhaApp reads the mock vendors live.
     vendorStats = MockVendorStatsRepository();
     recommendations = MockRecommendationRepository();
   } else {
@@ -129,9 +134,13 @@ Future<void> main() async {
       vendors: vendors,
       onboardingStorage: onboardingStorage,
       nearbyCooks: nearbyCooks,
+      mockVendorTrigger: kUseMockBackend,
       vendorStats: vendorStats,
       recommendations: recommendations,
       kitchens: kUseMockBackend ? null : FirestoreKitchenSource(),
+      users: users,
+      verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
+      idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -180,6 +189,10 @@ class TabkhaApp extends StatefulWidget {
     this.recommendations,
     this.kitchens,
     this.reviews,
+    this.users,
+    this.verificationWriter,
+    this.idPhotos,
+    this.mockVendorTrigger = true,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -217,6 +230,16 @@ class TabkhaApp extends StatefulWidget {
   final KitchenSource? kitchens;
   final ReviewRepository? reviews;
 
+  /// Admin (AL-2). Default to in-memory users, a writer over [vendors] and
+  /// no ID photos.
+  final UserRepository? users;
+  final VerificationWriter? verificationWriter;
+  final IdPhotoSource? idPhotos;
+
+  /// Mirrors the onVendorStatusChange Cloud Function on the in-memory
+  /// vendors and dishes. Off with Firestore, where the function runs.
+  final bool mockVendorTrigger;
+
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
 }
@@ -250,7 +273,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
       widget.orderCache ?? LocalOrderRepository();
   late final OrderRepository _orders = widget.orders ?? _orderCache;
   late final NearbyCooksSource _nearbyCooks =
-      widget.nearbyCooks ?? MockNearbyCooksSource();
+      widget.nearbyCooks ?? MockNearbyCooksSource.live(_vendors);
   late final VendorStatsRepository _vendorStats =
       widget.vendorStats ?? MockVendorStatsRepository();
   late final RecommendationRepository _recommendations =
@@ -259,6 +282,12 @@ class _TabkhaAppState extends State<TabkhaApp> {
       widget.kitchens ?? VendorKitchenSource(_vendors);
   late final ReviewRepository _reviews =
       widget.reviews ?? MockReviewRepository();
+  late final UserRepository _users = widget.users ?? MockUserRepository();
+  late final VerificationWriter _verificationWriter =
+      widget.verificationWriter ?? RepositoryVerificationWriter(_vendors);
+  late final IdPhotoSource _idPhotos =
+      widget.idPhotos ?? MemoryIdPhotoSource();
+  MockVendorStatusTrigger? _vendorTrigger;
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
@@ -276,6 +305,12 @@ class _TabkhaAppState extends State<TabkhaApp> {
     _syncPushToken();
     widget.auth.addListener(_syncSnapUser);
     _syncSnapUser();
+    if (widget.mockVendorTrigger) {
+      _vendorTrigger = MockVendorStatusTrigger(
+        vendors: _vendors,
+        dishes: _dishes,
+      )..start();
+    }
   }
 
   void _syncCartCustomer() {
@@ -316,6 +351,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
     widget.auth.removeListener(_syncOnboardingUser);
     widget.auth.removeListener(_syncPushToken);
     widget.auth.removeListener(_syncSnapUser);
+    _vendorTrigger?.dispose();
     _snap.dispose();
     _onboarding.dispose();
     _checkout.dispose();
@@ -345,6 +381,10 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<RecommendationRepository>.value(value: _recommendations),
         Provider<KitchenSource>.value(value: _kitchens),
         Provider<ReviewRepository>.value(value: _reviews),
+        Provider<VendorRepository>.value(value: _vendors),
+        Provider<UserRepository>.value(value: _users),
+        Provider<VerificationWriter>.value(value: _verificationWriter),
+        Provider<IdPhotoSource>.value(value: _idPhotos),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

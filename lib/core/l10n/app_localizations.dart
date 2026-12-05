@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminQueueTitle.
   ///
   /// In en, this message translates to:
-  /// **'Application queue'**
+  /// **'Applications'**
   String get adminQueueTitle;
 
   /// No description provided for @settingsTitle.
@@ -2749,6 +2749,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading dish'**
   String get dishLoading;
+
+  /// No description provided for @adminBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabkha Admin'**
+  String get adminBrand;
+
+  /// No description provided for @adminNavApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get adminNavApplications;
+
+  /// No description provided for @adminNavVendors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get adminNavVendors;
+
+  /// No description provided for @adminNavPromoCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo codes'**
+  String get adminNavPromoCodes;
+
+  /// No description provided for @adminComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get adminComingSoon;
+
+  /// No description provided for @adminQueueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review home kitchens and food safety details'**
+  String get adminQueueSubtitle;
+
+  /// No description provided for @adminSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search applicant or kitchen name'**
+  String get adminSearchHint;
+
+  /// No description provided for @adminTabPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get adminTabPending;
+
+  /// No description provided for @adminTabApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminTabApproved;
+
+  /// No description provided for @adminTabRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get adminTabRejected;
+
+  /// No description provided for @adminStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get adminStatusPending;
+
+  /// No description provided for @adminStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminStatusVerified;
+
+  /// No description provided for @adminStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get adminStatusRejected;
+
+  /// No description provided for @adminStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminStatusSuspended;
+
+  /// No description provided for @adminDishCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No dishes yet} =1{1 dish} other{{count} dishes}}'**
+  String adminDishCount(int count);
+
+  /// No description provided for @adminIdUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'ID uploaded'**
+  String get adminIdUploaded;
+
+  /// No description provided for @adminIdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No ID photo'**
+  String get adminIdMissing;
+
+  /// No description provided for @adminUnknownApplicant.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown applicant'**
+  String get adminUnknownApplicant;
+
+  /// No description provided for @adminEmptyPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending applications'**
+  String get adminEmptyPendingTitle;
+
+  /// No description provided for @adminEmptyPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up! Every kitchen submission has been reviewed.'**
+  String get adminEmptyPendingBody;
+
+  /// No description provided for @adminViewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'View approved kitchens'**
+  String get adminViewApproved;
+
+  /// No description provided for @adminEmptyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved kitchens yet'**
+  String get adminEmptyApproved;
+
+  /// No description provided for @adminEmptyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'No rejected applications'**
+  String get adminEmptyRejected;
+
+  /// No description provided for @adminNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications match “{query}”'**
+  String adminNoResults(String query);
+
+  /// No description provided for @adminErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load applications'**
+  String get adminErrorBody;
+
+  /// No description provided for @adminLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading applications'**
+  String get adminLoading;
+
+  /// No description provided for @adminReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application review'**
+  String get adminReviewTitle;
+
+  /// No description provided for @adminApplicant.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicant details'**
+  String get adminApplicant;
+
+  /// No description provided for @adminKitchenAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen address'**
+  String get adminKitchenAddress;
+
+  /// No description provided for @adminIdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get adminIdTitle;
+
+  /// No description provided for @adminIdPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private document'**
+  String get adminIdPrivate;
+
+  /// No description provided for @adminIdTapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to reveal the ID photo'**
+  String get adminIdTapToReveal;
+
+  /// No description provided for @adminIdHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide ID photo'**
+  String get adminIdHide;
+
+  /// No description provided for @adminIdUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo unavailable'**
+  String get adminIdUnavailable;
+
+  /// No description provided for @adminIdUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It could not be loaded. Ask the cook to upload it again if needed.'**
+  String get adminIdUnavailableBody;
+
+  /// No description provided for @adminIdNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No ID photo uploaded'**
+  String get adminIdNone;
+
+  /// No description provided for @adminKitchenPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen photos'**
+  String get adminKitchenPhotos;
+
+  /// No description provided for @adminNoKitchenPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No kitchen photos uploaded'**
+  String get adminNoKitchenPhotos;
+
+  /// No description provided for @adminPledgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hygiene pledge'**
+  String get adminPledgeTitle;
+
+  /// No description provided for @adminPledgeSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook accepted the hygiene pledge'**
+  String get adminPledgeSigned;
+
+  /// No description provided for @adminPledgeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook has not accepted the hygiene pledge'**
+  String get adminPledgeMissing;
+
+  /// No description provided for @adminReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required if rejecting)'**
+  String get adminReasonLabel;
+
+  /// No description provided for @adminReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The ID photo is blurry. Please upload a clear photo.'**
+  String get adminReasonHint;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminReject;
+
+  /// No description provided for @adminCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get adminCancel;
+
+  /// No description provided for @adminApproveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {kitchen}?'**
+  String adminApproveConfirmTitle(String kitchen);
+
+  /// No description provided for @adminApproveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen and its dishes become visible to customers, and the cook is notified.'**
+  String get adminApproveConfirmBody;
+
+  /// No description provided for @adminRejectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {kitchen}?'**
+  String adminRejectConfirmTitle(String kitchen);
+
+  /// No description provided for @adminRejectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook is notified with your reason and can resubmit.'**
+  String get adminRejectConfirmBody;
+
+  /// No description provided for @adminApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} approved'**
+  String adminApproved(String kitchen);
+
+  /// No description provided for @adminRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} rejected'**
+  String adminRejected(String kitchen);
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the decision. Please try again.'**
+  String get adminActionFailed;
+
+  /// No description provided for @adminRejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection reason'**
+  String get adminRejectionReason;
+
+  /// No description provided for @adminNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application not found'**
+  String get adminNotFoundTitle;
+
+  /// No description provided for @adminNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed.'**
+  String get adminNotFoundBody;
+
+  /// No description provided for @adminBackToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to applications'**
+  String get adminBackToQueue;
+
+  /// No description provided for @adminReviewError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this application'**
+  String get adminReviewError;
 }
 
 class _AppLocalizationsDelegate

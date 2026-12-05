@@ -202,7 +202,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingTitle => 'جهّز مطبخك';
 
   @override
-  String get adminQueueTitle => 'قائمة الطلبات';
+  String get adminQueueTitle => 'الطلبات';
 
   @override
   String get settingsTitle => 'الإعدادات';
@@ -1525,4 +1525,205 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dishLoading => 'جارٍ تحميل الطبق';
+
+  @override
+  String get adminBrand => 'إدارة طبخة';
+
+  @override
+  String get adminNavApplications => 'الطلبات';
+
+  @override
+  String get adminNavVendors => 'المطابخ';
+
+  @override
+  String get adminNavPromoCodes => 'أكواد الخصم';
+
+  @override
+  String get adminComingSoon => 'قريبًا';
+
+  @override
+  String get adminQueueSubtitle => 'راجع المطابخ المنزلية وتفاصيل سلامة الغذاء';
+
+  @override
+  String get adminSearchHint => 'ابحث باسم المتقدم أو المطبخ';
+
+  @override
+  String get adminTabPending => 'قيد المراجعة';
+
+  @override
+  String get adminTabApproved => 'مقبولة';
+
+  @override
+  String get adminTabRejected => 'مرفوضة';
+
+  @override
+  String get adminStatusPending => 'قيد المراجعة';
+
+  @override
+  String get adminStatusVerified => 'مقبول';
+
+  @override
+  String get adminStatusRejected => 'مرفوض';
+
+  @override
+  String get adminStatusSuspended => 'موقوف';
+
+  @override
+  String adminDishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طبق',
+      many: '$count طبقًا',
+      few: '$count أطباق',
+      two: 'طبقان',
+      one: 'طبق واحد',
+      zero: 'لا توجد أطباق بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminIdUploaded => 'تم رفع الهوية';
+
+  @override
+  String get adminIdMissing => 'لا توجد صورة هوية';
+
+  @override
+  String get adminUnknownApplicant => 'متقدم غير معروف';
+
+  @override
+  String get adminEmptyPendingTitle => 'لا توجد طلبات قيد المراجعة';
+
+  @override
+  String get adminEmptyPendingBody =>
+      'لا يوجد جديد! تمت مراجعة كل طلبات المطابخ.';
+
+  @override
+  String get adminViewApproved => 'عرض المطابخ المقبولة';
+
+  @override
+  String get adminEmptyApproved => 'لا توجد مطابخ مقبولة بعد';
+
+  @override
+  String get adminEmptyRejected => 'لا توجد طلبات مرفوضة';
+
+  @override
+  String adminNoResults(String query) {
+    return 'لا توجد طلبات تطابق “$query”';
+  }
+
+  @override
+  String get adminErrorBody => 'تعذّر تحميل الطلبات';
+
+  @override
+  String get adminLoading => 'جارٍ تحميل الطلبات';
+
+  @override
+  String get adminReviewTitle => 'مراجعة الطلب';
+
+  @override
+  String get adminApplicant => 'بيانات المتقدم';
+
+  @override
+  String get adminKitchenAddress => 'عنوان المطبخ';
+
+  @override
+  String get adminIdTitle => 'بطاقة الرقم القومي';
+
+  @override
+  String get adminIdPrivate => 'مستند خاص';
+
+  @override
+  String get adminIdTapToReveal => 'اضغط لعرض صورة الهوية';
+
+  @override
+  String get adminIdHide => 'إخفاء صورة الهوية';
+
+  @override
+  String get adminIdUnavailable => 'صورة الهوية غير متاحة';
+
+  @override
+  String get adminIdUnavailableBody =>
+      'تعذّر تحميلها. اطلب من الطباخ رفعها مرة أخرى إذا لزم الأمر.';
+
+  @override
+  String get adminIdNone => 'لم يتم رفع صورة الهوية';
+
+  @override
+  String get adminKitchenPhotos => 'صور المطبخ';
+
+  @override
+  String get adminNoKitchenPhotos => 'لم يتم رفع صور للمطبخ';
+
+  @override
+  String get adminPledgeTitle => 'تعهد النظافة';
+
+  @override
+  String get adminPledgeSigned => 'وافق الطباخ على تعهد النظافة';
+
+  @override
+  String get adminPledgeMissing => 'لم يوافق الطباخ على تعهد النظافة';
+
+  @override
+  String get adminReasonLabel => 'السبب (مطلوب عند الرفض)';
+
+  @override
+  String get adminReasonHint =>
+      'مثال: صورة الهوية غير واضحة. يُرجى رفع صورة واضحة.';
+
+  @override
+  String get adminApprove => 'قبول';
+
+  @override
+  String get adminReject => 'رفض';
+
+  @override
+  String get adminCancel => 'إلغاء';
+
+  @override
+  String adminApproveConfirmTitle(String kitchen) {
+    return 'قبول $kitchen؟';
+  }
+
+  @override
+  String get adminApproveConfirmBody =>
+      'سيظهر المطبخ وأطباقه للعملاء، وسيتم إخطار الطباخ.';
+
+  @override
+  String adminRejectConfirmTitle(String kitchen) {
+    return 'رفض $kitchen؟';
+  }
+
+  @override
+  String get adminRejectConfirmBody =>
+      'سيتم إخطار الطباخ بالسبب ويمكنه إعادة التقديم.';
+
+  @override
+  String adminApproved(String kitchen) {
+    return 'تم قبول $kitchen';
+  }
+
+  @override
+  String adminRejected(String kitchen) {
+    return 'تم رفض $kitchen';
+  }
+
+  @override
+  String get adminActionFailed => 'تعذّر حفظ القرار. حاول مرة أخرى.';
+
+  @override
+  String get adminRejectionReason => 'سبب الرفض';
+
+  @override
+  String get adminNotFoundTitle => 'الطلب غير موجود';
+
+  @override
+  String get adminNotFoundBody => 'ربما تمت إزالته.';
+
+  @override
+  String get adminBackToQueue => 'العودة إلى الطلبات';
+
+  @override
+  String get adminReviewError => 'تعذّر تحميل هذا الطلب';
 }
