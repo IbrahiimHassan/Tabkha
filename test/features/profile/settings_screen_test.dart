@@ -9,7 +9,14 @@ Future<TestApp> _openSettings(WidgetTester tester,
     {String email = 'cook@tabkha.test', Map<String, Object> prefs = const {}}) async {
   final app = await pumpTabkha(tester, storedPrefs: prefs);
   await loginAs(tester, email);
-  await tester.tap(find.byKey(const Key('open-settings')));
+  // Customer Home (AL-4) reaches Settings through Profile.
+  if (find.byKey(const Key('open-settings')).evaluate().isEmpty) {
+    await tester.tap(find.byKey(const Key('profile-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile-settings')));
+  } else {
+    await tester.tap(find.byKey(const Key('open-settings')));
+  }
   await tester.pumpAndSettle();
   return app;
 }

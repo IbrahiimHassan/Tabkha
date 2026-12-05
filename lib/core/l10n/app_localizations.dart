@@ -2035,6 +2035,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your payment was received, but the order needs review. Please do not pay again.'**
   String get cardPaymentReview;
+
+  /// No description provided for @homeBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabkha • طبخة'**
+  String get homeBrand;
+
+  /// No description provided for @homeSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get homeSearchTooltip;
+
+  /// No description provided for @homeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, showing saved menus'**
+  String get homeOffline;
+
+  /// No description provided for @homeLocationCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location'**
+  String get homeLocationCurrent;
+
+  /// No description provided for @homeLocationDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo (default)'**
+  String get homeLocationDefault;
+
+  /// No description provided for @homeLocationTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my location'**
+  String get homeLocationTooltip;
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// No description provided for @homeCartTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Cart, empty} =1{Cart, 1 item} other{Cart, {count} items}}'**
+  String homeCartTooltip(int count);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get homeGreetingNoName;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you craving today?'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search dishes or cooks'**
+  String get homeSearchHint;
+
+  /// No description provided for @homeAllFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'All filters'**
+  String get homeAllFilters;
+
+  /// No description provided for @homeFilterDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet'**
+  String get homeFilterDiet;
+
+  /// No description provided for @homeFilterAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get homeFilterAllergens;
+
+  /// No description provided for @homeFilterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get homeFilterPrice;
+
+  /// No description provided for @homeFilterRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get homeFilterRating;
+
+  /// No description provided for @homeFilterDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get homeFilterDistance;
+
+  /// No description provided for @homeAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get homeAny;
+
+  /// No description provided for @homeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get homeDone;
+
+  /// No description provided for @homeClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get homeClearFilters;
+
+  /// No description provided for @homeAvoidOne.
+  ///
+  /// In en, this message translates to:
+  /// **'No {allergen}'**
+  String homeAvoidOne(String allergen);
+
+  /// No description provided for @homeAvoidMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Avoiding {count}}}'**
+  String homeAvoidMany(int count);
+
+  /// No description provided for @homeAvoidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide dishes that contain:'**
+  String get homeAvoidHint;
+
+  /// No description provided for @homePriceUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {price} EGP'**
+  String homePriceUpTo(String price);
+
+  /// No description provided for @homeRatingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating}★ & up'**
+  String homeRatingAtLeast(String rating);
+
+  /// No description provided for @homeDistanceWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {km} km'**
+  String homeDistanceWithin(String km);
+
+  /// No description provided for @homeDietHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get homeDietHealthy;
+
+  /// No description provided for @homeDietVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get homeDietVegetarian;
+
+  /// No description provided for @homeDietVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get homeDietVegan;
+
+  /// No description provided for @homeDietSpicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get homeDietSpicy;
+
+  /// No description provided for @homeDietLowCarb.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-carb'**
+  String get homeDietLowCarb;
+
+  /// No description provided for @homeAllergenGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get homeAllergenGluten;
+
+  /// No description provided for @homeAllergenDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get homeAllergenDairy;
+
+  /// No description provided for @homeAllergenNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts'**
+  String get homeAllergenNuts;
+
+  /// No description provided for @homeAllergenEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get homeAllergenEggs;
+
+  /// No description provided for @homeAllergenSeafood.
+  ///
+  /// In en, this message translates to:
+  /// **'Seafood'**
+  String get homeAllergenSeafood;
+
+  /// No description provided for @homeAllergenSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy'**
+  String get homeAllergenSoy;
+
+  /// No description provided for @homeAllergenSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame'**
+  String get homeAllergenSesame;
+
+  /// No description provided for @homeForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For You'**
+  String get homeForYou;
+
+  /// No description provided for @homeForYouEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No picks yet'**
+  String get homeForYouEmptyTitle;
+
+  /// No description provided for @homeForYouEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order a few meals and we\'ll suggest dishes you\'ll love.'**
+  String get homeForYouEmptyBody;
+
+  /// No description provided for @homePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} EGP'**
+  String homePrice(String price);
+
+  /// No description provided for @homeCooksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified cooks near you'**
+  String get homeCooksTitle;
+
+  /// No description provided for @homeCooksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest first • Kitchen-tested hygiene'**
+  String get homeCooksSubtitle;
+
+  /// No description provided for @homeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get homeVerified;
+
+  /// No description provided for @homeNewCook.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get homeNewCook;
+
+  /// No description provided for @homeRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} ({count})'**
+  String homeRating(String rating, int count);
+
+  /// No description provided for @homeRatingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} from {count} reviews'**
+  String homeRatingLabel(String rating, int count);
+
+  /// No description provided for @homeDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String homeDistanceKm(String km);
+
+  /// No description provided for @homeCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Up to 1 order a day} other{Up to {count} orders a day}}'**
+  String homeCapacity(int count);
+
+  /// No description provided for @homeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading cooks near you'**
+  String get homeLoading;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified cooks nearby'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try expanding your delivery radius'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeEmptyFilteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No cooks match these filters. Try clearing some.'**
+  String get homeEmptyFilteredBody;
+
+  /// No description provided for @homeWidenDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen distance'**
+  String get homeWidenDistance;
+
+  /// No description provided for @homeErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get homeErrorTitle;
+
+  /// No description provided for @homeErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load fresh kitchen listings'**
+  String get homeErrorBody;
+
+  /// No description provided for @homeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get homeRetry;
+
+  /// No description provided for @cookProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get cookProfileTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -412,5 +412,155 @@
   "cardBankVerification": "Bank verification",
   "cardBankVerificationHint": "Complete your bank’s verification, then return to check your payment.",
   "cardBankLoadFailed": "We couldn’t load bank verification. Return to check your payment status.",
-  "cardPaymentReview": "Your payment was received, but the order needs review. Please do not pay again."
+  "cardPaymentReview": "Your payment was received, but the order needs review. Please do not pay again.",
+  "homeBrand": "Tabkha • طبخة",
+  "homeSearchTooltip": "Search",
+  "homeOffline": "No connection, showing saved menus",
+  "homeLocationCurrent": "Current location",
+  "homeLocationDefault": "Cairo (default)",
+  "homeLocationTooltip": "Update my location",
+  "homeNotifications": "Notifications",
+  "homeCartTooltip": "{count, plural, =0{Cart, empty} =1{Cart, 1 item} other{Cart, {count} items}}",
+  "@homeCartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Hello {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingNoName": "Hello",
+  "homeSubtitle": "What are you craving today?",
+  "homeSearchHint": "Search dishes or cooks",
+  "homeAllFilters": "All filters",
+  "homeFilterDiet": "Diet",
+  "homeFilterAllergens": "Allergens",
+  "homeFilterPrice": "Price",
+  "homeFilterRating": "Rating",
+  "homeFilterDistance": "Distance",
+  "homeAny": "Any",
+  "homeDone": "Done",
+  "homeClearFilters": "Clear filters",
+  "homeAvoidOne": "No {allergen}",
+  "@homeAvoidOne": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAvoidMany": "{count, plural, other{Avoiding {count}}}",
+  "@homeAvoidMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAvoidHint": "Hide dishes that contain:",
+  "homePriceUpTo": "Up to {price} EGP",
+  "@homePriceUpTo": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRatingAtLeast": "{rating}★ & up",
+  "@homeRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDistanceWithin": "Within {km} km",
+  "@homeDistanceWithin": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDietHealthy": "Healthy",
+  "homeDietVegetarian": "Vegetarian",
+  "homeDietVegan": "Vegan",
+  "homeDietSpicy": "Spicy",
+  "homeDietLowCarb": "Low-carb",
+  "homeAllergenGluten": "Gluten",
+  "homeAllergenDairy": "Dairy",
+  "homeAllergenNuts": "Nuts",
+  "homeAllergenEggs": "Eggs",
+  "homeAllergenSeafood": "Seafood",
+  "homeAllergenSoy": "Soy",
+  "homeAllergenSesame": "Sesame",
+  "homeForYou": "For You",
+  "homeForYouEmptyTitle": "No picks yet",
+  "homeForYouEmptyBody": "Order a few meals and we'll suggest dishes you'll love.",
+  "homePrice": "{price} EGP",
+  "@homePrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCooksTitle": "Verified cooks near you",
+  "homeCooksSubtitle": "Nearest first • Kitchen-tested hygiene",
+  "homeVerified": "Verified",
+  "homeNewCook": "New",
+  "homeRating": "{rating} ({count})",
+  "@homeRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRatingLabel": "Rated {rating} from {count} reviews",
+  "@homeRatingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDistanceKm": "{km} km",
+  "@homeDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacity": "{count, plural, =1{Up to 1 order a day} other{Up to {count} orders a day}}",
+  "@homeCapacity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLoading": "Loading cooks near you",
+  "homeEmptyTitle": "No verified cooks nearby",
+  "homeEmptyBody": "Try expanding your delivery radius",
+  "homeEmptyFilteredBody": "No cooks match these filters. Try clearing some.",
+  "homeWidenDistance": "Widen distance",
+  "homeErrorTitle": "Something went wrong",
+  "homeErrorBody": "Unable to load fresh kitchen listings",
+  "homeRetry": "Try again",
+  "cookProfileTitle": "Kitchen"
 }

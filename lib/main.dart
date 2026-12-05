@@ -16,12 +16,16 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
+import 'core/recommendations/mock_recommendation_repository.dart';
+import 'core/recommendations/recommendation_repository.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/users/mock_user_repository.dart';
 import 'core/users/user_repository.dart';
 import 'core/vendors/mock_vendor_repository.dart';
+import 'core/vendor_stats/mock_vendor_stats_repository.dart';
+import 'core/vendor_stats/vendor_stats_repository.dart';
 import 'core/vendors/vendor_repository.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/auth_repository.dart';
@@ -31,6 +35,7 @@ import 'features/cart/cart_storage.dart';
 import 'features/cart/cart_state.dart';
 import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
+import 'features/discovery/nearby_cooks_source.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
 import 'features/snap_speak/listing_service.dart';
@@ -47,6 +52,9 @@ import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
+import 'services/firestore/firestore_nearby_cooks_source.dart';
+import 'services/firestore/firestore_recommendation_repository.dart';
+import 'services/firestore/firestore_vendor_stats_repository.dart';
 import 'services/firestore/firestore_dish_repository.dart';
 import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
@@ -65,12 +73,18 @@ Future<void> main() async {
   final VendorRepository vendors;
   final DishRepository dishes;
   final OnboardingStorage onboardingStorage;
+  final NearbyCooksSource nearbyCooks;
+  final VendorStatsRepository vendorStats;
+  final RecommendationRepository recommendations;
   if (kUseMockBackend) {
     auth = MockAuthRepository(seeded: true);
     users = MockUserRepository();
     vendors = MockVendorRepository();
     dishes = MockDishRepository();
     onboardingStorage = MockOnboardingStorage();
+    nearbyCooks = MockNearbyCooksSource();
+    vendorStats = MockVendorStatsRepository();
+    recommendations = MockRecommendationRepository();
   } else {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -80,6 +94,9 @@ Future<void> main() async {
     vendors = FirestoreVendorRepository();
     dishes = FirestoreDishRepository();
     onboardingStorage = FirebaseOnboardingStorage();
+    nearbyCooks = FirestoreNearbyCooksSource();
+    vendorStats = FirestoreVendorStatsRepository();
+    recommendations = FirestoreRecommendationRepository();
   }
 
   final prefs = await SharedPreferences.getInstance();
@@ -106,6 +123,9 @@ Future<void> main() async {
       dishes: dishes,
       vendors: vendors,
       onboardingStorage: onboardingStorage,
+      nearbyCooks: nearbyCooks,
+      vendorStats: vendorStats,
+      recommendations: recommendations,
       photoPicker: ImagePickerPhotoPicker(),
       listingService: kUseMockBackend ? null : FirebaseListingService(),
       voiceRecorder: RecordVoiceRecorder(),
@@ -146,6 +166,9 @@ class TabkhaApp extends StatefulWidget {
     this.orderCache,
     this.orders,
     this.checkoutRepository,
+    this.nearbyCooks,
+    this.vendorStats,
+    this.recommendations,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -173,6 +196,11 @@ class TabkhaApp extends StatefulWidget {
   final LocalOrderRepository? orderCache;
   final OrderRepository? orders;
   final CheckoutRepository? checkoutRepository;
+
+  /// Customer Home (AL-4). Default to in-memory seed data when not supplied.
+  final NearbyCooksSource? nearbyCooks;
+  final VendorStatsRepository? vendorStats;
+  final RecommendationRepository? recommendations;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -204,6 +232,12 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final LocalOrderRepository _orderCache =
       widget.orderCache ?? LocalOrderRepository();
   late final OrderRepository _orders = widget.orders ?? _orderCache;
+  late final NearbyCooksSource _nearbyCooks =
+      widget.nearbyCooks ?? MockNearbyCooksSource();
+  late final VendorStatsRepository _vendorStats =
+      widget.vendorStats ?? MockVendorStatsRepository();
+  late final RecommendationRepository _recommendations =
+      widget.recommendations ?? MockRecommendationRepository();
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
@@ -285,6 +319,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _checkout),
         Provider<OrderRepository>.value(value: _orders),
+        Provider<NearbyCooksSource>.value(value: _nearbyCooks),
+        Provider<VendorStatsRepository>.value(value: _vendorStats),
+        Provider<RecommendationRepository>.value(value: _recommendations),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

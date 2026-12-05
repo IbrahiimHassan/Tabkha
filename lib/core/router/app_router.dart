@@ -13,6 +13,7 @@ import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/checkout/screens/order_placed_screen.dart';
 import '../../features/dishes/screens/edit_dish_screen.dart';
 import '../../features/dishes/screens/my_dishes_screen.dart';
+import '../../features/discovery/screens/customer_home_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
@@ -120,11 +121,16 @@ GoRouter buildRouter(AuthController auth) {
         builder: (_, state) =>
             OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
       ),
-      // Destinations owned by other stories: placeholders until they are built.
       GoRoute(
         path: AppPaths.customerHome,
         name: AppRoutes.customerHome,
-        builder: (_, _) => placeholder((l) => l.customerHomeTitle),
+        builder: (_, _) => const CustomerHomeScreen(),
+      ),
+      // Destinations owned by other stories: placeholders until they are built.
+      GoRoute(
+        path: AppPaths.cookProfile,
+        name: AppRoutes.cookProfile,
+        builder: (_, _) => placeholder((l) => l.cookProfileTitle),
       ),
       GoRoute(
         path: AppPaths.cookDashboard,

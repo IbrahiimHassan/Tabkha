@@ -57,9 +57,16 @@ void main() {
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
       expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Sara Ali'), findsOneWidget);
+      expect(find.text('Hello Sara'), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('logout-button')));
+      // Customer Home (AL-4) has no logout button: Profile > Settings > Log out.
+      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('profile-settings')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-logout')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('logout-confirm')));
       await tester.pumpAndSettle();
       expect(find.text('User Login'), findsOneWidget);
     });
@@ -190,7 +197,7 @@ void main() {
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
       expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Fresh User'), findsOneWidget);
+      expect(find.text('Hello Fresh'), findsOneWidget);
     });
 
     testWidgets('cook registers and is sent to kitchen onboarding', (tester) async {

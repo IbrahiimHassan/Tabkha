@@ -1051,4 +1051,228 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardPaymentReview =>
       'Your payment was received, but the order needs review. Please do not pay again.';
+
+  @override
+  String get homeBrand => 'Tabkha • طبخة';
+
+  @override
+  String get homeSearchTooltip => 'Search';
+
+  @override
+  String get homeOffline => 'No connection, showing saved menus';
+
+  @override
+  String get homeLocationCurrent => 'Current location';
+
+  @override
+  String get homeLocationDefault => 'Cairo (default)';
+
+  @override
+  String get homeLocationTooltip => 'Update my location';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String homeCartTooltip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cart, $count items',
+      one: 'Cart, 1 item',
+      zero: 'Cart, empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'Hello';
+
+  @override
+  String get homeSubtitle => 'What are you craving today?';
+
+  @override
+  String get homeSearchHint => 'Search dishes or cooks';
+
+  @override
+  String get homeAllFilters => 'All filters';
+
+  @override
+  String get homeFilterDiet => 'Diet';
+
+  @override
+  String get homeFilterAllergens => 'Allergens';
+
+  @override
+  String get homeFilterPrice => 'Price';
+
+  @override
+  String get homeFilterRating => 'Rating';
+
+  @override
+  String get homeFilterDistance => 'Distance';
+
+  @override
+  String get homeAny => 'Any';
+
+  @override
+  String get homeDone => 'Done';
+
+  @override
+  String get homeClearFilters => 'Clear filters';
+
+  @override
+  String homeAvoidOne(String allergen) {
+    return 'No $allergen';
+  }
+
+  @override
+  String homeAvoidMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Avoiding $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAvoidHint => 'Hide dishes that contain:';
+
+  @override
+  String homePriceUpTo(String price) {
+    return 'Up to $price EGP';
+  }
+
+  @override
+  String homeRatingAtLeast(String rating) {
+    return '$rating★ & up';
+  }
+
+  @override
+  String homeDistanceWithin(String km) {
+    return 'Within $km km';
+  }
+
+  @override
+  String get homeDietHealthy => 'Healthy';
+
+  @override
+  String get homeDietVegetarian => 'Vegetarian';
+
+  @override
+  String get homeDietVegan => 'Vegan';
+
+  @override
+  String get homeDietSpicy => 'Spicy';
+
+  @override
+  String get homeDietLowCarb => 'Low-carb';
+
+  @override
+  String get homeAllergenGluten => 'Gluten';
+
+  @override
+  String get homeAllergenDairy => 'Dairy';
+
+  @override
+  String get homeAllergenNuts => 'Nuts';
+
+  @override
+  String get homeAllergenEggs => 'Eggs';
+
+  @override
+  String get homeAllergenSeafood => 'Seafood';
+
+  @override
+  String get homeAllergenSoy => 'Soy';
+
+  @override
+  String get homeAllergenSesame => 'Sesame';
+
+  @override
+  String get homeForYou => 'For You';
+
+  @override
+  String get homeForYouEmptyTitle => 'No picks yet';
+
+  @override
+  String get homeForYouEmptyBody =>
+      'Order a few meals and we\'ll suggest dishes you\'ll love.';
+
+  @override
+  String homePrice(String price) {
+    return '$price EGP';
+  }
+
+  @override
+  String get homeCooksTitle => 'Verified cooks near you';
+
+  @override
+  String get homeCooksSubtitle => 'Nearest first • Kitchen-tested hygiene';
+
+  @override
+  String get homeVerified => 'Verified';
+
+  @override
+  String get homeNewCook => 'New';
+
+  @override
+  String homeRating(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String homeRatingLabel(String rating, int count) {
+    return 'Rated $rating from $count reviews';
+  }
+
+  @override
+  String homeDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String homeCapacity(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count orders a day',
+      one: 'Up to 1 order a day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeLoading => 'Loading cooks near you';
+
+  @override
+  String get homeEmptyTitle => 'No verified cooks nearby';
+
+  @override
+  String get homeEmptyBody => 'Try expanding your delivery radius';
+
+  @override
+  String get homeEmptyFilteredBody =>
+      'No cooks match these filters. Try clearing some.';
+
+  @override
+  String get homeWidenDistance => 'Widen distance';
+
+  @override
+  String get homeErrorTitle => 'Something went wrong';
+
+  @override
+  String get homeErrorBody => 'Unable to load fresh kitchen listings';
+
+  @override
+  String get homeRetry => 'Try again';
+
+  @override
+  String get cookProfileTitle => 'Kitchen';
 }

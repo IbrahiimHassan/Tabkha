@@ -1040,4 +1040,236 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cardPaymentReview =>
       'تم استلام الدفع، لكن الطلب يحتاج إلى مراجعة. يُرجى عدم الدفع مرة أخرى.';
+
+  @override
+  String get homeBrand => 'طبخة • Tabkha';
+
+  @override
+  String get homeSearchTooltip => 'بحث';
+
+  @override
+  String get homeOffline => 'لا يوجد اتصال، نعرض القوائم المحفوظة';
+
+  @override
+  String get homeLocationCurrent => 'موقعك الحالي';
+
+  @override
+  String get homeLocationDefault => 'القاهرة (افتراضي)';
+
+  @override
+  String get homeLocationTooltip => 'تحديث موقعي';
+
+  @override
+  String get homeNotifications => 'الإشعارات';
+
+  @override
+  String homeCartTooltip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'السلة، $count صنف',
+      many: 'السلة، $count صنفًا',
+      few: 'السلة، $count أصناف',
+      two: 'السلة، صنفان',
+      one: 'السلة، صنف واحد',
+      zero: 'السلة فارغة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'أهلًا $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'أهلًا';
+
+  @override
+  String get homeSubtitle => 'نفسك في إيه النهارده؟';
+
+  @override
+  String get homeSearchHint => 'ابحث عن أطباق أو طباخين';
+
+  @override
+  String get homeAllFilters => 'كل الفلاتر';
+
+  @override
+  String get homeFilterDiet => 'النظام الغذائي';
+
+  @override
+  String get homeFilterAllergens => 'مسببات الحساسية';
+
+  @override
+  String get homeFilterPrice => 'السعر';
+
+  @override
+  String get homeFilterRating => 'التقييم';
+
+  @override
+  String get homeFilterDistance => 'المسافة';
+
+  @override
+  String get homeAny => 'الكل';
+
+  @override
+  String get homeDone => 'تم';
+
+  @override
+  String get homeClearFilters => 'مسح الفلاتر';
+
+  @override
+  String homeAvoidOne(String allergen) {
+    return 'بدون $allergen';
+  }
+
+  @override
+  String homeAvoidMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تجنب $count',
+      many: 'تجنب $count',
+      few: 'تجنب $count',
+      two: 'تجنب اثنين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAvoidHint => 'إخفاء الأطباق التي تحتوي على:';
+
+  @override
+  String homePriceUpTo(String price) {
+    return 'حتى $price ج.م';
+  }
+
+  @override
+  String homeRatingAtLeast(String rating) {
+    return '$rating★ فأعلى';
+  }
+
+  @override
+  String homeDistanceWithin(String km) {
+    return 'في حدود $km كم';
+  }
+
+  @override
+  String get homeDietHealthy => 'صحي';
+
+  @override
+  String get homeDietVegetarian => 'نباتي';
+
+  @override
+  String get homeDietVegan => 'نباتي صرف';
+
+  @override
+  String get homeDietSpicy => 'حار';
+
+  @override
+  String get homeDietLowCarb => 'قليل الكربوهيدرات';
+
+  @override
+  String get homeAllergenGluten => 'الجلوتين';
+
+  @override
+  String get homeAllergenDairy => 'الألبان';
+
+  @override
+  String get homeAllergenNuts => 'المكسرات';
+
+  @override
+  String get homeAllergenEggs => 'البيض';
+
+  @override
+  String get homeAllergenSeafood => 'المأكولات البحرية';
+
+  @override
+  String get homeAllergenSoy => 'الصويا';
+
+  @override
+  String get homeAllergenSesame => 'السمسم';
+
+  @override
+  String get homeForYou => 'مختارات لك';
+
+  @override
+  String get homeForYouEmptyTitle => 'لا توجد اقتراحات بعد';
+
+  @override
+  String get homeForYouEmptyBody =>
+      'اطلب بعض الوجبات وسنقترح عليك أطباقًا ستحبها.';
+
+  @override
+  String homePrice(String price) {
+    return '$price ج.م';
+  }
+
+  @override
+  String get homeCooksTitle => 'طباخون موثقون بالقرب منك';
+
+  @override
+  String get homeCooksSubtitle => 'الأقرب أولًا • نظافة مطابخ مُختبرة';
+
+  @override
+  String get homeVerified => 'موثق';
+
+  @override
+  String get homeNewCook => 'جديد';
+
+  @override
+  String homeRating(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String homeRatingLabel(String rating, int count) {
+    return 'التقييم $rating من $count مراجعة';
+  }
+
+  @override
+  String homeDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String homeCapacity(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حتى $count طلب يوميًا',
+      few: 'حتى $count طلبات يوميًا',
+      two: 'حتى طلبين يوميًا',
+      one: 'حتى طلب واحد يوميًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeLoading => 'جارٍ تحميل الطباخين القريبين';
+
+  @override
+  String get homeEmptyTitle => 'لا يوجد طباخون موثقون بالقرب منك';
+
+  @override
+  String get homeEmptyBody => 'جرّب توسيع نطاق التوصيل';
+
+  @override
+  String get homeEmptyFilteredBody =>
+      'لا يوجد طباخون يطابقون هذه الفلاتر. جرّب مسح بعضها.';
+
+  @override
+  String get homeWidenDistance => 'وسّع المسافة';
+
+  @override
+  String get homeErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get homeErrorBody => 'تعذّر تحميل قوائم المطابخ';
+
+  @override
+  String get homeRetry => 'حاول مرة أخرى';
+
+  @override
+  String get cookProfileTitle => 'المطبخ';
 }
