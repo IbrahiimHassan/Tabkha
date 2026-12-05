@@ -72,5 +72,19 @@ service cloud.firestore {
                     && !changed().hasAny(['id', 'vendorId', 'vendorVerified']);
       allow delete: if signedIn() && resource.data.vendorId == request.auth.uid;
     }
+
+    // AL-4: rating aggregates and AI review summaries. Written only by Cloud
+    // Functions (Admin SDK); any signed-in user can read them.
+    match /vendorStats/{vendorId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // AL-4/AL-10: cached getRecommendations ranking, one doc per customer.
+    // Written only by Cloud Functions; each customer reads their own.
+    match /recommendations/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
   }
 }
