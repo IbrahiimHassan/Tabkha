@@ -13,7 +13,7 @@ class FakeSnapshot {
     return clone(this._data);
   }
   get(field) {
-    return this._data?.[field];
+    return field.split('.').reduce((v, k) => (v == null ? undefined : v[k]), this._data);
   }
 }
 
@@ -35,18 +35,29 @@ class FakeDocRef {
 }
 
 class FakeQuery {
-  constructor(db, path, filters = [], order = null, max = Infinity) {
-    Object.assign(this, { db, path, filters, order, max });
+  constructor(db, path, filters = [], order = null, max = Infinity, range = {}) {
+    Object.assign(this, { db, path, filters, order, max, range });
+  }
+  _with(changes) {
+    const q = Object.assign(Object.create(FakeQuery.prototype), this, changes);
+    return q;
   }
   where(field, op, value) {
-    if (op !== '==') throw new Error(`fake supports == only, got ${op}`);
-    return new FakeQuery(this.db, this.path, [...this.filters, [field, value]], this.order, this.max);
+    if (op !== '==' && op !== 'in') throw new Error(`fake supports == and in, got ${op}`);
+    if (op === 'in' && value.length > 30) throw new Error('in supports at most 30 values');
+    return this._with({ filters: [...this.filters, [field, op, value]] });
   }
   orderBy(field, dir = 'asc') {
-    return new FakeQuery(this.db, this.path, this.filters, [field, dir], this.max);
+    return this._with({ order: [field, dir] });
+  }
+  startAt(v) {
+    return this._with({ range: { ...this.range, start: v } });
+  }
+  endAt(v) {
+    return this._with({ range: { ...this.range, end: v } });
   }
   limit(n) {
-    return new FakeQuery(this.db, this.path, this.filters, this.order, n);
+    return this._with({ max: n });
   }
   async get() {
     if (this.db.failQueries) throw new Error('query failed');
@@ -54,7 +65,13 @@ class FakeQuery {
     let rows = [...this.db.docs.entries()]
       .filter(([p]) => p.startsWith(prefix) && !p.slice(prefix.length).includes('/'))
       .map(([p, d]) => new FakeSnapshot(p.slice(prefix.length), clone(d)))
-      .filter((s) => this.filters.every(([f, v]) => s.get(f) === v));
+      .filter((s) => this.filters.every(([f, op, v]) => (op === 'in' ? v.includes(s.get(f)) : s.get(f) === v)));
+    this.db.queries.push({ path: this.path, filters: this.filters, order: this.order, range: this.range });
+    if (this.order) {
+      const [f] = this.order;
+      if (this.range.start !== undefined) rows = rows.filter((s) => s.get(f) !== undefined && s.get(f) >= this.range.start);
+      if (this.range.end !== undefined) rows = rows.filter((s) => s.get(f) !== undefined && s.get(f) <= this.range.end);
+    }
     if (this.order) {
       const [f, dir] = this.order;
       rows.sort((a, b) => (a.get(f) < b.get(f) ? -1 : a.get(f) > b.get(f) ? 1 : 0) * (dir === 'desc' ? -1 : 1));
@@ -78,6 +95,10 @@ export class FakeFirestore {
     this.docs = new Map();
     this.transactions = 0;
     this.failQueries = false;
+    this.queries = [];
+  }
+  async getAll(...refs) {
+    return Promise.all(refs.map((r) => r.get()));
   }
   collection(name) {
     return new FakeCollection(this, name);

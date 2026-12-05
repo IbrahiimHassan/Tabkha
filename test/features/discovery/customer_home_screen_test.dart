@@ -24,6 +24,7 @@ import 'package:tabkha/features/cart/cart_storage.dart';
 import 'package:tabkha/features/discovery/home_filter.dart';
 import 'package:tabkha/features/discovery/location_source.dart';
 import 'package:tabkha/features/discovery/nearby_cooks_source.dart';
+import 'package:tabkha/features/discovery/recommendation_refresher.dart';
 import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
 
 /// Degrees of longitude per km at Cairo's latitude.
@@ -71,6 +72,8 @@ Future<_Harness> _pump(
   double width = 390,
   bool holdFirstLoad = false,
   bool withRecommendation = true,
+  RecommendationRefresher? refresher,
+  DateTime? recommendationGeneratedAt,
 }) async {
   tester.view.physicalSize = Size(width * 2, 1800);
   tester.view.devicePixelRatio = 2;
@@ -144,7 +147,7 @@ Future<_Harness> _pump(
   await recs.save(
     Recommendation(
       uid: SeedData.customer1Id,
-      generatedAt: DateTime(2026, 12, 4),
+      generatedAt: recommendationGeneratedAt ?? DateTime(2026, 12, 4),
       ranking: [
         if (withRecommendation)
           const RankedDish(dishId: 'om1', reason: 'Because you like low-carb'),
@@ -201,6 +204,8 @@ Future<_Harness> _pump(
         Provider<NearbyCooksSource>.value(value: source),
         Provider<VendorStatsRepository>.value(value: stats),
         Provider<RecommendationRepository>.value(value: recs),
+        if (refresher != null)
+          Provider<RecommendationRefresher>.value(value: refresher),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -290,6 +295,38 @@ void main() {
       },
     );
 
+    testWidgets(
+      'AL-10: Home never waits on the recommendation refresh; the cached row shows',
+      (tester) async {
+        final pending = _PendingRefresher();
+        await _pump(
+          tester,
+          refresher: pending,
+          recommendationGeneratedAt: DateTime(2000),
+        );
+        // pumpAndSettle finished while the call is still running.
+        expect(pending.calls, 1);
+        expect(pending.done, isFalse);
+        expect(find.byKey(const Key('home-loading')), findsNothing);
+        expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
+        expect(find.text('Molokhia with Rice'), findsOneWidget);
+        expect(find.text('Because you like low-carb'), findsOneWidget);
+      },
+    );
+
+    testWidgets('AL-10: a fresh cached ranking is not refreshed', (
+      tester,
+    ) async {
+      final pending = _PendingRefresher();
+      await _pump(
+        tester,
+        refresher: pending,
+        recommendationGeneratedAt: DateTime.now(),
+      );
+      expect(pending.calls, 0);
+      expect(find.text('Molokhia with Rice'), findsOneWidget);
+    });
+
     testWidgets('shows a skeleton while loading', (tester) async {
       final h = await _pump(tester, holdFirstLoad: true);
       await tester.pump();
@@ -371,4 +408,18 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+}
+
+/// A backend call that never finishes during the test.
+class _PendingRefresher implements RecommendationRefresher {
+  int calls = 0;
+  bool done = false;
+  final _never = Completer<void>();
+
+  @override
+  Future<void> refresh(GeoPoint2 here) async {
+    calls++;
+    await _never.future;
+    done = true;
+  }
 }

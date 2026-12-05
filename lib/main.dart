@@ -44,6 +44,7 @@ import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
+import 'features/discovery/recommendation_refresher.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
 import 'features/snap_speak/listing_service.dart';
@@ -55,6 +56,7 @@ import 'features/vendor_onboarding/photo_picker.dart';
 import 'firebase_options.dart';
 import 'services/fcm/push_token_registrar.dart';
 import 'services/functions/firebase_listing_service.dart';
+import 'services/functions/firebase_recommendation_refresher.dart';
 import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
@@ -145,6 +147,9 @@ Future<void> main() async {
       verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
+      recommendationRefresher: kUseMockBackend
+          ? null
+          : FirebaseRecommendationRefresher(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -198,6 +203,7 @@ class TabkhaApp extends StatefulWidget {
     this.idPhotos,
     this.mockVendorTrigger = true,
     this.promoCodes,
+    this.recommendationRefresher,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -247,6 +253,9 @@ class TabkhaApp extends StatefulWidget {
 
   /// Admin promo codes (AL-9). Islam's collection; in-memory by default.
   final PromoCodeRepository? promoCodes;
+
+  /// AL-10 background refresh of For You. No-op by default (MOCK, tests).
+  final RecommendationRefresher? recommendationRefresher;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -396,6 +405,11 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<VerificationWriter>.value(value: _verificationWriter),
         Provider<IdPhotoSource>.value(value: _idPhotos),
         Provider<PromoCodeRepository>.value(value: _promoCodes),
+        Provider<RecommendationRefresher>.value(
+          value:
+              widget.recommendationRefresher ??
+              const NoRecommendationRefresher(),
+        ),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

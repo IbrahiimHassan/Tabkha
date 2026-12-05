@@ -17,6 +17,7 @@ import '../../cart/cart_controller.dart';
 import '../customer_home_controller.dart';
 import '../location_source.dart';
 import '../nearby_cooks_source.dart';
+import '../recommendation_refresher.dart';
 import '../widgets/filter_sheet.dart';
 import '../widgets/home_labels.dart';
 import '../widgets/home_widgets.dart';
@@ -46,6 +47,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     } on ProviderNotFoundException {
       prefs = null; // Provided once AL-5 (saved preferences) lands.
     }
+    RecommendationRefresher? refresher;
+    try {
+      refresher = context.read<RecommendationRefresher>();
+    } on ProviderNotFoundException {
+      refresher = null; // No background refresh (screen tests).
+    }
     _home = CustomerHomeController(
       location: widget.location ?? const DeviceLocationSource(),
       nearby: context.read<NearbyCooksSource>(),
@@ -54,6 +61,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       recommendations: context.read<RecommendationRepository>(),
       preferences: prefs,
       uid: context.read<AuthController>().session.user?.uid,
+      refresher: refresher,
     )..load();
     _search.addListener(() => _home.setQuery(_search.text));
   }

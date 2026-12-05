@@ -36,6 +36,36 @@ Extra fields on `vendorStats` (`ratingSum`, `summaryForCount`, `summaryDay`,
 The reviews query needs the `reviews (vendorId ↑, createdAt ↓)` index in
 `firestore.indexes.json`.
 
+## getRecommendations (AL-10)
+
+Callable, signed-in customers only (`users/{uid}.role == 'customer'`). The app
+sends `{ lat, lng }` from Customer Home when the cached ranking is missing or
+older than 24 hours, and never waits for it.
+
+1. **Cache** – if `recommendations/{uid}` was generated today (Cairo calendar
+   day) and she has no order since, it is returned without Gemini.
+2. **Taste profile** – from her placed orders (newest 50; rejected/cancelled
+   ignored) and `preferences`: favorite tags, average spend, reordered dishes
+   and cooks, diet, avoided allergens, budget, distance tolerance
+   (`maxDistance`, default 10 km, max 50).
+3. **Candidates** – verified cooks within that distance (same geohash query on
+   `vendors.geo.geohash` as the app, via `geofire-common`), their available
+   dishes without her avoided allergens, nearest first, at most 4 per cook and
+   20 in total, with each cook's rating from `vendorStats`.
+4. **Ranking**
+   - No orders yet: best-rated cooks first, then nearest, reason
+     "Popular near you", no model call.
+   - Otherwise Gemini picks up to 10 with a one-line English reason
+     (structured output). Only candidate ids, no duplicates, reasons ≤ 80
+     characters; invalid items are dropped.
+   - At most 3 Gemini calls per customer per Cairo day.
+   - Model failure, invalid answer or cap reached: the previous doc stays, or
+     the no-model ranking is written when there is none.
+
+Written doc (exactly what the app's `Recommendation` model reads, plus
+bookkeeping it ignores): `uid`, `ranking: [{dishId, reason}]`, `generatedAt`,
+`source`, `basedOnLatestOrderAt`, `geminiDay`, `geminiCallsToday`.
+
 ## Gemini setup (same as `functions/accounts`)
 
 - **With a key** (Gemini Developer API): put it in the gitignored
@@ -62,6 +92,15 @@ npm test
 
 Unit tests use an in-memory fake Firestore and a fake Gemini, so no emulator or
 Java is needed.
+
+## Try real Gemini locally
+
+Nothing is written to Firestore. From the repo root, in PowerShell:
+
+```
+$env:GEMINI_API_KEY = "<your key>"; node functions/discovery/scripts/try-summary.mjs
+$env:GEMINI_API_KEY = "<your key>"; node functions/discovery/scripts/try-recommendations.mjs
+```
 
 ## Deploy only this codebase
 
