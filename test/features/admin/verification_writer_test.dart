@@ -61,6 +61,32 @@ void main() {
     });
   });
 
+  group('statusOnlyUpdate (suspend / reinstate)', () {
+    test('writes exactly one field', () {
+      expect(statusOnlyUpdate(VerificationStatus.suspended), {
+        'verificationStatus': 'suspended',
+      });
+      expect(statusOnlyUpdate(VerificationStatus.verified), {
+        'verificationStatus': 'verified',
+      });
+    });
+  });
+
+  group('RepositoryVerificationWriter suspend / reinstate', () {
+    test('suspend then reinstate a verified cook', () async {
+      final repo = MockVendorRepository();
+      final writer = RepositoryVerificationWriter(repo);
+      await writer.suspend(SeedData.verifiedCookId);
+      var v = (await repo.get(SeedData.verifiedCookId))!;
+      expect(v.verificationStatus, VerificationStatus.suspended);
+      expect(v.isVerified, isFalse);
+      await writer.reinstate(SeedData.verifiedCookId);
+      v = (await repo.get(SeedData.verifiedCookId))!;
+      expect(v.verificationStatus, VerificationStatus.verified);
+      expect(v.isVerified, isTrue);
+    });
+  });
+
   group('requireReason', () {
     test('trims and rejects blanks', () {
       expect(requireReason('  Blurry ID  '), 'Blurry ID');

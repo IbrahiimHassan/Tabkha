@@ -3097,6 +3097,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load this application'**
   String get adminReviewError;
+
+  /// No description provided for @adminVendorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get adminVendorsTitle;
+
+  /// No description provided for @adminVendorsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home cooks on Tabkha'**
+  String get adminVendorsSubtitle;
+
+  /// No description provided for @adminActiveCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active cook} other{{count} active cooks}}'**
+  String adminActiveCooks(int count);
+
+  /// No description provided for @adminVendorsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search vendors by name or area'**
+  String get adminVendorsSearchHint;
+
+  /// No description provided for @adminTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminTabAll;
+
+  /// No description provided for @adminTabVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminTabVerified;
+
+  /// No description provided for @adminTabSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminTabSuspended;
+
+  /// No description provided for @adminVendorsEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendors yet'**
+  String get adminVendorsEmptyAll;
+
+  /// No description provided for @adminVendorsEmptyVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified kitchens'**
+  String get adminVendorsEmptyVerified;
+
+  /// No description provided for @adminVendorsEmptySuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'No suspended kitchens'**
+  String get adminVendorsEmptySuspended;
+
+  /// No description provided for @adminVendorsNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendors match “{query}”'**
+  String adminVendorsNoResults(String query);
+
+  /// No description provided for @adminVendorsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load vendors'**
+  String get adminVendorsError;
+
+  /// No description provided for @adminVendorsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading vendors'**
+  String get adminVendorsLoading;
+
+  /// No description provided for @adminCookId.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook ID: {id}'**
+  String adminCookId(String id);
+
+  /// No description provided for @adminRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get adminRating;
+
+  /// No description provided for @adminCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get adminCapacity;
+
+  /// No description provided for @adminCutoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cutoff'**
+  String get adminCutoff;
+
+  /// No description provided for @adminShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details for {kitchen}'**
+  String adminShowDetails(String kitchen);
+
+  /// No description provided for @adminHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details for {kitchen}'**
+  String adminHideDetails(String kitchen);
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend kitchen'**
+  String get adminSuspend;
+
+  /// No description provided for @adminReinstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate kitchen'**
+  String get adminReinstate;
+
+  /// No description provided for @adminSuspendConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {kitchen}?'**
+  String adminSuspendConfirmTitle(String kitchen);
+
+  /// No description provided for @adminSuspendConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.'**
+  String get adminSuspendConfirmBody;
+
+  /// No description provided for @adminReinstateConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate {kitchen}?'**
+  String adminReinstateConfirmTitle(String kitchen);
+
+  /// No description provided for @adminReinstateConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Her kitchen and dishes become visible to customers again and she is notified.'**
+  String get adminReinstateConfirmBody;
+
+  /// No description provided for @adminSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} suspended'**
+  String adminSuspended(String kitchen);
+
+  /// No description provided for @adminReinstated.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} reinstated'**
+  String adminReinstated(String kitchen);
 }
 
 class _AppLocalizationsDelegate

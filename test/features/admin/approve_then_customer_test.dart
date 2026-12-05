@@ -1,44 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:tabkha/core/models/models.dart';
 import 'package:tabkha/core/seed_data.dart';
 
+import '../../support/fixed_geolocator.dart';
 import '../../support/test_app.dart';
-
-/// Hanan Homemade (cook_pending) is in Nasr City.
-const _nasrCity = (lat: 30.0626, lng: 31.3300);
-
-/// GPS that always answers with Nasr City.
-class _NasrCityGps extends GeolocatorPlatform {
-  @override
-  Future<bool> isLocationServiceEnabled() async => true;
-  @override
-  Future<LocationPermission> checkPermission() async =>
-      LocationPermission.whileInUse;
-  @override
-  Future<LocationPermission> requestPermission() async =>
-      LocationPermission.whileInUse;
-  @override
-  Future<Position> getCurrentPosition({
-    LocationSettings? locationSettings,
-  }) async => Position(
-    latitude: _nasrCity.lat,
-    longitude: _nasrCity.lng,
-    timestamp: DateTime.now(),
-    accuracy: 5,
-    altitude: 0,
-    altitudeAccuracy: 0,
-    heading: 0,
-    headingAccuracy: 0,
-    speed: 0,
-    speedAccuracy: 0,
-  );
-  @override
-  Future<Position?> getLastKnownPosition({
-    bool forceLocationManager = false,
-  }) async => null;
-}
 
 const _hanan = SeedData.pendingCookId;
 final _hananTile = find.byKey(const ValueKey('home-cook-$_hanan'));
@@ -68,9 +34,7 @@ void main() {
   testWidgets(
     'MOCK app: admin approves Hanan, then Sara in Nasr City sees her and her dish',
     (tester) async {
-      final original = GeolocatorPlatform.instance;
-      GeolocatorPlatform.instance = _NasrCityGps();
-      addTearDown(() => GeolocatorPlatform.instance = original);
+      useFixedGps(kNasrCity.lat, kNasrCity.lng);
 
       final app = await pumpTabkha(tester);
 

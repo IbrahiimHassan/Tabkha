@@ -11,41 +11,22 @@ import 'package:tabkha/core/seed_data.dart';
 import 'package:tabkha/core/theme/app_theme.dart';
 import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/users/user_repository.dart';
+import 'package:tabkha/core/vendor_stats/mock_vendor_stats_repository.dart';
+import 'package:tabkha/core/vendor_stats/vendor_stats_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/core/vendors/vendor_repository.dart';
 import 'package:tabkha/features/admin/id_photo_source.dart';
 import 'package:tabkha/features/admin/screens/admin_queue_screen.dart';
 import 'package:tabkha/features/admin/screens/admin_shell.dart';
+import 'package:tabkha/features/admin/screens/admin_vendors_screen.dart';
 import 'package:tabkha/features/admin/screens/application_review_screen.dart';
 import 'package:tabkha/features/admin/verification_writer.dart';
 
+import '../../support/recording_verification_writer.dart';
 import '../../support/test_app.dart' show kTestPhoto;
 
 // Seed: pending Hanan Homemade (cook_pending, 1 dish), verified Umm Karim,
 // rejected Mona's Table, suspended Salwa (not on any tab).
-
-/// Records every decision, then applies it to the in-memory vendors.
-class _RecordingWriter implements VerificationWriter {
-  _RecordingWriter(VendorRepository vendors)
-    : _inner = RepositoryVerificationWriter(vendors);
-  final RepositoryVerificationWriter _inner;
-  final calls = <(String, String, String?)>[];
-  bool fail = false;
-
-  @override
-  Future<void> approve(String vendorId) async {
-    calls.add(('approve', vendorId, null));
-    if (fail) throw StateError('offline');
-    await _inner.approve(vendorId);
-  }
-
-  @override
-  Future<void> reject(String vendorId, String reason) async {
-    calls.add(('reject', vendorId, reason));
-    if (fail) throw StateError('offline');
-    await _inner.reject(vendorId, reason);
-  }
-}
 
 Vendor _pending(
   String uid,
@@ -67,7 +48,7 @@ Vendor _pending(
 class _Harness {
   _Harness(this.vendors, this.writer, this.photos);
   final MockVendorRepository vendors;
-  final _RecordingWriter writer;
+  final RecordingVerificationWriter writer;
   final MemoryIdPhotoSource photos;
 }
 
@@ -85,7 +66,7 @@ Future<_Harness> _pump(
 
   final vendors = MockVendorRepository();
   await seed?.call(vendors);
-  final writer = _RecordingWriter(vendors);
+  final writer = RecordingVerificationWriter(vendors);
   final photos = MemoryIdPhotoSource({
     'vendors/with_id/private/id.jpg': kTestPhoto,
   });
@@ -110,10 +91,7 @@ Future<_Harness> _pump(
               GoRoute(
                 path: AppPaths.adminVendors,
                 name: AppRoutes.adminVendors,
-                builder: (_, _) => const AdminComingSoon(
-                  title: 'Vendors',
-                  icon: Icons.storefront,
-                ),
+                builder: (_, _) => const AdminVendorsScreen(),
               ),
             ],
           ),
@@ -154,6 +132,9 @@ Future<_Harness> _pump(
         Provider<DishRepository>.value(value: MockDishRepository()),
         Provider<VerificationWriter>.value(value: writer),
         Provider<IdPhotoSource>.value(value: photos),
+        Provider<VendorStatsRepository>.value(
+          value: MockVendorStatsRepository(),
+        ),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -303,12 +284,12 @@ void main() {
     });
 
     testWidgets(
-      'bottom nav: Vendors and Promo codes are placeholders for now',
+      'bottom nav switches between Applications, Vendors and Promo codes',
       (tester) async {
         await _pump(tester);
         await tester.tap(find.byKey(const Key('admin-nav-vendors')));
         await tester.pumpAndSettle();
-        expect(find.text('Coming soon'), findsOneWidget);
+        expect(find.byType(AdminVendorsScreen), findsOneWidget);
         await tester.tap(find.byKey(const Key('admin-nav-promo')));
         await tester.pumpAndSettle();
         expect(find.text('Coming soon'), findsOneWidget);

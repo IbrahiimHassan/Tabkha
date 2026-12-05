@@ -13,12 +13,24 @@ Map<String, Object?> verificationUpdate(
   'rejectionReason': status == VerificationStatus.rejected ? reason : null,
 };
 
+/// AL-3 suspend / reinstate: only `verificationStatus` changes. Any old
+/// rejectionReason is left as it is; the trigger does the rest.
+Map<String, Object?> statusOnlyUpdate(VerificationStatus status) => {
+  'verificationStatus': status.value,
+};
+
 abstract class VerificationWriter {
   /// verificationStatus = 'verified', rejectionReason = null.
   Future<void> approve(String vendorId);
 
   /// verificationStatus = 'rejected', rejectionReason = [reason] (required).
   Future<void> reject(String vendorId, String reason);
+
+  /// verificationStatus = 'suspended' (only that field).
+  Future<void> suspend(String vendorId);
+
+  /// verificationStatus = 'verified' (only that field), for a suspended cook.
+  Future<void> reinstate(String vendorId);
 }
 
 /// Throws when [reason] is blank; returns it trimmed.
@@ -45,4 +57,12 @@ class RepositoryVerificationWriter implements VerificationWriter {
         VerificationStatus.rejected,
         rejectionReason: requireReason(reason),
       );
+
+  @override
+  Future<void> suspend(String vendorId) =>
+      vendors.setVerification(vendorId, VerificationStatus.suspended);
+
+  @override
+  Future<void> reinstate(String vendorId) =>
+      vendors.setVerification(vendorId, VerificationStatus.verified);
 }

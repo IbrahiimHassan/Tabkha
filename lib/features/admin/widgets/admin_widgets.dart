@@ -101,3 +101,118 @@ class SectionTitle extends StatelessWidget {
     ),
   );
 }
+
+/// Rounded tab with an optional count, used by the admin lists.
+class AdminTabPill extends StatelessWidget {
+  const AdminTabPill({
+    super.key,
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final int? count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected ? Colors.white : AppColors.onSurface;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.primary : Colors.white,
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: selected ? AppColors.primary : AppColors.outlineVariant,
+          ),
+        ),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(color: fg, fontWeight: FontWeight.w600),
+                  ),
+                  if (count != null) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: 8,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: selected ? Colors.white24 : AppColors.surface,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '$count',
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                          color: fg,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Confirmation dialog for admin decisions. Returns true on confirm.
+Future<bool> confirmAdminAction(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String action,
+  required bool destructive,
+}) async {
+  final l = AppLocalizations.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: Colors.white,
+      title: Text(title),
+      content: Text(body),
+      actions: [
+        TextButton(
+          key: const Key('admin-confirm-cancel'),
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l.adminCancel),
+        ),
+        FilledButton(
+          key: const Key('admin-confirm'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(100, 44),
+            backgroundColor: destructive ? AppColors.error : AppColors.primary,
+          ),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(action),
+        ),
+      ],
+    ),
+  );
+  return ok == true;
+}

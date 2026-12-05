@@ -69,6 +69,26 @@ describe('admin decision on vendors/{uid}', () => {
   });
 });
 
+describe('AL-3 suspend / reinstate: verificationStatus only', () => {
+  test('an admin can suspend and reinstate with one field', async () => {
+    await env.withSecurityRulesDisabled((ctx) => updateDoc(
+      doc(ctx.firestore(), 'vendors/cook'),
+      { verificationStatus: 'verified', isVerified: true },
+    ));
+    await assertSucceeds(updateDoc(doc(db('admin'), 'vendors/cook'), { verificationStatus: 'suspended' }));
+    await assertSucceeds(updateDoc(doc(db('admin'), 'vendors/cook'), { verificationStatus: 'verified' }));
+  });
+
+  test('a cook cannot suspend or reinstate herself', async () => {
+    await assertFails(updateDoc(doc(db('cook'), 'vendors/cook'), { verificationStatus: 'suspended' }));
+    await assertFails(updateDoc(doc(db('cook'), 'vendors/cook'), { verificationStatus: 'verified' }));
+  });
+
+  test('a customer cannot suspend a kitchen', async () => {
+    await assertFails(updateDoc(doc(db('cust'), 'vendors/cook'), { verificationStatus: 'suspended' }));
+  });
+});
+
 describe('what the admin screens read', () => {
   test('the queue: vendors by status', async () => {
     await assertSucceeds(

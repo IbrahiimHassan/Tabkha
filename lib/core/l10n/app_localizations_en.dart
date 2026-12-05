@@ -1718,4 +1718,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminReviewError => 'Unable to load this application';
+
+  @override
+  String get adminVendorsTitle => 'Vendors';
+
+  @override
+  String get adminVendorsSubtitle => 'Home cooks on Tabkha';
+
+  @override
+  String adminActiveCooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active cooks',
+      one: '1 active cook',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminVendorsSearchHint => 'Search vendors by name or area';
+
+  @override
+  String get adminTabAll => 'All';
+
+  @override
+  String get adminTabVerified => 'Verified';
+
+  @override
+  String get adminTabSuspended => 'Suspended';
+
+  @override
+  String get adminVendorsEmptyAll => 'No vendors yet';
+
+  @override
+  String get adminVendorsEmptyVerified => 'No verified kitchens';
+
+  @override
+  String get adminVendorsEmptySuspended => 'No suspended kitchens';
+
+  @override
+  String adminVendorsNoResults(String query) {
+    return 'No vendors match “$query”';
+  }
+
+  @override
+  String get adminVendorsError => 'Unable to load vendors';
+
+  @override
+  String get adminVendorsLoading => 'Loading vendors';
+
+  @override
+  String adminCookId(String id) {
+    return 'Cook ID: $id';
+  }
+
+  @override
+  String get adminRating => 'Rating';
+
+  @override
+  String get adminCapacity => 'Capacity';
+
+  @override
+  String get adminCutoff => 'Order cutoff';
+
+  @override
+  String adminShowDetails(String kitchen) {
+    return 'Show details for $kitchen';
+  }
+
+  @override
+  String adminHideDetails(String kitchen) {
+    return 'Hide details for $kitchen';
+  }
+
+  @override
+  String get adminSuspend => 'Suspend kitchen';
+
+  @override
+  String get adminReinstate => 'Reinstate kitchen';
+
+  @override
+  String adminSuspendConfirmTitle(String kitchen) {
+    return 'Suspend $kitchen?';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.';
+
+  @override
+  String adminReinstateConfirmTitle(String kitchen) {
+    return 'Reinstate $kitchen?';
+  }
+
+  @override
+  String get adminReinstateConfirmBody =>
+      'Her kitchen and dishes become visible to customers again and she is notified.';
+
+  @override
+  String adminSuspended(String kitchen) {
+    return '$kitchen suspended';
+  }
+
+  @override
+  String adminReinstated(String kitchen) {
+    return '$kitchen reinstated';
+  }
 }

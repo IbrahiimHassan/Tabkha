@@ -1726,4 +1726,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminReviewError => 'تعذّر تحميل هذا الطلب';
+
+  @override
+  String get adminVendorsTitle => 'المطابخ';
+
+  @override
+  String get adminVendorsSubtitle => 'الطباخون المنزليون على طبخة';
+
+  @override
+  String adminActiveCooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طباخ نشط',
+      many: '$count طباخًا نشطًا',
+      few: '$count طباخين نشطين',
+      two: 'طباخان نشطان',
+      one: 'طباخ نشط واحد',
+      zero: 'لا يوجد طباخون نشطون',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminVendorsSearchHint => 'ابحث عن المطابخ بالاسم أو المنطقة';
+
+  @override
+  String get adminTabAll => 'الكل';
+
+  @override
+  String get adminTabVerified => 'موثقة';
+
+  @override
+  String get adminTabSuspended => 'موقوفة';
+
+  @override
+  String get adminVendorsEmptyAll => 'لا توجد مطابخ بعد';
+
+  @override
+  String get adminVendorsEmptyVerified => 'لا توجد مطابخ موثقة';
+
+  @override
+  String get adminVendorsEmptySuspended => 'لا توجد مطابخ موقوفة';
+
+  @override
+  String adminVendorsNoResults(String query) {
+    return 'لا توجد مطابخ تطابق “$query”';
+  }
+
+  @override
+  String get adminVendorsError => 'تعذّر تحميل المطابخ';
+
+  @override
+  String get adminVendorsLoading => 'جارٍ تحميل المطابخ';
+
+  @override
+  String adminCookId(String id) {
+    return 'رقم الطباخ: $id';
+  }
+
+  @override
+  String get adminRating => 'التقييم';
+
+  @override
+  String get adminCapacity => 'الطاقة';
+
+  @override
+  String get adminCutoff => 'آخر موعد للطلب';
+
+  @override
+  String adminShowDetails(String kitchen) {
+    return 'عرض تفاصيل $kitchen';
+  }
+
+  @override
+  String adminHideDetails(String kitchen) {
+    return 'إخفاء تفاصيل $kitchen';
+  }
+
+  @override
+  String get adminSuspend => 'إيقاف المطبخ';
+
+  @override
+  String get adminReinstate => 'إعادة تفعيل المطبخ';
+
+  @override
+  String adminSuspendConfirmTitle(String kitchen) {
+    return 'إيقاف $kitchen؟';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'سيتم إخفاء المطبخ وأطباقه عن العملاء وإخطار الطباخ. يمكنك إعادة تفعيله لاحقًا.';
+
+  @override
+  String adminReinstateConfirmTitle(String kitchen) {
+    return 'إعادة تفعيل $kitchen؟';
+  }
+
+  @override
+  String get adminReinstateConfirmBody =>
+      'سيظهر المطبخ وأطباقه للعملاء مرة أخرى وسيتم إخطار الطباخ.';
+
+  @override
+  String adminSuspended(String kitchen) {
+    return 'تم إيقاف $kitchen';
+  }
+
+  @override
+  String adminReinstated(String kitchen) {
+    return 'تمت إعادة تفعيل $kitchen';
+  }
 }

@@ -57,36 +57,13 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
     required String body,
     required String action,
     required bool destructive,
-  }) async {
-    final l = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            key: const Key('admin-confirm-cancel'),
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l.adminCancel),
-          ),
-          FilledButton(
-            key: const Key('admin-confirm'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(100, 44),
-              backgroundColor: destructive
-                  ? AppColors.error
-                  : AppColors.primary,
-            ),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(action),
-          ),
-        ],
-      ),
-    );
-    return ok == true;
-  }
+  }) => confirmAdminAction(
+    context,
+    title: title,
+    body: body,
+    action: action,
+    destructive: destructive,
+  );
 
   Future<void> _approve() async {
     final l = AppLocalizations.of(context);

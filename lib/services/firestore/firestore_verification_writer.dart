@@ -26,4 +26,14 @@ class FirestoreVerificationWriter implements VerificationWriter {
           reason: requireReason(reason),
         ),
       );
+
+  @override
+  Future<void> suspend(String vendorId) => _col
+      .doc(vendorId)
+      .update(statusOnlyUpdate(VerificationStatus.suspended));
+
+  @override
+  Future<void> reinstate(String vendorId) => _col
+      .doc(vendorId)
+      .update(statusOnlyUpdate(VerificationStatus.verified));
 }

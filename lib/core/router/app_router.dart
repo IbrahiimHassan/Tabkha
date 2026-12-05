@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/admin/screens/admin_queue_screen.dart';
 import '../../features/admin/screens/admin_shell.dart';
+import '../../features/admin/screens/admin_vendors_screen.dart';
 import '../../features/admin/screens/application_review_screen.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
@@ -205,10 +206,7 @@ GoRouter buildRouter(AuthController auth) {
               GoRoute(
                 path: AppPaths.adminVendors,
                 name: AppRoutes.adminVendors,
-                builder: (context, _) => AdminComingSoon(
-                  title: AppLocalizations.of(context).adminNavVendors,
-                  icon: Icons.storefront_outlined,
-                ),
+                builder: (_, _) => const AdminVendorsScreen(),
               ),
             ],
           ),

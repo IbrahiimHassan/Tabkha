@@ -835,5 +835,95 @@
   "adminNotFoundTitle": "Application not found",
   "adminNotFoundBody": "It may have been removed.",
   "adminBackToQueue": "Back to applications",
-  "adminReviewError": "Unable to load this application"
+  "adminReviewError": "Unable to load this application",
+  "adminVendorsTitle": "Vendors",
+  "adminVendorsSubtitle": "Home cooks on Tabkha",
+  "adminActiveCooks": "{count, plural, =1{1 active cook} other{{count} active cooks}}",
+  "@adminActiveCooks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminVendorsSearchHint": "Search vendors by name or area",
+  "adminTabAll": "All",
+  "adminTabVerified": "Verified",
+  "adminTabSuspended": "Suspended",
+  "adminVendorsEmptyAll": "No vendors yet",
+  "adminVendorsEmptyVerified": "No verified kitchens",
+  "adminVendorsEmptySuspended": "No suspended kitchens",
+  "adminVendorsNoResults": "No vendors match “{query}”",
+  "@adminVendorsNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVendorsError": "Unable to load vendors",
+  "adminVendorsLoading": "Loading vendors",
+  "adminCookId": "Cook ID: {id}",
+  "@adminCookId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRating": "Rating",
+  "adminCapacity": "Capacity",
+  "adminCutoff": "Order cutoff",
+  "adminShowDetails": "Show details for {kitchen}",
+  "@adminShowDetails": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHideDetails": "Hide details for {kitchen}",
+  "@adminHideDetails": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspend": "Suspend kitchen",
+  "adminReinstate": "Reinstate kitchen",
+  "adminSuspendConfirmTitle": "Suspend {kitchen}?",
+  "@adminSuspendConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendConfirmBody": "Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.",
+  "adminReinstateConfirmTitle": "Reinstate {kitchen}?",
+  "@adminReinstateConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReinstateConfirmBody": "Her kitchen and dishes become visible to customers again and she is notified.",
+  "adminSuspended": "{kitchen} suspended",
+  "@adminSuspended": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReinstated": "{kitchen} reinstated",
+  "@adminReinstated": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  }
 }

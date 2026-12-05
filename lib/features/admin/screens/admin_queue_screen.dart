@@ -119,7 +119,7 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
                     for (final t in QueueTab.values)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: 8),
-                        child: _TabPill(
+                        child: AdminTabPill(
                           key: Key('admin-tab-${t.name}'),
                           label: _tabLabel(l, t),
                           count: _queue.loading ? null : _queue.count(t),
@@ -214,84 +214,6 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
           ),
         ),
     ];
-  }
-}
-
-class _TabPill extends StatelessWidget {
-  const _TabPill({
-    super.key,
-    required this.label,
-    required this.count,
-    required this.selected,
-    required this.onTap,
-  });
-  final String label;
-  final int? count;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final fg = selected ? Colors.white : AppColors.onSurface;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Material(
-        color: selected ? AppColors.primary : Colors.white,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected ? AppColors.primary : AppColors.outlineVariant,
-          ),
-        ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: TextStyle(color: fg, fontWeight: FontWeight.w600),
-                  ),
-                  if (count != null) ...[
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: 8,
-                        vertical: 1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selected ? Colors.white24 : AppColors.surface,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        '$count',
-                        maxLines: 1,
-                        softWrap: false,
-                        style: TextStyle(
-                          color: fg,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }
 
