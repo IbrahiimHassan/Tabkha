@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/screens/admin_promo_codes_screen.dart';
 import '../../features/admin/screens/admin_queue_screen.dart';
 import '../../features/admin/screens/admin_shell.dart';
 import '../../features/admin/screens/admin_vendors_screen.dart';
@@ -215,10 +216,7 @@ GoRouter buildRouter(AuthController auth) {
               GoRoute(
                 path: AppPaths.adminPromoCodes,
                 name: AppRoutes.adminPromoCodes,
-                builder: (context, _) => AdminComingSoon(
-                  title: AppLocalizations.of(context).adminNavPromoCodes,
-                  icon: Icons.local_offer_outlined,
-                ),
+                builder: (_, _) => const AdminPromoCodesScreen(),
               ),
             ],
           ),

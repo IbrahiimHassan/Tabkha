@@ -740,7 +740,6 @@
   "adminNavApplications": "Applications",
   "adminNavVendors": "Vendors",
   "adminNavPromoCodes": "Promo codes",
-  "adminComingSoon": "Coming soon",
   "adminQueueSubtitle": "Review home kitchens and food safety details",
   "adminSearchHint": "Search applicant or kitchen name",
   "adminTabPending": "Pending",
@@ -922,6 +921,146 @@
   "@adminReinstated": {
     "placeholders": {
       "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoSubtitle": "Discount vouchers for Tabkha customers",
+  "adminPromoCreateTooltip": "Create promo code",
+  "adminPromoLive": "Live vouchers",
+  "adminPromoOfTotal": "/ {total} total",
+  "@adminPromoOfTotal": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoRedeemed": "Redeemed",
+  "adminPromoOrders": "orders",
+  "adminPromoSearchHint": "Search by code",
+  "adminPromoFilterActive": "Active",
+  "adminPromoFilterInactive": "Inactive",
+  "adminPromoActive": "Active",
+  "adminPromoInactive": "Inactive",
+  "adminPromoExhausted": "Exhausted",
+  "adminPromoPercentOff": "{percent}% off",
+  "@adminPromoPercentOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoUsesLeft": "Uses left: {left} of {max}",
+  "@adminPromoUsesLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoRedeemedPct": "{percent}% redeemed",
+  "@adminPromoRedeemedPct": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoToggleLabel": "{code} active",
+  "@adminPromoToggleLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoEdit": "Edit {code}",
+  "@adminPromoEdit": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoEmptyTitle": "No promo codes yet",
+  "adminPromoEmptyBody": "Create your first discount voucher to welcome new customers.",
+  "adminPromoCreateVoucher": "Create voucher",
+  "adminPromoEmptyFilter": "No codes in this list",
+  "adminPromoNoResults": "No codes match “{query}”",
+  "@adminPromoNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoError": "Unable to load promo codes",
+  "adminPromoLoading": "Loading promo codes",
+  "adminPromoCreateTitle": "Create promo code",
+  "adminPromoCreateSubtitle": "Generate a discount voucher",
+  "adminPromoEditSubtitle": "The code itself can't be changed.",
+  "adminPromoCodeLabel": "Promo code",
+  "adminPromoCodeHint": "e.g. SUMMER20",
+  "adminPromoPercentLabel": "Discount percent",
+  "adminPromoPercentHint": "1–100",
+  "adminPromoMaxUsesLabel": "Maximum uses",
+  "adminPromoMaxUsesHint": "e.g. 150",
+  "adminPromoUsedSoFar": "Used so far: {count}",
+  "@adminPromoUsedSoFar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoCreateButton": "Create code",
+  "adminPromoSave": "Save changes",
+  "adminPromoErrCodeRequired": "Enter a code",
+  "adminPromoErrCodeFormat": "Use 3–20 letters or digits, no spaces",
+  "adminPromoErrCodeTaken": "This code already exists",
+  "adminPromoErrPercent": "Enter a whole number from 1 to 100",
+  "adminPromoErrMaxUses": "Enter a whole number from 1 to 100,000",
+  "adminPromoErrBelowUsed": "Can't be less than the {count} uses so far",
+  "@adminPromoErrBelowUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoCreated": "{code} created",
+  "@adminPromoCreated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoSaved": "{code} saved",
+  "@adminPromoSaved": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoActivated": "{code} activated",
+  "@adminPromoActivated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoDeactivated": "{code} deactivated",
+  "@adminPromoDeactivated": {
+    "placeholders": {
+      "code": {
         "type": "String"
       }
     }

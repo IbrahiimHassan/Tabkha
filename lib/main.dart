@@ -16,6 +16,8 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
+import 'core/promo_codes/mock_promo_code_repository.dart';
+import 'core/promo_codes/promo_code_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
 import 'core/recommendations/recommendation_repository.dart';
 import 'core/reviews/mock_review_repository.dart';
@@ -60,6 +62,7 @@ import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
 import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
+import 'services/firestore/firestore_promo_code_repository.dart';
 import 'services/firestore/firestore_review_repository.dart';
 import 'services/firestore/firestore_recommendation_repository.dart';
 import 'services/firestore/firestore_vendor_stats_repository.dart';
@@ -141,6 +144,7 @@ Future<void> main() async {
       users: users,
       verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
+      promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -193,6 +197,7 @@ class TabkhaApp extends StatefulWidget {
     this.verificationWriter,
     this.idPhotos,
     this.mockVendorTrigger = true,
+    this.promoCodes,
   });
   final AuthController auth;
   final SettingsController? settings;
@@ -239,6 +244,9 @@ class TabkhaApp extends StatefulWidget {
   /// Mirrors the onVendorStatusChange Cloud Function on the in-memory
   /// vendors and dishes. Off with Firestore, where the function runs.
   final bool mockVendorTrigger;
+
+  /// Admin promo codes (AL-9). Islam's collection; in-memory by default.
+  final PromoCodeRepository? promoCodes;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -288,6 +296,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final IdPhotoSource _idPhotos =
       widget.idPhotos ?? MemoryIdPhotoSource();
   MockVendorStatusTrigger? _vendorTrigger;
+  late final PromoCodeRepository _promoCodes =
+      widget.promoCodes ?? MockPromoCodeRepository();
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
@@ -385,6 +395,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<UserRepository>.value(value: _users),
         Provider<VerificationWriter>.value(value: _verificationWriter),
         Provider<IdPhotoSource>.value(value: _idPhotos),
+        Provider<PromoCodeRepository>.value(value: _promoCodes),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

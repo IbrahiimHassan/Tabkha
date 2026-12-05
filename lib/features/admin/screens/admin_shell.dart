@@ -101,34 +101,3 @@ class AdminShell extends StatelessWidget {
     );
   }
 }
-
-/// Body for admin tabs built in later stories (AL-3 Vendors, AL-9 Promo codes).
-class AdminComingSoon extends StatelessWidget {
-  const AdminComingSoon({super.key, required this.title, required this.icon});
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: AppColors.herb),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            AppLocalizations.of(context).adminComingSoon,
-            style: const TextStyle(color: AppColors.onSurfaceVariant),
-          ),
-        ],
-      ),
-    ),
-  );
-}

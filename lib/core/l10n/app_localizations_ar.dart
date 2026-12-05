@@ -1539,9 +1539,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminNavPromoCodes => 'أكواد الخصم';
 
   @override
-  String get adminComingSoon => 'قريبًا';
-
-  @override
   String get adminQueueSubtitle => 'راجع المطابخ المنزلية وتفاصيل سلامة الغذاء';
 
   @override
@@ -1836,5 +1833,171 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String adminReinstated(String kitchen) {
     return 'تمت إعادة تفعيل $kitchen';
+  }
+
+  @override
+  String get adminPromoSubtitle => 'قسائم خصم لعملاء طبخة';
+
+  @override
+  String get adminPromoCreateTooltip => 'إنشاء كود خصم';
+
+  @override
+  String get adminPromoLive => 'القسائم الفعالة';
+
+  @override
+  String adminPromoOfTotal(int total) {
+    return 'من $total';
+  }
+
+  @override
+  String get adminPromoRedeemed => 'المستخدمة';
+
+  @override
+  String get adminPromoOrders => 'طلبات';
+
+  @override
+  String get adminPromoSearchHint => 'ابحث بالكود';
+
+  @override
+  String get adminPromoFilterActive => 'فعالة';
+
+  @override
+  String get adminPromoFilterInactive => 'غير فعالة';
+
+  @override
+  String get adminPromoActive => 'فعال';
+
+  @override
+  String get adminPromoInactive => 'غير فعال';
+
+  @override
+  String get adminPromoExhausted => 'مستنفد';
+
+  @override
+  String adminPromoPercentOff(int percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String adminPromoUsesLeft(int left, int max) {
+    return 'الاستخدامات المتبقية: $left من $max';
+  }
+
+  @override
+  String adminPromoRedeemedPct(int percent) {
+    return 'تم استخدام $percent%';
+  }
+
+  @override
+  String adminPromoToggleLabel(String code) {
+    return '$code فعال';
+  }
+
+  @override
+  String adminPromoEdit(String code) {
+    return 'تعديل $code';
+  }
+
+  @override
+  String get adminPromoEmptyTitle => 'لا توجد أكواد خصم بعد';
+
+  @override
+  String get adminPromoEmptyBody =>
+      'أنشئ أول قسيمة خصم للترحيب بالعملاء الجدد.';
+
+  @override
+  String get adminPromoCreateVoucher => 'إنشاء قسيمة';
+
+  @override
+  String get adminPromoEmptyFilter => 'لا توجد أكواد في هذه القائمة';
+
+  @override
+  String adminPromoNoResults(String query) {
+    return 'لا توجد أكواد تطابق “$query”';
+  }
+
+  @override
+  String get adminPromoError => 'تعذّر تحميل أكواد الخصم';
+
+  @override
+  String get adminPromoLoading => 'جارٍ تحميل أكواد الخصم';
+
+  @override
+  String get adminPromoCreateTitle => 'إنشاء كود خصم';
+
+  @override
+  String get adminPromoCreateSubtitle => 'أنشئ قسيمة خصم';
+
+  @override
+  String get adminPromoEditSubtitle => 'لا يمكن تغيير الكود نفسه.';
+
+  @override
+  String get adminPromoCodeLabel => 'كود الخصم';
+
+  @override
+  String get adminPromoCodeHint => 'مثال: SUMMER20';
+
+  @override
+  String get adminPromoPercentLabel => 'نسبة الخصم';
+
+  @override
+  String get adminPromoPercentHint => '1–100';
+
+  @override
+  String get adminPromoMaxUsesLabel => 'الحد الأقصى للاستخدام';
+
+  @override
+  String get adminPromoMaxUsesHint => 'مثال: 150';
+
+  @override
+  String adminPromoUsedSoFar(int count) {
+    return 'المستخدم حتى الآن: $count';
+  }
+
+  @override
+  String get adminPromoCreateButton => 'إنشاء الكود';
+
+  @override
+  String get adminPromoSave => 'حفظ التغييرات';
+
+  @override
+  String get adminPromoErrCodeRequired => 'أدخل كودًا';
+
+  @override
+  String get adminPromoErrCodeFormat =>
+      'استخدم من 3 إلى 20 حرفًا أو رقمًا بدون مسافات';
+
+  @override
+  String get adminPromoErrCodeTaken => 'هذا الكود موجود بالفعل';
+
+  @override
+  String get adminPromoErrPercent => 'أدخل رقمًا صحيحًا من 1 إلى 100';
+
+  @override
+  String get adminPromoErrMaxUses => 'أدخل رقمًا صحيحًا من 1 إلى 100,000';
+
+  @override
+  String adminPromoErrBelowUsed(int count) {
+    return 'لا يمكن أن يقل عن $count استخدامًا حتى الآن';
+  }
+
+  @override
+  String adminPromoCreated(String code) {
+    return 'تم إنشاء $code';
+  }
+
+  @override
+  String adminPromoSaved(String code) {
+    return 'تم حفظ $code';
+  }
+
+  @override
+  String adminPromoActivated(String code) {
+    return 'تم تفعيل $code';
+  }
+
+  @override
+  String adminPromoDeactivated(String code) {
+    return 'تم إيقاف $code';
   }
 }

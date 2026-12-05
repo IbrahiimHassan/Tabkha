@@ -6,6 +6,8 @@ import 'package:tabkha/core/dishes/dish_repository.dart';
 import 'package:tabkha/core/dishes/mock_dish_repository.dart';
 import 'package:tabkha/core/l10n/app_localizations.dart';
 import 'package:tabkha/core/models/models.dart';
+import 'package:tabkha/core/promo_codes/mock_promo_code_repository.dart';
+import 'package:tabkha/core/promo_codes/promo_code_repository.dart';
 import 'package:tabkha/core/router/app_routes.dart';
 import 'package:tabkha/core/seed_data.dart';
 import 'package:tabkha/core/theme/app_theme.dart';
@@ -16,6 +18,7 @@ import 'package:tabkha/core/vendor_stats/vendor_stats_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/core/vendors/vendor_repository.dart';
 import 'package:tabkha/features/admin/id_photo_source.dart';
+import 'package:tabkha/features/admin/screens/admin_promo_codes_screen.dart';
 import 'package:tabkha/features/admin/screens/admin_queue_screen.dart';
 import 'package:tabkha/features/admin/screens/admin_shell.dart';
 import 'package:tabkha/features/admin/screens/admin_vendors_screen.dart';
@@ -100,10 +103,7 @@ Future<_Harness> _pump(
               GoRoute(
                 path: AppPaths.adminPromoCodes,
                 name: AppRoutes.adminPromoCodes,
-                builder: (_, _) => const AdminComingSoon(
-                  title: 'Promo codes',
-                  icon: Icons.local_offer,
-                ),
+                builder: (_, _) => const AdminPromoCodesScreen(),
               ),
             ],
           ),
@@ -132,6 +132,7 @@ Future<_Harness> _pump(
         Provider<DishRepository>.value(value: MockDishRepository()),
         Provider<VerificationWriter>.value(value: writer),
         Provider<IdPhotoSource>.value(value: photos),
+        Provider<PromoCodeRepository>.value(value: MockPromoCodeRepository()),
         Provider<VendorStatsRepository>.value(
           value: MockVendorStatsRepository(),
         ),
@@ -292,7 +293,7 @@ void main() {
         expect(find.byType(AdminVendorsScreen), findsOneWidget);
         await tester.tap(find.byKey(const Key('admin-nav-promo')));
         await tester.pumpAndSettle();
-        expect(find.text('Coming soon'), findsOneWidget);
+        expect(find.byType(AdminPromoCodesScreen), findsOneWidget);
         await tester.tap(find.byKey(const Key('admin-nav-applications')));
         await tester.pumpAndSettle();
         expect(_card(SeedData.pendingCookId), findsOneWidget);

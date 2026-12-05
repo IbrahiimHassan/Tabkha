@@ -2774,12 +2774,6 @@ abstract class AppLocalizations {
   /// **'Promo codes'**
   String get adminNavPromoCodes;
 
-  /// No description provided for @adminComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get adminComingSoon;
-
   /// No description provided for @adminQueueSubtitle.
   ///
   /// In en, this message translates to:
@@ -3259,6 +3253,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kitchen} reinstated'**
   String adminReinstated(String kitchen);
+
+  /// No description provided for @adminPromoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount vouchers for Tabkha customers'**
+  String get adminPromoSubtitle;
+
+  /// No description provided for @adminPromoCreateTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Create promo code'**
+  String get adminPromoCreateTooltip;
+
+  /// No description provided for @adminPromoLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live vouchers'**
+  String get adminPromoLive;
+
+  /// No description provided for @adminPromoOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total} total'**
+  String adminPromoOfTotal(int total);
+
+  /// No description provided for @adminPromoRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get adminPromoRedeemed;
+
+  /// No description provided for @adminPromoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'orders'**
+  String get adminPromoOrders;
+
+  /// No description provided for @adminPromoSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code'**
+  String get adminPromoSearchHint;
+
+  /// No description provided for @adminPromoFilterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminPromoFilterActive;
+
+  /// No description provided for @adminPromoFilterInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminPromoFilterInactive;
+
+  /// No description provided for @adminPromoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminPromoActive;
+
+  /// No description provided for @adminPromoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminPromoInactive;
+
+  /// No description provided for @adminPromoExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhausted'**
+  String get adminPromoExhausted;
+
+  /// No description provided for @adminPromoPercentOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String adminPromoPercentOff(int percent);
+
+  /// No description provided for @adminPromoUsesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses left: {left} of {max}'**
+  String adminPromoUsesLeft(int left, int max);
+
+  /// No description provided for @adminPromoRedeemedPct.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% redeemed'**
+  String adminPromoRedeemedPct(int percent);
+
+  /// No description provided for @adminPromoToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} active'**
+  String adminPromoToggleLabel(String code);
+
+  /// No description provided for @adminPromoEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {code}'**
+  String adminPromoEdit(String code);
+
+  /// No description provided for @adminPromoEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No promo codes yet'**
+  String get adminPromoEmptyTitle;
+
+  /// No description provided for @adminPromoEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first discount voucher to welcome new customers.'**
+  String get adminPromoEmptyBody;
+
+  /// No description provided for @adminPromoCreateVoucher.
+  ///
+  /// In en, this message translates to:
+  /// **'Create voucher'**
+  String get adminPromoCreateVoucher;
+
+  /// No description provided for @adminPromoEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No codes in this list'**
+  String get adminPromoEmptyFilter;
+
+  /// No description provided for @adminPromoNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No codes match “{query}”'**
+  String adminPromoNoResults(String query);
+
+  /// No description provided for @adminPromoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load promo codes'**
+  String get adminPromoError;
+
+  /// No description provided for @adminPromoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading promo codes'**
+  String get adminPromoLoading;
+
+  /// No description provided for @adminPromoCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create promo code'**
+  String get adminPromoCreateTitle;
+
+  /// No description provided for @adminPromoCreateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a discount voucher'**
+  String get adminPromoCreateSubtitle;
+
+  /// No description provided for @adminPromoEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The code itself can\'t be changed.'**
+  String get adminPromoEditSubtitle;
+
+  /// No description provided for @adminPromoCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code'**
+  String get adminPromoCodeLabel;
+
+  /// No description provided for @adminPromoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. SUMMER20'**
+  String get adminPromoCodeHint;
+
+  /// No description provided for @adminPromoPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount percent'**
+  String get adminPromoPercentLabel;
+
+  /// No description provided for @adminPromoPercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1–100'**
+  String get adminPromoPercentHint;
+
+  /// No description provided for @adminPromoMaxUsesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum uses'**
+  String get adminPromoMaxUsesLabel;
+
+  /// No description provided for @adminPromoMaxUsesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 150'**
+  String get adminPromoMaxUsesHint;
+
+  /// No description provided for @adminPromoUsedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Used so far: {count}'**
+  String adminPromoUsedSoFar(int count);
+
+  /// No description provided for @adminPromoCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create code'**
+  String get adminPromoCreateButton;
+
+  /// No description provided for @adminPromoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get adminPromoSave;
+
+  /// No description provided for @adminPromoErrCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get adminPromoErrCodeRequired;
+
+  /// No description provided for @adminPromoErrCodeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–20 letters or digits, no spaces'**
+  String get adminPromoErrCodeFormat;
+
+  /// No description provided for @adminPromoErrCodeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This code already exists'**
+  String get adminPromoErrCodeTaken;
+
+  /// No description provided for @adminPromoErrPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100'**
+  String get adminPromoErrPercent;
+
+  /// No description provided for @adminPromoErrMaxUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100,000'**
+  String get adminPromoErrMaxUses;
+
+  /// No description provided for @adminPromoErrBelowUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be less than the {count} uses so far'**
+  String adminPromoErrBelowUsed(int count);
+
+  /// No description provided for @adminPromoCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} created'**
+  String adminPromoCreated(String code);
+
+  /// No description provided for @adminPromoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} saved'**
+  String adminPromoSaved(String code);
+
+  /// No description provided for @adminPromoActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} activated'**
+  String adminPromoActivated(String code);
+
+  /// No description provided for @adminPromoDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} deactivated'**
+  String adminPromoDeactivated(String code);
 }
 
 class _AppLocalizationsDelegate

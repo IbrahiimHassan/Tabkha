@@ -87,6 +87,31 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // AL-9 admin promo codes. promoCodes is Islam's collection (doc id ==
+    // code). Admins manage codes; usedCount is written only by the checkout
+    // Cloud Function (Admin SDK), never by a client. Customers have no client
+    // access: checkout validates codes on the server.
+    function validPromoNumbers(d) {
+      return d.percent is int && d.percent >= 1 && d.percent <= 100
+          && d.maxUses is int && d.maxUses >= 1 && d.maxUses <= 100000
+          && d.active is bool;
+    }
+    match /promoCodes/{code} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['code', 'percent', 'maxUses', 'usedCount', 'active'])
+                    && request.resource.data.code == code
+                    && code.matches('^[A-Z0-9]{3,20}$')
+                    && request.resource.data.usedCount == 0
+                    && validPromoNumbers(request.resource.data);
+      allow update: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['code', 'percent', 'maxUses', 'usedCount', 'active'])
+                    && !changed().hasAny(['code', 'usedCount'])
+                    && validPromoNumbers(request.resource.data)
+                    && request.resource.data.maxUses >= resource.data.usedCount;
+      allow delete: if false;
+    }
+
     // AL-6: reviews are shown on Cook Profile to any signed-in user. Doc id
     // == order id. Client writes (once per delivered order) arrive with AL-8.
     match /reviews/{orderId} {

@@ -79,4 +79,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('profile-name')), findsOneWidget);
   });
+
+  testWidgets('MOCK app: admin creates SUMMER20 and switches it off', (
+    tester,
+  ) async {
+    await pumpTabkha(tester);
+    await loginAs(tester, 'admin@tabkha.test');
+    await tester.tap(find.byKey(const Key('admin-nav-promo')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('promo-WELCOME10')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('promo-create')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('promo-field-code')),
+      'summer20',
+    );
+    await tester.enterText(find.byKey(const Key('promo-field-percent')), '20');
+    await tester.enterText(find.byKey(const Key('promo-field-max')), '150');
+    await tester.ensureVisible(find.byKey(const Key('promo-submit')));
+    await tester.tap(find.byKey(const Key('promo-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('SUMMER20 created'), findsOneWidget);
+
+    final toggle = find.byKey(const ValueKey('promo-toggle-SUMMER20'));
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text('SUMMER20 deactivated'), findsOneWidget);
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+  });
 }

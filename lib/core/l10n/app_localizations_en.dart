@@ -1531,9 +1531,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminNavPromoCodes => 'Promo codes';
 
   @override
-  String get adminComingSoon => 'Coming soon';
-
-  @override
   String get adminQueueSubtitle =>
       'Review home kitchens and food safety details';
 
@@ -1824,5 +1821,170 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String adminReinstated(String kitchen) {
     return '$kitchen reinstated';
+  }
+
+  @override
+  String get adminPromoSubtitle => 'Discount vouchers for Tabkha customers';
+
+  @override
+  String get adminPromoCreateTooltip => 'Create promo code';
+
+  @override
+  String get adminPromoLive => 'Live vouchers';
+
+  @override
+  String adminPromoOfTotal(int total) {
+    return '/ $total total';
+  }
+
+  @override
+  String get adminPromoRedeemed => 'Redeemed';
+
+  @override
+  String get adminPromoOrders => 'orders';
+
+  @override
+  String get adminPromoSearchHint => 'Search by code';
+
+  @override
+  String get adminPromoFilterActive => 'Active';
+
+  @override
+  String get adminPromoFilterInactive => 'Inactive';
+
+  @override
+  String get adminPromoActive => 'Active';
+
+  @override
+  String get adminPromoInactive => 'Inactive';
+
+  @override
+  String get adminPromoExhausted => 'Exhausted';
+
+  @override
+  String adminPromoPercentOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String adminPromoUsesLeft(int left, int max) {
+    return 'Uses left: $left of $max';
+  }
+
+  @override
+  String adminPromoRedeemedPct(int percent) {
+    return '$percent% redeemed';
+  }
+
+  @override
+  String adminPromoToggleLabel(String code) {
+    return '$code active';
+  }
+
+  @override
+  String adminPromoEdit(String code) {
+    return 'Edit $code';
+  }
+
+  @override
+  String get adminPromoEmptyTitle => 'No promo codes yet';
+
+  @override
+  String get adminPromoEmptyBody =>
+      'Create your first discount voucher to welcome new customers.';
+
+  @override
+  String get adminPromoCreateVoucher => 'Create voucher';
+
+  @override
+  String get adminPromoEmptyFilter => 'No codes in this list';
+
+  @override
+  String adminPromoNoResults(String query) {
+    return 'No codes match “$query”';
+  }
+
+  @override
+  String get adminPromoError => 'Unable to load promo codes';
+
+  @override
+  String get adminPromoLoading => 'Loading promo codes';
+
+  @override
+  String get adminPromoCreateTitle => 'Create promo code';
+
+  @override
+  String get adminPromoCreateSubtitle => 'Generate a discount voucher';
+
+  @override
+  String get adminPromoEditSubtitle => 'The code itself can\'t be changed.';
+
+  @override
+  String get adminPromoCodeLabel => 'Promo code';
+
+  @override
+  String get adminPromoCodeHint => 'e.g. SUMMER20';
+
+  @override
+  String get adminPromoPercentLabel => 'Discount percent';
+
+  @override
+  String get adminPromoPercentHint => '1–100';
+
+  @override
+  String get adminPromoMaxUsesLabel => 'Maximum uses';
+
+  @override
+  String get adminPromoMaxUsesHint => 'e.g. 150';
+
+  @override
+  String adminPromoUsedSoFar(int count) {
+    return 'Used so far: $count';
+  }
+
+  @override
+  String get adminPromoCreateButton => 'Create code';
+
+  @override
+  String get adminPromoSave => 'Save changes';
+
+  @override
+  String get adminPromoErrCodeRequired => 'Enter a code';
+
+  @override
+  String get adminPromoErrCodeFormat => 'Use 3–20 letters or digits, no spaces';
+
+  @override
+  String get adminPromoErrCodeTaken => 'This code already exists';
+
+  @override
+  String get adminPromoErrPercent => 'Enter a whole number from 1 to 100';
+
+  @override
+  String get adminPromoErrMaxUses => 'Enter a whole number from 1 to 100,000';
+
+  @override
+  String adminPromoErrBelowUsed(int count) {
+    return 'Can\'t be less than the $count uses so far';
+  }
+
+  @override
+  String adminPromoCreated(String code) {
+    return '$code created';
+  }
+
+  @override
+  String adminPromoSaved(String code) {
+    return '$code saved';
+  }
+
+  @override
+  String adminPromoActivated(String code) {
+    return '$code activated';
+  }
+
+  @override
+  String adminPromoDeactivated(String code) {
+    return '$code deactivated';
   }
 }
