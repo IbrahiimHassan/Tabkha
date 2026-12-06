@@ -78,6 +78,35 @@ is unavailable in this mode. Use plain `flutter run` with a Firebase customer
 account to test cash orders or Paymob sandbox payments. Stop and relaunch the app
 when switching modes; hot reload does not change the build flag.
 
+## Cook orders (IS-5)
+
+Verified cooks land on a kitchen dashboard with **View orders**. The order queue
+has **New**, **Active**, and **Done** tabs, with live counts and order details.
+Actions follow the server workflow: accept or reject a new order, start preparing,
+mark ready, then either dispatch delivery or confirm pickup, and finally mark
+delivered. Rejection requires confirmation. Each request includes the expected
+status, and the UI waits for the order stream instead of changing status locally.
+
+To try the UI without Firebase, use mock mode above and sign in as
+`cook@tabkha.test` / `password123`. An empty mock order box is seeded with a new
+pickup, a delivery in preparation, and a completed order. Status edits persist
+in the separate mock Hive box. Existing mock orders are preserved on restart.
+
+In Firebase mode, orders and status actions use `FirebaseOrderRepository` and the
+existing `updateOrderStatus` callable in `europe-west1`. Sign in as the verified
+cook whose UID owns the orders. The seeded `stitch_om_ahmed` kitchen has no login
+credentials by default; its existing Auth user needs a sign-in method before
+using it on a device. Never replace it with a different UID to test its orders.
+
+The screens follow Stitch Part 4's **30 Incoming Orders** and **31 Order Details**,
+with the landing page based on Part 3. They display the shared Order's item
+snapshots, payment/fulfillment type, totals, commission and recorded timeline.
+Customer contact information, delivery addresses, special notes and dish photos
+are not part of the shared Order read contract and are not displayed. Countdown
+timers, rejection reasons, refunds, ledger payouts and push notifications need
+their respective backend workflows. Arabic, RTL and large-text layouts are
+included.
+
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.
 - Main's profile, cook onboarding, dish management, Snap & Speak, and push-token

@@ -2000,4 +2000,226 @@ class AppLocalizationsAr extends AppLocalizations {
   String adminPromoDeactivated(String code) {
     return 'تم إيقاف $code';
   }
+
+  @override
+  String get cookOrdersKitchenLabel => 'مطبخ طبخة';
+
+  @override
+  String get cookOrdersTitle => 'الطلبات';
+
+  @override
+  String get cookOrdersDishes => 'الأطباق';
+
+  @override
+  String get cookOrdersVerified => 'مطبخ موثّق';
+
+  @override
+  String get cookOrdersNew => 'جديدة';
+
+  @override
+  String get cookOrdersActive => 'جارية';
+
+  @override
+  String get cookOrdersDone => 'منتهية';
+
+  @override
+  String get cookOrdersNewHint =>
+      'طلب جديد لأكل بيتي! راجع الطلب لقبوله أو رفضه.';
+
+  @override
+  String get cookOrdersEmptyNew => 'لا توجد طلبات جديدة بعد';
+
+  @override
+  String get cookOrdersEmptyActive => 'لا توجد طلبات جارية';
+
+  @override
+  String get cookOrdersEmptyDone => 'لا توجد طلبات منتهية بعد';
+
+  @override
+  String get cookOrdersEmptyHint =>
+      'تظهر الطلبات هنا تلقائيًا عند استلامها وإكمالها في مطبخك.';
+
+  @override
+  String get cookOrdersLoadError =>
+      'تعذّر تحميل الطلبات مباشرة. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get cookOrdersRetry => 'إعادة المحاولة';
+
+  @override
+  String get cookOrdersViewOrders => 'عرض الطلبات';
+
+  @override
+  String get cookOrdersAddDish => 'إضافة طبق';
+
+  @override
+  String cookOrdersGreeting(String name) {
+    return 'أهلًا، $name';
+  }
+
+  @override
+  String cookOrdersWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب جديد بانتظارك',
+      many: '$count طلبًا جديدًا بانتظارك',
+      few: '$count طلبات جديدة بانتظارك',
+      two: 'طلبان جديدان بانتظارك',
+      one: 'طلب جديد بانتظارك',
+      zero: 'لا توجد طلبات جديدة بانتظارك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookOrdersActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلب قيد التجهيز',
+      many: '$count طلبًا قيد التجهيز',
+      few: '$count طلبات قيد التجهيز',
+      two: 'طلبان قيد التجهيز',
+      one: 'طلب قيد التجهيز',
+      zero: 'لا توجد طلبات قيد التجهيز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookOrderNumber(String id) {
+    return 'الطلب #$id';
+  }
+
+  @override
+  String get cookOrderDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get cookOrderPlaced => 'جديد';
+
+  @override
+  String get cookOrderAccepted => 'مقبول';
+
+  @override
+  String get cookOrderPreparing => 'قيد التجهيز';
+
+  @override
+  String get cookOrderReady => 'جاهز';
+
+  @override
+  String get cookOrderOutForDelivery => 'في الطريق للتوصيل';
+
+  @override
+  String get cookOrderPickedUp => 'تم الاستلام';
+
+  @override
+  String get cookOrderDelivered => 'تم التسليم';
+
+  @override
+  String get cookOrderRated => 'تم التقييم';
+
+  @override
+  String get cookOrderRejected => 'مرفوض';
+
+  @override
+  String get cookOrderCancelled => 'ملغي';
+
+  @override
+  String get cookOrderAccept => 'قبول الطلب';
+
+  @override
+  String get cookOrderReject => 'رفض الطلب';
+
+  @override
+  String get cookOrderStartPreparing => 'بدء التجهيز';
+
+  @override
+  String get cookOrderMarkReady => 'الطلب جاهز';
+
+  @override
+  String get cookOrderDispatch => 'بدء التوصيل';
+
+  @override
+  String get cookOrderPickUp => 'تأكيد الاستلام';
+
+  @override
+  String get cookOrderMarkDelivered => 'تأكيد التسليم';
+
+  @override
+  String get cookOrderUpdating => 'جارٍ تحديث الطلب…';
+
+  @override
+  String get cookOrderNetworkError =>
+      'تعذّر تحديث الطلب. تحقّق من الاتصال ثم حاول مجددًا.';
+
+  @override
+  String get cookOrderStaleError =>
+      'تغيّر هذا الطلب. راجع حالته الحالية قبل المحاولة مجددًا.';
+
+  @override
+  String get cookOrderPermissionError =>
+      'يلزم حساب مطبخ موثّق لإدارة هذه الطلبات.';
+
+  @override
+  String get cookOrderMissing =>
+      'لم يتم العثور على الطلب أو أنه غير متاح لمطبخك.';
+
+  @override
+  String get cookOrderUpdateError => 'تعذّر تحديث الطلب. حاول مجددًا.';
+
+  @override
+  String cookOrderRejectTitle(String id) {
+    return 'رفض الطلب #$id؟';
+  }
+
+  @override
+  String get cookOrderRejectBody =>
+      'ستتغير حالة الطلب إلى مرفوض. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get cookOrderRejectCardNote =>
+      'رفض الطلب لا يُعيد المبلغ المدفوع بالبطاقة تلقائيًا.';
+
+  @override
+  String get cookOrderKeep => 'الاحتفاظ بالطلب';
+
+  @override
+  String get cookOrderDelivery => 'توصيل من المطبخ';
+
+  @override
+  String get cookOrderPickup => 'استلام من المطبخ';
+
+  @override
+  String get cookOrderCardPayment => 'مدفوع إلكترونيًا';
+
+  @override
+  String get cookOrderCashPayment => 'الدفع نقدًا عند التسليم';
+
+  @override
+  String get cookOrderTotal => 'إجمالي الطلب';
+
+  @override
+  String get cookOrderViewDetails => 'عرض التفاصيل';
+
+  @override
+  String get cookOrderItemsTitle => 'الأطباق المطلوبة';
+
+  @override
+  String get cookOrderSubtotal => 'إجمالي الأطباق';
+
+  @override
+  String cookOrderPromo(String code) {
+    return 'كود الخصم: $code';
+  }
+
+  @override
+  String get cookOrderCommission => 'عمولة المنصة';
+
+  @override
+  String get cookOrderTimeline => 'مراحل تجهيز الطلب';
+
+  @override
+  String get cookOrderFinished =>
+      'انتهى هذا الطلب. لا توجد إجراءات أخرى متاحة.';
 }

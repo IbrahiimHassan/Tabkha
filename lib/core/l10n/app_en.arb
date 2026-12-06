@@ -1064,5 +1064,107 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cookOrdersKitchenLabel": "TABKHA KITCHEN",
+  "cookOrdersTitle": "Orders",
+  "cookOrdersDishes": "Dishes",
+  "cookOrdersVerified": "Verified kitchen",
+  "cookOrdersNew": "New",
+  "cookOrdersActive": "Active",
+  "cookOrdersDone": "Done",
+  "cookOrdersNewHint": "A fresh homestyle request! Review the order to accept it or decline.",
+  "cookOrdersEmptyNew": "No new orders yet",
+  "cookOrdersEmptyActive": "No active orders",
+  "cookOrdersEmptyDone": "No finished orders yet",
+  "cookOrdersEmptyHint": "Orders appear here automatically as your kitchen receives and completes them.",
+  "cookOrdersLoadError": "Could not load live orders. Check your connection and try again.",
+  "cookOrdersRetry": "Retry",
+  "cookOrdersViewOrders": "View orders",
+  "cookOrdersAddDish": "Add dish",
+  "cookOrdersGreeting": "Welcome, {name}",
+  "@cookOrdersGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrdersWaiting": "{count, plural, =0{No new orders waiting} =1{1 new order waiting} other{{count} new orders waiting}}",
+  "@cookOrdersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrdersActiveCount": "{count, plural, =0{No orders in progress} =1{1 order in progress} other{{count} orders in progress}}",
+  "@cookOrdersActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrderNumber": "Order #{id}",
+  "@cookOrderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderDetailsTitle": "Order details",
+  "cookOrderPlaced": "Placed",
+  "cookOrderAccepted": "Accepted",
+  "cookOrderPreparing": "Preparing",
+  "cookOrderReady": "Ready",
+  "cookOrderOutForDelivery": "Out for delivery",
+  "cookOrderPickedUp": "Picked up",
+  "cookOrderDelivered": "Delivered",
+  "cookOrderRated": "Rated",
+  "cookOrderRejected": "Rejected",
+  "cookOrderCancelled": "Cancelled",
+  "cookOrderAccept": "Accept order",
+  "cookOrderReject": "Reject order",
+  "cookOrderStartPreparing": "Start preparing",
+  "cookOrderMarkReady": "Mark ready",
+  "cookOrderDispatch": "Out for delivery",
+  "cookOrderPickUp": "Mark picked up",
+  "cookOrderMarkDelivered": "Mark delivered",
+  "cookOrderUpdating": "Updating order…",
+  "cookOrderNetworkError": "Could not update the order. Check your connection, then try the action again.",
+  "cookOrderStaleError": "This order has changed. Check its latest status before trying again.",
+  "cookOrderPermissionError": "A verified kitchen account is required to manage these orders.",
+  "cookOrderMissing": "This order was not found or is unavailable to your kitchen.",
+  "cookOrderUpdateError": "Could not update the order. Please try again.",
+  "cookOrderRejectTitle": "Reject order #{id}?",
+  "@cookOrderRejectTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderRejectBody": "The order will be marked as rejected. You cannot undo this action.",
+  "cookOrderRejectCardNote": "Rejecting this order does not automatically refund its card payment.",
+  "cookOrderKeep": "Keep order",
+  "cookOrderDelivery": "Cook delivers",
+  "cookOrderPickup": "Customer pickup",
+  "cookOrderCardPayment": "Paid online",
+  "cookOrderCashPayment": "Cash on handoff",
+  "cookOrderTotal": "Order total",
+  "cookOrderViewDetails": "View details",
+  "cookOrderItemsTitle": "Ordered dishes",
+  "cookOrderSubtotal": "Items subtotal",
+  "cookOrderPromo": "Promo code: {code}",
+  "@cookOrderPromo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderCommission": "Platform commission",
+  "cookOrderTimeline": "Preparation timeline",
+  "cookOrderFinished": "This order is finished. No further actions are available."
 }

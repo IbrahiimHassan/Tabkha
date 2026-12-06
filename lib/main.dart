@@ -16,6 +16,7 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
+import 'core/seed_data.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/promo_codes/promo_code_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
@@ -44,6 +45,7 @@ import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
+import 'features/orders/cook_orders_controller.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
 import 'features/snap_speak/listing_service.dart';
@@ -124,6 +126,11 @@ Future<void> main() async {
     kUseMockBackend ? 'tabkha_mock_orders' : 'tabkha_orders',
   );
   final orders = LocalOrderRepository(box: orderBox);
+  if (kUseMockBackend && orderBox.isEmpty) {
+    for (final order in SeedData.orders) {
+      await orders.create(order);
+    }
+  }
   runApp(
     TabkhaApp(
       auth: AuthController(
@@ -142,7 +149,9 @@ Future<void> main() async {
       recommendations: recommendations,
       kitchens: kUseMockBackend ? null : FirestoreKitchenSource(),
       users: users,
-      verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
+      verificationWriter: kUseMockBackend
+          ? null
+          : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
       reviews: kUseMockBackend
@@ -280,6 +289,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final LocalOrderRepository _orderCache =
       widget.orderCache ?? LocalOrderRepository();
   late final OrderRepository _orders = widget.orders ?? _orderCache;
+  late final CookOrdersController _cookOrders = CookOrdersController(_orders);
   late final NearbyCooksSource _nearbyCooks =
       widget.nearbyCooks ?? MockNearbyCooksSource.live(_vendors);
   late final VendorStatsRepository _vendorStats =
@@ -293,8 +303,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final UserRepository _users = widget.users ?? MockUserRepository();
   late final VerificationWriter _verificationWriter =
       widget.verificationWriter ?? RepositoryVerificationWriter(_vendors);
-  late final IdPhotoSource _idPhotos =
-      widget.idPhotos ?? MemoryIdPhotoSource();
+  late final IdPhotoSource _idPhotos = widget.idPhotos ?? MemoryIdPhotoSource();
   MockVendorStatusTrigger? _vendorTrigger;
   late final PromoCodeRepository _promoCodes =
       widget.promoCodes ?? MockPromoCodeRepository();
@@ -309,6 +318,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
     super.initState();
     widget.auth.addListener(_syncCartCustomer);
     _syncCartCustomer();
+    widget.auth.addListener(_syncCookOrders);
+    _syncCookOrders();
     widget.auth.addListener(_syncOnboardingUser);
     _syncOnboardingUser();
     widget.auth.addListener(_syncPushToken);
@@ -328,6 +339,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
     unawaited(
       _cart.setCustomer(user?.role == UserRole.customer ? user!.uid : null),
     );
+  }
+
+  void _syncCookOrders() {
+    final session = widget.auth.session;
+    final verifiedCook =
+        session.user?.role == UserRole.cook &&
+        session.vendor?.isVerified == true &&
+        session.vendor?.verificationStatus == VerificationStatus.verified;
+    unawaited(_cookOrders.setVendor(verifiedCook ? session.user!.uid : null));
   }
 
   void _syncSnapUser() {
@@ -358,6 +378,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
   @override
   void dispose() {
     widget.auth.removeListener(_syncCartCustomer);
+    widget.auth.removeListener(_syncCookOrders);
     widget.auth.removeListener(_syncOnboardingUser);
     widget.auth.removeListener(_syncPushToken);
     widget.auth.removeListener(_syncSnapUser);
@@ -365,6 +386,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
     _snap.dispose();
     _onboarding.dispose();
     _checkout.dispose();
+    _cookOrders.dispose();
     _cart.dispose();
     if (widget.orderCache == null) _orderCache.dispose();
     _router.dispose();
@@ -386,6 +408,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _checkout),
         Provider<OrderRepository>.value(value: _orders),
+        ChangeNotifierProvider.value(value: _cookOrders),
         Provider<NearbyCooksSource>.value(value: _nearbyCooks),
         Provider<VendorStatsRepository>.value(value: _vendorStats),
         Provider<RecommendationRepository>.value(value: _recommendations),
