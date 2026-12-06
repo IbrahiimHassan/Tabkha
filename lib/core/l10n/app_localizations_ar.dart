@@ -10,6 +10,9 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get notificationView => 'عرض';
+
+  @override
   String get appName => 'طبخة';
 
   @override

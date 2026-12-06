@@ -116,7 +116,7 @@ with the landing page based on Part 3. They display the shared Order's item
 snapshots, payment/fulfillment type, totals, commission and recorded timeline.
 Customer contact information, delivery addresses, special notes and dish photos
 are not part of the shared Order read contract and are not displayed. Countdown
-timers, rejection reasons, refunds, ledger payouts and push notifications need
+timers, rejection reasons, refunds and ledger payouts need
 their respective backend workflows. Arabic, RTL and large-text layouts are
 included.
 
@@ -144,8 +144,36 @@ Progress times come only from `statusHistory`; unrecorded future steps have no
 estimated arrival times. Cook profiles are linked when publicly available.
 Cook phone numbers, rejection reasons, and the rating action need additional
 data/workflows and are not fabricated from the Stitch examples. Cancellation
-does not automatically refund card payments. Phone push notifications remain
-part of IS-11/12 and are not needed for an open tracking screen to update.
+does not automatically refund card payments. Phone pushes use the separate
+IS-11/12 triggers below; the tracking screen continues to use Firestore streams.
+
+## Android notifications (IS-6, IS-11/12)
+
+After deploying the order-event triggers, new orders push to the owning cook and
+status changes push to the owning customer. The Android app requests notification
+permission and registers the installation with the existing user token array.
+Tokens are detached before logout/account replacement; rotation and stale async
+results are handled without moving a device to the previous account.
+
+While Tabkha is open, a dismissible banner offers **View**. In the background or
+after normal app termination, Android displays the phone notification. Tapping
+opens cook order details or customer tracking with Home/Dashboard as the back
+destination. Cold-start taps wait for session restoration or sign-in; wrong-user
+intents are discarded. Existing kitchen-verification notification taps open the
+cook's current verification state. Arabic, RTL and large text are supported.
+Permission denial does not prevent checkout or live tracking. Android force-stop
+blocks FCM until the app is opened again. iOS setup is outside this feature.
+
+Mock mode uses a no-op notification service and sends no real pushes. Tests inject
+messages into the same routing/banner logic. For live acceptance, run Firebase
+mode on two Google APIs/Play-enabled Android devices, grant notification
+permission, place a fresh order, and test both recipients with the app open,
+backgrounded, and normally closed. Check pickup/delivery, rejection/cancellation,
+notification taps, logout/login, and one `ledger/{orderId}` after delivery.
+
+The backend records delivered cook revenue independently of push success. See
+[order trigger contracts and targeted deployment](functions/README.md#order-notifications-and-delivery-ledger-is-1112).
+The earnings screen remains separate IS-9 work.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

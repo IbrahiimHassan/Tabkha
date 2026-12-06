@@ -9,10 +9,17 @@ class FirebaseAuthRepository implements AuthRepository {
     : _auth = auth ?? FirebaseAuth.instance;
   final FirebaseAuth _auth;
 
+  /// Detach this installation before losing the old user's write permissions.
+  Future<void> Function()? beforeSessionChange;
+  Future<void> Function(String uid)? restorePushRegistration;
+
   Future<T> _wrap<T>(Future<T> Function() f) async {
     try {
       return await f();
     } on FirebaseAuthException catch (e) {
+      // A failed account switch leaves the old account signed in.
+      final uid = _auth.currentUser?.uid;
+      if (uid != null) await restorePushRegistration?.call(uid);
       throw AuthException(e.code);
     }
   }
@@ -24,6 +31,7 @@ class FirebaseAuthRepository implements AuthRepository {
   @override
   Future<String> registerWithEmail(String email, String password) =>
       _wrap(() async {
+        if (_auth.currentUser != null) await beforeSessionChange?.call();
         final c = await _auth.createUserWithEmailAndPassword(
           email: email,
           password: password,
@@ -33,6 +41,7 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<String> signIn(String email, String password) => _wrap(() async {
+    if (_auth.currentUser != null) await beforeSessionChange?.call();
     final c = await _auth.signInWithEmailAndPassword(
       email: email,
       password: password,
@@ -44,7 +53,10 @@ class FirebaseAuthRepository implements AuthRepository {
   String? get currentEmail => _auth.currentUser?.email;
 
   @override
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    await beforeSessionChange?.call();
+    await _auth.signOut();
+  }
 
   @override
   Future<void> sendPasswordReset(String email) =>

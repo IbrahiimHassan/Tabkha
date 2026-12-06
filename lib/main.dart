@@ -55,6 +55,8 @@ import 'features/vendor_onboarding/onboarding_storage.dart';
 import 'features/vendor_onboarding/photo_picker.dart';
 import 'firebase_options.dart';
 import 'services/fcm/push_token_registrar.dart';
+import 'services/fcm/push_notification_service.dart';
+import 'services/fcm/notification_host.dart';
 import 'services/functions/firebase_listing_service.dart';
 import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
@@ -91,7 +93,11 @@ Future<void> main() async {
   final NearbyCooksSource? nearbyCooks;
   final VendorStatsRepository vendorStats;
   final RecommendationRepository recommendations;
+  final PushTokenRegistrar pushTokens;
+  final PushNotificationService notifications;
   if (kUseMockBackend) {
+    pushTokens = const NoopPushTokenRegistrar();
+    notifications = const NoopPushNotificationService();
     auth = MockAuthRepository(seeded: true);
     users = MockUserRepository();
     vendors = MockVendorRepository();
@@ -104,7 +110,11 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    auth = FirebaseAuthRepository();
+    pushTokens = FirebasePushTokenRegistrar();
+    notifications = FirebasePushNotificationService();
+    auth = FirebaseAuthRepository()
+      ..beforeSessionChange = pushTokens.unregister
+      ..restorePushRegistration = pushTokens.register;
     users = FirestoreUserRepository();
     vendors = FirestoreVendorRepository();
     dishes = FirestoreDishRepository();
@@ -174,9 +184,8 @@ Future<void> main() async {
       voiceRecorder: RecordVoiceRecorder(),
       imageLabeler: MlKitImageLabeler(),
       draftStorage: HiveSnapDraftStorage(snapBox),
-      pushTokens: kUseMockBackend
-          ? const NoopPushTokenRegistrar()
-          : FirebasePushTokenRegistrar(),
+      pushTokens: pushTokens,
+      notifications: notifications,
       cartStorage: cartStorage,
       initialCart: kDebugMode ? (mockCommerce?.initialCart ?? demoCart) : null,
       orderCache: orders,
@@ -198,6 +207,7 @@ class TabkhaApp extends StatefulWidget {
     this.photoPicker,
     this.geocoder,
     this.pushTokens,
+    this.notifications,
     this.listingService,
     this.voiceRecorder,
     this.imageLabeler,
@@ -235,6 +245,7 @@ class TabkhaApp extends StatefulWidget {
 
   /// Saves the device push token for the signed-in user. No-op when omitted.
   final PushTokenRegistrar? pushTokens;
+  final PushNotificationService? notifications;
 
   /// Snap & Speak (IB-10/11). Default to in-memory fakes when not supplied.
   final ListingService? listingService;
@@ -373,15 +384,17 @@ class _TabkhaAppState extends State<TabkhaApp> {
   }
 
   String? _pushTokenFor;
+  late final PushTokenRegistrar _pushTokens =
+      widget.pushTokens ?? const NoopPushTokenRegistrar();
 
   void _syncPushToken() {
     final uid = widget.auth.session.user?.uid;
     if (uid == _pushTokenFor) return;
     _pushTokenFor = uid;
     if (uid != null) {
-      unawaited(
-        (widget.pushTokens ?? const NoopPushTokenRegistrar()).register(uid),
-      );
+      unawaited(_pushTokens.register(uid));
+    } else {
+      unawaited(_pushTokens.unregister());
     }
   }
 
@@ -399,6 +412,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
     widget.auth.removeListener(_syncOnboardingUser);
     widget.auth.removeListener(_syncPushToken);
     widget.auth.removeListener(_syncSnapUser);
+    _pushTokens.dispose();
     _vendorTrigger?.dispose();
     _snap.dispose();
     _onboarding.dispose();
@@ -454,7 +468,17 @@ class _TabkhaAppState extends State<TabkhaApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => scale.wrap(context, child!),
+          builder: (context, child) => scale.wrap(
+            context,
+            NotificationHost(
+              service:
+                  widget.notifications ?? const NoopPushNotificationService(),
+              auth: widget.auth,
+              orders: _orders,
+              router: _router,
+              child: child!,
+            ),
+          ),
         ),
       ),
     );
