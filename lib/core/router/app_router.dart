@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/screens/admin_promo_codes_screen.dart';
+import '../../features/admin/screens/admin_queue_screen.dart';
+import '../../features/admin/screens/admin_shell.dart';
+import '../../features/admin/screens/admin_vendors_screen.dart';
+import '../../features/admin/screens/application_review_screen.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
@@ -13,6 +18,10 @@ import '../../features/checkout/screens/checkout_screen.dart';
 import '../../features/checkout/screens/order_placed_screen.dart';
 import '../../features/dishes/screens/edit_dish_screen.dart';
 import '../../features/dishes/screens/my_dishes_screen.dart';
+import '../../features/discovery/screens/cook_profile_screen.dart';
+import '../../features/discovery/dish_details_controller.dart';
+import '../../features/discovery/screens/customer_home_screen.dart';
+import '../../features/discovery/screens/dish_details_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
@@ -120,11 +129,30 @@ GoRouter buildRouter(AuthController auth) {
         builder: (_, state) =>
             OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
       ),
-      // Destinations owned by other stories: placeholders until they are built.
       GoRoute(
         path: AppPaths.customerHome,
         name: AppRoutes.customerHome,
-        builder: (_, _) => placeholder((l) => l.customerHomeTitle),
+        builder: (_, _) => const CustomerHomeScreen(),
+      ),
+      // Destinations owned by other stories: placeholders until they are built.
+      GoRoute(
+        path: AppPaths.cookProfile,
+        name: AppRoutes.cookProfile,
+        builder: (_, state) => CookProfileScreen(
+          vendorId: state.pathParameters['vendorId']!,
+          distanceKm: state.extra is double ? state.extra as double : null,
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.dishDetails,
+        name: AppRoutes.dishDetails,
+        builder: (_, state) => DishDetailsScreen(
+          dishId: state.pathParameters['dishId']!,
+          fromVendorId: switch (state.extra) {
+            FromCookProfile(:final vendorId) => vendorId,
+            _ => null,
+          },
+        ),
       ),
       GoRoute(
         path: AppPaths.cookDashboard,
@@ -161,10 +189,45 @@ GoRouter buildRouter(AuthController auth) {
         name: AppRoutes.onboardingStep3,
         builder: (_, _) => const OnboardingStep3Screen(),
       ),
+      // Admin (AL-2): bottom-nav shell; route_guard keeps /admin/* admin-only.
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AdminShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminQueue,
+                name: AppRoutes.adminQueue,
+                builder: (_, _) => const AdminQueueScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminVendors,
+                name: AppRoutes.adminVendors,
+                builder: (_, _) => const AdminVendorsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminPromoCodes,
+                name: AppRoutes.adminPromoCodes,
+                builder: (_, _) => const AdminPromoCodesScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
       GoRoute(
-        path: AppPaths.adminQueue,
-        name: AppRoutes.adminQueue,
-        builder: (_, _) => placeholder((l) => l.adminQueueTitle),
+        path: AppPaths.adminApplicationReview,
+        name: AppRoutes.adminApplicationReview,
+        builder: (_, state) => ApplicationReviewScreen(
+          vendorId: state.pathParameters['vendorId']!,
+        ),
       ),
     ],
   );

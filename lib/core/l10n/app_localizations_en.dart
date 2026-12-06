@@ -201,7 +201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTitle => 'Set up your kitchen';
 
   @override
-  String get adminQueueTitle => 'Application queue';
+  String get adminQueueTitle => 'Applications';
 
   @override
   String get settingsTitle => 'Settings';
@@ -1051,4 +1051,940 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardPaymentReview =>
       'Your payment was received, but the order needs review. Please do not pay again.';
+
+  @override
+  String get homeBrand => 'Tabkha • طبخة';
+
+  @override
+  String get homeSearchTooltip => 'Search';
+
+  @override
+  String get homeOffline => 'No connection, showing saved menus';
+
+  @override
+  String get homeLocationCurrent => 'Current location';
+
+  @override
+  String get homeLocationDefault => 'Cairo (default)';
+
+  @override
+  String get homeLocationTooltip => 'Update my location';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String homeCartTooltip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cart, $count items',
+      one: 'Cart, 1 item',
+      zero: 'Cart, empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'Hello';
+
+  @override
+  String get homeSubtitle => 'What are you craving today?';
+
+  @override
+  String get homeSearchHint => 'Search dishes or cooks';
+
+  @override
+  String get homeAllFilters => 'All filters';
+
+  @override
+  String get homeFilterDiet => 'Diet';
+
+  @override
+  String get homeFilterAllergens => 'Allergens';
+
+  @override
+  String get homeFilterPrice => 'Price';
+
+  @override
+  String get homeFilterRating => 'Rating';
+
+  @override
+  String get homeFilterDistance => 'Distance';
+
+  @override
+  String get homeAny => 'Any';
+
+  @override
+  String get homeDone => 'Done';
+
+  @override
+  String get homeClearFilters => 'Clear filters';
+
+  @override
+  String homeAvoidOne(String allergen) {
+    return 'No $allergen';
+  }
+
+  @override
+  String homeAvoidMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Avoiding $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAvoidHint => 'Hide dishes that contain:';
+
+  @override
+  String homePriceUpTo(String price) {
+    return 'Up to $price EGP';
+  }
+
+  @override
+  String homeRatingAtLeast(String rating) {
+    return '$rating★ & up';
+  }
+
+  @override
+  String homeDistanceWithin(String km) {
+    return 'Within $km km';
+  }
+
+  @override
+  String get homeDietHealthy => 'Healthy';
+
+  @override
+  String get homeDietVegetarian => 'Vegetarian';
+
+  @override
+  String get homeDietVegan => 'Vegan';
+
+  @override
+  String get homeDietSpicy => 'Spicy';
+
+  @override
+  String get homeDietLowCarb => 'Low-carb';
+
+  @override
+  String get homeAllergenGluten => 'Gluten';
+
+  @override
+  String get homeAllergenDairy => 'Dairy';
+
+  @override
+  String get homeAllergenNuts => 'Nuts';
+
+  @override
+  String get homeAllergenEggs => 'Eggs';
+
+  @override
+  String get homeAllergenSeafood => 'Seafood';
+
+  @override
+  String get homeAllergenSoy => 'Soy';
+
+  @override
+  String get homeAllergenSesame => 'Sesame';
+
+  @override
+  String get homeForYou => 'For You';
+
+  @override
+  String get homeForYouEmptyTitle => 'No picks yet';
+
+  @override
+  String get homeForYouEmptyBody =>
+      'Order a few meals and we\'ll suggest dishes you\'ll love.';
+
+  @override
+  String homePrice(String price) {
+    return '$price EGP';
+  }
+
+  @override
+  String get homeCooksTitle => 'Verified cooks near you';
+
+  @override
+  String get homeCooksSubtitle => 'Nearest first • Kitchen-tested hygiene';
+
+  @override
+  String get homeVerified => 'Verified';
+
+  @override
+  String get homeNewCook => 'New';
+
+  @override
+  String homeRating(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String homeRatingLabel(String rating, int count) {
+    return 'Rated $rating from $count reviews';
+  }
+
+  @override
+  String homeDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String homeCapacity(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count orders a day',
+      one: 'Up to 1 order a day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeLoading => 'Loading cooks near you';
+
+  @override
+  String get homeEmptyTitle => 'No verified cooks nearby';
+
+  @override
+  String get homeEmptyBody => 'Try expanding your delivery radius';
+
+  @override
+  String get homeEmptyFilteredBody =>
+      'No cooks match these filters. Try clearing some.';
+
+  @override
+  String get homeWidenDistance => 'Widen distance';
+
+  @override
+  String get homeErrorTitle => 'Something went wrong';
+
+  @override
+  String get homeErrorBody => 'Unable to load fresh kitchen listings';
+
+  @override
+  String get homeRetry => 'Try again';
+
+  @override
+  String get cookProfileTitle => 'Cook Profile';
+
+  @override
+  String get dishDetailsTitle => 'Dish details';
+
+  @override
+  String cookReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookDistanceAway(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get cookAcceptingOrders => 'Accepting orders';
+
+  @override
+  String get cookClosedToday => 'Closed for today';
+
+  @override
+  String get cookCapacityTitle => 'Daily capacity';
+
+  @override
+  String get cookCapacityBody => 'Cooked fresh daily in limited portions';
+
+  @override
+  String get cookDeadlineTitle => 'Order deadline';
+
+  @override
+  String cookDeadlineBody(String time) {
+    return 'Order before $time';
+  }
+
+  @override
+  String get cookClosedBody => 'Closed for today, order tomorrow';
+
+  @override
+  String get cookDeliveryTitle => 'Delivery & pickup';
+
+  @override
+  String get cookDeliveryBody => 'Choose pickup or delivery at checkout';
+
+  @override
+  String get cookSummaryTitle => 'AI review summary';
+
+  @override
+  String cookSummaryFrom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count verified orders',
+      one: 'From 1 verified order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookNoSummaryTitle => 'No summary yet';
+
+  @override
+  String get cookNoSummaryBody =>
+      'We\'ll summarize reviews once a few customers have rated this kitchen.';
+
+  @override
+  String get cookTabMenu => 'Menu';
+
+  @override
+  String get cookTabReviews => 'Reviews';
+
+  @override
+  String get cookTabAbout => 'About';
+
+  @override
+  String get cookMenuEmptyTitle => 'No dishes available today';
+
+  @override
+  String get cookMenuEmptyBody => 'Check back tomorrow.';
+
+  @override
+  String cookAddToCart(String dish) {
+    return 'Add $dish to cart';
+  }
+
+  @override
+  String cookAdded(String dish) {
+    return '$dish added to cart';
+  }
+
+  @override
+  String get cookAddLimit => 'You\'ve reached the limit for this dish';
+
+  @override
+  String get cookAddFailed => 'Couldn\'t add this dish. Please try again.';
+
+  @override
+  String cookContains(String allergen) {
+    return 'Contains $allergen';
+  }
+
+  @override
+  String get cookReviewsEmptyTitle => 'No reviews yet';
+
+  @override
+  String get cookReviewsEmptyBody =>
+      'Be the first to order and rate this kitchen.';
+
+  @override
+  String get cookReviewsError => 'We couldn\'t load reviews.';
+
+  @override
+  String get cookCustomer => 'Customer';
+
+  @override
+  String cookStarsLabel(int rating) {
+    return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get cookAboutBio => 'About the kitchen';
+
+  @override
+  String get cookAboutAddress => 'Kitchen location';
+
+  @override
+  String get cookAboutVerified => 'Kitchen verified by Tabkha';
+
+  @override
+  String get cookAboutPledge => 'Took the Tabkha hygiene pledge';
+
+  @override
+  String get cookViewCart => 'View cart';
+
+  @override
+  String cookViewCartLabel(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'View cart, $count items, $total',
+      one: 'View cart, 1 item, $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookUnavailableTitle => 'Kitchen unavailable';
+
+  @override
+  String get cookUnavailableBody =>
+      'This kitchen isn\'t taking orders on Tabkha right now.';
+
+  @override
+  String get cookBrowseCooks => 'Browse cooks';
+
+  @override
+  String get cookErrorBody => 'Unable to load this kitchen';
+
+  @override
+  String get cookLoading => 'Loading kitchen';
+
+  @override
+  String cookTabWithCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String dishServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dishOpenCook(String kitchen) {
+    return 'Open $kitchen';
+  }
+
+  @override
+  String get dishTags => 'Tags';
+
+  @override
+  String get dishAllergenTitle => 'Allergen notice';
+
+  @override
+  String get dishAllergenBody =>
+      'Always check allergens before ordering. Prepared in a home kitchen.';
+
+  @override
+  String get dishNoAllergens => 'The cook listed no allergens.';
+
+  @override
+  String dishAddToCart(String total) {
+    return 'Add to cart • $total';
+  }
+
+  @override
+  String get dishSoldOut => 'Sold out for today';
+
+  @override
+  String get dishDecrease => 'Decrease quantity';
+
+  @override
+  String get dishIncrease => 'Increase quantity';
+
+  @override
+  String dishQuantity(int count) {
+    return 'Quantity $count';
+  }
+
+  @override
+  String dishAdded(int count, String dish) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count × $dish added to cart',
+      one: '$dish added to cart',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dishUnavailableTitle => 'Dish unavailable';
+
+  @override
+  String get dishUnavailableBody =>
+      'This dish isn\'t available to order right now.';
+
+  @override
+  String get dishErrorBody => 'Unable to load this dish';
+
+  @override
+  String get dishLoading => 'Loading dish';
+
+  @override
+  String get adminBrand => 'Tabkha Admin';
+
+  @override
+  String get adminNavApplications => 'Applications';
+
+  @override
+  String get adminNavVendors => 'Vendors';
+
+  @override
+  String get adminNavPromoCodes => 'Promo codes';
+
+  @override
+  String get adminQueueSubtitle =>
+      'Review home kitchens and food safety details';
+
+  @override
+  String get adminSearchHint => 'Search applicant or kitchen name';
+
+  @override
+  String get adminTabPending => 'Pending';
+
+  @override
+  String get adminTabApproved => 'Approved';
+
+  @override
+  String get adminTabRejected => 'Rejected';
+
+  @override
+  String get adminStatusPending => 'Pending review';
+
+  @override
+  String get adminStatusVerified => 'Approved';
+
+  @override
+  String get adminStatusRejected => 'Rejected';
+
+  @override
+  String get adminStatusSuspended => 'Suspended';
+
+  @override
+  String adminDishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dishes',
+      one: '1 dish',
+      zero: 'No dishes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminIdUploaded => 'ID uploaded';
+
+  @override
+  String get adminIdMissing => 'No ID photo';
+
+  @override
+  String get adminUnknownApplicant => 'Unknown applicant';
+
+  @override
+  String get adminEmptyPendingTitle => 'No pending applications';
+
+  @override
+  String get adminEmptyPendingBody =>
+      'All caught up! Every kitchen submission has been reviewed.';
+
+  @override
+  String get adminViewApproved => 'View approved kitchens';
+
+  @override
+  String get adminEmptyApproved => 'No approved kitchens yet';
+
+  @override
+  String get adminEmptyRejected => 'No rejected applications';
+
+  @override
+  String adminNoResults(String query) {
+    return 'No applications match “$query”';
+  }
+
+  @override
+  String get adminErrorBody => 'Unable to load applications';
+
+  @override
+  String get adminLoading => 'Loading applications';
+
+  @override
+  String get adminReviewTitle => 'Application review';
+
+  @override
+  String get adminApplicant => 'Applicant details';
+
+  @override
+  String get adminKitchenAddress => 'Kitchen address';
+
+  @override
+  String get adminIdTitle => 'National ID';
+
+  @override
+  String get adminIdPrivate => 'Private document';
+
+  @override
+  String get adminIdTapToReveal => 'Tap to reveal the ID photo';
+
+  @override
+  String get adminIdHide => 'Hide ID photo';
+
+  @override
+  String get adminIdUnavailable => 'ID photo unavailable';
+
+  @override
+  String get adminIdUnavailableBody =>
+      'It could not be loaded. Ask the cook to upload it again if needed.';
+
+  @override
+  String get adminIdNone => 'No ID photo uploaded';
+
+  @override
+  String get adminKitchenPhotos => 'Kitchen photos';
+
+  @override
+  String get adminNoKitchenPhotos => 'No kitchen photos uploaded';
+
+  @override
+  String get adminPledgeTitle => 'Hygiene pledge';
+
+  @override
+  String get adminPledgeSigned => 'The cook accepted the hygiene pledge';
+
+  @override
+  String get adminPledgeMissing =>
+      'The cook has not accepted the hygiene pledge';
+
+  @override
+  String get adminReasonLabel => 'Reason (required if rejecting)';
+
+  @override
+  String get adminReasonHint =>
+      'e.g. The ID photo is blurry. Please upload a clear photo.';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminCancel => 'Cancel';
+
+  @override
+  String adminApproveConfirmTitle(String kitchen) {
+    return 'Approve $kitchen?';
+  }
+
+  @override
+  String get adminApproveConfirmBody =>
+      'The kitchen and its dishes become visible to customers, and the cook is notified.';
+
+  @override
+  String adminRejectConfirmTitle(String kitchen) {
+    return 'Reject $kitchen?';
+  }
+
+  @override
+  String get adminRejectConfirmBody =>
+      'The cook is notified with your reason and can resubmit.';
+
+  @override
+  String adminApproved(String kitchen) {
+    return '$kitchen approved';
+  }
+
+  @override
+  String adminRejected(String kitchen) {
+    return '$kitchen rejected';
+  }
+
+  @override
+  String get adminActionFailed =>
+      'Couldn\'t save the decision. Please try again.';
+
+  @override
+  String get adminRejectionReason => 'Rejection reason';
+
+  @override
+  String get adminNotFoundTitle => 'Application not found';
+
+  @override
+  String get adminNotFoundBody => 'It may have been removed.';
+
+  @override
+  String get adminBackToQueue => 'Back to applications';
+
+  @override
+  String get adminReviewError => 'Unable to load this application';
+
+  @override
+  String get adminVendorsTitle => 'Vendors';
+
+  @override
+  String get adminVendorsSubtitle => 'Home cooks on Tabkha';
+
+  @override
+  String adminActiveCooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active cooks',
+      one: '1 active cook',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminVendorsSearchHint => 'Search vendors by name or area';
+
+  @override
+  String get adminTabAll => 'All';
+
+  @override
+  String get adminTabVerified => 'Verified';
+
+  @override
+  String get adminTabSuspended => 'Suspended';
+
+  @override
+  String get adminVendorsEmptyAll => 'No vendors yet';
+
+  @override
+  String get adminVendorsEmptyVerified => 'No verified kitchens';
+
+  @override
+  String get adminVendorsEmptySuspended => 'No suspended kitchens';
+
+  @override
+  String adminVendorsNoResults(String query) {
+    return 'No vendors match “$query”';
+  }
+
+  @override
+  String get adminVendorsError => 'Unable to load vendors';
+
+  @override
+  String get adminVendorsLoading => 'Loading vendors';
+
+  @override
+  String adminCookId(String id) {
+    return 'Cook ID: $id';
+  }
+
+  @override
+  String get adminRating => 'Rating';
+
+  @override
+  String get adminCapacity => 'Capacity';
+
+  @override
+  String get adminCutoff => 'Order cutoff';
+
+  @override
+  String adminShowDetails(String kitchen) {
+    return 'Show details for $kitchen';
+  }
+
+  @override
+  String adminHideDetails(String kitchen) {
+    return 'Hide details for $kitchen';
+  }
+
+  @override
+  String get adminSuspend => 'Suspend kitchen';
+
+  @override
+  String get adminReinstate => 'Reinstate kitchen';
+
+  @override
+  String adminSuspendConfirmTitle(String kitchen) {
+    return 'Suspend $kitchen?';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.';
+
+  @override
+  String adminReinstateConfirmTitle(String kitchen) {
+    return 'Reinstate $kitchen?';
+  }
+
+  @override
+  String get adminReinstateConfirmBody =>
+      'Her kitchen and dishes become visible to customers again and she is notified.';
+
+  @override
+  String adminSuspended(String kitchen) {
+    return '$kitchen suspended';
+  }
+
+  @override
+  String adminReinstated(String kitchen) {
+    return '$kitchen reinstated';
+  }
+
+  @override
+  String get adminPromoSubtitle => 'Discount vouchers for Tabkha customers';
+
+  @override
+  String get adminPromoCreateTooltip => 'Create promo code';
+
+  @override
+  String get adminPromoLive => 'Live vouchers';
+
+  @override
+  String adminPromoOfTotal(int total) {
+    return '/ $total total';
+  }
+
+  @override
+  String get adminPromoRedeemed => 'Redeemed';
+
+  @override
+  String get adminPromoOrders => 'orders';
+
+  @override
+  String get adminPromoSearchHint => 'Search by code';
+
+  @override
+  String get adminPromoFilterActive => 'Active';
+
+  @override
+  String get adminPromoFilterInactive => 'Inactive';
+
+  @override
+  String get adminPromoActive => 'Active';
+
+  @override
+  String get adminPromoInactive => 'Inactive';
+
+  @override
+  String get adminPromoExhausted => 'Exhausted';
+
+  @override
+  String adminPromoPercentOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String adminPromoUsesLeft(int left, int max) {
+    return 'Uses left: $left of $max';
+  }
+
+  @override
+  String adminPromoRedeemedPct(int percent) {
+    return '$percent% redeemed';
+  }
+
+  @override
+  String adminPromoToggleLabel(String code) {
+    return '$code active';
+  }
+
+  @override
+  String adminPromoEdit(String code) {
+    return 'Edit $code';
+  }
+
+  @override
+  String get adminPromoEmptyTitle => 'No promo codes yet';
+
+  @override
+  String get adminPromoEmptyBody =>
+      'Create your first discount voucher to welcome new customers.';
+
+  @override
+  String get adminPromoCreateVoucher => 'Create voucher';
+
+  @override
+  String get adminPromoEmptyFilter => 'No codes in this list';
+
+  @override
+  String adminPromoNoResults(String query) {
+    return 'No codes match “$query”';
+  }
+
+  @override
+  String get adminPromoError => 'Unable to load promo codes';
+
+  @override
+  String get adminPromoLoading => 'Loading promo codes';
+
+  @override
+  String get adminPromoCreateTitle => 'Create promo code';
+
+  @override
+  String get adminPromoCreateSubtitle => 'Generate a discount voucher';
+
+  @override
+  String get adminPromoEditSubtitle => 'The code itself can\'t be changed.';
+
+  @override
+  String get adminPromoCodeLabel => 'Promo code';
+
+  @override
+  String get adminPromoCodeHint => 'e.g. SUMMER20';
+
+  @override
+  String get adminPromoPercentLabel => 'Discount percent';
+
+  @override
+  String get adminPromoPercentHint => '1–100';
+
+  @override
+  String get adminPromoMaxUsesLabel => 'Maximum uses';
+
+  @override
+  String get adminPromoMaxUsesHint => 'e.g. 150';
+
+  @override
+  String adminPromoUsedSoFar(int count) {
+    return 'Used so far: $count';
+  }
+
+  @override
+  String get adminPromoCreateButton => 'Create code';
+
+  @override
+  String get adminPromoSave => 'Save changes';
+
+  @override
+  String get adminPromoErrCodeRequired => 'Enter a code';
+
+  @override
+  String get adminPromoErrCodeFormat => 'Use 3–20 letters or digits, no spaces';
+
+  @override
+  String get adminPromoErrCodeTaken => 'This code already exists';
+
+  @override
+  String get adminPromoErrPercent => 'Enter a whole number from 1 to 100';
+
+  @override
+  String get adminPromoErrMaxUses => 'Enter a whole number from 1 to 100,000';
+
+  @override
+  String adminPromoErrBelowUsed(int count) {
+    return 'Can\'t be less than the $count uses so far';
+  }
+
+  @override
+  String adminPromoCreated(String code) {
+    return '$code created';
+  }
+
+  @override
+  String adminPromoSaved(String code) {
+    return '$code saved';
+  }
+
+  @override
+  String adminPromoActivated(String code) {
+    return '$code activated';
+  }
+
+  @override
+  String adminPromoDeactivated(String code) {
+    return '$code deactivated';
+  }
 }

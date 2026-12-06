@@ -202,7 +202,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingTitle => 'جهّز مطبخك';
 
   @override
-  String get adminQueueTitle => 'قائمة الطلبات';
+  String get adminQueueTitle => 'الطلبات';
 
   @override
   String get settingsTitle => 'الإعدادات';
@@ -1040,4 +1040,964 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cardPaymentReview =>
       'تم استلام الدفع، لكن الطلب يحتاج إلى مراجعة. يُرجى عدم الدفع مرة أخرى.';
+
+  @override
+  String get homeBrand => 'طبخة • Tabkha';
+
+  @override
+  String get homeSearchTooltip => 'بحث';
+
+  @override
+  String get homeOffline => 'لا يوجد اتصال، نعرض القوائم المحفوظة';
+
+  @override
+  String get homeLocationCurrent => 'موقعك الحالي';
+
+  @override
+  String get homeLocationDefault => 'القاهرة (افتراضي)';
+
+  @override
+  String get homeLocationTooltip => 'تحديث موقعي';
+
+  @override
+  String get homeNotifications => 'الإشعارات';
+
+  @override
+  String homeCartTooltip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'السلة، $count صنف',
+      many: 'السلة، $count صنفًا',
+      few: 'السلة، $count أصناف',
+      two: 'السلة، صنفان',
+      one: 'السلة، صنف واحد',
+      zero: 'السلة فارغة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'أهلًا $name';
+  }
+
+  @override
+  String get homeGreetingNoName => 'أهلًا';
+
+  @override
+  String get homeSubtitle => 'نفسك في إيه النهارده؟';
+
+  @override
+  String get homeSearchHint => 'ابحث عن أطباق أو طباخين';
+
+  @override
+  String get homeAllFilters => 'كل الفلاتر';
+
+  @override
+  String get homeFilterDiet => 'النظام الغذائي';
+
+  @override
+  String get homeFilterAllergens => 'مسببات الحساسية';
+
+  @override
+  String get homeFilterPrice => 'السعر';
+
+  @override
+  String get homeFilterRating => 'التقييم';
+
+  @override
+  String get homeFilterDistance => 'المسافة';
+
+  @override
+  String get homeAny => 'الكل';
+
+  @override
+  String get homeDone => 'تم';
+
+  @override
+  String get homeClearFilters => 'مسح الفلاتر';
+
+  @override
+  String homeAvoidOne(String allergen) {
+    return 'بدون $allergen';
+  }
+
+  @override
+  String homeAvoidMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تجنب $count',
+      many: 'تجنب $count',
+      few: 'تجنب $count',
+      two: 'تجنب اثنين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAvoidHint => 'إخفاء الأطباق التي تحتوي على:';
+
+  @override
+  String homePriceUpTo(String price) {
+    return 'حتى $price ج.م';
+  }
+
+  @override
+  String homeRatingAtLeast(String rating) {
+    return '$rating★ فأعلى';
+  }
+
+  @override
+  String homeDistanceWithin(String km) {
+    return 'في حدود $km كم';
+  }
+
+  @override
+  String get homeDietHealthy => 'صحي';
+
+  @override
+  String get homeDietVegetarian => 'نباتي';
+
+  @override
+  String get homeDietVegan => 'نباتي صرف';
+
+  @override
+  String get homeDietSpicy => 'حار';
+
+  @override
+  String get homeDietLowCarb => 'قليل الكربوهيدرات';
+
+  @override
+  String get homeAllergenGluten => 'الجلوتين';
+
+  @override
+  String get homeAllergenDairy => 'الألبان';
+
+  @override
+  String get homeAllergenNuts => 'المكسرات';
+
+  @override
+  String get homeAllergenEggs => 'البيض';
+
+  @override
+  String get homeAllergenSeafood => 'المأكولات البحرية';
+
+  @override
+  String get homeAllergenSoy => 'الصويا';
+
+  @override
+  String get homeAllergenSesame => 'السمسم';
+
+  @override
+  String get homeForYou => 'مختارات لك';
+
+  @override
+  String get homeForYouEmptyTitle => 'لا توجد اقتراحات بعد';
+
+  @override
+  String get homeForYouEmptyBody =>
+      'اطلب بعض الوجبات وسنقترح عليك أطباقًا ستحبها.';
+
+  @override
+  String homePrice(String price) {
+    return '$price ج.م';
+  }
+
+  @override
+  String get homeCooksTitle => 'طباخون موثقون بالقرب منك';
+
+  @override
+  String get homeCooksSubtitle => 'الأقرب أولًا • نظافة مطابخ مُختبرة';
+
+  @override
+  String get homeVerified => 'موثق';
+
+  @override
+  String get homeNewCook => 'جديد';
+
+  @override
+  String homeRating(String rating, int count) {
+    return '$rating ($count)';
+  }
+
+  @override
+  String homeRatingLabel(String rating, int count) {
+    return 'التقييم $rating من $count مراجعة';
+  }
+
+  @override
+  String homeDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String homeCapacity(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حتى $count طلب يوميًا',
+      few: 'حتى $count طلبات يوميًا',
+      two: 'حتى طلبين يوميًا',
+      one: 'حتى طلب واحد يوميًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeLoading => 'جارٍ تحميل الطباخين القريبين';
+
+  @override
+  String get homeEmptyTitle => 'لا يوجد طباخون موثقون بالقرب منك';
+
+  @override
+  String get homeEmptyBody => 'جرّب توسيع نطاق التوصيل';
+
+  @override
+  String get homeEmptyFilteredBody =>
+      'لا يوجد طباخون يطابقون هذه الفلاتر. جرّب مسح بعضها.';
+
+  @override
+  String get homeWidenDistance => 'وسّع المسافة';
+
+  @override
+  String get homeErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get homeErrorBody => 'تعذّر تحميل قوائم المطابخ';
+
+  @override
+  String get homeRetry => 'حاول مرة أخرى';
+
+  @override
+  String get cookProfileTitle => 'ملف الطباخ';
+
+  @override
+  String get dishDetailsTitle => 'تفاصيل الطبق';
+
+  @override
+  String cookReviewsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييمًا',
+      few: '$count تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا توجد تقييمات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookDistanceAway(String km) {
+    return 'على بعد $km كم';
+  }
+
+  @override
+  String get cookAcceptingOrders => 'يستقبل الطلبات';
+
+  @override
+  String get cookClosedToday => 'مغلق اليوم';
+
+  @override
+  String get cookCapacityTitle => 'الطاقة اليومية';
+
+  @override
+  String get cookCapacityBody => 'يُطهى طازجًا يوميًا بكميات محدودة';
+
+  @override
+  String get cookDeadlineTitle => 'آخر موعد للطلب';
+
+  @override
+  String cookDeadlineBody(String time) {
+    return 'اطلب قبل $time';
+  }
+
+  @override
+  String get cookClosedBody => 'مغلق اليوم، اطلب غدًا';
+
+  @override
+  String get cookDeliveryTitle => 'التوصيل والاستلام';
+
+  @override
+  String get cookDeliveryBody => 'اختر الاستلام أو التوصيل عند الدفع';
+
+  @override
+  String get cookSummaryTitle => 'ملخص التقييمات بالذكاء الاصطناعي';
+
+  @override
+  String cookSummaryFrom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count طلب موثق',
+      many: 'من $count طلبًا موثقًا',
+      few: 'من $count طلبات موثقة',
+      two: 'من طلبين موثقين',
+      one: 'من طلب موثق واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookNoSummaryTitle => 'لا يوجد ملخص بعد';
+
+  @override
+  String get cookNoSummaryBody =>
+      'سنلخص التقييمات بعد أن يقيّم عدد من العملاء هذا المطبخ.';
+
+  @override
+  String get cookTabMenu => 'القائمة';
+
+  @override
+  String get cookTabReviews => 'التقييمات';
+
+  @override
+  String get cookTabAbout => 'نبذة';
+
+  @override
+  String get cookMenuEmptyTitle => 'لا توجد أطباق متاحة اليوم';
+
+  @override
+  String get cookMenuEmptyBody => 'عُد غدًا.';
+
+  @override
+  String cookAddToCart(String dish) {
+    return 'أضف $dish إلى السلة';
+  }
+
+  @override
+  String cookAdded(String dish) {
+    return 'تمت إضافة $dish إلى السلة';
+  }
+
+  @override
+  String get cookAddLimit => 'وصلت إلى الحد الأقصى لهذا الطبق';
+
+  @override
+  String get cookAddFailed => 'تعذّرت إضافة الطبق. حاول مرة أخرى.';
+
+  @override
+  String cookContains(String allergen) {
+    return 'يحتوي على $allergen';
+  }
+
+  @override
+  String get cookReviewsEmptyTitle => 'لا توجد تقييمات بعد';
+
+  @override
+  String get cookReviewsEmptyBody => 'كن أول من يطلب ويقيّم هذا المطبخ.';
+
+  @override
+  String get cookReviewsError => 'تعذّر تحميل التقييمات.';
+
+  @override
+  String get cookCustomer => 'عميل';
+
+  @override
+  String cookStarsLabel(int rating) {
+    return 'التقييم $rating من 5';
+  }
+
+  @override
+  String get cookAboutBio => 'عن المطبخ';
+
+  @override
+  String get cookAboutAddress => 'موقع المطبخ';
+
+  @override
+  String get cookAboutVerified => 'مطبخ موثق من طبخة';
+
+  @override
+  String get cookAboutPledge => 'التزم بتعهد النظافة من طبخة';
+
+  @override
+  String get cookViewCart => 'عرض السلة';
+
+  @override
+  String cookViewCartLabel(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض السلة، $count صنف، $total',
+      many: 'عرض السلة، $count صنفًا، $total',
+      few: 'عرض السلة، $count أصناف، $total',
+      two: 'عرض السلة، صنفان، $total',
+      one: 'عرض السلة، صنف واحد، $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cookUnavailableTitle => 'المطبخ غير متاح';
+
+  @override
+  String get cookUnavailableBody =>
+      'هذا المطبخ لا يستقبل طلبات على طبخة حاليًا.';
+
+  @override
+  String get cookBrowseCooks => 'تصفح الطباخين';
+
+  @override
+  String get cookErrorBody => 'تعذّر تحميل هذا المطبخ';
+
+  @override
+  String get cookLoading => 'جارٍ تحميل المطبخ';
+
+  @override
+  String cookTabWithCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String dishServingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة',
+      many: '$count حصة',
+      few: '$count حصص',
+      two: 'حصتان',
+      one: 'حصة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dishOpenCook(String kitchen) {
+    return 'افتح $kitchen';
+  }
+
+  @override
+  String get dishTags => 'التصنيفات';
+
+  @override
+  String get dishAllergenTitle => 'تنبيه مسببات الحساسية';
+
+  @override
+  String get dishAllergenBody =>
+      'تحقق دائمًا من مسببات الحساسية قبل الطلب. يُحضَّر في مطبخ منزلي.';
+
+  @override
+  String get dishNoAllergens => 'لم يذكر الطباخ أي مسببات للحساسية.';
+
+  @override
+  String dishAddToCart(String total) {
+    return 'أضف إلى السلة • $total';
+  }
+
+  @override
+  String get dishSoldOut => 'نفدت الكمية اليوم';
+
+  @override
+  String get dishDecrease => 'إنقاص الكمية';
+
+  @override
+  String get dishIncrease => 'زيادة الكمية';
+
+  @override
+  String dishQuantity(int count) {
+    return 'الكمية $count';
+  }
+
+  @override
+  String dishAdded(int count, String dish) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count × $dish إلى السلة',
+      one: 'تمت إضافة $dish إلى السلة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dishUnavailableTitle => 'الطبق غير متاح';
+
+  @override
+  String get dishUnavailableBody => 'هذا الطبق غير متاح للطلب حاليًا.';
+
+  @override
+  String get dishErrorBody => 'تعذّر تحميل هذا الطبق';
+
+  @override
+  String get dishLoading => 'جارٍ تحميل الطبق';
+
+  @override
+  String get adminBrand => 'إدارة طبخة';
+
+  @override
+  String get adminNavApplications => 'الطلبات';
+
+  @override
+  String get adminNavVendors => 'المطابخ';
+
+  @override
+  String get adminNavPromoCodes => 'أكواد الخصم';
+
+  @override
+  String get adminQueueSubtitle => 'راجع المطابخ المنزلية وتفاصيل سلامة الغذاء';
+
+  @override
+  String get adminSearchHint => 'ابحث باسم المتقدم أو المطبخ';
+
+  @override
+  String get adminTabPending => 'قيد المراجعة';
+
+  @override
+  String get adminTabApproved => 'مقبولة';
+
+  @override
+  String get adminTabRejected => 'مرفوضة';
+
+  @override
+  String get adminStatusPending => 'قيد المراجعة';
+
+  @override
+  String get adminStatusVerified => 'مقبول';
+
+  @override
+  String get adminStatusRejected => 'مرفوض';
+
+  @override
+  String get adminStatusSuspended => 'موقوف';
+
+  @override
+  String adminDishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طبق',
+      many: '$count طبقًا',
+      few: '$count أطباق',
+      two: 'طبقان',
+      one: 'طبق واحد',
+      zero: 'لا توجد أطباق بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminIdUploaded => 'تم رفع الهوية';
+
+  @override
+  String get adminIdMissing => 'لا توجد صورة هوية';
+
+  @override
+  String get adminUnknownApplicant => 'متقدم غير معروف';
+
+  @override
+  String get adminEmptyPendingTitle => 'لا توجد طلبات قيد المراجعة';
+
+  @override
+  String get adminEmptyPendingBody =>
+      'لا يوجد جديد! تمت مراجعة كل طلبات المطابخ.';
+
+  @override
+  String get adminViewApproved => 'عرض المطابخ المقبولة';
+
+  @override
+  String get adminEmptyApproved => 'لا توجد مطابخ مقبولة بعد';
+
+  @override
+  String get adminEmptyRejected => 'لا توجد طلبات مرفوضة';
+
+  @override
+  String adminNoResults(String query) {
+    return 'لا توجد طلبات تطابق “$query”';
+  }
+
+  @override
+  String get adminErrorBody => 'تعذّر تحميل الطلبات';
+
+  @override
+  String get adminLoading => 'جارٍ تحميل الطلبات';
+
+  @override
+  String get adminReviewTitle => 'مراجعة الطلب';
+
+  @override
+  String get adminApplicant => 'بيانات المتقدم';
+
+  @override
+  String get adminKitchenAddress => 'عنوان المطبخ';
+
+  @override
+  String get adminIdTitle => 'بطاقة الرقم القومي';
+
+  @override
+  String get adminIdPrivate => 'مستند خاص';
+
+  @override
+  String get adminIdTapToReveal => 'اضغط لعرض صورة الهوية';
+
+  @override
+  String get adminIdHide => 'إخفاء صورة الهوية';
+
+  @override
+  String get adminIdUnavailable => 'صورة الهوية غير متاحة';
+
+  @override
+  String get adminIdUnavailableBody =>
+      'تعذّر تحميلها. اطلب من الطباخ رفعها مرة أخرى إذا لزم الأمر.';
+
+  @override
+  String get adminIdNone => 'لم يتم رفع صورة الهوية';
+
+  @override
+  String get adminKitchenPhotos => 'صور المطبخ';
+
+  @override
+  String get adminNoKitchenPhotos => 'لم يتم رفع صور للمطبخ';
+
+  @override
+  String get adminPledgeTitle => 'تعهد النظافة';
+
+  @override
+  String get adminPledgeSigned => 'وافق الطباخ على تعهد النظافة';
+
+  @override
+  String get adminPledgeMissing => 'لم يوافق الطباخ على تعهد النظافة';
+
+  @override
+  String get adminReasonLabel => 'السبب (مطلوب عند الرفض)';
+
+  @override
+  String get adminReasonHint =>
+      'مثال: صورة الهوية غير واضحة. يُرجى رفع صورة واضحة.';
+
+  @override
+  String get adminApprove => 'قبول';
+
+  @override
+  String get adminReject => 'رفض';
+
+  @override
+  String get adminCancel => 'إلغاء';
+
+  @override
+  String adminApproveConfirmTitle(String kitchen) {
+    return 'قبول $kitchen؟';
+  }
+
+  @override
+  String get adminApproveConfirmBody =>
+      'سيظهر المطبخ وأطباقه للعملاء، وسيتم إخطار الطباخ.';
+
+  @override
+  String adminRejectConfirmTitle(String kitchen) {
+    return 'رفض $kitchen؟';
+  }
+
+  @override
+  String get adminRejectConfirmBody =>
+      'سيتم إخطار الطباخ بالسبب ويمكنه إعادة التقديم.';
+
+  @override
+  String adminApproved(String kitchen) {
+    return 'تم قبول $kitchen';
+  }
+
+  @override
+  String adminRejected(String kitchen) {
+    return 'تم رفض $kitchen';
+  }
+
+  @override
+  String get adminActionFailed => 'تعذّر حفظ القرار. حاول مرة أخرى.';
+
+  @override
+  String get adminRejectionReason => 'سبب الرفض';
+
+  @override
+  String get adminNotFoundTitle => 'الطلب غير موجود';
+
+  @override
+  String get adminNotFoundBody => 'ربما تمت إزالته.';
+
+  @override
+  String get adminBackToQueue => 'العودة إلى الطلبات';
+
+  @override
+  String get adminReviewError => 'تعذّر تحميل هذا الطلب';
+
+  @override
+  String get adminVendorsTitle => 'المطابخ';
+
+  @override
+  String get adminVendorsSubtitle => 'الطباخون المنزليون على طبخة';
+
+  @override
+  String adminActiveCooks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طباخ نشط',
+      many: '$count طباخًا نشطًا',
+      few: '$count طباخين نشطين',
+      two: 'طباخان نشطان',
+      one: 'طباخ نشط واحد',
+      zero: 'لا يوجد طباخون نشطون',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminVendorsSearchHint => 'ابحث عن المطابخ بالاسم أو المنطقة';
+
+  @override
+  String get adminTabAll => 'الكل';
+
+  @override
+  String get adminTabVerified => 'موثقة';
+
+  @override
+  String get adminTabSuspended => 'موقوفة';
+
+  @override
+  String get adminVendorsEmptyAll => 'لا توجد مطابخ بعد';
+
+  @override
+  String get adminVendorsEmptyVerified => 'لا توجد مطابخ موثقة';
+
+  @override
+  String get adminVendorsEmptySuspended => 'لا توجد مطابخ موقوفة';
+
+  @override
+  String adminVendorsNoResults(String query) {
+    return 'لا توجد مطابخ تطابق “$query”';
+  }
+
+  @override
+  String get adminVendorsError => 'تعذّر تحميل المطابخ';
+
+  @override
+  String get adminVendorsLoading => 'جارٍ تحميل المطابخ';
+
+  @override
+  String adminCookId(String id) {
+    return 'رقم الطباخ: $id';
+  }
+
+  @override
+  String get adminRating => 'التقييم';
+
+  @override
+  String get adminCapacity => 'الطاقة';
+
+  @override
+  String get adminCutoff => 'آخر موعد للطلب';
+
+  @override
+  String adminShowDetails(String kitchen) {
+    return 'عرض تفاصيل $kitchen';
+  }
+
+  @override
+  String adminHideDetails(String kitchen) {
+    return 'إخفاء تفاصيل $kitchen';
+  }
+
+  @override
+  String get adminSuspend => 'إيقاف المطبخ';
+
+  @override
+  String get adminReinstate => 'إعادة تفعيل المطبخ';
+
+  @override
+  String adminSuspendConfirmTitle(String kitchen) {
+    return 'إيقاف $kitchen؟';
+  }
+
+  @override
+  String get adminSuspendConfirmBody =>
+      'سيتم إخفاء المطبخ وأطباقه عن العملاء وإخطار الطباخ. يمكنك إعادة تفعيله لاحقًا.';
+
+  @override
+  String adminReinstateConfirmTitle(String kitchen) {
+    return 'إعادة تفعيل $kitchen؟';
+  }
+
+  @override
+  String get adminReinstateConfirmBody =>
+      'سيظهر المطبخ وأطباقه للعملاء مرة أخرى وسيتم إخطار الطباخ.';
+
+  @override
+  String adminSuspended(String kitchen) {
+    return 'تم إيقاف $kitchen';
+  }
+
+  @override
+  String adminReinstated(String kitchen) {
+    return 'تمت إعادة تفعيل $kitchen';
+  }
+
+  @override
+  String get adminPromoSubtitle => 'قسائم خصم لعملاء طبخة';
+
+  @override
+  String get adminPromoCreateTooltip => 'إنشاء كود خصم';
+
+  @override
+  String get adminPromoLive => 'القسائم الفعالة';
+
+  @override
+  String adminPromoOfTotal(int total) {
+    return 'من $total';
+  }
+
+  @override
+  String get adminPromoRedeemed => 'المستخدمة';
+
+  @override
+  String get adminPromoOrders => 'طلبات';
+
+  @override
+  String get adminPromoSearchHint => 'ابحث بالكود';
+
+  @override
+  String get adminPromoFilterActive => 'فعالة';
+
+  @override
+  String get adminPromoFilterInactive => 'غير فعالة';
+
+  @override
+  String get adminPromoActive => 'فعال';
+
+  @override
+  String get adminPromoInactive => 'غير فعال';
+
+  @override
+  String get adminPromoExhausted => 'مستنفد';
+
+  @override
+  String adminPromoPercentOff(int percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String adminPromoUsesLeft(int left, int max) {
+    return 'الاستخدامات المتبقية: $left من $max';
+  }
+
+  @override
+  String adminPromoRedeemedPct(int percent) {
+    return 'تم استخدام $percent%';
+  }
+
+  @override
+  String adminPromoToggleLabel(String code) {
+    return '$code فعال';
+  }
+
+  @override
+  String adminPromoEdit(String code) {
+    return 'تعديل $code';
+  }
+
+  @override
+  String get adminPromoEmptyTitle => 'لا توجد أكواد خصم بعد';
+
+  @override
+  String get adminPromoEmptyBody =>
+      'أنشئ أول قسيمة خصم للترحيب بالعملاء الجدد.';
+
+  @override
+  String get adminPromoCreateVoucher => 'إنشاء قسيمة';
+
+  @override
+  String get adminPromoEmptyFilter => 'لا توجد أكواد في هذه القائمة';
+
+  @override
+  String adminPromoNoResults(String query) {
+    return 'لا توجد أكواد تطابق “$query”';
+  }
+
+  @override
+  String get adminPromoError => 'تعذّر تحميل أكواد الخصم';
+
+  @override
+  String get adminPromoLoading => 'جارٍ تحميل أكواد الخصم';
+
+  @override
+  String get adminPromoCreateTitle => 'إنشاء كود خصم';
+
+  @override
+  String get adminPromoCreateSubtitle => 'أنشئ قسيمة خصم';
+
+  @override
+  String get adminPromoEditSubtitle => 'لا يمكن تغيير الكود نفسه.';
+
+  @override
+  String get adminPromoCodeLabel => 'كود الخصم';
+
+  @override
+  String get adminPromoCodeHint => 'مثال: SUMMER20';
+
+  @override
+  String get adminPromoPercentLabel => 'نسبة الخصم';
+
+  @override
+  String get adminPromoPercentHint => '1–100';
+
+  @override
+  String get adminPromoMaxUsesLabel => 'الحد الأقصى للاستخدام';
+
+  @override
+  String get adminPromoMaxUsesHint => 'مثال: 150';
+
+  @override
+  String adminPromoUsedSoFar(int count) {
+    return 'المستخدم حتى الآن: $count';
+  }
+
+  @override
+  String get adminPromoCreateButton => 'إنشاء الكود';
+
+  @override
+  String get adminPromoSave => 'حفظ التغييرات';
+
+  @override
+  String get adminPromoErrCodeRequired => 'أدخل كودًا';
+
+  @override
+  String get adminPromoErrCodeFormat =>
+      'استخدم من 3 إلى 20 حرفًا أو رقمًا بدون مسافات';
+
+  @override
+  String get adminPromoErrCodeTaken => 'هذا الكود موجود بالفعل';
+
+  @override
+  String get adminPromoErrPercent => 'أدخل رقمًا صحيحًا من 1 إلى 100';
+
+  @override
+  String get adminPromoErrMaxUses => 'أدخل رقمًا صحيحًا من 1 إلى 100,000';
+
+  @override
+  String adminPromoErrBelowUsed(int count) {
+    return 'لا يمكن أن يقل عن $count استخدامًا حتى الآن';
+  }
+
+  @override
+  String adminPromoCreated(String code) {
+    return 'تم إنشاء $code';
+  }
+
+  @override
+  String adminPromoSaved(String code) {
+    return 'تم حفظ $code';
+  }
+
+  @override
+  String adminPromoActivated(String code) {
+    return 'تم تفعيل $code';
+  }
+
+  @override
+  String adminPromoDeactivated(String code) {
+    return 'تم إيقاف $code';
+  }
 }

@@ -1,0 +1,374 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:tabkha/core/dishes/dish_repository.dart';
+import 'package:tabkha/core/dishes/mock_dish_repository.dart';
+import 'package:tabkha/core/l10n/app_localizations.dart';
+import 'package:tabkha/core/models/models.dart';
+import 'package:tabkha/core/recommendations/mock_recommendation_repository.dart';
+import 'package:tabkha/core/recommendations/recommendation_repository.dart';
+import 'package:tabkha/core/router/app_routes.dart';
+import 'package:tabkha/core/seed_data.dart';
+import 'package:tabkha/core/theme/app_theme.dart';
+import 'package:tabkha/core/users/mock_user_repository.dart';
+import 'package:tabkha/core/vendor_stats/mock_vendor_stats_repository.dart';
+import 'package:tabkha/core/vendor_stats/vendor_stats_repository.dart';
+import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
+import 'package:tabkha/features/auth/auth_controller.dart';
+import 'package:tabkha/features/auth/auth_repository.dart';
+import 'package:tabkha/features/cart/cart_controller.dart';
+import 'package:tabkha/features/cart/cart_storage.dart';
+import 'package:tabkha/features/discovery/home_filter.dart';
+import 'package:tabkha/features/discovery/location_source.dart';
+import 'package:tabkha/features/discovery/nearby_cooks_source.dart';
+import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
+
+/// Degrees of longitude per km at Cairo's latitude.
+const _degPerKm = 1 / (111.19 * 0.8657);
+
+Vendor _cook(String uid, String name, double km) => Vendor(
+  uid: uid,
+  kitchenName: name,
+  bio: '',
+  address: '',
+  geo: GeoData(
+    lat: kCairoDefault.lat,
+    lng: kCairoDefault.lng + km * _degPerKm,
+    geohash: '',
+  ),
+  verificationStatus: VerificationStatus.verified,
+  isVerified: true,
+  dailyCapacity: 8,
+);
+
+/// Wraps the mock query so a test can hold the first answer back.
+class _GatedSource implements NearbyCooksSource {
+  _GatedSource(this.inner);
+  final MockNearbyCooksSource inner;
+  Completer<void>? gate;
+
+  @override
+  Future<NearbyResult> fetch(GeoPoint2 center, double radiusKm) async {
+    await gate?.future;
+    return inner.fetch(center, radiusKm);
+  }
+}
+
+class _Harness {
+  _Harness(this.nearby, this.source);
+  final MockNearbyCooksSource nearby;
+  final _GatedSource source;
+}
+
+Future<_Harness> _pump(
+  WidgetTester tester, {
+  List<Vendor>? cooks,
+  String language = 'en',
+  double scale = 1,
+  double width = 390,
+  bool holdFirstLoad = false,
+  bool withRecommendation = true,
+}) async {
+  tester.view.physicalSize = Size(width * 2, 1800);
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+
+  final authRepo = MockAuthRepository(seeded: true);
+  await authRepo.signIn('sara@tabkha.test', 'password123');
+  final auth = AuthController(
+    authRepo,
+    MockUserRepository(),
+    MockVendorRepository(),
+  );
+  addTearDown(auth.dispose);
+  if (!auth.session.isSignedIn) {
+    final signedIn = Completer<void>();
+    void check() {
+      if (auth.session.isSignedIn && !signedIn.isCompleted) signedIn.complete();
+    }
+
+    auth.addListener(check);
+    await signedIn.future;
+    auth.removeListener(check);
+  }
+
+  final cart = CartController(storage: MemoryCartStorage());
+  addTearDown(cart.dispose);
+  await cart.setCustomer(SeedData.customer1Id);
+
+  final dishes = MockDishRepository();
+  for (final d in [
+    const Dish(
+      id: 'om1',
+      vendorId: 'om',
+      vendorVerified: true,
+      titleAr: 'ملوخية بالأرز',
+      titleEn: 'Molokhia with Rice',
+      price: 95,
+      tags: ['healthy'],
+    ),
+    const Dish(
+      id: 'abla1',
+      vendorId: 'abla',
+      vendorVerified: true,
+      titleAr: 'مكرونة بالبشاميل',
+      titleEn: 'Baked Pasta',
+      price: 120,
+      tags: ['traditional'],
+      allergens: ['gluten', 'dairy'],
+    ),
+    const Dish(
+      id: 'beit1',
+      vendorId: 'beit',
+      vendorVerified: true,
+      titleAr: 'طاجن لحمة',
+      titleEn: 'Beef Stew',
+      price: 80,
+      tags: ['comfort'],
+    ),
+  ]) {
+    await dishes.create(d);
+  }
+  final stats = MockVendorStatsRepository();
+  await stats.upsert(
+    const VendorStats(vendorId: 'om', ratingAvg: 4.8, ratingCount: 42),
+  );
+  await stats.upsert(
+    const VendorStats(vendorId: 'abla', ratingAvg: 4.9, ratingCount: 88),
+  );
+  final recs = MockRecommendationRepository();
+  // Replaces the seeded ranking; an empty ranking means "nothing cached yet".
+  await recs.save(
+    Recommendation(
+      uid: SeedData.customer1Id,
+      generatedAt: DateTime(2026, 12, 4),
+      ranking: [
+        if (withRecommendation)
+          const RankedDish(dishId: 'om1', reason: 'Because you like low-carb'),
+      ],
+    ),
+  );
+
+  final nearby = MockNearbyCooksSource(
+    cooks ??
+        [
+          _cook('beit', 'Beit Sitti', 8),
+          _cook('om', "Om Ahmed's Kitchen", 1.2),
+          _cook('abla', "Abla Fadila's Pots", 2.4),
+        ],
+  );
+  final source = _GatedSource(nearby);
+  if (holdFirstLoad) source.gate = Completer<void>();
+
+  final router = GoRouter(
+    initialLocation: AppPaths.customerHome,
+    routes: [
+      GoRoute(
+        path: AppPaths.customerHome,
+        name: AppRoutes.customerHome,
+        builder: (_, _) =>
+            const CustomerHomeScreen(location: NoLocationSource()),
+      ),
+      GoRoute(
+        path: AppPaths.cookProfile,
+        name: AppRoutes.cookProfile,
+        builder: (_, s) =>
+            Scaffold(body: Text('Kitchen ${s.pathParameters['vendorId']}')),
+      ),
+      GoRoute(
+        path: AppPaths.cart,
+        name: AppRoutes.cart,
+        builder: (_, _) => const Scaffold(body: Text('Cart destination')),
+      ),
+      GoRoute(
+        path: AppPaths.profile,
+        name: AppRoutes.profile,
+        builder: (_, _) => const Scaffold(body: Text('Profile destination')),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider.value(value: cart),
+        Provider<DishRepository>.value(value: dishes),
+        Provider<NearbyCooksSource>.value(value: source),
+        Provider<VendorStatsRepository>.value(value: stats),
+        Provider<RecommendationRepository>.value(value: recs),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        theme: AppTheme.light(useGoogleFonts: false),
+        locale: Locale(language),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
+      ),
+    ),
+  );
+  if (!holdFirstLoad) await tester.pumpAndSettle();
+  return _Harness(nearby, source);
+}
+
+double _top(WidgetTester tester, String uid) =>
+    tester.getTopLeft(find.byKey(ValueKey('home-cook-$uid'))).dy;
+
+Future<void> _scrollTo(WidgetTester tester, Finder f) async {
+  await tester.scrollUntilVisible(
+    f,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('CustomerHomeScreen', () {
+    testWidgets(
+      'GPS denied: Cairo fallback, cooks by distance, For You, filters, search and tap through',
+      (tester) async {
+        await _pump(tester);
+
+        expect(find.text('Home'), findsOneWidget);
+        expect(find.text('Hello Sara'), findsOneWidget);
+        expect(find.text('Cairo (default)'), findsOneWidget);
+
+        // For You reads the cached ranking.
+        expect(find.text('Molokhia with Rice'), findsOneWidget);
+        expect(find.text('Because you like low-carb'), findsOneWidget);
+        expect(find.text('95 EGP'), findsOneWidget);
+
+        // Nearest first.
+        await _scrollTo(tester, find.byKey(const ValueKey('home-cook-beit')));
+        expect(_top(tester, 'om'), lessThan(_top(tester, 'abla')));
+        expect(_top(tester, 'abla'), lessThan(_top(tester, 'beit')));
+        expect(find.text('4.8 (42)'), findsOneWidget);
+        expect(find.text('1.2 km'), findsOneWidget);
+        expect(
+          find.text('New'),
+          findsOneWidget,
+          reason: 'Beit Sitti has no ratings yet',
+        );
+        expect(find.text('Up to 8 orders a day'), findsNWidgets(3));
+        expect(find.text('Verified'), findsNWidgets(3));
+
+        // Allergen chip: excluding gluten hides Abla's only dish.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('home-chip-allergens')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('home-allergen-gluten')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('home-filters-done')));
+        await tester.pumpAndSettle();
+        expect(find.text('No Gluten'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home-cook-abla')), findsNothing);
+        expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
+
+        // Search narrows by dish name.
+        await tester.enterText(find.byKey(const Key('home-search')), 'stew');
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('home-cook-om')), findsNothing);
+        expect(find.byKey(const ValueKey('home-cook-beit')), findsOneWidget);
+
+        // Tapping a cook opens their profile.
+        await _scrollTo(tester, find.byKey(const ValueKey('home-cook-beit')));
+        await tester.tap(find.byKey(const ValueKey('home-cook-beit')));
+        await tester.pumpAndSettle();
+        expect(find.text('Kitchen beit'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('shows a skeleton while loading', (tester) async {
+      final h = await _pump(tester, holdFirstLoad: true);
+      await tester.pump();
+      expect(find.byKey(const Key('home-loading')), findsOneWidget);
+      h.source.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-loading')), findsNothing);
+      expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
+    });
+
+    testWidgets('empty state widens the distance until a cook appears', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        cooks: [_cook('far', 'Far Kitchen', 12)],
+        withRecommendation: false,
+      );
+      await _scrollTo(tester, find.byKey(const Key('home-empty')));
+      expect(find.text('No verified cooks nearby'), findsOneWidget);
+      expect(
+        find.byKey(const Key('home-for-you-empty')),
+        findsOneWidget,
+        reason: 'no cached recommendations yet',
+      );
+
+      await tester.tap(find.byKey(const Key('home-widen')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-empty')), findsNothing);
+      expect(find.byKey(const ValueKey('home-cook-far')), findsOneWidget);
+      expect(find.text('Within 15 km'), findsOneWidget);
+    });
+
+    testWidgets(
+      'error state retries; a failed refresh keeps the list and shows offline',
+      (tester) async {
+        final h = await _pump(tester, holdFirstLoad: true);
+        h.nearby.error = StateError('offline');
+        h.source.gate!.complete();
+        await tester.pumpAndSettle();
+        await _scrollTo(tester, find.byKey(const Key('home-error')));
+        expect(find.text('Something went wrong'), findsOneWidget);
+
+        h.nearby.error = null;
+        await tester.tap(find.byKey(const Key('home-retry')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('home-error')), findsNothing);
+        expect(find.byKey(const Key('home-offline-banner')), findsNothing);
+
+        h.nearby.error = StateError('offline');
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('home-location')));
+        await tester.pumpAndSettle();
+        expect(find.text('No connection, showing saved menus'), findsOneWidget);
+        expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
+      },
+    );
+
+    testWidgets('Arabic, RTL and large text lay out without overflow', (
+      tester,
+    ) async {
+      await _pump(tester, language: 'ar', scale: 1.3, width: 360);
+      expect(tester.takeException(), isNull);
+      expect(find.text('الرئيسية'), findsOneWidget);
+      expect(find.text('أهلًا Sara'), findsOneWidget);
+      expect(find.text('ملوخية بالأرز'), findsOneWidget);
+      final dir = Directionality.of(
+        tester.element(find.byKey(const Key('home-list'))),
+      );
+      expect(dir, TextDirection.rtl);
+      await _scrollTo(tester, find.byKey(const ValueKey('home-cook-beit')));
+      expect(tester.takeException(), isNull);
+
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('home-all-filters')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  });
+}
