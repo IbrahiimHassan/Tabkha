@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
 import '../cook_orders_controller.dart';
 import '../widgets/cook_order_widgets.dart';
+import '../widgets/mock_order_tools.dart';
 
 class IncomingOrdersScreen extends StatefulWidget {
   const IncomingOrdersScreen({super.key});
@@ -75,6 +76,7 @@ class _IncomingOrdersScreenState extends State<IncomingOrdersScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const CookKitchenHeading(),
+                  const MockOrderTools(),
                   const SizedBox(height: 16),
                   _Tabs(
                     selected: _tab,

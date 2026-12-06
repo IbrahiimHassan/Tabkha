@@ -6,6 +6,9 @@ abstract class CheckoutRepository {
   Future<CheckoutReceipt?> getReceipt(String orderId);
 }
 
+/// Marks local demo checkout, where no gateway or real payment is involved.
+abstract interface class SimulatedCheckout {}
+
 class PaymentDeclinedException implements Exception {
   const PaymentDeclinedException([this.message]);
   final String? message;

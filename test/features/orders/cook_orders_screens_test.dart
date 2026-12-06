@@ -324,6 +324,36 @@ void main() {
     },
   );
 
+  for (final failure in {
+    'unauthenticated': 'The order request could not be authenticated. Sign in again and retry.',
+    'permission-denied': 'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.',
+  }.entries) {
+    testWidgets('${failure.key} action shows the matching recovery message', (
+      tester,
+    ) async {
+      final h = await _pump(tester);
+      await _queue(tester);
+      h.orders.failure = FirebaseFunctionsException(
+        code: failure.key,
+        message: 'refused',
+      );
+      await _tap(tester, 'order-pickup-accept');
+      expect(find.text(failure.value), findsOneWidget);
+      expect(
+        find.text(
+          'A verified kitchen account is required to manage these orders.',
+        ),
+        findsNothing,
+      );
+      expect((await h.orders.get('pickup'))!.status, OrderStatus.placed);
+
+      h.orders.failure = null;
+      await _tap(tester, 'order-pickup-accept');
+      expect((await h.orders.get('pickup'))!.status, OrderStatus.accepted);
+      expect(find.text(failure.value), findsNothing);
+    });
+  }
+
   testWidgets(
     'cancellation during rejection confirmation cannot overwrite the customer action',
     (tester) async {

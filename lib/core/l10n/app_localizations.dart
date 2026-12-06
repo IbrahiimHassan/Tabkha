@@ -3889,6 +3889,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This order is finished. No further actions are available.'**
   String get cookOrderFinished;
+
+  /// No description provided for @trackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order tracking'**
+  String get trackingTitle;
+
+  /// No description provided for @trackingTrackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get trackingTrackOrder;
+
+  /// No description provided for @trackingUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates automatically'**
+  String get trackingUpdates;
+
+  /// No description provided for @trackingLargeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text enabled'**
+  String get trackingLargeText;
+
+  /// No description provided for @trackingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get trackingDetails;
+
+  /// No description provided for @trackingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivery'**
+  String get trackingDelivery;
+
+  /// No description provided for @trackingPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup from the kitchen'**
+  String get trackingPickup;
+
+  /// No description provided for @trackingPaidOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid online'**
+  String get trackingPaidOnline;
+
+  /// No description provided for @trackingCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on handoff'**
+  String get trackingCash;
+
+  /// No description provided for @trackingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get trackingTotal;
+
+  /// No description provided for @trackingCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cancel only before the kitchen accepts your order.'**
+  String get trackingCancelHint;
+
+  /// No description provided for @trackingFindCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse kitchens'**
+  String get trackingFindCooks;
+
+  /// No description provided for @trackingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found or is unavailable to your account.'**
+  String get trackingUnavailable;
+
+  /// No description provided for @trackingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your order. Check your connection and try again.'**
+  String get trackingLoadError;
+
+  /// No description provided for @trackingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get trackingRetry;
+
+  /// No description provided for @trackingBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get trackingBackHome;
+
+  /// No description provided for @trackingCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get trackingCancelTitle;
+
+  /// No description provided for @trackingCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll cancel your order if the kitchen hasn’t accepted it yet. This cannot be undone.'**
+  String get trackingCancelBody;
+
+  /// No description provided for @trackingCardRefundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling or rejecting an order does not automatically refund its card payment.'**
+  String get trackingCardRefundNote;
+
+  /// No description provided for @trackingKeepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my order'**
+  String get trackingKeepOrder;
+
+  /// No description provided for @trackingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get trackingCancel;
+
+  /// No description provided for @trackingCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get trackingCancelling;
+
+  /// No description provided for @trackingNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Check your connection, then try again.'**
+  String get trackingNetworkError;
+
+  /// No description provided for @trackingStaleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has changed. Cancellation is available only before the kitchen accepts it.'**
+  String get trackingStaleError;
+
+  /// No description provided for @trackingCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Please try again.'**
+  String get trackingCancelError;
+
+  /// No description provided for @trackingKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen'**
+  String get trackingKitchen;
+
+  /// No description provided for @trackingViewKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'View kitchen'**
+  String get trackingViewKitchen;
+
+  /// No description provided for @trackingPlacedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is waiting for the kitchen to accept it.'**
+  String get trackingPlacedHint;
+
+  /// No description provided for @trackingAcceptedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen has accepted your order.'**
+  String get trackingAcceptedHint;
+
+  /// No description provided for @trackingPreparingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen is preparing your meal.'**
+  String get trackingPreparingHint;
+
+  /// No description provided for @trackingReadyPickupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready to collect from the kitchen.'**
+  String get trackingReadyPickupHint;
+
+  /// No description provided for @trackingReadyDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready and waiting to leave the kitchen.'**
+  String get trackingReadyDeliveryHint;
+
+  /// No description provided for @trackingDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is on its way to you.'**
+  String get trackingDeliveryHint;
+
+  /// No description provided for @trackingPickedUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been collected from the kitchen.'**
+  String get trackingPickedUpHint;
+
+  /// No description provided for @trackingDeliveredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is complete. Thank you for choosing home cooking.'**
+  String get trackingDeliveredHint;
+
+  /// No description provided for @trackingRejectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen could not accept this order.'**
+  String get trackingRejectedHint;
+
+  /// No description provided for @trackingCancelledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has been cancelled.'**
+  String get trackingCancelledHint;
+
+  /// No description provided for @trackingRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not accepted'**
+  String get trackingRejectedTitle;
+
+  /// No description provided for @trackingEnjoyMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your meal!'**
+  String get trackingEnjoyMeal;
+
+  /// No description provided for @trackingDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered at {time}'**
+  String trackingDeliveredAt(String time);
+
+  /// No description provided for @trackingNoCashDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No cash payment is due for this order.'**
+  String get trackingNoCashDue;
+
+  /// No description provided for @trackingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Order history'**
+  String get trackingHistory;
+
+  /// No description provided for @trackingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Order progress'**
+  String get trackingProgress;
+
+  /// No description provided for @trackingCurrentStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current stage'**
+  String get trackingCurrentStage;
+
+  /// No description provided for @trackingActiveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your active orders.'**
+  String get trackingActiveLoadError;
+
+  /// No description provided for @trackingActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active order'**
+  String get trackingActiveTitle;
+
+  /// No description provided for @mockCheckoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo checkout'**
+  String get mockCheckoutTitle;
+
+  /// No description provided for @mockCheckoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders are saved on this device only. Cash and card payments are simulated; no money is taken.'**
+  String get mockCheckoutBody;
+
+  /// No description provided for @mockReloadOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload sample orders'**
+  String get mockReloadOrders;
+
+  /// No description provided for @mockReloadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample orders reloaded. Your other orders were kept.'**
+  String get mockReloadSuccess;
+
+  /// No description provided for @mockReloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reload sample orders. Please try again.'**
+  String get mockReloadError;
+
+  /// No description provided for @cookOrderAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'The order request could not be authenticated. Sign in again and retry.'**
+  String get cookOrderAuthError;
+
+  /// No description provided for @cookOrderActionPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.'**
+  String get cookOrderActionPermissionError;
 }
 
 class _AppLocalizationsDelegate

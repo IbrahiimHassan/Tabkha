@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
 import '../cook_orders_controller.dart';
 import '../widgets/cook_order_widgets.dart';
+import '../widgets/mock_order_tools.dart';
 import 'incoming_orders_screen.dart';
 
 /// IS-5 entry from Stitch Part 3. Business analytics arrive with IS-9.
@@ -58,6 +59,7 @@ class CookDashboardScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const CookKitchenHeading(),
+              const MockOrderTools(),
               const SizedBox(height: 20),
               if (orders.loading)
                 const Center(child: CircularProgressIndicator())

@@ -21,6 +21,22 @@ Checkout callables require Firebase Authentication and a `users/<uid>` document
 with `role: "customer"`. Order updates permit the owning customer or owning,
 verified cook, according to the action. The app signs in through Firebase Authentication.
 
+`updateOrderStatus` needs public HTTP invocation at the Cloud Run layer so mobile
+requests reach the callable with their Firebase ID tokens. The Firebase CLI sets
+this policy when creating callable functions; later updates preserve it. The
+callable still rejects unsigned requests
+and enforces order ownership, cook role and kitchen verification before writing.
+Requiring Cloud Run IAM authentication causes HTTP 401 before the callable can
+check the signed-in user. Kitchen verification belongs on `vendors/<uid>` and
+requires both `isVerified: true` and `verificationStatus: "verified"`.
+
+If this service's invocation policy is accidentally removed, restore only its
+invoker binding using an authenticated Google Cloud CLI:
+
+```powershell
+gcloud run services add-iam-policy-binding updateorderstatus --region=europe-west1 --project=tabkha-9f4cd --member=allUsers --role=roles/run.invoker
+```
+
 ## Build and deploy
 
 From `functions/`:

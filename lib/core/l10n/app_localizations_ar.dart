@@ -2222,4 +2222,177 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cookOrderFinished =>
       'انتهى هذا الطلب. لا توجد إجراءات أخرى متاحة.';
+
+  @override
+  String get trackingTitle => 'تتبّع الطلب';
+
+  @override
+  String get trackingTrackOrder => 'تتبّع الطلب';
+
+  @override
+  String get trackingUpdates => 'تتحدّث الحالة تلقائيًا';
+
+  @override
+  String get trackingLargeText => 'النص الكبير مفعّل';
+
+  @override
+  String get trackingDetails => 'تفاصيل الطلب';
+
+  @override
+  String get trackingDelivery => 'توصيل من المطبخ';
+
+  @override
+  String get trackingPickup => 'استلام من المطبخ';
+
+  @override
+  String get trackingPaidOnline => 'مدفوع إلكترونيًا';
+
+  @override
+  String get trackingCash => 'الدفع نقدًا عند التسليم';
+
+  @override
+  String get trackingTotal => 'الإجمالي';
+
+  @override
+  String get trackingCancelHint => 'يمكنك إلغاء الطلب فقط قبل أن يقبله المطبخ.';
+
+  @override
+  String get trackingFindCooks => 'تصفّح المطابخ';
+
+  @override
+  String get trackingUnavailable =>
+      'لم يتم العثور على الطلب أو أنه غير متاح لحسابك.';
+
+  @override
+  String get trackingLoadError =>
+      'تعذّر تحميل طلبك. تحقّق من الاتصال وحاول مجددًا.';
+
+  @override
+  String get trackingRetry => 'إعادة المحاولة';
+
+  @override
+  String get trackingBackHome => 'العودة للرئيسية';
+
+  @override
+  String get trackingCancelTitle => 'إلغاء هذا الطلب؟';
+
+  @override
+  String get trackingCancelBody =>
+      'سنلغي طلبك إذا لم يقبله المطبخ بعد. لا يمكن التراجع عن الإلغاء.';
+
+  @override
+  String get trackingCardRefundNote =>
+      'إلغاء الطلب أو رفضه لا يُعيد المبلغ المدفوع بالبطاقة تلقائيًا.';
+
+  @override
+  String get trackingKeepOrder => 'الاحتفاظ بطلبي';
+
+  @override
+  String get trackingCancel => 'إلغاء الطلب';
+
+  @override
+  String get trackingCancelling => 'جارٍ الإلغاء…';
+
+  @override
+  String get trackingNetworkError =>
+      'تعذّر إلغاء طلبك. تحقّق من الاتصال ثم حاول مجددًا.';
+
+  @override
+  String get trackingStaleError =>
+      'تغيّر طلبك. الإلغاء متاح فقط قبل أن يقبله المطبخ.';
+
+  @override
+  String get trackingCancelError => 'تعذّر إلغاء طلبك. حاول مجددًا.';
+
+  @override
+  String get trackingKitchen => 'المطبخ';
+
+  @override
+  String get trackingViewKitchen => 'عرض المطبخ';
+
+  @override
+  String get trackingPlacedHint => 'طلبك بانتظار قبول المطبخ.';
+
+  @override
+  String get trackingAcceptedHint => 'قبل المطبخ طلبك.';
+
+  @override
+  String get trackingPreparingHint => 'المطبخ يجهّز وجبتك.';
+
+  @override
+  String get trackingReadyPickupHint => 'وجبتك جاهزة للاستلام من المطبخ.';
+
+  @override
+  String get trackingReadyDeliveryHint =>
+      'وجبتك جاهزة وبانتظار خروجها للتوصيل.';
+
+  @override
+  String get trackingDeliveryHint => 'طلبك في الطريق إليك.';
+
+  @override
+  String get trackingPickedUpHint => 'تم استلام طلبك من المطبخ.';
+
+  @override
+  String get trackingDeliveredHint =>
+      'اكتمل طلبك. شكرًا لاختيارك الأكل البيتي.';
+
+  @override
+  String get trackingRejectedHint => 'لم يتمكّن المطبخ من قبول هذا الطلب.';
+
+  @override
+  String get trackingCancelledHint => 'تم إلغاء هذا الطلب.';
+
+  @override
+  String get trackingRejectedTitle => 'لم يتم قبول الطلب';
+
+  @override
+  String get trackingEnjoyMeal => 'بالهنا والشفا!';
+
+  @override
+  String trackingDeliveredAt(String time) {
+    return 'تم التسليم في $time';
+  }
+
+  @override
+  String get trackingNoCashDue => 'لا يوجد مبلغ نقدي مستحق لهذا الطلب.';
+
+  @override
+  String get trackingHistory => 'مراحل الطلب';
+
+  @override
+  String get trackingProgress => 'حالة الطلب';
+
+  @override
+  String get trackingCurrentStage => 'المرحلة الحالية';
+
+  @override
+  String get trackingActiveLoadError => 'تعذّر تحميل طلباتك الجارية.';
+
+  @override
+  String get trackingActiveTitle => 'طلبك الجاري';
+
+  @override
+  String get mockCheckoutTitle => 'دفع تجريبي';
+
+  @override
+  String get mockCheckoutBody =>
+      'تُحفظ الطلبات على هذا الجهاز فقط. الدفع النقدي والبطاقة محاكاة، ولا يتم تحصيل أي مبلغ.';
+
+  @override
+  String get mockReloadOrders => 'إعادة تحميل الطلبات التجريبية';
+
+  @override
+  String get mockReloadSuccess =>
+      'تم تحميل الطلبات التجريبية مع الاحتفاظ بطلباتك الأخرى.';
+
+  @override
+  String get mockReloadError => 'تعذّر تحميل الطلبات التجريبية. حاول مجددًا.';
+
+  @override
+  String get cookOrderAuthError =>
+      'تعذّر التحقّق من تسجيل الدخول لطلب التحديث. سجّل الدخول مجددًا وحاول مرة أخرى.';
+
+  @override
+  String get cookOrderActionPermissionError =>
+      'لا يمكن لهذا الحساب تحديث الطلب. تحقّق من تسجيل الدخول بحساب المطبخ الموثّق صاحب الطلب.';
 }

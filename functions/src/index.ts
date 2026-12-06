@@ -24,6 +24,8 @@ function uid(request: CallableRequest): string {
 export const quoteCheckout = onCall((request) => checkout.quote(uid(request), request.data));
 export const placeCashOrder = onCall((request) => checkout.cash(uid(request), request.data));
 export const getCheckoutStatus = onCall((request) => checkout.status(uid(request), request.data));
+// Keep Cloud Run invocation public: Firebase ID tokens are checked here,
+// with ownership and kitchen verification enforced inside orders.update.
 export const updateOrderStatus = onCall((request) => orders.update(uid(request), request.data));
 
 export const createPaymobIntention = onCall({secrets: paymobSecret ? [paymobSecret] : []}, async (request) => {

@@ -21,7 +21,14 @@ enum CookOrderAction {
   final OrderStatus status;
 }
 
-enum CookOrderFailure { network, stale, permission, missing, unknown }
+enum CookOrderFailure {
+  network,
+  stale,
+  unauthenticated,
+  permission,
+  missing,
+  unknown,
+}
 
 /// Presentation choices mirror IS-10; authorization remains on the server.
 List<CookOrderAction> cookOrderActions(Order order) => switch (order.status) {
@@ -187,7 +194,8 @@ CookOrderFailure _failure(Object error) {
       'deadline-exceeded' ||
       'network-request-failed' => CookOrderFailure.network,
       'failed-precondition' || 'aborted' => CookOrderFailure.stale,
-      'permission-denied' || 'unauthenticated' => CookOrderFailure.permission,
+      'unauthenticated' => CookOrderFailure.unauthenticated,
+      'permission-denied' => CookOrderFailure.permission,
       'not-found' => CookOrderFailure.missing,
       _ => CookOrderFailure.unknown,
     };

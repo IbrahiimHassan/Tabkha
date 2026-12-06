@@ -59,7 +59,8 @@ String orderFailureLabel(AppLocalizations l, CookOrderFailure error) =>
     switch (error) {
       CookOrderFailure.network => l.cookOrderNetworkError,
       CookOrderFailure.stale => l.cookOrderStaleError,
-      CookOrderFailure.permission => l.cookOrderPermissionError,
+      CookOrderFailure.unauthenticated => l.cookOrderAuthError,
+      CookOrderFailure.permission => l.cookOrderActionPermissionError,
       CookOrderFailure.missing => l.cookOrderMissing,
       CookOrderFailure.unknown => l.cookOrderUpdateError,
     };

@@ -16,7 +16,6 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
-import 'core/seed_data.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/promo_codes/promo_code_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
@@ -73,6 +72,7 @@ import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_verification_writer.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
 import 'services/location/geocoding_service.dart';
+import 'services/mock/mock_commerce.dart';
 import 'services/media/image_picker_photo_picker.dart';
 import 'services/storage/firebase_id_photo_source.dart';
 import 'services/storage/firebase_onboarding_storage.dart';
@@ -126,10 +126,21 @@ Future<void> main() async {
     kUseMockBackend ? 'tabkha_mock_orders' : 'tabkha_orders',
   );
   final orders = LocalOrderRepository(box: orderBox);
-  if (kUseMockBackend && orderBox.isEmpty) {
-    for (final order in SeedData.orders) {
-      await orders.create(order);
-    }
+  final cartStorage = HiveCartStorage(cartBox);
+  final MockCommerce? mockCommerce;
+  if (kUseMockBackend) {
+    mockCommerce = MockCommerce(
+      orders: orders,
+      vendors: vendors,
+      dishes: dishes,
+      promos: MockPromoCodeRepository(),
+    );
+    await mockCommerce.initialize(
+      carts: cartStorage,
+      customerIds: cartBox.keys.whereType<String>().toList(),
+    );
+  } else {
+    mockCommerce = null;
   }
   runApp(
     TabkhaApp(
@@ -140,6 +151,7 @@ Future<void> main() async {
         minSplash: const Duration(seconds: 10),
       ),
       settings: SettingsController(prefs),
+      mockCommerce: mockCommerce,
       dishes: dishes,
       vendors: vendors,
       onboardingStorage: onboardingStorage,
@@ -153,7 +165,7 @@ Future<void> main() async {
           ? null
           : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
-      promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
+      promoCodes: mockCommerce?.promos ?? FirestorePromoCodeRepository(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -165,13 +177,12 @@ Future<void> main() async {
       pushTokens: kUseMockBackend
           ? const NoopPushTokenRegistrar()
           : FirebasePushTokenRegistrar(),
-      cartStorage: HiveCartStorage(cartBox),
-      initialCart: kDebugMode ? demoCart : null,
+      cartStorage: cartStorage,
+      initialCart: kDebugMode ? (mockCommerce?.initialCart ?? demoCart) : null,
       orderCache: orders,
       orders: kUseMockBackend ? orders : FirebaseOrderRepository(),
-      checkoutRepository: kUseMockBackend
-          ? const UnavailableCheckoutRepository()
-          : FirebaseCheckoutRepository(cache: orders),
+      checkoutRepository:
+          mockCommerce?.checkout ?? FirebaseCheckoutRepository(cache: orders),
     ),
   );
 }
@@ -207,8 +218,10 @@ class TabkhaApp extends StatefulWidget {
     this.idPhotos,
     this.mockVendorTrigger = true,
     this.promoCodes,
+    this.mockCommerce,
   });
   final AuthController auth;
+  final MockCommerce? mockCommerce;
   final SettingsController? settings;
 
   /// Defaults to in-memory seed dishes when not supplied (tests).
@@ -283,12 +296,14 @@ class _TabkhaAppState extends State<TabkhaApp> {
   );
   late final CartController _cart = CartController(
     storage: widget.cartStorage ?? MemoryCartStorage(),
-    initialCart: widget.initialCart,
+    initialCart: widget.initialCart ?? widget.mockCommerce?.initialCart,
+    promos: widget.mockCommerce?.promos,
   );
 
   late final LocalOrderRepository _orderCache =
       widget.orderCache ?? LocalOrderRepository();
-  late final OrderRepository _orders = widget.orders ?? _orderCache;
+  late final OrderRepository _orders =
+      widget.orders ?? widget.mockCommerce?.orders ?? _orderCache;
   late final CookOrdersController _cookOrders = CookOrdersController(_orders);
   late final NearbyCooksSource _nearbyCooks =
       widget.nearbyCooks ?? MockNearbyCooksSource.live(_vendors);
@@ -310,7 +325,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
-        widget.checkoutRepository ?? const UnavailableCheckoutRepository(),
+        widget.checkoutRepository ??
+        widget.mockCommerce?.checkout ??
+        const UnavailableCheckoutRepository(),
   );
 
   @override
@@ -408,6 +425,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _checkout),
         Provider<OrderRepository>.value(value: _orders),
+        Provider<MockCommerce?>.value(value: widget.mockCommerce),
         ChangeNotifierProvider.value(value: _cookOrders),
         Provider<NearbyCooksSource>.value(value: _nearbyCooks),
         Provider<VendorStatsRepository>.value(value: _vendorStats),

@@ -73,10 +73,18 @@ All dummy accounts use `password123`:
 | Admin | `admin@tabkha.test` |
 
 Mock mode skips Firebase initialization. User and kitchen edits reset on a full
-restart; cart and order storage use separate mock Hive boxes. Checkout submission
-is unavailable in this mode. Use plain `flutter run` with a Firebase customer
-account to test cash orders or Paymob sandbox payments. Stop and relaunch the app
-when switching modes; hot reload does not change the build flag.
+restart; cart and order storage use separate mock Hive boxes. Cash and simulated
+card checkout save orders locally, using the same mock cook and dish IDs as
+discovery and the cook queue. The checkout and card screens show **Demo checkout**;
+no payment or gateway request is made. **Load test cart** uses the mock kitchen,
+and older mock carts that referenced the Firebase test kitchen are repaired.
+
+On the same emulator, check out as `sara@tabkha.test`, then sign in as
+`cook@tabkha.test` to accept or advance the order. Sign back in as Sara to see the
+updated status. Separate mock app installations have separate data; use normal
+Firebase mode for live updates between two devices. Use plain `flutter run` with
+Firebase accounts for real backend orders and Paymob sandbox payments. Stop and
+relaunch the app when switching modes; hot reload does not change the build flag.
 
 ## Cook orders (IS-5)
 
@@ -88,15 +96,20 @@ delivered. Rejection requires confirmation. Each request includes the expected
 status, and the UI waits for the order stream instead of changing status locally.
 
 To try the UI without Firebase, use mock mode above and sign in as
-`cook@tabkha.test` / `password123`. An empty mock order box is seeded with a new
-pickup, a delivery in preparation, and a completed order. Status edits persist
-in the separate mock Hive box. Existing mock orders are preserved on restart.
+`cook@tabkha.test` / `password123`. Missing sample records are seeded with a new
+pickup, a delivery in preparation, and a completed order, even if the mock order
+box already has other orders. Status edits persist in the separate mock Hive box.
+**Reload sample orders**, available on Home and the cook dashboard/queue, resets
+only those three samples; it keeps customer-created orders. The development
+kitchen stays open until 23:59 so its original 17:00 cutoff does not block demos.
 
 In Firebase mode, orders and status actions use `FirebaseOrderRepository` and the
 existing `updateOrderStatus` callable in `europe-west1`. Sign in as the verified
-cook whose UID owns the orders. The seeded `stitch_om_ahmed` kitchen has no login
-credentials by default; its existing Auth user needs a sign-in method before
-using it on a device. Never replace it with a different UID to test its orders.
+cook whose UID owns the orders. The seeded `stitch_om_ahmed` kitchen now supports
+Firebase email/password login as `om.ahmed@tabkha.test`. Its generated test
+password was supplied separately and is not stored in the repository. The seed
+script itself does not configure credentials. Keep this existing UID when testing
+its dishes and orders.
 
 The screens follow Stitch Part 4's **30 Incoming Orders** and **31 Order Details**,
 with the landing page based on Part 3. They display the shared Order's item
@@ -106,6 +119,33 @@ are not part of the shared Order read contract and are not displayed. Countdown
 timers, rejection reasons, refunds, ledger payouts and push notifications need
 their respective backend workflows. Arabic, RTL and large-text layouts are
 included.
+
+## Customer tracking (IS-7)
+
+After checkout, **Track order** opens `/orders/<orderId>`. Home also shows links
+to the signed-in customer's active orders, so tracking can be reopened after a
+restart. The screen follows Stitch **19 Order Tracking**, including pickup and
+delivery progress, rejected/cancelled/delivered states, Arabic, RTL and large text.
+
+The production screen subscribes to `FirebaseOrderRepository.watch(orderId)`:
+Firestore snapshots update the order and its recorded timeline automatically.
+Cancellation is offered only while status is `placed`, requires confirmation,
+and calls the existing `updateOrderStatus` callable with `expectedStatus: placed`.
+The server resolves a competing cook acceptance. There is no optimistic status
+write or local fallback after a failed callable. Only the owning customer sees
+the order; switching accounts or leaving tracking disposes the subscription.
+
+In mock mode, sign in as `sara@tabkha.test` / `password123` and open the active
+order on Home. The existing mock order seed includes a placed pickup for Sara
+and a delivery in progress for `omar@tabkha.test`. Existing mock Hive status edits
+are preserved. Normal `flutter run` uses Firebase orders and real authentication.
+
+Progress times come only from `statusHistory`; unrecorded future steps have no
+estimated arrival times. Cook profiles are linked when publicly available.
+Cook phone numbers, rejection reasons, and the rating action need additional
+data/workflows and are not fabricated from the Stitch examples. Cancellation
+does not automatically refund card payments. Phone push notifications remain
+part of IS-11/12 and are not needed for an open tracking screen to update.
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

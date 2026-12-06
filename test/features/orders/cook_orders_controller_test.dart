@@ -198,12 +198,13 @@ void main() {
     },
   );
 
-  test('server conflicts and permission errors surface without a local status change', () async {
+  test('server conflicts, authentication and permission errors preserve the status', () async {
     await repository.create(testOrder());
     await controller.setVendor('cook');
     await flush();
     for (final error in {
       'failed-precondition': CookOrderFailure.stale,
+      'unauthenticated': CookOrderFailure.unauthenticated,
       'permission-denied': CookOrderFailure.permission,
     }.entries) {
       repository.failure = FirebaseFunctionsException(
