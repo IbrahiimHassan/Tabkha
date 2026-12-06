@@ -95,6 +95,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         onPressed: checkout.isAvailable ? _continue : null,
       ),
       children: [
+        if (checkout.isSimulated) ...[
+          CheckoutNotice(
+            title: l.mockCheckoutTitle,
+            message: l.mockCheckoutBody,
+          ),
+          const SizedBox(height: 20),
+        ],
         if (!checkout.isAvailable) ...[
           CheckoutNotice(message: l.checkoutUnavailable, warning: true),
           const SizedBox(height: 20),

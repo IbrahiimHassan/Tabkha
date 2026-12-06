@@ -265,8 +265,12 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
                 children: [
                   if (!compactCard) ...[
                     CheckoutNotice(
-                      title: l.checkoutSandboxMode,
-                      message: l.checkoutSandboxBody,
+                      title: checkout.isSimulated
+                          ? l.mockCheckoutTitle
+                          : l.checkoutSandboxMode,
+                      message: checkout.isSimulated
+                          ? l.mockCheckoutBody
+                          : l.checkoutSandboxBody,
                       warning: true,
                     ),
                     const SizedBox(height: 24),

@@ -49,6 +49,7 @@ class CheckoutController extends ChangeNotifier {
 
   CheckoutDraft get draft => _draft;
   bool get isAvailable => repository.isAvailable;
+  bool get isSimulated => repository is SimulatedCheckout;
   CheckoutQuote get quote => CheckoutQuote(
     subtotalCents: cart.state.subtotalCents,
     discountCents: cart.state.discountCents,

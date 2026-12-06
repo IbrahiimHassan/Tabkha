@@ -62,6 +62,13 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
             showBack: false,
             children: [
               const SizedBox(height: 12),
+              if (context.read<CheckoutController>().isSimulated) ...[
+                CheckoutNotice(
+                  title: l.mockCheckoutTitle,
+                  message: l.mockCheckoutBody,
+                ),
+                const SizedBox(height: 16),
+              ],
               Center(
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: .75, end: 1),
@@ -125,6 +132,15 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
               const SizedBox(height: 28),
               _ReceiptCard(receipt: receipt),
               const SizedBox(height: 22),
+              CheckoutAction(
+                key: const Key('checkout-track-order'),
+                label: l.trackingTrackOrder,
+                onPressed: () => context.goNamed(
+                  AppRoutes.orderTracking,
+                  pathParameters: {'orderId': receipt.order.id},
+                ),
+              ),
+              const SizedBox(height: 12),
               CheckoutAction(
                 key: const Key('checkout-view-receipt'),
                 label: l.checkoutViewDetails,

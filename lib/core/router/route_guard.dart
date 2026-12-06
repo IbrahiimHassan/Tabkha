@@ -5,17 +5,27 @@ import '../models/enums.dart';
 import 'app_routes.dart';
 
 const _authPaths = {AppPaths.login, AppPaths.register, AppPaths.forgotPassword};
-const _sharedPaths = {AppPaths.profile, AppPaths.editProfile, AppPaths.settings};
+const _sharedPaths = {
+  AppPaths.profile,
+  AppPaths.editProfile,
+  AppPaths.settings,
+};
 const _onboardingPaths = {
   AppPaths.onboardingStep1,
   AppPaths.onboardingStep2,
   AppPaths.onboardingStep3,
 };
 
-const _statusPaths = {AppPaths.underReview, AppPaths.rejected, AppPaths.suspended};
+const _statusPaths = {
+  AppPaths.underReview,
+  AppPaths.rejected,
+  AppPaths.suspended,
+};
 
 bool _isCookArea(String p) => p.startsWith('/cook/');
 bool _isAdminArea(String p) => p.startsWith('/admin/');
+bool _isCustomerOrderArea(String p) =>
+    p == AppPaths.orderHistory || p.startsWith('${AppPaths.orderHistory}/');
 
 /// Where a signed-in user lands by default.
 String homePathFor(SessionState s) {
@@ -62,16 +72,21 @@ String? resolveRedirect(SessionState s, String path) {
     case UserRole.customer:
       return (_isCookArea(path) || _isAdminArea(path)) ? home : null;
     case UserRole.cook:
-      if (_isAdminArea(path)) return home;
+      if (_isAdminArea(path) || _isCustomerOrderArea(path)) return home;
       final v = s.vendor;
       if (v == null) return _onboardingPaths.contains(path) ? null : home;
       switch (v.verificationStatus) {
         case VerificationStatus.verified:
-          return (_statusPaths.contains(path) || _onboardingPaths.contains(path)) ? home : null;
+          return (_statusPaths.contains(path) ||
+                  _onboardingPaths.contains(path))
+              ? home
+              : null;
         case VerificationStatus.pending:
           return path == AppPaths.underReview ? null : home;
         case VerificationStatus.rejected:
-          return (path == AppPaths.rejected || _onboardingPaths.contains(path)) ? null : home;
+          return (path == AppPaths.rejected || _onboardingPaths.contains(path))
+              ? null
+              : home;
         case VerificationStatus.suspended:
           return path == AppPaths.suspended ? null : home;
       }

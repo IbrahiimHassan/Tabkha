@@ -1,4 +1,5 @@
 {
+  "notificationView": "عرض",
   "@@locale": "ar",
   "appName": "طبخة",
   "appNameAr": "Tabkha",
@@ -651,5 +652,167 @@
   "adminPromoCreated": "تم إنشاء {code}",
   "adminPromoSaved": "تم حفظ {code}",
   "adminPromoActivated": "تم تفعيل {code}",
-  "adminPromoDeactivated": "تم إيقاف {code}"
+  "adminPromoDeactivated": "تم إيقاف {code}",
+  "cookOrdersKitchenLabel": "مطبخ طبخة",
+  "cookOrdersTitle": "الطلبات",
+  "cookOrdersDishes": "الأطباق",
+  "cookOrdersVerified": "مطبخ موثّق",
+  "cookOrdersNew": "جديدة",
+  "cookOrdersActive": "جارية",
+  "cookOrdersDone": "منتهية",
+  "cookOrdersNewHint": "طلب جديد لأكل بيتي! راجع الطلب لقبوله أو رفضه.",
+  "cookOrdersEmptyNew": "لا توجد طلبات جديدة بعد",
+  "cookOrdersEmptyActive": "لا توجد طلبات جارية",
+  "cookOrdersEmptyDone": "لا توجد طلبات منتهية بعد",
+  "cookOrdersEmptyHint": "تظهر الطلبات هنا تلقائيًا عند استلامها وإكمالها في مطبخك.",
+  "cookOrdersLoadError": "تعذّر تحميل الطلبات مباشرة. تحقّق من الاتصال وحاول مجددًا.",
+  "cookOrdersRetry": "إعادة المحاولة",
+  "cookOrdersViewOrders": "عرض الطلبات",
+  "cookOrdersAddDish": "إضافة طبق",
+  "cookOrdersGreeting": "أهلًا، {name}",
+  "@cookOrdersGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrdersWaiting": "{count, plural, =0{لا توجد طلبات جديدة بانتظارك} =1{طلب جديد بانتظارك} =2{طلبان جديدان بانتظارك} few{{count} طلبات جديدة بانتظارك} many{{count} طلبًا جديدًا بانتظارك} other{{count} طلب جديد بانتظارك}}",
+  "@cookOrdersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrdersActiveCount": "{count, plural, =0{لا توجد طلبات قيد التجهيز} =1{طلب قيد التجهيز} =2{طلبان قيد التجهيز} few{{count} طلبات قيد التجهيز} many{{count} طلبًا قيد التجهيز} other{{count} طلب قيد التجهيز}}",
+  "@cookOrdersActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrderNumber": "الطلب #{id}",
+  "@cookOrderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderDetailsTitle": "تفاصيل الطلب",
+  "cookOrderPlaced": "جديد",
+  "cookOrderAccepted": "مقبول",
+  "cookOrderPreparing": "قيد التجهيز",
+  "cookOrderReady": "جاهز",
+  "cookOrderOutForDelivery": "في الطريق للتوصيل",
+  "cookOrderPickedUp": "تم الاستلام",
+  "cookOrderDelivered": "تم التسليم",
+  "cookOrderRated": "تم التقييم",
+  "cookOrderRejected": "مرفوض",
+  "cookOrderCancelled": "ملغي",
+  "cookOrderAccept": "قبول الطلب",
+  "cookOrderReject": "رفض الطلب",
+  "cookOrderStartPreparing": "بدء التجهيز",
+  "cookOrderMarkReady": "الطلب جاهز",
+  "cookOrderDispatch": "بدء التوصيل",
+  "cookOrderPickUp": "تأكيد الاستلام",
+  "cookOrderMarkDelivered": "تأكيد التسليم",
+  "cookOrderUpdating": "جارٍ تحديث الطلب…",
+  "cookOrderNetworkError": "تعذّر تحديث الطلب. تحقّق من الاتصال ثم حاول مجددًا.",
+  "cookOrderStaleError": "تغيّر هذا الطلب. راجع حالته الحالية قبل المحاولة مجددًا.",
+  "cookOrderPermissionError": "يلزم حساب مطبخ موثّق لإدارة هذه الطلبات.",
+  "cookOrderMissing": "لم يتم العثور على الطلب أو أنه غير متاح لمطبخك.",
+  "cookOrderUpdateError": "تعذّر تحديث الطلب. حاول مجددًا.",
+  "cookOrderRejectTitle": "رفض الطلب #{id}؟",
+  "@cookOrderRejectTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderRejectBody": "ستتغير حالة الطلب إلى مرفوض. لا يمكن التراجع عن هذا الإجراء.",
+  "cookOrderRejectCardNote": "رفض الطلب لا يُعيد المبلغ المدفوع بالبطاقة تلقائيًا.",
+  "cookOrderKeep": "الاحتفاظ بالطلب",
+  "cookOrderDelivery": "توصيل من المطبخ",
+  "cookOrderPickup": "استلام من المطبخ",
+  "cookOrderCardPayment": "مدفوع إلكترونيًا",
+  "cookOrderCashPayment": "الدفع نقدًا عند التسليم",
+  "cookOrderTotal": "إجمالي الطلب",
+  "cookOrderViewDetails": "عرض التفاصيل",
+  "cookOrderItemsTitle": "الأطباق المطلوبة",
+  "cookOrderSubtotal": "إجمالي الأطباق",
+  "cookOrderPromo": "كود الخصم: {code}",
+  "@cookOrderPromo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderCommission": "عمولة المنصة",
+  "cookOrderTimeline": "مراحل تجهيز الطلب",
+  "cookOrderFinished": "انتهى هذا الطلب. لا توجد إجراءات أخرى متاحة.",
+  "trackingTitle": "تتبّع الطلب",
+  "trackingTrackOrder": "تتبّع الطلب",
+  "trackingUpdates": "تتحدّث الحالة تلقائيًا",
+  "trackingLargeText": "النص الكبير مفعّل",
+  "trackingDetails": "تفاصيل الطلب",
+  "trackingDelivery": "توصيل من المطبخ",
+  "trackingPickup": "استلام من المطبخ",
+  "trackingPaidOnline": "مدفوع إلكترونيًا",
+  "trackingCash": "الدفع نقدًا عند التسليم",
+  "trackingTotal": "الإجمالي",
+  "trackingCancelHint": "يمكنك إلغاء الطلب فقط قبل أن يقبله المطبخ.",
+  "trackingFindCooks": "تصفّح المطابخ",
+  "trackingUnavailable": "لم يتم العثور على الطلب أو أنه غير متاح لحسابك.",
+  "trackingLoadError": "تعذّر تحميل طلبك. تحقّق من الاتصال وحاول مجددًا.",
+  "trackingRetry": "إعادة المحاولة",
+  "trackingBackHome": "العودة للرئيسية",
+  "trackingCancelTitle": "إلغاء هذا الطلب؟",
+  "trackingCancelBody": "سنلغي طلبك إذا لم يقبله المطبخ بعد. لا يمكن التراجع عن الإلغاء.",
+  "trackingCardRefundNote": "إلغاء الطلب أو رفضه لا يُعيد المبلغ المدفوع بالبطاقة تلقائيًا.",
+  "trackingKeepOrder": "الاحتفاظ بطلبي",
+  "trackingCancel": "إلغاء الطلب",
+  "trackingCancelling": "جارٍ الإلغاء…",
+  "trackingNetworkError": "تعذّر إلغاء طلبك. تحقّق من الاتصال ثم حاول مجددًا.",
+  "trackingStaleError": "تغيّر طلبك. الإلغاء متاح فقط قبل أن يقبله المطبخ.",
+  "trackingCancelError": "تعذّر إلغاء طلبك. حاول مجددًا.",
+  "trackingKitchen": "المطبخ",
+  "trackingViewKitchen": "عرض المطبخ",
+  "trackingPlacedHint": "طلبك بانتظار قبول المطبخ.",
+  "trackingAcceptedHint": "قبل المطبخ طلبك.",
+  "trackingPreparingHint": "المطبخ يجهّز وجبتك.",
+  "trackingReadyPickupHint": "وجبتك جاهزة للاستلام من المطبخ.",
+  "trackingReadyDeliveryHint": "وجبتك جاهزة وبانتظار خروجها للتوصيل.",
+  "trackingDeliveryHint": "طلبك في الطريق إليك.",
+  "trackingPickedUpHint": "تم استلام طلبك من المطبخ.",
+  "trackingDeliveredHint": "اكتمل طلبك. شكرًا لاختيارك الأكل البيتي.",
+  "trackingRejectedHint": "لم يتمكّن المطبخ من قبول هذا الطلب.",
+  "trackingCancelledHint": "تم إلغاء هذا الطلب.",
+  "trackingRejectedTitle": "لم يتم قبول الطلب",
+  "trackingEnjoyMeal": "بالهنا والشفا!",
+  "trackingDeliveredAt": "تم التسليم في {time}",
+  "trackingNoCashDue": "لا يوجد مبلغ نقدي مستحق لهذا الطلب.",
+  "trackingHistory": "مراحل الطلب",
+  "trackingProgress": "حالة الطلب",
+  "trackingCurrentStage": "المرحلة الحالية",
+  "trackingActiveLoadError": "تعذّر تحميل طلباتك الجارية.",
+  "trackingActiveTitle": "طلبك الجاري",
+  "@trackingDeliveredAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mockCheckoutTitle": "دفع تجريبي",
+  "mockCheckoutBody": "تُحفظ الطلبات على هذا الجهاز فقط. الدفع النقدي والبطاقة محاكاة، ولا يتم تحصيل أي مبلغ.",
+  "mockReloadOrders": "إعادة تحميل الطلبات التجريبية",
+  "mockReloadSuccess": "تم تحميل الطلبات التجريبية مع الاحتفاظ بطلباتك الأخرى.",
+  "mockReloadError": "تعذّر تحميل الطلبات التجريبية. حاول مجددًا.",
+  "cookOrderAuthError": "تعذّر التحقّق من تسجيل الدخول لطلب التحديث. سجّل الدخول مجددًا وحاول مرة أخرى.",
+  "cookOrderActionPermissionError": "لا يمكن لهذا الحساب تحديث الطلب. تحقّق من تسجيل الدخول بحساب المطبخ الموثّق صاحب الطلب."
 }

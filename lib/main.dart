@@ -44,6 +44,7 @@ import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
+import 'features/orders/cook_orders_controller.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
 import 'features/snap_speak/listing_service.dart';
@@ -54,6 +55,8 @@ import 'features/vendor_onboarding/onboarding_storage.dart';
 import 'features/vendor_onboarding/photo_picker.dart';
 import 'firebase_options.dart';
 import 'services/fcm/push_token_registrar.dart';
+import 'services/fcm/push_notification_service.dart';
+import 'services/fcm/notification_host.dart';
 import 'services/functions/firebase_listing_service.dart';
 import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
@@ -71,6 +74,7 @@ import 'services/firestore/firestore_user_repository.dart';
 import 'services/firestore/firestore_verification_writer.dart';
 import 'services/firestore/firestore_vendor_repository.dart';
 import 'services/location/geocoding_service.dart';
+import 'services/mock/mock_commerce.dart';
 import 'services/media/image_picker_photo_picker.dart';
 import 'services/storage/firebase_id_photo_source.dart';
 import 'services/storage/firebase_onboarding_storage.dart';
@@ -89,7 +93,11 @@ Future<void> main() async {
   final NearbyCooksSource? nearbyCooks;
   final VendorStatsRepository vendorStats;
   final RecommendationRepository recommendations;
+  final PushTokenRegistrar pushTokens;
+  final PushNotificationService notifications;
   if (kUseMockBackend) {
+    pushTokens = const NoopPushTokenRegistrar();
+    notifications = const NoopPushNotificationService();
     auth = MockAuthRepository(seeded: true);
     users = MockUserRepository();
     vendors = MockVendorRepository();
@@ -102,7 +110,11 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    auth = FirebaseAuthRepository();
+    pushTokens = FirebasePushTokenRegistrar();
+    notifications = FirebasePushNotificationService();
+    auth = FirebaseAuthRepository()
+      ..beforeSessionChange = pushTokens.unregister
+      ..restorePushRegistration = pushTokens.register;
     users = FirestoreUserRepository();
     vendors = FirestoreVendorRepository();
     dishes = FirestoreDishRepository();
@@ -124,6 +136,22 @@ Future<void> main() async {
     kUseMockBackend ? 'tabkha_mock_orders' : 'tabkha_orders',
   );
   final orders = LocalOrderRepository(box: orderBox);
+  final cartStorage = HiveCartStorage(cartBox);
+  final MockCommerce? mockCommerce;
+  if (kUseMockBackend) {
+    mockCommerce = MockCommerce(
+      orders: orders,
+      vendors: vendors,
+      dishes: dishes,
+      promos: MockPromoCodeRepository(),
+    );
+    await mockCommerce.initialize(
+      carts: cartStorage,
+      customerIds: cartBox.keys.whereType<String>().toList(),
+    );
+  } else {
+    mockCommerce = null;
+  }
   runApp(
     TabkhaApp(
       auth: AuthController(
@@ -133,6 +161,7 @@ Future<void> main() async {
         minSplash: const Duration(seconds: 10),
       ),
       settings: SettingsController(prefs),
+      mockCommerce: mockCommerce,
       dishes: dishes,
       vendors: vendors,
       onboardingStorage: onboardingStorage,
@@ -142,9 +171,11 @@ Future<void> main() async {
       recommendations: recommendations,
       kitchens: kUseMockBackend ? null : FirestoreKitchenSource(),
       users: users,
-      verificationWriter: kUseMockBackend ? null : FirestoreVerificationWriter(),
+      verificationWriter: kUseMockBackend
+          ? null
+          : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
-      promoCodes: kUseMockBackend ? null : FirestorePromoCodeRepository(),
+      promoCodes: mockCommerce?.promos ?? FirestorePromoCodeRepository(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -153,16 +184,14 @@ Future<void> main() async {
       voiceRecorder: RecordVoiceRecorder(),
       imageLabeler: MlKitImageLabeler(),
       draftStorage: HiveSnapDraftStorage(snapBox),
-      pushTokens: kUseMockBackend
-          ? const NoopPushTokenRegistrar()
-          : FirebasePushTokenRegistrar(),
-      cartStorage: HiveCartStorage(cartBox),
-      initialCart: kDebugMode ? demoCart : null,
+      pushTokens: pushTokens,
+      notifications: notifications,
+      cartStorage: cartStorage,
+      initialCart: kDebugMode ? (mockCommerce?.initialCart ?? demoCart) : null,
       orderCache: orders,
       orders: kUseMockBackend ? orders : FirebaseOrderRepository(),
-      checkoutRepository: kUseMockBackend
-          ? const UnavailableCheckoutRepository()
-          : FirebaseCheckoutRepository(cache: orders),
+      checkoutRepository:
+          mockCommerce?.checkout ?? FirebaseCheckoutRepository(cache: orders),
     ),
   );
 }
@@ -178,6 +207,7 @@ class TabkhaApp extends StatefulWidget {
     this.photoPicker,
     this.geocoder,
     this.pushTokens,
+    this.notifications,
     this.listingService,
     this.voiceRecorder,
     this.imageLabeler,
@@ -198,8 +228,10 @@ class TabkhaApp extends StatefulWidget {
     this.idPhotos,
     this.mockVendorTrigger = true,
     this.promoCodes,
+    this.mockCommerce,
   });
   final AuthController auth;
+  final MockCommerce? mockCommerce;
   final SettingsController? settings;
 
   /// Defaults to in-memory seed dishes when not supplied (tests).
@@ -213,6 +245,7 @@ class TabkhaApp extends StatefulWidget {
 
   /// Saves the device push token for the signed-in user. No-op when omitted.
   final PushTokenRegistrar? pushTokens;
+  final PushNotificationService? notifications;
 
   /// Snap & Speak (IB-10/11). Default to in-memory fakes when not supplied.
   final ListingService? listingService;
@@ -274,12 +307,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
   );
   late final CartController _cart = CartController(
     storage: widget.cartStorage ?? MemoryCartStorage(),
-    initialCart: widget.initialCart,
+    initialCart: widget.initialCart ?? widget.mockCommerce?.initialCart,
+    promos: widget.mockCommerce?.promos,
   );
 
   late final LocalOrderRepository _orderCache =
       widget.orderCache ?? LocalOrderRepository();
-  late final OrderRepository _orders = widget.orders ?? _orderCache;
+  late final OrderRepository _orders =
+      widget.orders ?? widget.mockCommerce?.orders ?? _orderCache;
+  late final CookOrdersController _cookOrders = CookOrdersController(_orders);
   late final NearbyCooksSource _nearbyCooks =
       widget.nearbyCooks ?? MockNearbyCooksSource.live(_vendors);
   late final VendorStatsRepository _vendorStats =
@@ -293,15 +329,16 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final UserRepository _users = widget.users ?? MockUserRepository();
   late final VerificationWriter _verificationWriter =
       widget.verificationWriter ?? RepositoryVerificationWriter(_vendors);
-  late final IdPhotoSource _idPhotos =
-      widget.idPhotos ?? MemoryIdPhotoSource();
+  late final IdPhotoSource _idPhotos = widget.idPhotos ?? MemoryIdPhotoSource();
   MockVendorStatusTrigger? _vendorTrigger;
   late final PromoCodeRepository _promoCodes =
       widget.promoCodes ?? MockPromoCodeRepository();
   late final CheckoutController _checkout = CheckoutController(
     cart: _cart,
     repository:
-        widget.checkoutRepository ?? const UnavailableCheckoutRepository(),
+        widget.checkoutRepository ??
+        widget.mockCommerce?.checkout ??
+        const UnavailableCheckoutRepository(),
   );
 
   @override
@@ -309,6 +346,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
     super.initState();
     widget.auth.addListener(_syncCartCustomer);
     _syncCartCustomer();
+    widget.auth.addListener(_syncCookOrders);
+    _syncCookOrders();
     widget.auth.addListener(_syncOnboardingUser);
     _syncOnboardingUser();
     widget.auth.addListener(_syncPushToken);
@@ -330,21 +369,32 @@ class _TabkhaAppState extends State<TabkhaApp> {
     );
   }
 
+  void _syncCookOrders() {
+    final session = widget.auth.session;
+    final verifiedCook =
+        session.user?.role == UserRole.cook &&
+        session.vendor?.isVerified == true &&
+        session.vendor?.verificationStatus == VerificationStatus.verified;
+    unawaited(_cookOrders.setVendor(verifiedCook ? session.user!.uid : null));
+  }
+
   void _syncSnapUser() {
     final user = widget.auth.session.user;
     unawaited(_snap.setUser(user?.role == UserRole.cook ? user!.uid : null));
   }
 
   String? _pushTokenFor;
+  late final PushTokenRegistrar _pushTokens =
+      widget.pushTokens ?? const NoopPushTokenRegistrar();
 
   void _syncPushToken() {
     final uid = widget.auth.session.user?.uid;
     if (uid == _pushTokenFor) return;
     _pushTokenFor = uid;
     if (uid != null) {
-      unawaited(
-        (widget.pushTokens ?? const NoopPushTokenRegistrar()).register(uid),
-      );
+      unawaited(_pushTokens.register(uid));
+    } else {
+      unawaited(_pushTokens.unregister());
     }
   }
 
@@ -358,13 +408,16 @@ class _TabkhaAppState extends State<TabkhaApp> {
   @override
   void dispose() {
     widget.auth.removeListener(_syncCartCustomer);
+    widget.auth.removeListener(_syncCookOrders);
     widget.auth.removeListener(_syncOnboardingUser);
     widget.auth.removeListener(_syncPushToken);
     widget.auth.removeListener(_syncSnapUser);
+    _pushTokens.dispose();
     _vendorTrigger?.dispose();
     _snap.dispose();
     _onboarding.dispose();
     _checkout.dispose();
+    _cookOrders.dispose();
     _cart.dispose();
     if (widget.orderCache == null) _orderCache.dispose();
     _router.dispose();
@@ -386,6 +439,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _checkout),
         Provider<OrderRepository>.value(value: _orders),
+        Provider<MockCommerce?>.value(value: widget.mockCommerce),
+        ChangeNotifierProvider.value(value: _cookOrders),
         Provider<NearbyCooksSource>.value(value: _nearbyCooks),
         Provider<VendorStatsRepository>.value(value: _vendorStats),
         Provider<RecommendationRepository>.value(value: _recommendations),
@@ -413,7 +468,17 @@ class _TabkhaAppState extends State<TabkhaApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => scale.wrap(context, child!),
+          builder: (context, child) => scale.wrap(
+            context,
+            NotificationHost(
+              service:
+                  widget.notifications ?? const NoopPushNotificationService(),
+              auth: widget.auth,
+              orders: _orders,
+              router: _router,
+              child: child!,
+            ),
+          ),
         ),
       ),
     );
