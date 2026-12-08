@@ -21,6 +21,22 @@ Checkout callables require Firebase Authentication and a `users/<uid>` document
 with `role: "customer"`. Order updates permit the owning customer or owning,
 verified cook, according to the action. The app signs in through Firebase Authentication.
 
+`updateOrderStatus` needs public HTTP invocation at the Cloud Run layer so mobile
+requests reach the callable with their Firebase ID tokens. The Firebase CLI sets
+this policy when creating callable functions; later updates preserve it. The
+callable still rejects unsigned requests
+and enforces order ownership, cook role and kitchen verification before writing.
+Requiring Cloud Run IAM authentication causes HTTP 401 before the callable can
+check the signed-in user. Kitchen verification belongs on `vendors/<uid>` and
+requires both `isVerified: true` and `verificationStatus: "verified"`.
+
+If this service's invocation policy is accidentally removed, restore only its
+invoker binding using an authenticated Google Cloud CLI:
+
+```powershell
+gcloud run services add-iam-policy-binding updateorderstatus --region=europe-west1 --project=tabkha-9f4cd --member=allUsers --role=roles/run.invoker
+```
+
 ## Build and deploy
 
 From `functions/`:
@@ -165,9 +181,70 @@ unauthorized, missing-order and malformed-input requests fail with the standard
 callable error codes. Local/mock repositories support the same expected-status
 and retry contract but do not implement backend authorization.
 
-Status updates do not refund payments, release capacity, undo promo usage, send
-notifications, or create ledger entries. Those operations belong to their own
-workflows; a cancelled/rejected card order does not indicate a payment refund.
+Status updates do not refund payments, release capacity, or undo promo usage.
+The separate order-event triggers below send notifications and recognize delivered
+revenue. A cancelled/rejected card order does not indicate a payment refund.
+
+### Order notifications and delivery ledger (IS-11/12)
+
+`onOrderCreate` listens for new `orders/{orderId}` documents with status `placed`
+and notifies the owning cook. `onOrderStatusChange` listens for actual status
+changes and notifies the owning customer, including rejection and cancellation.
+Both are retry-enabled Firestore triggers in `europe-west1` in the `checkout`
+codebase. Notifications do not write to orders or replace Firestore listeners.
+
+The sender reads the existing `users/{uid}.fcmTokens` and `language` fields,
+deduplicates tokens, batches at 500 devices, and sends English or Arabic text.
+Invalid tokens are pruned in a transaction so concurrent registrations survive.
+Notification data uses these string fields:
+
+```json
+{"type":"order_status","eventId":"<cloud event id>","recipientId":"<customer uid>","orderId":"<order id>","status":"accepted","occurredAt":"2026-12-06T12:00:00.000Z"}
+```
+
+`type` is `order_created` or `order_status`. `occurredAt` comes from the recorded
+history entry. Android uses notification-plus-data messages on the
+`tabkha_orders` channel, with a stable event notification tag. The app shows a
+tappable banner in the foreground and lets Android display background messages.
+
+Server-only `orderNotificationEvents` records use a SHA-256 key of the type and
+CloudEvent ID, a two-minute transactional lease, and hashes of completed device
+tokens. Completed events are skipped; transient failures retry only devices not
+already completed. Missing users/tokens finish without a push. Firestore delivery
+is at least once and unordered: a crash between FCM accepting a send and recording
+its result can still cause a duplicate. The app suppresses repeated event IDs and
+stale foreground statuses; tapping always reads the current order.
+
+When status first reaches `delivered`, the trigger transactionally creates
+`ledger/{orderId}` if absent, independently of notification sending. Entries have
+`orderId`, `vendorId`, `gross`, `commission`, `net`, and `createdAt`. Amounts are EGP,
+calculated in integer cents: gross is the order subtotal, commission is the
+stored order commission, and net is gross minus commission. Delivery fees and
+promo subsidies do not change this cook ledger. `createdAt` is the delivery
+history timestamp. No revenue is recorded for cancelled/rejected orders, and no
+old delivered orders are backfilled. Entries are immutable to every client;
+only the owning cook and admins may read them. An earnings UI remains IS-9.
+
+Deploy the new triggers and additive ledger/event rules from `functions/`:
+
+```powershell
+npm run build
+npm run deploy:notifications
+```
+
+This targets only `onOrderCreate`, `onOrderStatusChange`, and Firestore rules.
+It does not redeploy checkout, Paymob, `updateOrderStatus`, or the accounts
+codebase. The runtime service account needs Firestore access and permission to
+send FCM messages. Check Cloud Logging for `Order notification processed`, send
+failure codes, and invalid-ledger errors; logs contain no device tokens.
+Use fresh orders after deployment for acceptance testing. To roll back the new
+triggers only, from the repository run:
+
+```powershell
+npx --yes firebase-tools@15.37.0 functions:delete onOrderCreate onOrderStatusChange --region europe-west1 --project tabkha-9f4cd --force
+```
+
+Ledger entries remain available and existing callable order management continues.
 
 ### Checkout records
 
@@ -190,8 +267,8 @@ reserve portions while the customer pays. If availability/prices change after a
 confirmed sandbox payment, it retains `requires_review` on the checkout and
 payment attempt rather than creating an invalid order or offering another payment.
 Capacity reservations and a refund/reconciliation policy are required before
-introducing live payments. No ledger revenue is recognized at checkout; the later
-delivered-order function will own that step.
+introducing live payments. No ledger revenue is recognized at checkout; the
+delivered-order trigger owns that step.
 
 Firestore access rules must keep quotes, gateway mappings, events, payment attempts
 and capacity documents server-only, and orders client-read-only. The backend uses

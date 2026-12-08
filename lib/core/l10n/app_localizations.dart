@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @notificationView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notificationView;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
@@ -3529,6 +3535,684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code} deactivated'**
   String adminPromoDeactivated(String code);
+
+  /// No description provided for @cookOrdersKitchenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'TABKHA KITCHEN'**
+  String get cookOrdersKitchenLabel;
+
+  /// No description provided for @cookOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get cookOrdersTitle;
+
+  /// No description provided for @cookOrdersDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get cookOrdersDishes;
+
+  /// No description provided for @cookOrdersVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified kitchen'**
+  String get cookOrdersVerified;
+
+  /// No description provided for @cookOrdersNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get cookOrdersNew;
+
+  /// No description provided for @cookOrdersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get cookOrdersActive;
+
+  /// No description provided for @cookOrdersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cookOrdersDone;
+
+  /// No description provided for @cookOrdersNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh homestyle request! Review the order to accept it or decline.'**
+  String get cookOrdersNewHint;
+
+  /// No description provided for @cookOrdersEmptyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'No new orders yet'**
+  String get cookOrdersEmptyNew;
+
+  /// No description provided for @cookOrdersEmptyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No active orders'**
+  String get cookOrdersEmptyActive;
+
+  /// No description provided for @cookOrdersEmptyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished orders yet'**
+  String get cookOrdersEmptyDone;
+
+  /// No description provided for @cookOrdersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders appear here automatically as your kitchen receives and completes them.'**
+  String get cookOrdersEmptyHint;
+
+  /// No description provided for @cookOrdersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load live orders. Check your connection and try again.'**
+  String get cookOrdersLoadError;
+
+  /// No description provided for @cookOrdersRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get cookOrdersRetry;
+
+  /// No description provided for @cookOrdersViewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders'**
+  String get cookOrdersViewOrders;
+
+  /// No description provided for @cookOrdersAddDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dish'**
+  String get cookOrdersAddDish;
+
+  /// No description provided for @cookOrdersGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String cookOrdersGreeting(String name);
+
+  /// No description provided for @cookOrdersWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new orders waiting} =1{1 new order waiting} other{{count} new orders waiting}}'**
+  String cookOrdersWaiting(int count);
+
+  /// No description provided for @cookOrdersActiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No orders in progress} =1{1 order in progress} other{{count} orders in progress}}'**
+  String cookOrdersActiveCount(int count);
+
+  /// No description provided for @cookOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{id}'**
+  String cookOrderNumber(String id);
+
+  /// No description provided for @cookOrderDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get cookOrderDetailsTitle;
+
+  /// No description provided for @cookOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get cookOrderPlaced;
+
+  /// No description provided for @cookOrderAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get cookOrderAccepted;
+
+  /// No description provided for @cookOrderPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get cookOrderPreparing;
+
+  /// No description provided for @cookOrderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get cookOrderReady;
+
+  /// No description provided for @cookOrderOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get cookOrderOutForDelivery;
+
+  /// No description provided for @cookOrderPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get cookOrderPickedUp;
+
+  /// No description provided for @cookOrderDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get cookOrderDelivered;
+
+  /// No description provided for @cookOrderRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get cookOrderRated;
+
+  /// No description provided for @cookOrderRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get cookOrderRejected;
+
+  /// No description provided for @cookOrderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cookOrderCancelled;
+
+  /// No description provided for @cookOrderAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept order'**
+  String get cookOrderAccept;
+
+  /// No description provided for @cookOrderReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject order'**
+  String get cookOrderReject;
+
+  /// No description provided for @cookOrderStartPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start preparing'**
+  String get cookOrderStartPreparing;
+
+  /// No description provided for @cookOrderMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready'**
+  String get cookOrderMarkReady;
+
+  /// No description provided for @cookOrderDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get cookOrderDispatch;
+
+  /// No description provided for @cookOrderPickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark picked up'**
+  String get cookOrderPickUp;
+
+  /// No description provided for @cookOrderMarkDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark delivered'**
+  String get cookOrderMarkDelivered;
+
+  /// No description provided for @cookOrderUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating order…'**
+  String get cookOrderUpdating;
+
+  /// No description provided for @cookOrderNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the order. Check your connection, then try the action again.'**
+  String get cookOrderNetworkError;
+
+  /// No description provided for @cookOrderStaleError.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has changed. Check its latest status before trying again.'**
+  String get cookOrderStaleError;
+
+  /// No description provided for @cookOrderPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'A verified kitchen account is required to manage these orders.'**
+  String get cookOrderPermissionError;
+
+  /// No description provided for @cookOrderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found or is unavailable to your kitchen.'**
+  String get cookOrderMissing;
+
+  /// No description provided for @cookOrderUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the order. Please try again.'**
+  String get cookOrderUpdateError;
+
+  /// No description provided for @cookOrderRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject order #{id}?'**
+  String cookOrderRejectTitle(String id);
+
+  /// No description provided for @cookOrderRejectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order will be marked as rejected. You cannot undo this action.'**
+  String get cookOrderRejectBody;
+
+  /// No description provided for @cookOrderRejectCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejecting this order does not automatically refund its card payment.'**
+  String get cookOrderRejectCardNote;
+
+  /// No description provided for @cookOrderKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep order'**
+  String get cookOrderKeep;
+
+  /// No description provided for @cookOrderDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivers'**
+  String get cookOrderDelivery;
+
+  /// No description provided for @cookOrderPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer pickup'**
+  String get cookOrderPickup;
+
+  /// No description provided for @cookOrderCardPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid online'**
+  String get cookOrderCardPayment;
+
+  /// No description provided for @cookOrderCashPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on handoff'**
+  String get cookOrderCashPayment;
+
+  /// No description provided for @cookOrderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order total'**
+  String get cookOrderTotal;
+
+  /// No description provided for @cookOrderViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get cookOrderViewDetails;
+
+  /// No description provided for @cookOrderItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered dishes'**
+  String get cookOrderItemsTitle;
+
+  /// No description provided for @cookOrderSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Items subtotal'**
+  String get cookOrderSubtotal;
+
+  /// No description provided for @cookOrderPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code: {code}'**
+  String cookOrderPromo(String code);
+
+  /// No description provided for @cookOrderCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform commission'**
+  String get cookOrderCommission;
+
+  /// No description provided for @cookOrderTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation timeline'**
+  String get cookOrderTimeline;
+
+  /// No description provided for @cookOrderFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is finished. No further actions are available.'**
+  String get cookOrderFinished;
+
+  /// No description provided for @trackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order tracking'**
+  String get trackingTitle;
+
+  /// No description provided for @trackingTrackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get trackingTrackOrder;
+
+  /// No description provided for @trackingUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates automatically'**
+  String get trackingUpdates;
+
+  /// No description provided for @trackingLargeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text enabled'**
+  String get trackingLargeText;
+
+  /// No description provided for @trackingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get trackingDetails;
+
+  /// No description provided for @trackingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivery'**
+  String get trackingDelivery;
+
+  /// No description provided for @trackingPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup from the kitchen'**
+  String get trackingPickup;
+
+  /// No description provided for @trackingPaidOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid online'**
+  String get trackingPaidOnline;
+
+  /// No description provided for @trackingCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on handoff'**
+  String get trackingCash;
+
+  /// No description provided for @trackingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get trackingTotal;
+
+  /// No description provided for @trackingCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cancel only before the kitchen accepts your order.'**
+  String get trackingCancelHint;
+
+  /// No description provided for @trackingFindCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse kitchens'**
+  String get trackingFindCooks;
+
+  /// No description provided for @trackingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found or is unavailable to your account.'**
+  String get trackingUnavailable;
+
+  /// No description provided for @trackingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your order. Check your connection and try again.'**
+  String get trackingLoadError;
+
+  /// No description provided for @trackingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get trackingRetry;
+
+  /// No description provided for @trackingBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get trackingBackHome;
+
+  /// No description provided for @trackingCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get trackingCancelTitle;
+
+  /// No description provided for @trackingCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll cancel your order if the kitchen hasn’t accepted it yet. This cannot be undone.'**
+  String get trackingCancelBody;
+
+  /// No description provided for @trackingCardRefundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling or rejecting an order does not automatically refund its card payment.'**
+  String get trackingCardRefundNote;
+
+  /// No description provided for @trackingKeepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my order'**
+  String get trackingKeepOrder;
+
+  /// No description provided for @trackingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get trackingCancel;
+
+  /// No description provided for @trackingCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get trackingCancelling;
+
+  /// No description provided for @trackingNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Check your connection, then try again.'**
+  String get trackingNetworkError;
+
+  /// No description provided for @trackingStaleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has changed. Cancellation is available only before the kitchen accepts it.'**
+  String get trackingStaleError;
+
+  /// No description provided for @trackingCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Please try again.'**
+  String get trackingCancelError;
+
+  /// No description provided for @trackingKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen'**
+  String get trackingKitchen;
+
+  /// No description provided for @trackingViewKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'View kitchen'**
+  String get trackingViewKitchen;
+
+  /// No description provided for @trackingPlacedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is waiting for the kitchen to accept it.'**
+  String get trackingPlacedHint;
+
+  /// No description provided for @trackingAcceptedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen has accepted your order.'**
+  String get trackingAcceptedHint;
+
+  /// No description provided for @trackingPreparingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen is preparing your meal.'**
+  String get trackingPreparingHint;
+
+  /// No description provided for @trackingReadyPickupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready to collect from the kitchen.'**
+  String get trackingReadyPickupHint;
+
+  /// No description provided for @trackingReadyDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready and waiting to leave the kitchen.'**
+  String get trackingReadyDeliveryHint;
+
+  /// No description provided for @trackingDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is on its way to you.'**
+  String get trackingDeliveryHint;
+
+  /// No description provided for @trackingPickedUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been collected from the kitchen.'**
+  String get trackingPickedUpHint;
+
+  /// No description provided for @trackingDeliveredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is complete. Thank you for choosing home cooking.'**
+  String get trackingDeliveredHint;
+
+  /// No description provided for @trackingRejectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen could not accept this order.'**
+  String get trackingRejectedHint;
+
+  /// No description provided for @trackingCancelledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has been cancelled.'**
+  String get trackingCancelledHint;
+
+  /// No description provided for @trackingRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not accepted'**
+  String get trackingRejectedTitle;
+
+  /// No description provided for @trackingEnjoyMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your meal!'**
+  String get trackingEnjoyMeal;
+
+  /// No description provided for @trackingDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered at {time}'**
+  String trackingDeliveredAt(String time);
+
+  /// No description provided for @trackingNoCashDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No cash payment is due for this order.'**
+  String get trackingNoCashDue;
+
+  /// No description provided for @trackingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Order history'**
+  String get trackingHistory;
+
+  /// No description provided for @trackingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Order progress'**
+  String get trackingProgress;
+
+  /// No description provided for @trackingCurrentStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current stage'**
+  String get trackingCurrentStage;
+
+  /// No description provided for @trackingActiveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your active orders.'**
+  String get trackingActiveLoadError;
+
+  /// No description provided for @trackingActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active order'**
+  String get trackingActiveTitle;
+
+  /// No description provided for @mockCheckoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo checkout'**
+  String get mockCheckoutTitle;
+
+  /// No description provided for @mockCheckoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders are saved on this device only. Cash and card payments are simulated; no money is taken.'**
+  String get mockCheckoutBody;
+
+  /// No description provided for @mockReloadOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload sample orders'**
+  String get mockReloadOrders;
+
+  /// No description provided for @mockReloadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample orders reloaded. Your other orders were kept.'**
+  String get mockReloadSuccess;
+
+  /// No description provided for @mockReloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reload sample orders. Please try again.'**
+  String get mockReloadError;
+
+  /// No description provided for @cookOrderAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'The order request could not be authenticated. Sign in again and retry.'**
+  String get cookOrderAuthError;
+
+  /// No description provided for @cookOrderActionPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.'**
+  String get cookOrderActionPermissionError;
 
   /// No description provided for @homeDietDessert.
   ///

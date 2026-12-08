@@ -14,6 +14,8 @@ import '../../../core/widgets/tabkha_logo.dart';
 import '../../../services/location/device_location_source.dart';
 import '../../auth/auth_controller.dart';
 import '../../cart/cart_controller.dart';
+import '../../orders/widgets/active_order_tracking.dart';
+import '../../orders/widgets/mock_order_tools.dart';
 import '../customer_home_controller.dart';
 import '../location_source.dart';
 import '../nearby_cooks_source.dart';
@@ -205,6 +207,8 @@ class _HomeBody extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
                   children: [
                     _TopRow(usingDefault: home.usingDefaultLocation),
+                    const ActiveOrderTracking(),
+                    const MockOrderTools(),
                     const SizedBox(height: 20),
                     Text(
                       firstName.isEmpty

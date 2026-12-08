@@ -36,6 +36,9 @@ class AuthController extends ChangeNotifier {
   bool _splashDone;
   SessionState _session = const SessionState.unknown();
   bool _busy = false; // ignore auth events while register/login are mid-flight
+  int _loadGeneration = 0;
+  bool _disposed = false;
+  Completer<void>? _vendorFirst;
 
   SessionState get session => _splashDone ? _session : const SessionState.unknown();
 
@@ -50,12 +53,16 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<void> _load(String? uid) async {
+    if (_disposed) return;
+    final generation = ++_loadGeneration;
+    if (_vendorFirst case final first? when !first.isCompleted) first.complete();
     // Not awaited: cancelling a stream subscription can take a full event-loop turn.
     unawaited(_vendorSub?.cancel());
     _vendorSub = null;
     if (uid == null) return _set(const SessionState.signedOut());
 
     final user = await _users.get(uid);
+    if (_disposed || generation != _loadGeneration) return;
     if (user == null) {
       // Auth account without a profile document: treat as signed out.
       return _set(const SessionState.signedOut());
@@ -63,9 +70,12 @@ class AuthController extends ChangeNotifier {
     if (user.role != UserRole.cook) return _set(SessionState.signedIn(user));
 
     final first = Completer<void>();
+    _vendorFirst = first;
     _vendorSub = _vendors.watch(uid).listen((v) {
-      _set(SessionState.signedIn(_session.user ?? user, vendor: v));
       if (!first.isCompleted) first.complete();
+      if (_disposed || generation != _loadGeneration) return;
+      final profile = _session.user?.uid == uid ? _session.user! : user;
+      _set(SessionState.signedIn(profile, vendor: v));
     });
     await first.future;
   }
@@ -138,6 +148,9 @@ class AuthController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
+    ++_loadGeneration;
+    if (_vendorFirst case final first? when !first.isCompleted) first.complete();
     _splashTimer?.cancel();
     _authSub?.cancel();
     _vendorSub?.cancel();

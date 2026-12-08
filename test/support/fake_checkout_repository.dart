@@ -3,7 +3,7 @@ import 'package:tabkha/core/orders/local_order_repository.dart';
 import 'package:tabkha/features/checkout/checkout_repository.dart';
 import 'package:tabkha/features/checkout/card_payment.dart';
 
-/// Test double only. Application builds always use the Firebase repository.
+/// Test double for controlled failures. App mock mode uses MockCheckoutRepository.
 class FakeCheckoutRepository
     implements CheckoutRepository, CardCheckoutRepository {
   FakeCheckoutRepository(this.orders);

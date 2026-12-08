@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get notificationView => 'View';
+
+  @override
   String get appName => 'Tabkha';
 
   @override
@@ -1987,6 +1990,402 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminPromoDeactivated(String code) {
     return '$code deactivated';
   }
+
+  @override
+  String get cookOrdersKitchenLabel => 'TABKHA KITCHEN';
+
+  @override
+  String get cookOrdersTitle => 'Orders';
+
+  @override
+  String get cookOrdersDishes => 'Dishes';
+
+  @override
+  String get cookOrdersVerified => 'Verified kitchen';
+
+  @override
+  String get cookOrdersNew => 'New';
+
+  @override
+  String get cookOrdersActive => 'Active';
+
+  @override
+  String get cookOrdersDone => 'Done';
+
+  @override
+  String get cookOrdersNewHint =>
+      'A fresh homestyle request! Review the order to accept it or decline.';
+
+  @override
+  String get cookOrdersEmptyNew => 'No new orders yet';
+
+  @override
+  String get cookOrdersEmptyActive => 'No active orders';
+
+  @override
+  String get cookOrdersEmptyDone => 'No finished orders yet';
+
+  @override
+  String get cookOrdersEmptyHint =>
+      'Orders appear here automatically as your kitchen receives and completes them.';
+
+  @override
+  String get cookOrdersLoadError =>
+      'Could not load live orders. Check your connection and try again.';
+
+  @override
+  String get cookOrdersRetry => 'Retry';
+
+  @override
+  String get cookOrdersViewOrders => 'View orders';
+
+  @override
+  String get cookOrdersAddDish => 'Add dish';
+
+  @override
+  String cookOrdersGreeting(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String cookOrdersWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new orders waiting',
+      one: '1 new order waiting',
+      zero: 'No new orders waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookOrdersActiveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders in progress',
+      one: '1 order in progress',
+      zero: 'No orders in progress',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cookOrderNumber(String id) {
+    return 'Order #$id';
+  }
+
+  @override
+  String get cookOrderDetailsTitle => 'Order details';
+
+  @override
+  String get cookOrderPlaced => 'Placed';
+
+  @override
+  String get cookOrderAccepted => 'Accepted';
+
+  @override
+  String get cookOrderPreparing => 'Preparing';
+
+  @override
+  String get cookOrderReady => 'Ready';
+
+  @override
+  String get cookOrderOutForDelivery => 'Out for delivery';
+
+  @override
+  String get cookOrderPickedUp => 'Picked up';
+
+  @override
+  String get cookOrderDelivered => 'Delivered';
+
+  @override
+  String get cookOrderRated => 'Rated';
+
+  @override
+  String get cookOrderRejected => 'Rejected';
+
+  @override
+  String get cookOrderCancelled => 'Cancelled';
+
+  @override
+  String get cookOrderAccept => 'Accept order';
+
+  @override
+  String get cookOrderReject => 'Reject order';
+
+  @override
+  String get cookOrderStartPreparing => 'Start preparing';
+
+  @override
+  String get cookOrderMarkReady => 'Mark ready';
+
+  @override
+  String get cookOrderDispatch => 'Out for delivery';
+
+  @override
+  String get cookOrderPickUp => 'Mark picked up';
+
+  @override
+  String get cookOrderMarkDelivered => 'Mark delivered';
+
+  @override
+  String get cookOrderUpdating => 'Updating order…';
+
+  @override
+  String get cookOrderNetworkError =>
+      'Could not update the order. Check your connection, then try the action again.';
+
+  @override
+  String get cookOrderStaleError =>
+      'This order has changed. Check its latest status before trying again.';
+
+  @override
+  String get cookOrderPermissionError =>
+      'A verified kitchen account is required to manage these orders.';
+
+  @override
+  String get cookOrderMissing =>
+      'This order was not found or is unavailable to your kitchen.';
+
+  @override
+  String get cookOrderUpdateError =>
+      'Could not update the order. Please try again.';
+
+  @override
+  String cookOrderRejectTitle(String id) {
+    return 'Reject order #$id?';
+  }
+
+  @override
+  String get cookOrderRejectBody =>
+      'The order will be marked as rejected. You cannot undo this action.';
+
+  @override
+  String get cookOrderRejectCardNote =>
+      'Rejecting this order does not automatically refund its card payment.';
+
+  @override
+  String get cookOrderKeep => 'Keep order';
+
+  @override
+  String get cookOrderDelivery => 'Cook delivers';
+
+  @override
+  String get cookOrderPickup => 'Customer pickup';
+
+  @override
+  String get cookOrderCardPayment => 'Paid online';
+
+  @override
+  String get cookOrderCashPayment => 'Cash on handoff';
+
+  @override
+  String get cookOrderTotal => 'Order total';
+
+  @override
+  String get cookOrderViewDetails => 'View details';
+
+  @override
+  String get cookOrderItemsTitle => 'Ordered dishes';
+
+  @override
+  String get cookOrderSubtotal => 'Items subtotal';
+
+  @override
+  String cookOrderPromo(String code) {
+    return 'Promo code: $code';
+  }
+
+  @override
+  String get cookOrderCommission => 'Platform commission';
+
+  @override
+  String get cookOrderTimeline => 'Preparation timeline';
+
+  @override
+  String get cookOrderFinished =>
+      'This order is finished. No further actions are available.';
+
+  @override
+  String get trackingTitle => 'Order tracking';
+
+  @override
+  String get trackingTrackOrder => 'Track order';
+
+  @override
+  String get trackingUpdates => 'Updates automatically';
+
+  @override
+  String get trackingLargeText => 'Large text enabled';
+
+  @override
+  String get trackingDetails => 'Order details';
+
+  @override
+  String get trackingDelivery => 'Cook delivery';
+
+  @override
+  String get trackingPickup => 'Pickup from the kitchen';
+
+  @override
+  String get trackingPaidOnline => 'Paid online';
+
+  @override
+  String get trackingCash => 'Cash on handoff';
+
+  @override
+  String get trackingTotal => 'Total';
+
+  @override
+  String get trackingCancelHint =>
+      'You can cancel only before the kitchen accepts your order.';
+
+  @override
+  String get trackingFindCooks => 'Browse kitchens';
+
+  @override
+  String get trackingUnavailable =>
+      'This order was not found or is unavailable to your account.';
+
+  @override
+  String get trackingLoadError =>
+      'Could not load your order. Check your connection and try again.';
+
+  @override
+  String get trackingRetry => 'Retry';
+
+  @override
+  String get trackingBackHome => 'Back to Home';
+
+  @override
+  String get trackingCancelTitle => 'Cancel this order?';
+
+  @override
+  String get trackingCancelBody =>
+      'We’ll cancel your order if the kitchen hasn’t accepted it yet. This cannot be undone.';
+
+  @override
+  String get trackingCardRefundNote =>
+      'Cancelling or rejecting an order does not automatically refund its card payment.';
+
+  @override
+  String get trackingKeepOrder => 'Keep my order';
+
+  @override
+  String get trackingCancel => 'Cancel order';
+
+  @override
+  String get trackingCancelling => 'Cancelling…';
+
+  @override
+  String get trackingNetworkError =>
+      'Could not cancel your order. Check your connection, then try again.';
+
+  @override
+  String get trackingStaleError =>
+      'Your order has changed. Cancellation is available only before the kitchen accepts it.';
+
+  @override
+  String get trackingCancelError =>
+      'Could not cancel your order. Please try again.';
+
+  @override
+  String get trackingKitchen => 'Your kitchen';
+
+  @override
+  String get trackingViewKitchen => 'View kitchen';
+
+  @override
+  String get trackingPlacedHint =>
+      'Your order is waiting for the kitchen to accept it.';
+
+  @override
+  String get trackingAcceptedHint => 'The kitchen has accepted your order.';
+
+  @override
+  String get trackingPreparingHint => 'The kitchen is preparing your meal.';
+
+  @override
+  String get trackingReadyPickupHint =>
+      'Your meal is ready to collect from the kitchen.';
+
+  @override
+  String get trackingReadyDeliveryHint =>
+      'Your meal is ready and waiting to leave the kitchen.';
+
+  @override
+  String get trackingDeliveryHint => 'Your order is on its way to you.';
+
+  @override
+  String get trackingPickedUpHint =>
+      'Your order has been collected from the kitchen.';
+
+  @override
+  String get trackingDeliveredHint =>
+      'Your order is complete. Thank you for choosing home cooking.';
+
+  @override
+  String get trackingRejectedHint => 'The kitchen could not accept this order.';
+
+  @override
+  String get trackingCancelledHint => 'This order has been cancelled.';
+
+  @override
+  String get trackingRejectedTitle => 'Order not accepted';
+
+  @override
+  String get trackingEnjoyMeal => 'Enjoy your meal!';
+
+  @override
+  String trackingDeliveredAt(String time) {
+    return 'Delivered at $time';
+  }
+
+  @override
+  String get trackingNoCashDue => 'No cash payment is due for this order.';
+
+  @override
+  String get trackingHistory => 'Order history';
+
+  @override
+  String get trackingProgress => 'Order progress';
+
+  @override
+  String get trackingCurrentStage => 'Current stage';
+
+  @override
+  String get trackingActiveLoadError => 'Could not load your active orders.';
+
+  @override
+  String get trackingActiveTitle => 'Your active order';
+
+  @override
+  String get mockCheckoutTitle => 'Demo checkout';
+
+  @override
+  String get mockCheckoutBody =>
+      'Orders are saved on this device only. Cash and card payments are simulated; no money is taken.';
+
+  @override
+  String get mockReloadOrders => 'Reload sample orders';
+
+  @override
+  String get mockReloadSuccess =>
+      'Sample orders reloaded. Your other orders were kept.';
+
+  @override
+  String get mockReloadError =>
+      'Could not reload sample orders. Please try again.';
+
+  @override
+  String get cookOrderAuthError =>
+      'The order request could not be authenticated. Sign in again and retry.';
+
+  @override
+  String get cookOrderActionPermissionError =>
+      'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.';
 
   @override
   String get homeDietDessert => 'Desserts';

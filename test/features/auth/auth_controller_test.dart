@@ -57,6 +57,15 @@ void main() {
   });
 
   group('login', () {
+    test('switching directly from a customer to a cook cannot retain the old profile', () async {
+      final c = newController();
+      addTearDown(c.dispose);
+      await c.login('sara@tabkha.test', 'password123');
+      await c.login('cook@tabkha.test', 'password123');
+      expect(c.session.user!.uid, 'cook_verified');
+      expect(c.session.user!.role, UserRole.cook);
+      expect(c.session.vendor!.uid, 'cook_verified');
+    });
     test('valid credentials sign the user in', () async {
       final c = newController();
       await c.login('  Sara@Tabkha.test ', 'password123');

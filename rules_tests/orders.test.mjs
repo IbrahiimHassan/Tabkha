@@ -9,6 +9,7 @@ const require = createRequire(new URL('../functions/package.json', import.meta.u
 const {initializeApp, deleteApp} = require('firebase-admin/app');
 const {getFirestore, Timestamp} = require('firebase-admin/firestore');
 const {OrderStatusService} = require('./lib/orders/service');
+const {OrderEventService} = require('./lib/orders/events');
 const projectId = 'demo-tabkha';
 let env, app, admin, service;
 const input = (status = 'accepted', expectedStatus = 'placed') => ({orderId: 'o1', status, expectedStatus});
@@ -83,6 +84,36 @@ test('checkout and payment internals remain server-only', async () => {
       await assertFails(setDoc(doc(db(uid), `${name}/new`), {customerId: uid}));
     }
   }
+});
+
+test('ledger is readable only by its cook and admins; every client write is denied', async () => {
+  await admin.doc('ledger/o1').set({orderId: 'o1', vendorId: 'cook', gross: 100, commission: 10, net: 90});
+  for (const uid of ['cook', 'admin']) {
+    await assertSucceeds(getDoc(doc(db(uid), 'ledger/o1')));
+    await assertSucceeds(getDocs(query(collection(db(uid), 'ledger'), where('vendorId', '==', 'cook'))));
+  }
+  for (const uid of ['customer', 'other', 'cook2']) {
+    await assertFails(getDoc(doc(db(uid), 'ledger/o1')));
+  }
+  for (const uid of ['customer', 'cook', 'admin']) {
+    await assertFails(setDoc(doc(db(uid), 'ledger/new'), {vendorId: uid}));
+    await assertFails(updateDoc(doc(db(uid), 'ledger/o1'), {net: 999}));
+    await assertFails(deleteDoc(doc(db(uid), 'ledger/o1')));
+    await assertFails(getDoc(doc(db(uid), 'orderNotificationEvents/private')));
+    await assertFails(setDoc(doc(db(uid), 'orderNotificationEvents/new'), {state: 'complete'}));
+  }
+  await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), 'ledger/o1')));
+});
+
+test('real concurrent delivery handlers record exactly one immutable ledger entry', async () => {
+  const at = Timestamp.now();
+  const delivered = {vendorId: 'cook', subtotal: 100.25, commission: 10.03,
+    statusHistory: [{status: 'delivered', at}]};
+  const events = new OrderEventService(admin, {sendEachForMulticast: async () => { throw new Error('unused'); }});
+  await Promise.all(Array.from({length: 8}, () => events.recordDelivery('o1', delivered)));
+  assert.deepEqual((await admin.doc('ledger/o1').get()).data(), {orderId: 'o1', vendorId: 'cook',
+    gross: 100.25, commission: 10.03, net: 90.22, createdAt: at});
+  assert.equal((await admin.collection('ledger').get()).size, 1);
 });
 
 test('real Firestore retries competing accept/cancel transactions with only one winner', async () => {
