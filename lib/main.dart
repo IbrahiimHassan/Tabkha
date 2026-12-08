@@ -47,6 +47,7 @@ import 'features/checkout/checkout_repository.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
 import 'features/discovery/recommendation_refresher.dart';
+import 'features/reviews/order_rated_marker.dart';
 import 'features/orders/cook_orders_controller.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
@@ -182,6 +183,7 @@ Future<void> main() async {
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       promoCodes: mockCommerce?.promos ?? FirestorePromoCodeRepository(),
       preferences: kUseMockBackend ? null : FirestorePreferencesRepository(),
+      orderRatedMarker: kUseMockBackend ? null : const ServerOrderRatedMarker(),
       recommendationRefresher: kUseMockBackend
           ? null
           : FirebaseRecommendationRefresher(),
@@ -239,6 +241,7 @@ class TabkhaApp extends StatefulWidget {
     this.promoCodes,
     this.recommendationRefresher,
     this.preferences,
+    this.orderRatedMarker,
     this.mockCommerce,
   });
   final AuthController auth;
@@ -297,6 +300,10 @@ class TabkhaApp extends StatefulWidget {
 
   /// Saved customer preferences (AL-5). In-memory seed data by default.
   final PreferencesRepository? preferences;
+
+  /// AL-8: marks an order rated after its review. The server does it on
+  /// Firestore; by default (MOCK, tests) the local orders are updated.
+  final OrderRatedMarker? orderRatedMarker;
 
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
@@ -471,6 +478,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<IdPhotoSource>.value(value: _idPhotos),
         Provider<PromoCodeRepository>.value(value: _promoCodes),
         Provider<PreferencesRepository>.value(value: _preferences),
+        Provider<OrderRatedMarker>.value(
+          value: widget.orderRatedMarker ?? LocalOrderRatedMarker(_orders),
+        ),
         Provider<RecommendationRefresher>.value(
           value:
               widget.recommendationRefresher ??

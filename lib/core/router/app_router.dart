@@ -28,6 +28,7 @@ import '../../features/orders/screens/cook_order_details_screen.dart';
 import '../../features/orders/screens/incoming_orders_screen.dart';
 import '../../features/orders/screens/order_tracking_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/reviews/screens/rate_order_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
 import '../../features/vendor_onboarding/screens/onboarding_step1_screen.dart';
@@ -128,6 +129,12 @@ GoRouter buildRouter(AuthController auth) {
         name: AppRoutes.orderPlaced,
         builder: (_, state) =>
             OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
+      ),
+      GoRoute(
+        path: AppPaths.rateOrder,
+        name: AppRoutes.rateOrder,
+        builder: (_, state) =>
+            RateOrderScreen(orderId: state.pathParameters['orderId']!),
       ),
       GoRoute(
         path: AppPaths.orderTracking,

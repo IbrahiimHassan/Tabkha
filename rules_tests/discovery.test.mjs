@@ -6,7 +6,7 @@ import {
   assertFails, assertSucceeds, initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, setDoc, updateDoc, where,
+  collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, updateDoc, where,
 } from 'firebase/firestore';
 
 let env;
@@ -152,7 +152,7 @@ describe('reviews', () => {
     await assertFails(getDocs(collection(anon(), 'reviews')));
   });
 
-  test('no client writes until AL-8 adds the rate-order rule', async () => {
+  test('without a matching delivered order, nobody can write a review', async () => {
     const review = {
       id: 'o2', orderId: 'o2', customerId: 'cust', vendorId: 'cook', rating: 4, comment: '',
     };
@@ -218,6 +218,85 @@ describe('preferences', () => {
     ]) {
       await assertFails(setDoc(ref, bad), JSON.stringify(bad));
     }
+  });
+});
+
+// AL-8: the order's customer creates the review once, while it is delivered.
+describe('reviews: rate order (AL-8)', () => {
+  const review = (orderId, over = {}) => ({
+    id: orderId,
+    orderId,
+    customerId: 'cust',
+    vendorId: 'cook',
+    rating: 4,
+    comment: 'Tasty and on time.',
+    customerName: 'Sara',
+    highlights: ['tasty', 'on_time'],
+    createdAt: serverTimestamp(),
+    ...over,
+  });
+
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const fs = ctx.firestore();
+      await setDoc(doc(fs, 'users/cust'), { uid: 'cust', role: 'customer', name: 'Sara Ali', phone: '+20', isAdmin: false });
+      const order = (id, status, customerId = 'cust') =>
+        setDoc(doc(fs, `orders/${id}`), { id, customerId, vendorId: 'cook', status, items: [], total: 100 });
+      await order('od1', 'delivered');
+      await order('od2', 'delivered');
+      await order('op1', 'preparing');
+      await order('or1', 'rated');
+      await order('ox1', 'delivered', 'other');
+    });
+  });
+
+  test("the order's customer rates her delivered order", async () => {
+    await assertSucceeds(setDoc(doc(db('cust'), 'reviews/od1'), review('od1')));
+  });
+
+  test('only once: an existing review cannot be overwritten, edited or deleted', async () => {
+    await assertSucceeds(setDoc(doc(db('cust'), 'reviews/od1'), review('od1')));
+    await assertFails(setDoc(doc(db('cust'), 'reviews/od1'), review('od1', { rating: 1 })));
+    await assertFails(updateDoc(doc(db('cust'), 'reviews/od1'), { rating: 1 }));
+    await assertFails(deleteDoc(doc(db('cust'), 'reviews/od1')));
+  });
+
+  test('not before delivery, not after it is rated, not for missing orders', async () => {
+    await assertFails(setDoc(doc(db('cust'), 'reviews/op1'), review('op1')));
+    await assertFails(setDoc(doc(db('cust'), 'reviews/or1'), review('or1')));
+    await assertFails(setDoc(doc(db('cust'), 'reviews/nope'), review('nope')));
+  });
+
+  test("not someone else's order, and not as someone else", async () => {
+    await assertFails(setDoc(doc(db('cust'), 'reviews/ox1'), review('ox1')));
+    // "other" may rate her own order, but not posing as "cust".
+    await assertFails(setDoc(doc(db('other'), 'reviews/ox1'), review('ox1')));
+    await assertSucceeds(setDoc(doc(db('other'), 'reviews/ox1'), review('ox1', { customerId: 'other', customerName: 'other' })));
+    await assertFails(setDoc(doc(db('cook'), 'reviews/od1'), review('od1', { customerId: 'cook', customerName: 'cook' })));
+    await assertFails(setDoc(doc(db('admin'), 'reviews/od1'), review('od1')));
+  });
+
+  test('every field is checked', async () => {
+    const bad = [
+      review('od2', { id: 'od1' }),
+      review('od2', { orderId: 'od1' }),
+      review('od2', { customerId: 'other' }),
+      review('od2', { vendorId: 'someone' }),
+      review('od2', { rating: 0 }),
+      review('od2', { rating: 6 }),
+      review('od2', { rating: 4.5 }),
+      review('od2', { comment: 'x'.repeat(301) }),
+      review('od2', { highlights: ['a', 'b', 'c', 'd', 'e', 'f'] }),
+      review('od2', { customerName: 'Omar' }),
+      review('od2', { createdAt: new Date('2020-01-01') }),
+      review('od2', { extra: true }),
+    ];
+    for (const data of bad) {
+      await assertFails(setDoc(doc(db('cust'), 'reviews/od2'), data));
+    }
+    const { rating, ...noRating } = review('od2');
+    await assertFails(setDoc(doc(db('cust'), 'reviews/od2'), noRating));
+    await assertSucceeds(setDoc(doc(db('cust'), 'reviews/od2'), review('od2', { comment: '', highlights: [] })));
   });
 });
 

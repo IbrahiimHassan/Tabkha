@@ -2624,4 +2624,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prefsLoading => 'Loading preferences';
+
+  @override
+  String get rateTitle => 'Rate Order';
+
+  @override
+  String rateOrderNumber(String number) {
+    return 'Order #$number';
+  }
+
+  @override
+  String rateItems(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ($names)',
+      one: '1 item ($names)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rateDeliveredAt(String when) {
+    return 'Delivered $when';
+  }
+
+  @override
+  String get rateQuestion => 'How was your meal?';
+
+  @override
+  String rateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateLabel1 => 'Poor';
+
+  @override
+  String get rateLabel2 => 'Fair';
+
+  @override
+  String get rateLabel3 => 'Good';
+
+  @override
+  String get rateLabel4 => 'Very good';
+
+  @override
+  String get rateLabel5 => 'Excellent';
+
+  @override
+  String rateLabelWithScore(String label, int rating) {
+    return '$label ($rating/5)';
+  }
+
+  @override
+  String get rateTapToRate => 'Tap a star to rate';
+
+  @override
+  String get rateLikedMost => 'What did you like most?';
+
+  @override
+  String get rateChipTasty => 'Tasty';
+
+  @override
+  String get rateChipOnTime => 'On time';
+
+  @override
+  String get rateChipGoodPortion => 'Good portion';
+
+  @override
+  String get rateChipFresh => 'Fresh';
+
+  @override
+  String get rateChipWellPacked => 'Well packed';
+
+  @override
+  String get rateCommentLabel => 'Tell others about your meal...';
+
+  @override
+  String get rateCommentHint => 'What did you enjoy? Anything to improve?';
+
+  @override
+  String get ratePublic => 'Public feedback';
+
+  @override
+  String rateHelps(String cook) {
+    return 'Your honest feedback helps $cook and your neighbors.';
+  }
+
+  @override
+  String get rateSubmit => 'Submit review';
+
+  @override
+  String get rateSubmitFailed =>
+      'Couldn\'t send your review. Please try again.';
+
+  @override
+  String get rateThanksTitle => 'Thank you for your review!';
+
+  @override
+  String get rateThanksBody =>
+      'Your review has been published and helps the Tabkha community grow.';
+
+  @override
+  String get rateBackToOrder => 'Back to order';
+
+  @override
+  String get rateReviewedTitle => 'You reviewed this order';
+
+  @override
+  String get rateNotDeliveredTitle => 'Not ready to rate yet';
+
+  @override
+  String get rateNotDeliveredBody =>
+      'You can rate this order once it\'s delivered.';
+
+  @override
+  String get rateNotYoursTitle => 'Order unavailable';
+
+  @override
+  String get rateNotYoursBody => 'You can only rate your own orders.';
+
+  @override
+  String get rateLoadError => 'Unable to load this order';
+
+  @override
+  String get rateLoading => 'Loading order';
+
+  @override
+  String get rateThisOrder => 'Rate this order';
+
+  @override
+  String get rateYouRated => 'You rated this order';
+
+  @override
+  String get rateView => 'View';
 }

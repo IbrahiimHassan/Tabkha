@@ -8,6 +8,7 @@ import '../../../core/orders/order_repository.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
+import '../../reviews/widgets/rate_order_entry.dart'; // AL-8 (Aly)
 import '../order_tracking_controller.dart';
 import '../widgets/cook_order_widgets.dart'
     show
@@ -146,6 +147,7 @@ class _TrackingView extends StatelessWidget {
           ],
           Semantics(liveRegion: true, child: TrackingStatusPanel(order: order)),
           const SizedBox(height: 16),
+          RateOrderEntry(order: order), // AL-8 (Aly): Rate this order / You rated this order
           TrackingTimeline(order: order),
           const SizedBox(height: 16),
           OrderPanel(

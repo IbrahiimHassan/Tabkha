@@ -22,15 +22,33 @@ const SUMMARY_SCHEMA = {
 /** Thrown when the model's answer can't be used; the old summary is kept. */
 class SummaryError extends Error {}
 
-/** Reviews with a usable comment, trimmed for the prompt. */
+/** AL-8 "What did you like most?" chip keys, as words for the prompt. */
+const HIGHLIGHT_WORDS = {
+  tasty: 'tasty',
+  on_time: 'on time',
+  good_portion: 'good portion',
+  fresh: 'fresh',
+  well_packed: 'well packed',
+};
+
+function likedMost(r) {
+  const keys = Array.isArray(r.highlights) ? r.highlights : [];
+  return [...new Set(keys.filter((k) => Object.hasOwn(HIGHLIGHT_WORDS, k)).map((k) => HIGHLIGHT_WORDS[k]))];
+}
+
+/**
+ * Reviews with a comment or at least one "liked most" chip, trimmed for the
+ * prompt. Unknown chip keys are dropped.
+ */
 function usableReviews(reviews) {
   return reviews
-    .filter((r) => typeof r.comment === 'string' && r.comment.trim().length > 0)
-    .slice(0, MAX_REVIEWS)
     .map((r) => ({
       rating: Number.isInteger(r.rating) ? r.rating : null,
-      comment: r.comment.trim().replace(/\s+/g, ' ').slice(0, MAX_COMMENT_LENGTH),
-    }));
+      comment: typeof r.comment === 'string' ? r.comment.trim().replace(/\s+/g, ' ').slice(0, MAX_COMMENT_LENGTH) : '',
+      likedMost: likedMost(r),
+    }))
+    .filter((r) => r.comment.length > 0 || r.likedMost.length > 0)
+    .slice(0, MAX_REVIEWS);
 }
 
 function buildPrompt(reviews) {
@@ -42,6 +60,8 @@ function buildPrompt(reviews) {
     '- Neutral, factual tone. No marketing language and no names of customers.',
     '- Write in English, even if a review is in Arabic.',
     `- At most ${MAX_BULLETS} short bullets in total, each under ${MAX_BULLET_LENGTH} characters.`,
+    '- "likedMost" lists what a customer ticked (tasty, on time, good portion, fresh, well packed); count it like',
+    '  a short comment saying the same.',
     '- "highlights": what several customers praise. Never list something as a highlight if any review',
     '  contradicts it (for example, "packaging is secure" when one review says something leaked). Move it',
     '  to "goodToKnow" if it meets the rule below, otherwise leave it out.',

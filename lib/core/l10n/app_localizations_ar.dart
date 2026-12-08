@@ -2655,4 +2655,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prefsLoading => 'جارٍ تحميل التفضيلات';
+
+  @override
+  String get rateTitle => 'تقييم الطلب';
+
+  @override
+  String rateOrderNumber(String number) {
+    return 'طلب رقم $number';
+  }
+
+  @override
+  String rateItems(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صنف ($names)',
+      many: '$count صنفًا ($names)',
+      few: '$count أصناف ($names)',
+      two: 'صنفان ($names)',
+      one: 'صنف واحد ($names)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rateDeliveredAt(String when) {
+    return 'تم التوصيل $when';
+  }
+
+  @override
+  String get rateQuestion => 'كيف كانت وجبتك؟';
+
+  @override
+  String rateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتان',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateLabel1 => 'سيئ';
+
+  @override
+  String get rateLabel2 => 'مقبول';
+
+  @override
+  String get rateLabel3 => 'جيد';
+
+  @override
+  String get rateLabel4 => 'جيد جدًا';
+
+  @override
+  String get rateLabel5 => 'ممتاز';
+
+  @override
+  String rateLabelWithScore(String label, int rating) {
+    return '$label ($rating/5)';
+  }
+
+  @override
+  String get rateTapToRate => 'اضغط على نجمة للتقييم';
+
+  @override
+  String get rateLikedMost => 'ما الذي أعجبك أكثر؟';
+
+  @override
+  String get rateChipTasty => 'لذيذ';
+
+  @override
+  String get rateChipOnTime => 'في الموعد';
+
+  @override
+  String get rateChipGoodPortion => 'كمية مناسبة';
+
+  @override
+  String get rateChipFresh => 'طازج';
+
+  @override
+  String get rateChipWellPacked => 'تغليف جيد';
+
+  @override
+  String get rateCommentLabel => 'أخبر الآخرين عن وجبتك...';
+
+  @override
+  String get rateCommentHint => 'ما الذي أعجبك؟ وهل هناك ما يمكن تحسينه؟';
+
+  @override
+  String get ratePublic => 'تقييم علني';
+
+  @override
+  String rateHelps(String cook) {
+    return 'تقييمك الصادق يساعد $cook وجيرانك.';
+  }
+
+  @override
+  String get rateSubmit => 'إرسال التقييم';
+
+  @override
+  String get rateSubmitFailed => 'تعذّر إرسال تقييمك. حاول مرة أخرى.';
+
+  @override
+  String get rateThanksTitle => 'شكرًا على تقييمك!';
+
+  @override
+  String get rateThanksBody => 'تم نشر تقييمك ويساعد مجتمع طبخة على النمو.';
+
+  @override
+  String get rateBackToOrder => 'العودة إلى الطلب';
+
+  @override
+  String get rateReviewedTitle => 'لقد قيّمت هذا الطلب';
+
+  @override
+  String get rateNotDeliveredTitle => 'لا يمكن التقييم بعد';
+
+  @override
+  String get rateNotDeliveredBody => 'يمكنك تقييم هذا الطلب بعد توصيله.';
+
+  @override
+  String get rateNotYoursTitle => 'الطلب غير متاح';
+
+  @override
+  String get rateNotYoursBody => 'يمكنك تقييم طلباتك فقط.';
+
+  @override
+  String get rateLoadError => 'تعذّر تحميل هذا الطلب';
+
+  @override
+  String get rateLoading => 'جارٍ تحميل الطلب';
+
+  @override
+  String get rateThisOrder => 'قيّم هذا الطلب';
+
+  @override
+  String get rateYouRated => 'لقد قيّمت هذا الطلب';
+
+  @override
+  String get rateView => 'عرض';
 }

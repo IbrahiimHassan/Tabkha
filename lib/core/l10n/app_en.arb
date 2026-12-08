@@ -1373,5 +1373,91 @@
   "prefsSaved": "Preferences saved",
   "prefsSaveFailed": "Couldn't save your preferences. Please try again.",
   "prefsLoadError": "Unable to load your preferences",
-  "prefsLoading": "Loading preferences"
+  "prefsLoading": "Loading preferences",
+  "rateTitle": "Rate Order",
+  "rateOrderNumber": "Order #{number}",
+  "@rateOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rateItems": "{count, plural, =1{1 item ({names})} other{{count} items ({names})}}",
+  "@rateItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rateDeliveredAt": "Delivered {when}",
+  "@rateDeliveredAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "rateQuestion": "How was your meal?",
+  "rateStar": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateStar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateLabel1": "Poor",
+  "rateLabel2": "Fair",
+  "rateLabel3": "Good",
+  "rateLabel4": "Very good",
+  "rateLabel5": "Excellent",
+  "rateLabelWithScore": "{label} ({rating}/5)",
+  "@rateLabelWithScore": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "rateTapToRate": "Tap a star to rate",
+  "rateLikedMost": "What did you like most?",
+  "rateChipTasty": "Tasty",
+  "rateChipOnTime": "On time",
+  "rateChipGoodPortion": "Good portion",
+  "rateChipFresh": "Fresh",
+  "rateChipWellPacked": "Well packed",
+  "rateCommentLabel": "Tell others about your meal...",
+  "rateCommentHint": "What did you enjoy? Anything to improve?",
+  "ratePublic": "Public feedback",
+  "rateHelps": "Your honest feedback helps {cook} and your neighbors.",
+  "@rateHelps": {
+    "placeholders": {
+      "cook": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSubmit": "Submit review",
+  "rateSubmitFailed": "Couldn't send your review. Please try again.",
+  "rateThanksTitle": "Thank you for your review!",
+  "rateThanksBody": "Your review has been published and helps the Tabkha community grow.",
+  "rateBackToOrder": "Back to order",
+  "rateReviewedTitle": "You reviewed this order",
+  "rateNotDeliveredTitle": "Not ready to rate yet",
+  "rateNotDeliveredBody": "You can rate this order once it's delivered.",
+  "rateNotYoursTitle": "Order unavailable",
+  "rateNotYoursBody": "You can only rate your own orders.",
+  "rateLoadError": "Unable to load this order",
+  "rateLoading": "Loading order",
+  "rateThisOrder": "Rate this order",
+  "rateYouRated": "You rated this order",
+  "rateView": "View"
 }

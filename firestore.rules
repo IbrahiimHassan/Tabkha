@@ -141,11 +141,32 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // AL-6: reviews are shown on Cook Profile to any signed-in user. Doc id
-    // == order id. Client writes (once per delivered order) arrive with AL-8.
+    // AL-6/AL-8: reviews are shown on Cook Profile to any signed-in user.
+    // Doc id == order id. Only the order's customer creates one, once, while
+    // the order is delivered; the name is her account's first name, the time
+    // is the server's. Reviews are never edited or deleted.
     match /reviews/{orderId} {
       allow read: if signedIn();
-      allow write: if false;
+      allow create: if signedIn()
+                    && validReview(request.resource.data, orderId,
+                         get(/databases/$(database)/documents/orders/$(orderId)).data,
+                         get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
+      allow update, delete: if false;
+    }
+    function validReview(d, orderId, order, user) {
+      return d.keys().hasOnly(['id', 'orderId', 'customerId', 'vendorId', 'rating', 'comment', 'createdAt', 'customerName', 'highlights'])
+          && d.keys().hasAll(['id', 'orderId', 'customerId', 'vendorId', 'rating', 'createdAt'])
+          && d.id == orderId
+          && d.orderId == orderId
+          && d.customerId == request.auth.uid
+          && order.customerId == request.auth.uid
+          && order.status == 'delivered'
+          && d.vendorId == order.vendorId
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && (!('comment' in d) || (d.comment is string && d.comment.size() <= 300))
+          && (!('highlights' in d) || (d.highlights is list && d.highlights.size() <= 5))
+          && (!('customerName' in d) || d.customerName == user.name.trim().split(' ')[0])
+          && d.createdAt == request.time;
     }
   }
 }

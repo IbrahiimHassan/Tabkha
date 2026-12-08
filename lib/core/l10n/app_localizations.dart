@@ -4525,6 +4525,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading preferences'**
   String get prefsLoading;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Order'**
+  String get rateTitle;
+
+  /// No description provided for @rateOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{number}'**
+  String rateOrderNumber(String number);
+
+  /// No description provided for @rateItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item ({names})} other{{count} items ({names})}}'**
+  String rateItems(int count, String names);
+
+  /// No description provided for @rateDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered {when}'**
+  String rateDeliveredAt(String when);
+
+  /// No description provided for @rateQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your meal?'**
+  String get rateQuestion;
+
+  /// No description provided for @rateStar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String rateStar(int count);
+
+  /// No description provided for @rateLabel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get rateLabel1;
+
+  /// No description provided for @rateLabel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get rateLabel2;
+
+  /// No description provided for @rateLabel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rateLabel3;
+
+  /// No description provided for @rateLabel4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get rateLabel4;
+
+  /// No description provided for @rateLabel5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get rateLabel5;
+
+  /// No description provided for @rateLabelWithScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({rating}/5)'**
+  String rateLabelWithScore(String label, int rating);
+
+  /// No description provided for @rateTapToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get rateTapToRate;
+
+  /// No description provided for @rateLikedMost.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you like most?'**
+  String get rateLikedMost;
+
+  /// No description provided for @rateChipTasty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasty'**
+  String get rateChipTasty;
+
+  /// No description provided for @rateChipOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get rateChipOnTime;
+
+  /// No description provided for @rateChipGoodPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Good portion'**
+  String get rateChipGoodPortion;
+
+  /// No description provided for @rateChipFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh'**
+  String get rateChipFresh;
+
+  /// No description provided for @rateChipWellPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Well packed'**
+  String get rateChipWellPacked;
+
+  /// No description provided for @rateCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell others about your meal...'**
+  String get rateCommentLabel;
+
+  /// No description provided for @rateCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you enjoy? Anything to improve?'**
+  String get rateCommentHint;
+
+  /// No description provided for @ratePublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public feedback'**
+  String get ratePublic;
+
+  /// No description provided for @rateHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your honest feedback helps {cook} and your neighbors.'**
+  String rateHelps(String cook);
+
+  /// No description provided for @rateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get rateSubmit;
+
+  /// No description provided for @rateSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your review. Please try again.'**
+  String get rateSubmitFailed;
+
+  /// No description provided for @rateThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get rateThanksTitle;
+
+  /// No description provided for @rateThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review has been published and helps the Tabkha community grow.'**
+  String get rateThanksBody;
+
+  /// No description provided for @rateBackToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to order'**
+  String get rateBackToOrder;
+
+  /// No description provided for @rateReviewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You reviewed this order'**
+  String get rateReviewedTitle;
+
+  /// No description provided for @rateNotDeliveredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready to rate yet'**
+  String get rateNotDeliveredTitle;
+
+  /// No description provided for @rateNotDeliveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate this order once it\'s delivered.'**
+  String get rateNotDeliveredBody;
+
+  /// No description provided for @rateNotYoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order unavailable'**
+  String get rateNotYoursTitle;
+
+  /// No description provided for @rateNotYoursBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only rate your own orders.'**
+  String get rateNotYoursBody;
+
+  /// No description provided for @rateLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this order'**
+  String get rateLoadError;
+
+  /// No description provided for @rateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading order'**
+  String get rateLoading;
+
+  /// No description provided for @rateThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this order'**
+  String get rateThisOrder;
+
+  /// No description provided for @rateYouRated.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated this order'**
+  String get rateYouRated;
+
+  /// No description provided for @rateView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get rateView;
 }
 
 class _AppLocalizationsDelegate
