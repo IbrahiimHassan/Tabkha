@@ -6,12 +6,13 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
+import '../../earnings/earnings_labels.dart';
 import '../cook_orders_controller.dart';
 import '../widgets/cook_order_widgets.dart';
 import '../widgets/mock_order_tools.dart';
 import 'incoming_orders_screen.dart';
 
-/// IS-5 entry from Stitch Part 3. Business analytics arrive with IS-9.
+/// Kitchen order summary and entry points for the cook's business tools.
 class CookDashboardScreen extends StatelessWidget {
   const CookDashboardScreen({super.key});
 
@@ -20,6 +21,7 @@ class CookDashboardScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final name = context.watch<AuthController>().session.user?.name ?? '';
     final orders = context.watch<CookOrdersController>();
+    final business = EarningsLabels(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(l.cookDashboardTitle),
@@ -119,6 +121,27 @@ class CookDashboardScreen extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 20),
+              OutlinedButton.icon(
+                key: const Key('view-earnings'),
+                onPressed: () => context.pushNamed(AppRoutes.earnings),
+                icon: const Icon(Icons.account_balance_wallet_outlined),
+                label: Text(business.title),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('view-premium-plan'),
+                onPressed: () => context.pushNamed(AppRoutes.premiumPlan),
+                icon: const Icon(Icons.workspace_premium_outlined),
+                label: Text(business.premium),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('view-weekly-insight'),
+                onPressed: () => context.pushNamed(AppRoutes.weeklyInsight),
+                icon: const Icon(Icons.insights_outlined),
+                label: Text(business.insight),
+              ),
+              const SizedBox(height: 12),
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   textStyle: orderButtonTextStyle(context),

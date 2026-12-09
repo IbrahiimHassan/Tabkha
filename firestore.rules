@@ -67,6 +67,44 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // IS-1: a cook may simulate her own plan. Managed Premium can only be
+    // changed by an admin or Function. Simulations never renew or take payment.
+    function validSubscription(d, uid) {
+      return d.keys().hasOnly(['vendorId', 'plan', 'status', 'renewsAt'])
+          && d.keys().hasAll(['vendorId', 'plan', 'status', 'renewsAt'])
+          && d.vendorId == uid && d.plan in ['free', 'premium']
+          && d.status in ['simulated', 'active']
+          && (d.renewsAt == null || d.renewsAt is timestamp);
+    }
+    function cookOwner(uid) {
+      return isOwner(uid)
+          && get(/databases/$(database)/documents/users/$(uid)).data.role == 'cook'
+          && exists(/databases/$(database)/documents/vendors/$(uid));
+    }
+    match /subscriptions/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if validSubscription(request.resource.data, uid)
+          && (isAdmin() || (cookOwner(uid)
+              && request.resource.data.status == 'simulated' && request.resource.data.renewsAt == null));
+      allow update: if validSubscription(request.resource.data, uid)
+          && (isAdmin() || (cookOwner(uid) && request.resource.data.status == 'simulated'
+              && request.resource.data.renewsAt == null
+              && !(resource.data.status == 'active' && resource.data.plan == 'premium')));
+      allow delete: if false;
+    }
+
+    // IS-14: summaries are server-written and private to the Premium cook.
+    match /insights/{insightId} {
+      allow read: if isAdmin() || (isOwner(resource.data.vendorId)
+          && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.plan == 'premium'
+          && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.status in ['simulated', 'active']
+          && (get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.renewsAt == null
+              || get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.renewsAt > request.time));
+      allow write: if false;
+    }
+    match /insightGenerationJobs/{id} { allow read, write: if false; }
+    match /weeklyInsightRuns/{id} { allow read, write: if false; }
+
     // IB-5: dishes. vendorVerified is a server-maintained copy of the cook's
     // status (proposal 5.5), and new dishes are published by Cloud Functions
     // (Snap & Speak), so clients can only read, edit and delete their own.

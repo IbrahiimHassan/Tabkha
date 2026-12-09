@@ -27,6 +27,10 @@ import '../../features/orders/screens/cook_dashboard_screen.dart';
 import '../../features/orders/screens/cook_order_details_screen.dart';
 import '../../features/orders/screens/incoming_orders_screen.dart';
 import '../../features/orders/screens/order_tracking_screen.dart';
+import '../../features/orders/screens/order_history_screen.dart';
+import '../../features/earnings/screens/earnings_screen.dart';
+import '../../features/premium/screens/premium_plan_screen.dart';
+import '../../features/premium/screens/weekly_insight_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/reviews/screens/rate_order_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
@@ -141,6 +145,26 @@ GoRouter buildRouter(AuthController auth) {
         name: AppRoutes.orderTracking,
         builder: (_, state) =>
             OrderTrackingScreen(orderId: state.pathParameters['orderId']!),
+      ),
+      GoRoute(
+        path: AppPaths.orderHistory,
+        name: AppRoutes.orderHistory,
+        builder: (_, _) => const OrderHistoryScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.earnings,
+        name: AppRoutes.earnings,
+        builder: (_, _) => const EarningsScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.premiumPlan,
+        name: AppRoutes.premiumPlan,
+        builder: (_, _) => const PremiumPlanScreen(),
+      ),
+      GoRoute(
+        path: AppPaths.weeklyInsight,
+        name: AppRoutes.weeklyInsight,
+        builder: (_, _) => const WeeklyInsightScreen(),
       ),
       GoRoute(
         path: AppPaths.customerHome,
