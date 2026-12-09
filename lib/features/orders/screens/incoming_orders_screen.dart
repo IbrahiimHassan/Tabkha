@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
 import '../cook_orders_controller.dart';
 import '../widgets/cook_order_widgets.dart';
+import '../widgets/cook_order_item_list.dart';
 import '../widgets/mock_order_tools.dart';
 
 class IncomingOrdersScreen extends StatefulWidget {
@@ -52,7 +53,11 @@ class _IncomingOrdersScreenState extends State<IncomingOrdersScreen> {
             key: const Key('profile-button'),
             tooltip: l.profileTooltip,
             onPressed: () => context.pushNamed(AppRoutes.profile),
-            icon: const Icon(Icons.account_circle),
+            icon: const CircleAvatar(
+              radius: 18,
+              backgroundColor: AppColors.primary,
+              child: Icon(Icons.person_outline, color: Colors.white, size: 21),
+            ),
           ),
         ],
       ),
@@ -77,7 +82,7 @@ class _IncomingOrdersScreenState extends State<IncomingOrdersScreen> {
                 children: [
                   const CookKitchenHeading(),
                   const MockOrderTools(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _Tabs(
                     selected: _tab,
                     onChanged: (tab) => setState(() => _tab = tab),
@@ -99,14 +104,23 @@ class _IncomingOrdersScreenState extends State<IncomingOrdersScreen> {
                   else if (orders.isEmpty)
                     CookOrdersEmpty(tab: _tab)
                   else if (_tab == CookOrderTab.newOrders)
-                    OrderPanel(
-                      color: const Color(0xFFFFEBCB),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFEBCB),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.notifications_active_outlined,
-                            color: Color(0xFF795000),
+                          const CircleAvatar(
+                            radius: 18,
+                            backgroundColor: AppColors.saffron,
+                            child: Icon(
+                              Icons.timer_outlined,
+                              color: Color(0xFF795000),
+                              size: 22,
+                            ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -138,51 +152,69 @@ class CookKitchenHeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final vendor = context.watch<AuthController>().session.vendor;
     final l = AppLocalizations.of(context);
-    return OrderPanel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final verified =
+        vendor?.isVerified == true &&
+        vendor?.verificationStatus == VerificationStatus.verified;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            vendor?.kitchenName ?? l.cookOrdersKitchenLabel,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: verified ? AppColors.primary : AppColors.outline,
+              shape: BoxShape.circle,
+            ),
           ),
-          if (vendor?.address.isNotEmpty == true) ...[
-            const SizedBox(height: 6),
-            Row(
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  size: 18,
-                  color: AppColors.onSurfaceVariant,
-                ),
-                const SizedBox(width: 4),
-                Expanded(
-                  child: Text(
-                    vendor!.address,
-                    style: const TextStyle(color: AppColors.onSurfaceVariant),
+                Text(
+                  vendor?.kitchenName ?? l.cookOrdersKitchenLabel,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (vendor?.address.isNotEmpty == true) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    vendor!.address,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ],
             ),
-          ],
-          if (vendor?.isVerified == true &&
-              vendor?.verificationStatus == VerificationStatus.verified) ...[
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                const Icon(Icons.verified, color: AppColors.primary, size: 18),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    l.cookOrdersVerified,
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+          ),
+          if (verified) ...[
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceLow,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Tooltip(
+                message: l.cookOrdersVerified,
+                child: const Icon(
+                  Icons.verified,
+                  size: 20,
+                  color: AppColors.primary,
                 ),
-              ],
+              ),
             ),
           ],
         ],
@@ -315,62 +347,130 @@ class CookOrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final large = MediaQuery.textScalerOf(context).scale(14) > 18;
     return OrderPanel(
       key: ValueKey('cook-order-card-${order.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: 10,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Tooltip(
-                message: order.id,
-                child: Text(
-                  l.cookOrderNumber(orderReference(order.id)),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
+              const CircleAvatar(
+                radius: 21,
+                backgroundColor: AppColors.surface,
+                child: Icon(
+                  Icons.receipt_long_outlined,
+                  color: AppColors.primary,
+                  size: 22,
                 ),
               ),
-              OrderStatusChip(status: order.status),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Tooltip(
+                      message: order.id,
+                      child: Text(
+                        l.cookOrderNumber(orderReference(order.id)),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      orderDate(context, order.createdAt),
+                      style: const TextStyle(
+                        color: AppColors.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (!large) ...[
+                const SizedBox(width: 8),
+                OrderStatusChip(status: order.status),
+              ],
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            orderDate(context, order.createdAt),
-            style: const TextStyle(
-              color: AppColors.onSurfaceVariant,
-              fontSize: 13,
+          if (large) ...[
+            const SizedBox(height: 10),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: OrderStatusChip(status: order.status),
             ),
-          ),
-          const SizedBox(height: 16),
+          ],
+          const SizedBox(height: 12),
           OrderFulfillment(order: order),
           const SizedBox(height: 8),
-          OrderItems(items: order.items),
-          const Divider(height: 24, color: AppColors.surface),
-          Text(
-            order.paymentMethod == 'card'
-                ? l.cookOrderCardPayment
-                : l.cookOrderCashPayment,
-            style: const TextStyle(
-              color: Color(0xFF795000),
-              fontWeight: FontWeight.w600,
-            ),
+          CookOrderItemList(items: order.items),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 14,
+            runSpacing: 10,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'طريقة الدفع'
+                        : 'Payment Method',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    order.paymentMethod == 'card'
+                        ? l.cookOrderCardPayment
+                        : l.cookOrderCashPayment,
+                    style: const TextStyle(
+                      color: Color(0xFF795000),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    l.cookOrderTotal,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    orderMoney(context, order.total),
+                    style: const TextStyle(
+                      fontSize: 23,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          OrderAmount(
-            label: l.cookOrderTotal,
-            amount: order.total,
-            emphasized: true,
-          ),
+          const SizedBox(height: 12),
+          if (cookOrderActions(order).isNotEmpty)
+            CookOrderButtons(order: order),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               style: TextButton.styleFrom(
                 textStyle: orderButtonTextStyle(context),
+                minimumSize: const Size(48, 48),
               ),
               key: ValueKey('cook-order-details-${order.id}'),
               onPressed: () => context.pushNamed(
@@ -381,10 +481,6 @@ class CookOrderCard extends StatelessWidget {
               label: Text(l.cookOrderViewDetails),
             ),
           ),
-          if (cookOrderActions(order).isNotEmpty) ...[
-            const SizedBox(height: 8),
-            CookOrderButtons(order: order),
-          ],
         ],
       ),
     );

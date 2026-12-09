@@ -8,6 +8,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../cook_orders_controller.dart';
 import '../widgets/cook_order_widgets.dart';
+import '../widgets/cook_order_item_list.dart';
 
 class CookOrderDetailsScreen extends StatelessWidget {
   const CookOrderDetailsScreen({super.key, required this.orderId});
@@ -20,6 +21,8 @@ class CookOrderDetailsScreen extends StatelessWidget {
     final order = controller.find(orderId);
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 64,
+        surfaceTintColor: Colors.transparent,
         leading: BackButton(
           onPressed: () => context.canPop()
               ? context.pop()
@@ -27,14 +30,18 @@ class CookOrderDetailsScreen extends StatelessWidget {
         ),
         title: Text(
           l.cookOrderDetailsTitle,
-          style: const TextStyle(fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         actions: [
           IconButton(
             key: const Key('profile-button'),
             tooltip: l.profileTooltip,
             onPressed: () => context.pushNamed(AppRoutes.profile),
-            icon: const Icon(Icons.account_circle),
+            icon: const CircleAvatar(
+              radius: 18,
+              backgroundColor: AppColors.primary,
+              child: Icon(Icons.person_outline, color: Colors.white, size: 21),
+            ),
           ),
         ],
       ),
@@ -137,7 +144,10 @@ class CookOrderDetailsScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            OrderItems(items: order.items),
+                            CookOrderItemList(
+                              items: order.items,
+                              showPhotos: true,
+                            ),
                             const Divider(height: 24),
                             OrderAmount(
                               label: l.cookOrderSubtotal,
@@ -186,13 +196,11 @@ class CookOrderDetailsScreen extends StatelessWidget {
                               amount: order.total,
                               emphasized: true,
                             ),
-                            OrderAmount(
-                              label: l.cookOrderCommission,
-                              amount: order.commission,
-                            ),
                           ],
                         ),
                       ),
+                      const SizedBox(height: 16),
+                      _Earnings(order: order),
                       const SizedBox(height: 16),
                       _Timeline(order: order),
                       if (cookOrderTab(order.status) == CookOrderTab.done) ...[
@@ -209,6 +217,116 @@ class CookOrderDetailsScreen extends StatelessWidget {
                   ],
                 ),
         ),
+      ),
+    );
+  }
+}
+
+class _Earnings extends StatelessWidget {
+  const _Earnings({required this.order});
+  final Order order;
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final cancelled =
+        order.status == OrderStatus.cancelled ||
+        order.status == OrderStatus.rejected;
+    final completed =
+        order.status == OrderStatus.delivered ||
+        order.status == OrderStatus.rated;
+    final net = cancelled
+        ? 0
+        : ((order.subtotal * 100).round() - (order.commission * 100).round()) /
+              100;
+    return OrderPanel(
+      key: const Key('cook-order-earnings'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            ar ? 'أرباحك' : 'Your Earnings',
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          OrderAmount(label: l.cookOrderSubtotal, amount: order.subtotal),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              Text(
+                l.cookOrderCommission,
+                style: const TextStyle(color: AppColors.error, fontSize: 14),
+              ),
+              Text(
+                cancelled
+                    ? orderMoney(context, 0)
+                    : '−${orderMoney(context, order.commission)}',
+                style: const TextStyle(
+                  color: AppColors.error,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceLow,
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  cancelled
+                      ? (ar ? 'لا توجد أرباح' : 'No earnings')
+                      : completed
+                      ? (ar ? 'صافي أرباح الطلب' : 'Net order earnings')
+                      : (ar ? 'الصافي عند إكمال الطلب' : 'Net on completion'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  orderMoney(context, net.toDouble()),
+                  key: const Key('cook-order-net'),
+                  style: const TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 9),
+          Text(
+            cancelled
+                ? (ar
+                      ? 'لا تُسجّل إيرادات للطلبات الملغاة أو المرفوضة.'
+                      : 'Cancelled or rejected orders do not earn revenue.')
+                : completed
+                ? (ar
+                      ? 'إيرادات هذا الطلب المكتمل، قبل أي سحب أو تحويل.'
+                      : 'Revenue from this completed order; no payout is implied.')
+                : (ar
+                      ? 'تُسجّل الإيرادات بعد توصيل الطلب.'
+                      : 'Revenue is recorded after delivery.'),
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.5,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

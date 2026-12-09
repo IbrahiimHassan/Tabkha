@@ -266,7 +266,10 @@ void main() {
       (tester) async {
         await _pump(tester);
 
-        expect(find.text('Home'), findsOneWidget);
+        expect(
+          find.descendant(of: find.byType(AppBar), matching: find.text('Home')),
+          findsOneWidget,
+        );
         expect(find.text('Hello Sara'), findsOneWidget);
         expect(find.text('Cairo (default)'), findsOneWidget);
 
@@ -407,6 +410,7 @@ void main() {
         await tester.tap(find.byKey(const Key('home-location')));
         await tester.pumpAndSettle();
         expect(find.text('No connection, showing saved menus'), findsOneWidget);
+        await _scrollTo(tester, find.byKey(const ValueKey('home-cook-om')));
         expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
       },
     );
@@ -416,7 +420,13 @@ void main() {
     ) async {
       await _pump(tester, language: 'ar', scale: 1.3, width: 360);
       expect(tester.takeException(), isNull);
-      expect(find.text('الرئيسية'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('الرئيسية'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('أهلًا Sara'), findsOneWidget);
       expect(find.text('ملوخية بالأرز'), findsOneWidget);
       final dir = Directionality.of(

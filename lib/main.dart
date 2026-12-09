@@ -10,6 +10,12 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/l10n/app_localizations.dart';
+import 'core/insights/insight_repository.dart';
+import 'core/insights/mock_insight_repository.dart';
+import 'core/ledger/ledger_repository.dart';
+import 'core/ledger/mock_ledger_repository.dart';
+import 'core/subscriptions/subscription_repository.dart';
+import 'core/subscriptions/mock_subscription_repository.dart';
 import 'core/dishes/dish_repository.dart';
 import 'core/dishes/mock_dish_repository.dart';
 import 'core/l10n/text_scale_controller.dart';
@@ -68,6 +74,9 @@ import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
 import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
+import 'services/firestore/firestore_insight_repository.dart';
+import 'services/firestore/firestore_ledger_repository.dart';
+import 'services/firestore/firestore_subscription_repository.dart';
 import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
 import 'services/firestore/firestore_preferences_repository.dart';
@@ -201,6 +210,9 @@ Future<void> main() async {
       initialCart: kDebugMode ? (mockCommerce?.initialCart ?? demoCart) : null,
       orderCache: orders,
       orders: kUseMockBackend ? orders : FirebaseOrderRepository(),
+      ledger: kUseMockBackend ? null : FirestoreLedgerRepository(),
+      subscriptions: kUseMockBackend ? null : FirestoreSubscriptionRepository(),
+      insights: kUseMockBackend ? null : FirestoreInsightRepository(),
       checkoutRepository:
           mockCommerce?.checkout ?? FirebaseCheckoutRepository(cache: orders),
     ),
@@ -243,6 +255,9 @@ class TabkhaApp extends StatefulWidget {
     this.preferences,
     this.orderRatedMarker,
     this.mockCommerce,
+    this.ledger,
+    this.subscriptions,
+    this.insights,
   });
   final AuthController auth;
   final MockCommerce? mockCommerce;
@@ -271,6 +286,9 @@ class TabkhaApp extends StatefulWidget {
   final CartState? initialCart;
   final LocalOrderRepository? orderCache;
   final OrderRepository? orders;
+  final LedgerRepository? ledger;
+  final SubscriptionRepository? subscriptions;
+  final InsightRepository? insights;
   final CheckoutRepository? checkoutRepository;
 
   /// Customer Home (AL-4). Default to in-memory seed data when not supplied.
@@ -340,6 +358,12 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final OrderRepository _orders =
       widget.orders ?? widget.mockCommerce?.orders ?? _orderCache;
   late final CookOrdersController _cookOrders = CookOrdersController(_orders);
+  late final LedgerRepository _ledger =
+      widget.ledger ?? MockLedgerRepository(_orders);
+  late final SubscriptionRepository _subscriptions =
+      widget.subscriptions ?? MockSubscriptionRepository();
+  late final InsightRepository _insights =
+      widget.insights ?? MockInsightRepository(orders: _orders);
   late final NearbyCooksSource _nearbyCooks =
       widget.nearbyCooks ?? MockNearbyCooksSource.live(_vendors);
   late final VendorStatsRepository _vendorStats =
@@ -465,6 +489,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider.value(value: _cart),
         ChangeNotifierProvider.value(value: _checkout),
         Provider<OrderRepository>.value(value: _orders),
+        Provider<LedgerRepository>.value(value: _ledger),
+        Provider<SubscriptionRepository>.value(value: _subscriptions),
+        Provider<InsightRepository>.value(value: _insights),
         Provider<MockCommerce?>.value(value: widget.mockCommerce),
         ChangeNotifierProvider.value(value: _cookOrders),
         Provider<NearbyCooksSource>.value(value: _nearbyCooks),

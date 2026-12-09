@@ -13,12 +13,11 @@ import '../order_tracking_controller.dart';
 import '../widgets/cook_order_widgets.dart'
     show
         OrderPanel,
-        OrderItems,
-        OrderAmount,
         OrderFailureBanner,
         orderButtonTextStyle,
         orderDate,
-        orderReference;
+        orderReference,
+        orderMoney;
 import '../widgets/order_tracking_widgets.dart';
 
 class OrderTrackingScreen extends StatelessWidget {
@@ -71,14 +70,17 @@ class _TrackingView extends StatelessWidget {
       );
     }
     final large = MediaQuery.textScalerOf(context).scale(16) >= 20;
+    final finished = isTrackingFinished(order.status);
+    final itemCount = order.items.fold<int>(
+      0,
+      (sum, item) => sum + item.quantity,
+    );
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
     return TrackingScaffold(
       order: order,
-      footer: controller.canCancel || controller.isCancelling
-          ? _CancelOrder(order: order)
-          : null,
       child: ListView(
         key: const Key('tracking-list'),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
         children: [
           if (controller.loading) const LinearProgressIndicator(),
           if (controller.loadError != null) ...[
@@ -86,157 +88,236 @@ class _TrackingView extends StatelessWidget {
               message: l.trackingLoadError,
               onRetry: controller.start,
             ),
-            const SizedBox(height: 16),
-          ],
-          if (controller.cancelError != null) ...[
-            OrderFailureBanner(
-              key: const Key('tracking-cancel-error'),
-              message: trackingErrorLabel(l, controller.cancelError!),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
           ],
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             decoration: BoxDecoration(
               color: AppColors.surfaceLow,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(9),
             ),
             child: Row(
               children: [
-                const Icon(Icons.sync, size: 18, color: AppColors.primary),
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l.trackingUpdates,
                     style: const TextStyle(
                       color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
+                const Icon(Icons.sync, size: 15, color: AppColors.primary),
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          if (large) ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                l.trackingLargeText,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           TrackingKitchenHeader(
             key: ValueKey(order.vendorId),
             vendorId: order.vendorId,
           ),
           const SizedBox(height: 16),
-          if (large) ...[
-            Row(
-              children: [
-                const Icon(
-                  Icons.accessibility_new,
-                  color: AppColors.primary,
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l.trackingLargeText,
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
+          if (finished) ...[
+            Semantics(
+              liveRegion: true,
+              child: TrackingStatusPanel(order: order),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
+            RateOrderEntry(order: order),
           ],
-          Semantics(liveRegion: true, child: TrackingStatusPanel(order: order)),
+          Semantics(liveRegion: true, child: TrackingTimeline(order: order)),
           const SizedBox(height: 16),
-          RateOrderEntry(order: order), // AL-8 (Aly): Rate this order / You rated this order
-          TrackingTimeline(order: order),
-          const SizedBox(height: 16),
-          OrderPanel(
+          TrackingPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
                   l.trackingDetails,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 8),
-                OrderItems(items: order.items),
-                const Divider(height: 24),
-                Row(
-                  children: [
-                    Icon(
-                      order.deliveryType == 'delivery'
-                          ? Icons.delivery_dining
-                          : Icons.storefront_outlined,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        order.deliveryType == 'delivery'
-                            ? l.trackingDelivery
-                            : l.trackingPickup,
-                      ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(
-                      order.paymentMethod == 'card'
-                          ? Icons.credit_card
-                          : Icons.payments_outlined,
-                      color: AppColors.primary,
+                for (final item in order.items)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                            '${item.quantity}× ${item.name}',
+                            style: const TextStyle(fontSize: 13, height: 1.6),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          flex: 1,
+                          child: Text(
+                            orderMoney(context, item.price * item.quantity),
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              height: 1.6,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        order.paymentMethod == 'card'
-                            ? l.trackingPaidOnline
-                            : l.trackingCash,
-                      ),
-                    ),
-                  ],
+                  ),
+                const SizedBox(height: 8),
+                Text(
+                  order.deliveryType == 'delivery'
+                      ? l.trackingDelivery
+                      : l.trackingPickup,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
                 if (order.promoCode != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(l.cookOrderPromo(order.promoCode!)),
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      l.cookOrderPromo(order.promoCode!),
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
-                const SizedBox(height: 10),
-                OrderAmount(
-                  label: l.trackingTotal,
-                  amount: order.total,
-                  emphasized: true,
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceLow,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              orderMoney(context, order.total),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                Icon(
+                                  order.paymentMethod == 'card'
+                                      ? Icons.credit_card
+                                      : Icons.payments_outlined,
+                                  size: 14,
+                                ),
+                                const SizedBox(width: 5),
+                                Expanded(
+                                  child: Text(
+                                    order.paymentMethod == 'card'
+                                        ? l.trackingPaidOnline
+                                        : l.trackingCash,
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Text(
+                            ar ? '$itemCount أصناف' : '$itemCount items',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 10),
+                if (controller.cancelError != null) ...[
+                  const SizedBox(height: 12),
+                  OrderFailureBanner(
+                    key: const Key('tracking-cancel-error'),
+                    message: trackingErrorLabel(l, controller.cancelError!),
+                  ),
+                ],
+                if (controller.canCancel || controller.isCancelling) ...[
+                  const SizedBox(height: 18),
+                  _CancelOrder(order: order),
+                ],
+                if (!finished) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    l.trackingCancelHint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurfaceVariant,
+                      height: 1.6,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
                 Text(
                   orderDate(context, order.createdAt),
                   style: const TextStyle(
-                    color: AppColors.onSurfaceVariant,
-                    fontSize: 13,
+                    fontSize: 11,
+                    color: AppColors.outline,
                   ),
                 ),
               ],
             ),
           ),
-          if (!isTrackingFinished(order.status) &&
-              order.status != OrderStatus.placed) ...[
-            const SizedBox(height: 16),
-            Text(
-              l.trackingCancelHint,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.onSurfaceVariant,
-                fontSize: 13,
-                height: 1.5,
-              ),
-            ),
-          ],
-          if (isTrackingFinished(order.status)) ...[
+          if (finished) ...[
             const SizedBox(height: 20),
             OutlinedButton.icon(
               key: const Key('tracking-find-cooks'),
@@ -283,14 +364,22 @@ class TrackingScaffold extends StatelessWidget {
             order == null
                 ? l.trackingTitle
                 : l.cookOrderNumber(orderReference(order!.id)),
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 17),
           ),
           actions: [
             IconButton(
               key: const Key('profile-button'),
               tooltip: l.profileTooltip,
               onPressed: () => context.pushNamed(AppRoutes.profile),
-              icon: const Icon(Icons.account_circle),
+              icon: const CircleAvatar(
+                radius: 17,
+                backgroundColor: AppColors.primary,
+                child: Icon(
+                  Icons.person_outline,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ),
             ),
           ],
         ),
@@ -426,7 +515,7 @@ class _CancelOrder extends StatelessWidget {
         ),
       ),
     );
-    // The footer can disappear when the cook accepts while this sheet is open.
+    // The action can disappear when the cook accepts while this sheet is open.
     // The scoped controller handles both stale status and route disposal.
     if (confirmed == true) await controller.cancel(order);
   }

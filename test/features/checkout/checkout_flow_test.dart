@@ -27,6 +27,7 @@ import 'package:tabkha/features/checkout/screens/order_placed_screen.dart';
 import 'package:tabkha/features/checkout/widgets/payment_card_preview.dart';
 
 import '../../support/test_app.dart' as support;
+import '../../support/stitch_preview.dart';
 
 Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
   WidgetTester tester, {
@@ -126,27 +127,35 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
         name: AppRoutes.settings,
         builder: (_, _) => const Scaffold(body: Text('Settings destination')),
       ),
+      GoRoute(
+        path: AppPaths.profile,
+        name: AppRoutes.profile,
+        builder: (_, _) => const Scaffold(body: Text('Profile destination')),
+      ),
     ],
   );
   addTearDown(router.dispose);
   await tester.pumpWidget(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider.value(value: cart),
-        ChangeNotifierProvider.value(value: checkout),
-      ],
-      child: MaterialApp.router(
-        routerConfig: router,
-        theme: theme,
-        locale: Locale(language),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(scale)),
-          child: RepaintBoundary(
-            key: const Key('checkout-preview-boundary'),
-            child: child,
+    StitchPreview(
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: cart),
+          ChangeNotifierProvider.value(value: checkout),
+        ],
+        child: MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          routerConfig: router,
+          theme: theme,
+          locale: Locale(language),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
+            child: RepaintBoundary(
+              key: const Key('checkout-preview-boundary'),
+              child: child,
+            ),
           ),
         ),
       ),
@@ -158,7 +167,10 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
 
 Future<void> preview(WidgetTester tester, String name) async {
   final directory = Platform.environment['TABKHA_CHECKOUT_PREVIEWS'];
-  if (directory == null) return;
+  if (directory == null) {
+    await captureStitchPreview(tester, name);
+    return;
+  }
   await tester.runAsync(() async {
     final boundary = tester.renderObject<RenderRepaintBoundary>(
       find.byKey(const Key('checkout-preview-boundary')),
@@ -196,6 +208,20 @@ Future<void> fillCard(WidgetTester tester) async {
 }
 
 void main() {
+  setUpAll(loadStitchPreviewFonts);
+  testWidgets('checkout header opens profile without changing payment state', (
+    tester,
+  ) async {
+    final (_, checkout, _) = await pumpCheckout(tester);
+    final method = checkout.draft.paymentMethod;
+    final context = tester.element(find.byType(CheckoutScreen));
+    await tester.tap(
+      find.byTooltip(AppLocalizations.of(context).profileTooltip),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Profile destination'), findsOneWidget);
+    expect(checkout.draft.paymentMethod, method);
+  });
   testWidgets(
     'app providers connect Sara login, cart, checkout and confirmation',
     (tester) async {
@@ -355,7 +381,20 @@ void main() {
     expect(find.text('Order placed!'), findsOneWidget);
     expect(cart.state.isEmpty, isTrue);
     expect(checkout.receipt!.order.paymentMethod, 'cash');
+    expect(
+      find.byKey(const Key('checkout-success-celebration')),
+      findsOneWidget,
+    );
+    expect(find.byType(AppBar), findsNothing);
+    expect(find.text('45 to 60 min'), findsNothing);
     await preview(tester, 'checkout-order-placed');
+    await reveal(tester, find.byKey(const Key('checkout-back-guidance')));
+    expect(
+      find.text(
+        'Pressing the system back button returns to Home, not Checkout.',
+      ),
+      findsOneWidget,
+    );
     await reveal(tester, find.byKey(const Key('checkout-view-receipt')));
     await tester.tap(find.byKey(const Key('checkout-view-receipt')));
     await tester.pumpAndSettle();

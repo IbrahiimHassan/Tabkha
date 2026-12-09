@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -8,8 +9,36 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/vendors/vendor_repository.dart';
 import '../order_tracking_controller.dart';
-import 'cook_order_widgets.dart'
-    show OrderPanel, orderDate, orderStatusLabel, orderButtonTextStyle;
+import 'cook_order_widgets.dart' show OrderPanel, orderDate, orderStatusLabel;
+
+class TrackingPanel extends StatelessWidget {
+  const TrackingPanel({
+    super.key,
+    required this.child,
+    this.color = Colors.white,
+  });
+  final Widget child;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(14),
+      boxShadow: [
+        BoxShadow(
+          color: AppColors.primary.withValues(alpha: .025),
+          blurRadius: 3,
+          offset: const Offset(0, 2),
+        ),
+      ],
+    ),
+    child: child,
+  );
+}
+
+String _trackingText(BuildContext context, String en, String ar) =>
+    Localizations.localeOf(context).languageCode == 'ar' ? ar : en;
 
 String trackingErrorLabel(AppLocalizations l, TrackingFailure error) =>
     switch (error) {
@@ -73,29 +102,65 @@ class _TrackingKitchenHeaderState extends State<TrackingKitchenHeader> {
       future: _vendor,
       builder: (context, snapshot) {
         final vendor = snapshot.data;
-        return OrderPanel(
+        return TrackingPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CircleAvatar(
-                    backgroundColor: AppColors.surfaceLow,
-                    foregroundColor: AppColors.primary,
-                    child: Icon(Icons.soup_kitchen_outlined),
-                  ),
+                  _KitchenPhoto(url: vendor?.kitchenPhotoUrls.firstOrNull),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          vendor?.kitchenName ?? l.trackingKitchen,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 5,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              vendor?.kitchenName ?? l.trackingKitchen,
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (vendor?.isVerified == true &&
+                                vendor?.verificationStatus ==
+                                    VerificationStatus.verified)
+                              Container(
+                                key: const Key('tracking-verified'),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surfaceLow,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.verified_outlined,
+                                      size: 12,
+                                      color: AppColors.primary,
+                                    ),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      l.homeVerified,
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
                         ),
                         if (vendor?.address.isNotEmpty == true) ...[
                           const SizedBox(height: 5),
@@ -103,36 +168,70 @@ class _TrackingKitchenHeaderState extends State<TrackingKitchenHeader> {
                             vendor!.address,
                             style: const TextStyle(
                               color: AppColors.onSurfaceVariant,
-                              fontSize: 14,
+                              fontSize: 12,
                             ),
                           ),
                         ],
                       ],
                     ),
                   ),
+                  if (vendor?.isVerified == true &&
+                      vendor?.verificationStatus == VerificationStatus.verified)
+                    IconButton(
+                      key: const Key('tracking-view-kitchen'),
+                      tooltip: l.trackingViewKitchen,
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => context.pushNamed(
+                        AppRoutes.cookProfile,
+                        pathParameters: {'vendorId': widget.vendorId},
+                      ),
+                      icon: const Icon(Icons.storefront_outlined, size: 20),
+                    ),
                 ],
               ),
-              if (vendor?.isVerified == true &&
-                  vendor?.verificationStatus == VerificationStatus.verified)
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    key: const Key('tracking-view-kitchen'),
-                    style: TextButton.styleFrom(
-                      textStyle: orderButtonTextStyle(context),
-                    ),
-                    onPressed: () => context.pushNamed(
-                      AppRoutes.cookProfile,
-                      pathParameters: {'vendorId': widget.vendorId},
-                    ),
-                    icon: const Icon(Icons.storefront_outlined, size: 18),
-                    label: Text(l.trackingViewKitchen),
-                  ),
-                ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+class _KitchenPhoto extends StatelessWidget {
+  const _KitchenPhoto({this.url});
+  final String? url;
+  @override
+  Widget build(BuildContext context) {
+    final placeholder = Container(
+      color: AppColors.surfaceLow,
+      child: const Icon(Icons.soup_kitchen_outlined, color: AppColors.primary),
+    );
+    final photo = url == null || url!.isEmpty
+        ? placeholder
+        : url!.startsWith('assets/')
+        ? Image.asset(
+            url!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => placeholder,
+          )
+        : Uri.tryParse(url!)?.scheme == 'https'
+        ? Image.network(
+            url!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => placeholder,
+          )
+        : placeholder;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: SizedBox(
+        key: const Key('tracking-kitchen-photo'),
+        width: 48,
+        height: 48,
+        child: photo,
+      ),
     );
   }
 }
@@ -233,26 +332,47 @@ class TrackingTimeline extends StatelessWidget {
     final stopped =
         order.status == OrderStatus.rejected ||
         order.status == OrderStatus.cancelled;
+    final terminal = isTrackingFinished(order.status);
     final stages = stopped
         ? order.statusHistory.map((e) => e.status).toList()
         : trackingStages(order.deliveryType);
-    final current = stopped
-        ? stages.length - 1
-        : order.status == OrderStatus.rated
+    final current = stopped || order.status == OrderStatus.rated
         ? stages.length - 1
         : stages.indexOf(order.status);
-    return OrderPanel(
+    return TrackingPanel(
+      key: terminal ? null : ValueKey('tracking-status-${order.status.value}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            stopped ? l.trackingHistory : l.trackingProgress,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 12,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                stopped ? l.trackingHistory : l.trackingProgress,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (!terminal)
+                Text(
+                  orderStatusLabel(l, order.status),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF835400),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
           for (var i = 0; i < stages.length; i++)
             _Stage(
               key: ValueKey('tracking-stage-${stages[i].value}'),
+              order: order,
               status: stages[i],
               at: stopped
                   ? order.statusHistory[i].at
@@ -276,12 +396,14 @@ class TrackingTimeline extends StatelessWidget {
 class _Stage extends StatelessWidget {
   const _Stage({
     super.key,
+    required this.order,
     required this.status,
     required this.at,
     required this.completed,
     required this.current,
     required this.last,
   });
+  final Order order;
   final OrderStatus status;
   final DateTime? at;
   final bool completed;
@@ -293,27 +415,56 @@ class _Stage extends StatelessWidget {
     final active = completed || current;
     final stopped =
         status == OrderStatus.rejected || status == OrderStatus.cancelled;
-    final foreground = stopped ? AppColors.error : AppColors.herb;
+    final foreground = stopped ? AppColors.error : AppColors.primary;
     final l = AppLocalizations.of(context);
+    final highlight = current && !completed && !stopped;
+    final description = highlight
+        ? trackingDescription(l, order)
+        : !completed
+        ? null
+        : switch (status) {
+            OrderStatus.placed => _trackingText(
+              context,
+              'Kitchen received your order',
+              'استلم المطبخ طلبك',
+            ),
+            OrderStatus.accepted => _trackingText(
+              context,
+              'Confirmed by the kitchen',
+              'تم التأكيد بواسطة المطبخ',
+            ),
+            _ => null,
+          };
+    final locale = Localizations.localeOf(context).languageCode;
+    final date = at?.toLocal();
+    final sameDay =
+        date != null &&
+        date.year == order.createdAt.toLocal().year &&
+        date.month == order.createdAt.toLocal().month &&
+        date.day == order.createdAt.toLocal().day;
+    final time = date == null
+        ? null
+        : (sameDay ? DateFormat.jm(locale) : DateFormat.MMMd(locale).add_jm())
+              .format(date);
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 28,
+            width: 27,
             child: Column(
               children: [
                 Container(
-                  width: 28,
-                  height: 28,
+                  width: 25,
+                  height: 25,
                   decoration: BoxDecoration(
                     color: active ? foreground : AppColors.surface,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     completed ? Icons.check : trackingIcon(status),
-                    color: active ? Colors.white : AppColors.outline,
-                    size: 17,
+                    color: active ? Colors.white : const Color(0xFF8DAB9C),
+                    size: 15,
                   ),
                 ),
                 if (!last)
@@ -322,53 +473,78 @@ class _Stage extends StatelessWidget {
                       child: Container(
                         width: 2,
                         color: completed
-                            ? AppColors.herb
-                            : AppColors.outlineVariant.withValues(alpha: 0.5),
+                            ? AppColors.primary
+                            : AppColors.surface,
                       ),
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 9),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: last ? 0 : 24, top: 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    orderStatusLabel(l, status),
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: current ? FontWeight.w700 : FontWeight.w500,
-                      color: active
-                          ? AppColors.onSurface
-                          : AppColors.onSurfaceVariant,
+              padding: EdgeInsets.only(bottom: last ? 0 : 14),
+              child: Container(
+                padding: EdgeInsets.all(highlight ? 10 : 0),
+                decoration: highlight
+                    ? BoxDecoration(
+                        color: AppColors.surfaceLow,
+                        borderRadius: BorderRadius.circular(9),
+                      )
+                    : null,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      spacing: 10,
+                      runSpacing: 5,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          orderStatusLabel(l, status),
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: current
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: active
+                                ? AppColors.onSurface
+                                : AppColors.outline,
+                          ),
+                        ),
+                        if (time != null)
+                          Semantics(
+                            label: orderDate(context, at!),
+                            excludeSemantics: true,
+                            child: Text(
+                              time,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: current
+                                    ? AppColors.primary
+                                    : AppColors.outline,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                  ),
-                  if (at != null) ...[
-                    const SizedBox(height: 5),
-                    Text(
-                      orderDate(context, at!),
-                      style: const TextStyle(
-                        color: AppColors.onSurfaceVariant,
-                        fontSize: 13,
+                    if (description != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        description,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.6,
+                          color: highlight
+                              ? AppColors.onSurface
+                              : AppColors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
-                  if (current && !completed && !stopped) ...[
-                    const SizedBox(height: 5),
-                    Text(
-                      l.trackingCurrentStage,
-                      style: const TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),

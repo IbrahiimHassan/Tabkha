@@ -12,7 +12,39 @@ class FakeFirestore {
   doc(path) {
     return {path, id: path.split('/').at(-1), get: async () => this.snapshot(path)};
   }
-  collection(path) { return {doc: (id = randomUUID()) => this.doc(`${path}/${id}`)}; }
+  collection(path) {
+    const query = (filters = [], ordering = [], maximum = Infinity, after) => ({
+      doc: (id = randomUUID()) => this.doc(`${path}/${id}`),
+      where: (field, op, value) => query([...filters, [field, op, value]], ordering, maximum, after),
+      orderBy: (field, direction = 'asc') => query(filters, [...ordering, [typeof field === 'string' ? field : '__name__', direction]], maximum, after),
+      limit: (value) => query(filters, ordering, value, after),
+      startAfter: (value) => query(filters, ordering, maximum, typeof value === 'string' ? value : value.id),
+      get: async () => {
+        const scalar = value => typeof value?.toMillis === 'function' ? value.toMillis() : value;
+        let rows = this.records(path).map(([key, data]) => ({key, id: key.split('/').at(-1), data}));
+        rows = rows.filter(({data}) => filters.every(([field, op, value]) => {
+          const a = scalar(data[field]), b = scalar(value);
+          return op === '==' ? a === b : op === '<=' ? a <= b : op === '>=' ? a >= b : op === '<' ? a < b : false;
+        }));
+        const compare = (a, b) => {
+          for (const [field, direction] of ordering.length ? ordering : [['__name__', 'asc']]) {
+            const av = scalar(field === '__name__' ? a.id : a.data[field]);
+            const bv = scalar(field === '__name__' ? b.id : b.data[field]);
+            if (av !== bv) return (av < bv ? -1 : 1) * (direction === 'desc' ? -1 : 1);
+          }
+          return a.id.localeCompare(b.id);
+        };
+        rows.sort(compare);
+        if (after) {
+          const cursor = {id: after, data: this.data.get(`${path}/${after}`)};
+          rows = rows.filter(row => compare(row, cursor) > 0);
+        }
+        const docs = rows.slice(0, maximum).map(({key, id}) => ({...this.snapshot(key), id, ref: this.doc(key)}));
+        return {docs, size: docs.length, empty: docs.length === 0};
+      },
+    });
+    return query();
+  }
   async getAll(...refs) { return refs.map(ref => this.snapshot(ref.path)); }
   snapshot(path) {
     const data = this.data.get(path);

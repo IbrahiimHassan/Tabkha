@@ -82,6 +82,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     return CheckoutScaffold(
       title: l.checkoutTitle,
+      profileAction: true,
       busy: checkout.isSubmitting,
       footer: CheckoutAction(
         key: const Key('checkout-submit'),
@@ -133,6 +134,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
+                  flex: 3,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -160,36 +162,39 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                       ],
                       const SizedBox(height: 4),
-                      TextButton(
-                        key: const Key('checkout-edit-address'),
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: const Size(48, 40),
-                          alignment: AlignmentDirectional.centerStart,
-                          textStyle: checkoutButtonStyle(context),
-                        ),
-                        onPressed: () async {
-                          final address =
-                              await showModalBottomSheet<CheckoutAddress>(
-                                context: context,
-                                isScrollControlled: true,
-                                useSafeArea: true,
-                                showDragHandle: true,
-                                backgroundColor: AppColors.background,
-                                builder: (_) =>
-                                    _AddressEditor(address: draft.address),
-                              );
-                          if (address != null && mounted) {
-                            checkout.update(address: address);
-                          }
-                        },
-                        child: Text(
-                          draft.address == null
-                              ? l.checkoutAddAddress
-                              : l.cartChange,
-                        ),
-                      ),
                     ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  flex: 1,
+                  child: TextButton(
+                    key: const Key('checkout-edit-address'),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      minimumSize: const Size(48, 48),
+                      textStyle: checkoutButtonStyle(context),
+                    ),
+                    onPressed: () async {
+                      final address =
+                          await showModalBottomSheet<CheckoutAddress>(
+                            context: context,
+                            isScrollControlled: true,
+                            useSafeArea: true,
+                            showDragHandle: true,
+                            backgroundColor: AppColors.background,
+                            builder: (_) =>
+                                _AddressEditor(address: draft.address),
+                          );
+                      if (address != null && mounted) {
+                        checkout.update(address: address);
+                      }
+                    },
+                    child: Text(
+                      draft.address == null
+                          ? l.checkoutAddAddress
+                          : l.cartChange,
+                    ),
                   ),
                 ),
               ],
@@ -535,12 +540,47 @@ class _CheckoutSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CheckoutHeading(l.cartSummary),
-          Text(
-            state.vendor!.kitchenName,
-            style: const TextStyle(color: AppColors.outline, fontSize: 12),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final title = Text(
+                  l.cartSummary,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                );
+                final kitchen = Text(
+                  state.vendor!.kitchenName,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                );
+                if (MediaQuery.textScalerOf(context).scale(14) > 17 ||
+                    constraints.maxWidth < 300) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [title, const SizedBox(height: 6), kitchen],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(child: title),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: kitchen,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
-          const SizedBox(height: 16),
           for (final item in state.items)
             Padding(
               padding: const EdgeInsets.only(bottom: 14),

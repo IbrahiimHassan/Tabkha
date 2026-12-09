@@ -36,7 +36,7 @@ These are sandbox payments; use test card details only.
 
 The backend calculates prices and waits for the verified Paymob callback before
 creating the order. Confirmed orders are cached in the `tabkha_orders` Hive box
-for future history and tracking screens. Checkout details are stored alongside
+for local history and tracking. Checkout details are stored alongside
 the existing Order map, without changing the shared Order model.
 
 The kitchen and dishes are already seeded in `tabkha-9f4cd`. To recreate missing
@@ -173,7 +173,132 @@ notification taps, logout/login, and one `ledger/{orderId}` after delivery.
 
 The backend records delivered cook revenue independently of push success. See
 [order trigger contracts and targeted deployment](functions/README.md#order-notifications-and-delivery-ledger-is-1112).
-The earnings screen remains separate IS-9 work.
+The cook earnings screen reads these ledger entries (IS-9), as described below.
+
+## Premium, order history and earnings (IS-1, IS-8, IS-9)
+
+Verified cooks can open **Premium plan**, **Earnings** and **Weekly insights**
+from the dashboard. **Enable simulated Premium** writes the cook's own
+`subscriptions/{uid}` through `setSimulatedPlan` in `europe-west1`, using the
+existing `vendorId`, `plan`, `status`, `renewsAt` schema. Simulation has no price,
+payment or automatic renewal; cooks can return to Free. Administrator-managed
+active Premium subscriptions cannot be overwritten by simulation. Expired plans
+lose access to insights. Featured placement is presented as a preview; discovery
+ranking is unchanged, matching the separate discovery follow-up in the backlog.
+
+Customers open **Order history** from Home or their profile. **Past orders**
+includes delivered, rated, rejected and cancelled orders; **Active** lists ongoing
+orders. Each card references the purchased item snapshots, date, final/current
+status, payment method and total. Tapping the purchase summary reopens live
+tracking, and delivered orders offer the existing rating flow. **Reorder** checks
+the current menu, uses current prices, and confirms before replacing a nonempty
+cart. Removed/unavailable dishes leave the cart intact. History subscribes
+to the signed-in customer's orders, including after reinstall or device changes
+in Firebase mode.
+
+Earnings subscribes to the cook's server-written `ledger` documents and shows
+gross sales, commission, net earnings and dated entries with order-detail links.
+Filters cover this week (Monday onwards), this month, and all time using device
+local dates. Revenue is recorded on delivery, using the delivery history time;
+rejected/cancelled orders and undelivered orders earn nothing. There are no
+withdrawals or payout simulation. Existing delivered orders without ledger
+documents are not silently backfilled.
+
+These screens include loading, error/retry and empty states, Arabic/RTL and large
+text. Account changes dispose the previous user's subscriptions. Mock mode uses
+the same screens with in-memory plans, instant reports from local orders and ledger
+entries recognized from locally saved delivered orders; Premium changes reset on
+restart. Mock reports use device calendar dates; production uses Africa/Cairo.
+
+## Scheduled order cancellation and insights (IS-13, IS-14)
+
+`autoCancelUnansweredOrders` runs every five minutes. It transactionally cancels
+orders still `placed` at least 15 minutes after creation, appends a `system`
+cancellation to the timeline, and uses the existing status trigger to notify the
+customer. Accepted orders survive the sweep. Actual cancellation can therefore
+occur between 15 and roughly 20 minutes after placement. Card cancellation does
+not initiate a refund; the existing sandbox reconciliation policy still applies.
+
+`weeklyCookInsights` starts Mondays at **09:00 Africa/Cairo**, summarizing the
+previous complete Monday–Sunday week. Only verified cooks with current simulated
+or active Premium qualify. Each private insight contains a short Gemini summary
+and recorded metrics: completed orders, gross sales, best-selling dish and busiest
+day. Cancelled/rejected orders do not contribute sales. Empty completed-order
+weeks receive an explicit no-data report. Gemini receives aggregated kitchen
+metrics without customer contact information. A continuation worker runs every
+15 minutes to finish larger batches and retry failures; reports are stored once
+per cook/week. Failed model calls remain pending instead of producing invented
+AI text. The screen also shows true daily-order bars and top-dish portion shares;
+customer sentiment comes from the existing recorded review summary.
+
+Subscribing immediately requests `requestWeeklyInsight`. Opening the insight
+screen also requests a current report, so a cook never has to wait for Monday.
+This report covers the latest seven Cairo calendar dates up to the request time,
+including today's orders. An empty order history receives an immediate no-data
+report. Pull to refresh or **Retry** refreshes the report. A six-hour cache avoids
+repeated model calls for unchanged metrics; changed own-order metrics invalidate
+it immediately. The current report and scheduled weekly history are separate.
+Reports sort by actual generation time so a fresh Monday recap can replace an
+older instant snapshot. Preparation, service setup, busy, permission, and retry
+states are explicit. A failed report never rolls back an activated subscription.
+
+The schedules run on Firebase, including when the app is closed. Mock mode does
+not run Scheduler or call Gemini. Deploy the added Functions, Firestore rules and
+indexes, and configure Vertex AI access before live acceptance testing; see the
+[backend setup and targeted deployment](functions/README.md). No cloud deployment
+is performed by a source-code change.
+
+## Stitch design review
+
+The full `stitch-all` export supplies the screen references. History (20),
+Earnings (38), Premium (40) and Weekly Insight (41) follow their proposed layouts.
+The follow-up visual pass also aligns Checkout (16), Confirmation (18), Tracking
+(19), Cook Orders/Details (30/31) and the foreground notification (09).
+
+Cook navigation consistently exposes Orders, Dishes, Earnings and Profile across
+its main destinations. Customer navigation exposes Home, Orders and Profile.
+The cook queue has a compact kitchen strip and segmented tabs; details show
+available dish photos plus a separate gross/commission/net earnings card. Photos
+come from current dish records while names, quantities and prices remain purchase
+snapshots. Missing/removed images have an explicit icon fallback.
+
+Tracking uses a photographed kitchen heading with its real verification status,
+an active step inset within the timeline, recorded timestamps and a mint payment
+summary. The cancellation action sits inside the details card for standard text;
+large-text layouts stack actions and totals so they remain readable. Contact,
+map and arrival estimates remain absent until dependable data is available.
+
+The notification is a white rounded toast with the Tabkha mark, title, message,
+real event time and grab handle. Tapping its body opens the existing authorized
+order target. It supports Close, upward swipe and the existing eight-second
+expiry. Permission requests, FCM registration and account/deep-link validation
+are unchanged. Checkout keeps the actual payment behavior while its address,
+summary and header presentation is closer to Stitch. Confirmation has saffron
+celebration marks, receipt/status hierarchy, an awaiting-cook panel and clearer
+Home/back navigation.
+
+English, Arabic, narrow-width and large-text layouts were rendered during the
+visual checks. Variant showcases from the mockups are not simultaneously shown
+in the live app. Example amounts, contact details, arrival estimates, refunds,
+deposit destinations and AI profit forecasts are never fabricated to fill a card.
+The Premium price is illustrative; support and placement remain labeled previews.
+
+The initial older-story audit was read-only. The authorized follow-up has now
+addressed the visual gaps below; remaining dependencies are recorded here:
+
+| Story | Stitch screen | Current alignment and remaining differences |
+| --- | --- | --- |
+| IS-2 Cart | 15 | Existing close adaptation. Generic kitchen icon/address remains; no unsupported ETA or tax-inclusion claim was added. |
+| IS-3 Checkout | 16 | Address action, kitchen-summary alignment, profile action and spacing updated. Saved Home/Default address metadata, distance, batch number and illustrated closed-kitchen modal still need supporting behavior/data. Errors remain inline. |
+| IS-3 Card payment | 17 | Paymob sandbox, pending/recheck and bank verification intentionally remain. Card animation/form and payment submission are unchanged. |
+| IS-4 Confirmation | 18 | Saffron celebration, receipt/status placement, awaiting-cook message and Home/back guidance updated. No unsupported ETA or five-minute response guarantee. |
+| IS-5 Cook queue | 30 | Compact kitchen header, segmented tabs, card hierarchy and four-tab navigation updated. Customer identity/contact, response deadline, address and notes are not part of the shared Order read contract. |
+| IS-5 Details | 31 | Dish photos, payment/fulfillment presentation and a separate gross/commission/net panel added. No customer/contact/map/ETA fields, payout claim or unsupported rejection-reason input. |
+| IS-6 Notifications | 08, 09 | Foreground toast updated to 09. The native permission request still replaces the custom illustrated 08 introduction; permission behavior was not changed. |
+| IS-7 Tracking | 19 | Kitchen photo/verified badge, timeline/current-step styling, payment summary, cancellation placement and responsive large-text presentation updated. No invented phone, ETA, rejection reason or future-stage times. |
+| IS-10 Status backend | None | No standalone visual design. Existing transactional status changes are unchanged. |
+| IS-11 New-order push/live queue | 09, 30 | Uses the updated toast/queue. Trigger, device token and live-list behavior remain unchanged. |
+| IS-12 Status push/ledger | 09, 19 | Uses the updated toast/tracking. Status triggers and ledger recognition remain unchanged. |
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

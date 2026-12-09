@@ -8,6 +8,7 @@ import '../../core/orders/order_repository.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/router/route_guard.dart';
 import '../../features/auth/auth_controller.dart';
+import 'notification_banner.dart';
 import 'notification_coordinator.dart';
 import 'push_notification_service.dart';
 
@@ -122,59 +123,19 @@ class _NotificationHostState extends State<NotificationHost> {
   @override
   Widget build(BuildContext context) {
     final intent = _coordinator.banner;
-    final l = AppLocalizations.of(context);
     return Stack(
       children: [
         widget.child,
         if (intent != null)
           PositionedDirectional(
-            top: 0,
-            start: 12,
-            end: 12,
+            top: 12,
+            start: 16,
+            end: 16,
             child: SafeArea(
-              child: Material(
-                key: const Key('notification-banner'),
-                elevation: 8,
-                borderRadius: BorderRadius.circular(16),
-                color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Semantics(
-                        liveRegion: true,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              intent.message.title,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            Text(intent.message.body),
-                          ],
-                        ),
-                      ),
-                      Wrap(
-                        alignment: WrapAlignment.end,
-                        spacing: 8,
-                        children: [
-                          TextButton(
-                            key: const Key('notification-dismiss'),
-                            onPressed: _coordinator.dismiss,
-                            child: Text(l.close),
-                          ),
-                          FilledButton(
-                            key: const Key('notification-view'),
-                            onPressed: () => _coordinator.open(intent.message),
-                            child: Text(l.notificationView),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+              child: NotificationBanner(
+                intent: intent,
+                onDismiss: _coordinator.dismiss,
+                onOpen: () => _coordinator.open(intent.message),
               ),
             ),
           ),

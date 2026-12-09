@@ -149,7 +149,7 @@ void main() {
     expect(find.text('Your cart is empty'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.byKey(const Key('home-list')), findsOneWidget);
   });
 
   testWidgets(

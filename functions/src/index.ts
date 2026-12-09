@@ -5,11 +5,17 @@ import {logger} from 'firebase-functions';
 import {setGlobalOptions} from 'firebase-functions/v2';
 import {CallableRequest, HttpsError, onCall, onRequest} from 'firebase-functions/v2/https';
 import {onDocumentCreated, onDocumentUpdated} from 'firebase-functions/v2/firestore';
+import {onSchedule} from 'firebase-functions/v2/scheduler';
 import {PAYMOB_ENABLED, paymobConfig, paymobHmacSecret, paymobSecret, REGION} from './config';
 import {object} from './checkout/domain';
 import {CheckoutService} from './checkout/service';
 import {OrderStatusService} from './orders/service';
 import {OrderEventService} from './orders/events';
+import {AutoCancelService} from './orders/auto_cancel';
+import {SubscriptionService} from './subscriptions/service';
+import {WeeklyInsightService} from './insights/service';
+import {CurrentInsightService} from './insights/current';
+import {generateWeeklyText} from './insights/gemini';
 import {verifyTransactionHmac} from './payments/hmac';
 import {createIntention} from './payments/paymob';
 
@@ -39,6 +45,41 @@ export const getCheckoutStatus = onCall((request) => checkout.status(uid(request
 // Keep Cloud Run invocation public: Firebase ID tokens are checked here,
 // with ownership and kitchen verification enforced inside orders.update.
 export const updateOrderStatus = onCall((request) => orders.update(uid(request), request.data));
+export const setSimulatedPlan = onCall((request) =>
+  new SubscriptionService(getFirestore()).setSimulatedPlan(uid(request), request.data));
+
+export const requestWeeklyInsight = onCall({timeoutSeconds: 90}, async (request) => {
+  const vendorId = uid(request);
+  try {
+    return await new CurrentInsightService(getFirestore(), generateWeeklyText).request(vendorId, request.data);
+  } catch (error) {
+    if (error instanceof HttpsError) {
+      if (!['permission-denied', 'invalid-argument'].includes(error.code)) {
+        logger.warn('Instant kitchen insight unavailable', {code: error.code});
+      }
+      throw error;
+    }
+    logger.error('Instant kitchen insight failed', {code: error instanceof Error ? error.name : 'unknown'});
+    throw new HttpsError('unavailable', 'Your insight could not be generated. Please retry shortly.');
+  }
+});
+
+export const autoCancelUnansweredOrders = onSchedule({schedule: 'every 5 minutes', timeZone: 'Africa/Cairo',
+  timeoutSeconds: 540}, async () => {
+  const cancelled = await new AutoCancelService(getFirestore()).run();
+  logger.info('Unanswered order sweep completed', {cancelled});
+});
+
+export const weeklyCookInsights = onSchedule({schedule: '0 9 * * 1', timeZone: 'Africa/Cairo',
+  timeoutSeconds: 540, retryCount: 5, minBackoffSeconds: 120, maxBackoffSeconds: 600,
+  maxRetrySeconds: 86400}, async (event) => {
+  await new WeeklyInsightService(getFirestore(), generateWeeklyText).run(new Date(event.scheduleTime));
+});
+
+export const continueWeeklyCookInsights = onSchedule({schedule: 'every 15 minutes', timeZone: 'Africa/Cairo',
+  timeoutSeconds: 540}, async () => {
+  await new WeeklyInsightService(getFirestore(), generateWeeklyText).resumePending();
+});
 
 export const createPaymobIntention = onCall({secrets: paymobSecret ? [paymobSecret] : []}, async (request) => {
   const customerId = uid(request);

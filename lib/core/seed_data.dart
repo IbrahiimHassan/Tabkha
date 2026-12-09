@@ -163,8 +163,15 @@ class SeedData {
 
   static final insights = <Insight>[
     Insight(
-      vendorId: verifiedCookId, weekOf: DateTime(2026, 11, 23),
-      text: 'Koshari was your top seller this week.', metrics: const {'orders': 3, 'revenue': 315},
+      vendorId: verifiedCookId, weekOf: DateTime.utc(2026, 11, 23),
+      text: 'Molokhia with Rabbit was your top seller this week. Saturday was your busiest day with 1 completed order.',
+      metrics: const {
+        'orderCount': 1, 'completedOrders': 1, 'cancelledOrders': 0,
+        'unitsSold': 1, 'grossSales': 140,
+        'bestSellingDish': 'Molokhia with Rabbit', 'bestSellingQuantity': 1,
+        'busiestDay': '2026-11-28', 'busiestDayOrders': 1,
+        'periodStart': '2026-11-22T22:00:00.000Z', 'periodEnd': '2026-11-29T22:00:00.000Z',
+      },
     ),
   ];
 }

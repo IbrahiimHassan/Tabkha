@@ -223,7 +223,7 @@ stored order commission, and net is gross minus commission. Delivery fees and
 promo subsidies do not change this cook ledger. `createdAt` is the delivery
 history timestamp. No revenue is recorded for cancelled/rejected orders, and no
 old delivered orders are backfilled. Entries are immutable to every client;
-only the owning cook and admins may read them. An earnings UI remains IS-9.
+only the owning cook and admins may read them. The earnings UI reads this ledger.
 
 Deploy the new triggers and additive ledger/event rules from `functions/`:
 
@@ -274,6 +274,128 @@ Firestore access rules must keep quotes, gateway mappings, events, payment attem
 and capacity documents server-only, and orders client-read-only. The backend uses
 the Admin SDK, so its data validation cannot rely on client security rules.
 
+## Premium simulation, order expiry and weekly insights (IS-1/13/14)
+
+`setSimulatedPlan` is an authenticated callable in `europe-west1`. Send
+`{plan: "free" | "premium", vendorId?: "<expected signed-in cook UID>"}`. The
+optional `vendorId` rejects a stale request after an account switch. The caller
+must have a cook user and kitchen. The returned and stored subscription keeps
+the frozen schema: `{vendorId, plan, status: "simulated", renewsAt: null}`.
+There is no payment or automatic renewal. Repeated requests are safe. An active
+Free account may simulate Premium; managed active Premium requires admin changes.
+Rules also allow a cook to create or update only her own simulated subscription,
+never `active`, with the same schema checks. Subscriptions are owner/admin-readable.
+
+`autoCancelUnansweredOrders` runs every five minutes. A placed order becomes
+eligible 15 minutes after server `createdAt`; normal scheduler timing makes the
+visible wait about 15–20 minutes. Each candidate is reread in a transaction,
+which competes safely with cook acceptance and customer cancellation. A committed
+acceptance is preserved. The system appends a `cancelled` history entry with
+`by: "system"` and a server time. Existing status-change triggers notify the
+customer. No ledger revenue or automatic card refund is created. A sweep processes
+up to 1,000 candidates using paginated queries; later sweeps continue remaining
+placed orders. Corrupt histories are skipped.
+
+`weeklyCookInsights` starts each Monday at 09:00 Africa/Cairo. It summarizes the
+previous complete local Monday–Sunday week using only each verified Premium
+cook's own orders created in that period. Delivered/rated orders contribute to
+sales, dish quantities and busiest day; cancelled/rejected orders never add sales.
+Best-selling dish ties use dish ID, and busiest-day ties use the earliest date.
+`insights/{vendorId}_YYYY-MM-DD` contains only the frozen fields
+`{vendorId, weekOf, text, metrics}`. `weekOf` is the UTC Monday calendar date for
+stable IDs; `metrics.periodStart/periodEnd` contain the actual Cairo boundaries,
+including daylight saving time. The metrics are:
+
+```text
+orderCount, completedOrders, cancelledOrders, unitsSold, grossSales,
+bestSellingDish, bestSellingQuantity, busiestDay, busiestDayOrders,
+periodStart, periodEnd, dailyOrders, topDishes, reportKind, generatedAt
+```
+
+Only these aggregates go to Gemini, without customer IDs, addresses or contacts.
+Gemini writes a short summary in the cook's saved language. An empty completed
+week gets an explicit no-data message without a model request. Model failures
+leave no fabricated insight and remain pending for retry. The final transaction
+rechecks Premium entitlement and verification so a concurrent downgrade or
+suspension prevents publication. Expired subscriptions are ineligible.
+
+### Instant reports after subscribing
+
+`requestWeeklyInsight` is a callable in `europe-west1` with a 90-second timeout.
+The app requests it after a simulated Premium upgrade and when opening insights;
+the cook does not wait for Monday. Input is `{vendorId: "<expected signed-in uid>"}`.
+The authenticated UID owns the request; another vendor ID is rejected. The server
+checks the cook role, kitchen verification and current Premium entitlement both
+before reading orders and before publishing.
+
+An instant report covers the latest seven Cairo calendar dates, including today
+up to the request time. It uses only that cook's own orders and the same completed
+order sales rules as scheduled reports. The stable `insights/{uid}_current`
+document preserves the four-field Insight schema. Its `weekOf` is the snapshot
+time; `metrics.reportKind` is `instant` and `metrics.generatedAt` is ISO time.
+Weekly history keeps its existing `{uid}_YYYY-MM-DD` IDs and `reportKind: weekly`.
+`dailyOrders` has seven `{date, orders}` items, including zero days; `topDishes`
+contains up to five `{dishId, name, quantity}` entries, sorted by quantity.
+
+The callable returns `{status: "ready", insightId, generated}` when the report is
+available. An existing in-flight request returns `{status: "generating", insightId,
+generated: false, retryAfterSeconds: 3}`. The app can poll briefly, then show retry
+if generation has not completed. A two-minute lease prevents duplicate model
+calls and recovers from process crashes. Concurrent downgrade/suspension prevents
+the final write.
+
+Reports are cached for six hours only while the kitchen metrics and language are
+unchanged. New completed orders invalidate the cache immediately, so a first
+empty report does not hide subsequent sales. Empty periods get an honest no-data
+report without a model call. Model failures release the lease, retain any previous
+report and surface an error instead of silently showing an empty feed. Gemini
+permission/model setup errors return `failed-precondition`, throttling returns
+`resource-exhausted`, and temporary service failures return `unavailable`.
+
+Read-only diagnosis on 9 December 2026 found the weekly functions already active,
+but no callable for instant generation. Recent logs contained deployment/startup
+entries and no recorded model failure; live Gemini generation was not invoked by
+this diagnosis. The new callable and updated scheduled functions must be deployed
+before the Firebase app can use the immediate-report path:
+
+```powershell
+npm run build
+npm run deploy:insights
+```
+
+Each invocation attempts at most ten cooks. A server-only `weeklyInsightRuns`
+checkpoint is created before work begins. `continueWeeklyCookInsights` runs every
+15 minutes to drain incomplete checkpoints using their original schedule date;
+progress does not depend on Scheduler's finite retry allowance. Failed cooks
+retry while fresh scan slots remain available. Pending weeks rotate by update
+time. Run-level leases prevent concurrent cursor changes, and per-cook leases
+plus immutable insight IDs prevent duplicate artifacts. A process crash becomes
+recoverable after its ten-minute run lease expires. Completed weeks are skipped.
+
+The default Gemini client uses Vertex AI and the runtime service account, with
+`GEMINI_MODEL` and `GEMINI_LOCATION` in `functions/.env.<project>` (defaults match
+the discovery codebase). Enable the Vertex AI API and grant the service account
+Vertex AI User access. Existing discovery/account environment files are separate;
+configure the checkout codebase's own values. An optional runtime
+`GEMINI_API_KEY` uses the Gemini Developer API instead; keep it private. Tests
+inject the model and never contact Gemini.
+
+After reviewing the changes and configuring the runtime, deploy from `functions/`:
+
+```powershell
+npm run build
+npm run deploy:stories
+```
+
+This deploys the five story functions, rules and indexes. Scheduled functions need
+Cloud Scheduler/Blaze. The deployment creates the scheduler jobs; no client timer
+or open app is required. Existing order notification triggers must also be
+deployed to push auto-cancellation updates. Rules make insights read-only to their
+Premium owner and admins; lease/checkpoint collections stay inaccessible to clients.
+
+References: [scheduled Firebase functions](https://firebase.google.com/docs/functions/schedule-functions),
+[Gemini generateContent](https://ai.google.dev/api/generate-content).
+
 ## Tests
 
 `npm test` compiles the backend and runs Node's test runner. Tests use an in-process
@@ -282,6 +404,20 @@ data. They cover pricing, promo limits, ownership, cutoff/capacity, idempotency,
 transaction boundaries, payment result handling and HMAC field ordering/tampering.
 Order tests cover every status pair for pickup and delivery, role/verification
 checks, spoofed input, stale actions, retry history and unauthenticated callables.
+Premium story tests additionally cover simulation permissions and account-switch
+guards, the exact expiry cutoff and acceptance races, Cairo week/DST boundaries,
+private aggregation, empty weeks, model failure/retry, concurrent generation,
+concurrent downgrade and durable continuation across more than 60 cooks.
+Instant-report tests also cover current-week orders, account spoofing, immediate
+empty reports, cache invalidation after new deliveries, duplicate requests,
+lease recovery, six-hour refresh, downgrade/suspension races, Cairo's missing
+midnight on the spring DST date, Gemini failures and chart aggregates.
+
+From `rules_tests/`, the Premium rules suite can run with:
+
+```powershell
+npx --yes firebase-tools@15.37.0 emulators:exec --config ../firebase.json --only firestore --project demo-tabkha "node --test premium.test.mjs"
+```
 
 From `rules_tests/`, run `npm ci` once and `npm run test:orders` for order security
 rules, real competing transactions, concurrent duplicate actions, and customer/

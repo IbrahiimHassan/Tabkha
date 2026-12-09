@@ -16,6 +16,8 @@ import '../../auth/auth_controller.dart';
 import '../../cart/cart_controller.dart';
 import '../../orders/widgets/active_order_tracking.dart';
 import '../../orders/widgets/mock_order_tools.dart';
+import '../../orders/widgets/order_history_labels.dart';
+import '../../orders/widgets/stitch_business_widgets.dart';
 import '../customer_home_controller.dart';
 import '../location_source.dart';
 import '../nearby_cooks_source.dart';
@@ -78,6 +80,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     return ChangeNotifierProvider.value(
       value: _home,
       child: Scaffold(
+        bottomNavigationBar: const StitchBusinessNavigation(
+          customer: true,
+          selected: AppRoutes.customerHome,
+        ),
         appBar: AppBar(
           backgroundColor: AppColors.background,
           surfaceTintColor: Colors.transparent,
@@ -119,6 +125,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ],
           ),
           actions: [
+            IconButton(
+              key: const Key('home-order-history'),
+              tooltip: orderHistoryTitle(context),
+              icon: const Icon(Icons.receipt_long_outlined),
+              onPressed: () => context.pushNamed(AppRoutes.orderHistory),
+            ),
             IconButton(
               tooltip: l.homeSearchTooltip,
               icon: const Icon(Icons.search),
