@@ -2398,4 +2398,404 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cookOrderActionPermissionError =>
       'لا يمكن لهذا الحساب تحديث الطلب. تحقّق من تسجيل الدخول بحساب المطبخ الموثّق صاحب الطلب.';
+
+  @override
+  String get homeDietDessert => 'حلويات';
+
+  @override
+  String get homePersonalize => 'تخصيص';
+
+  @override
+  String get filtersTitle => 'الفلاتر';
+
+  @override
+  String filtersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فلتر',
+      many: '$count فلترًا',
+      few: '$count فلاتر',
+      two: 'فلتران',
+      one: 'فلتر واحد',
+      zero: 'لا شيء مفعّل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersReset => 'إعادة ضبط';
+
+  @override
+  String get filtersExclude => 'استبعاد مسببات الحساسية';
+
+  @override
+  String filtersExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مستبعد',
+      many: '$count مستبعدًا',
+      few: '$count مستبعدة',
+      two: 'مستبعدان',
+      one: 'مستبعد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersPriceAny => 'أي سعر';
+
+  @override
+  String filtersPriceFrom(String min) {
+    return 'من $min ج.م';
+  }
+
+  @override
+  String filtersPriceBetween(String min, String max) {
+    return 'من $min إلى $max ج.م';
+  }
+
+  @override
+  String filtersPriceMaxEnd(String price) {
+    return '+$price ج.م';
+  }
+
+  @override
+  String get filtersMinRating => 'الحد الأدنى للتقييم';
+
+  @override
+  String get filtersRatingAny => 'أي تقييم';
+
+  @override
+  String filtersRatingAtLeast(String rating) {
+    return '$rating فأكثر';
+  }
+
+  @override
+  String filtersStarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة فأكثر',
+      few: '$count نجوم فأكثر',
+      two: 'نجمتان فأكثر',
+      one: 'نجمة واحدة فأكثر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMaxDistance => 'أقصى مسافة';
+
+  @override
+  String filtersShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count نتيجة',
+      many: 'عرض $count نتيجة',
+      few: 'عرض $count نتائج',
+      two: 'عرض نتيجتين',
+      one: 'عرض نتيجة واحدة',
+      zero: 'لا توجد نتائج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMyPreferences => 'تفضيلاتي الغذائية';
+
+  @override
+  String get searchTitle => 'البحث والفلاتر';
+
+  @override
+  String get searchClear => 'مسح البحث';
+
+  @override
+  String get searchTabDishes => 'الأطباق';
+
+  @override
+  String get searchTabCooks => 'الطباخون';
+
+  @override
+  String searchFiltersButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الفلاتر ($count)',
+      zero: 'الفلاتر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchSort(String order) {
+    return 'الترتيب: $order';
+  }
+
+  @override
+  String get searchSortNearest => 'الأقرب';
+
+  @override
+  String get searchSortRating => 'الأعلى تقييمًا';
+
+  @override
+  String get searchSortPrice => 'الأقل سعرًا';
+
+  @override
+  String get searchMatchesTaste => 'يناسب ذوقك';
+
+  @override
+  String get searchEmptyTitle => 'لا توجد نتائج';
+
+  @override
+  String get searchEmptyBody => 'جرّب كلمة أخرى أو أعد ضبط الفلاتر.';
+
+  @override
+  String get searchError => 'تعذّر البحث الآن';
+
+  @override
+  String get searchLoading => 'جارٍ البحث';
+
+  @override
+  String searchResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      many: '$count نتيجة',
+      few: '$count نتائج',
+      two: 'نتيجتان',
+      one: 'نتيجة واحدة',
+      zero: 'لا توجد نتائج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsTitle => 'التفضيلات الغذائية';
+
+  @override
+  String get prefsHeaderBadge => 'مخصص لك';
+
+  @override
+  String get prefsHeaderTitle => 'خصّص مائدتك';
+
+  @override
+  String get prefsHeaderBody =>
+      'نستخدم هذه التفضيلات لتخصيص اختياراتك وتصفية الأطباق الموثقة بما يناسبك.';
+
+  @override
+  String get prefsPreferTitle => 'أفضّل';
+
+  @override
+  String get prefsPreferBody =>
+      'اختر الأطباق التي تشتهيها كثيرًا. تُستخدم لتخصيص الاختيارات فقط.';
+
+  @override
+  String prefsSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count اختيار',
+      many: '$count اختيارًا',
+      few: '$count اختيارات',
+      two: 'اختياران',
+      one: 'اختيار واحد',
+      zero: 'لم يتم الاختيار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsAvoidTitle => 'تجنّب مسببات الحساسية';
+
+  @override
+  String get prefsAvoidBody => 'تُخفى الأطباق التي تحتوي عليها.';
+
+  @override
+  String prefsFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محدد',
+      many: '$count محددًا',
+      few: '$count محددة',
+      two: 'اثنان محددان',
+      one: 'واحد محدد',
+      zero: 'لا شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsBudgetTitle => 'الميزانية لكل وجبة';
+
+  @override
+  String get prefsBudgetBody => 'تُعرض الأطباق ضمن هذا النطاق السعري.';
+
+  @override
+  String get prefsDistanceTitle => 'المسافة التي أقطعها';
+
+  @override
+  String get prefsDistanceBody => 'يُخفى الطباخون الأبعد افتراضيًا.';
+
+  @override
+  String get prefsSave => 'حفظ التفضيلات';
+
+  @override
+  String get prefsSaved => 'تم حفظ التفضيلات';
+
+  @override
+  String get prefsSaveFailed => 'تعذّر حفظ تفضيلاتك. حاول مرة أخرى.';
+
+  @override
+  String get prefsLoadError => 'تعذّر تحميل تفضيلاتك';
+
+  @override
+  String get prefsLoading => 'جارٍ تحميل التفضيلات';
+
+  @override
+  String get rateTitle => 'تقييم الطلب';
+
+  @override
+  String rateOrderNumber(String number) {
+    return 'طلب رقم $number';
+  }
+
+  @override
+  String rateItems(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صنف ($names)',
+      many: '$count صنفًا ($names)',
+      few: '$count أصناف ($names)',
+      two: 'صنفان ($names)',
+      one: 'صنف واحد ($names)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rateDeliveredAt(String when) {
+    return 'تم التوصيل $when';
+  }
+
+  @override
+  String get rateQuestion => 'كيف كانت وجبتك؟';
+
+  @override
+  String rateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتان',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateLabel1 => 'سيئ';
+
+  @override
+  String get rateLabel2 => 'مقبول';
+
+  @override
+  String get rateLabel3 => 'جيد';
+
+  @override
+  String get rateLabel4 => 'جيد جدًا';
+
+  @override
+  String get rateLabel5 => 'ممتاز';
+
+  @override
+  String rateLabelWithScore(String label, int rating) {
+    return '$label ($rating/5)';
+  }
+
+  @override
+  String get rateTapToRate => 'اضغط على نجمة للتقييم';
+
+  @override
+  String get rateLikedMost => 'ما الذي أعجبك أكثر؟';
+
+  @override
+  String get rateChipTasty => 'لذيذ';
+
+  @override
+  String get rateChipOnTime => 'في الموعد';
+
+  @override
+  String get rateChipGoodPortion => 'كمية مناسبة';
+
+  @override
+  String get rateChipFresh => 'طازج';
+
+  @override
+  String get rateChipWellPacked => 'تغليف جيد';
+
+  @override
+  String get rateCommentLabel => 'أخبر الآخرين عن وجبتك...';
+
+  @override
+  String get rateCommentHint => 'ما الذي أعجبك؟ وهل هناك ما يمكن تحسينه؟';
+
+  @override
+  String get ratePublic => 'تقييم علني';
+
+  @override
+  String rateHelps(String cook) {
+    return 'تقييمك الصادق يساعد $cook وجيرانك.';
+  }
+
+  @override
+  String get rateSubmit => 'إرسال التقييم';
+
+  @override
+  String get rateSubmitFailed => 'تعذّر إرسال تقييمك. حاول مرة أخرى.';
+
+  @override
+  String get rateThanksTitle => 'شكرًا على تقييمك!';
+
+  @override
+  String get rateThanksBody => 'تم نشر تقييمك ويساعد مجتمع طبخة على النمو.';
+
+  @override
+  String get rateBackToOrder => 'العودة إلى الطلب';
+
+  @override
+  String get rateReviewedTitle => 'لقد قيّمت هذا الطلب';
+
+  @override
+  String get rateNotDeliveredTitle => 'لا يمكن التقييم بعد';
+
+  @override
+  String get rateNotDeliveredBody => 'يمكنك تقييم هذا الطلب بعد توصيله.';
+
+  @override
+  String get rateNotYoursTitle => 'الطلب غير متاح';
+
+  @override
+  String get rateNotYoursBody => 'يمكنك تقييم طلباتك فقط.';
+
+  @override
+  String get rateLoadError => 'تعذّر تحميل هذا الطلب';
+
+  @override
+  String get rateLoading => 'جارٍ تحميل الطلب';
+
+  @override
+  String get rateThisOrder => 'قيّم هذا الطلب';
+
+  @override
+  String get rateYouRated => 'لقد قيّمت هذا الطلب';
+
+  @override
+  String get rateView => 'عرض';
 }

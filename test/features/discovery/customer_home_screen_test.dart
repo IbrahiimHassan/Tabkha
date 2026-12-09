@@ -24,7 +24,13 @@ import 'package:tabkha/features/cart/cart_storage.dart';
 import 'package:tabkha/features/discovery/home_filter.dart';
 import 'package:tabkha/features/discovery/location_source.dart';
 import 'package:tabkha/features/discovery/nearby_cooks_source.dart';
+import 'package:tabkha/features/discovery/recommendation_refresher.dart';
+import 'package:tabkha/features/discovery/search_controller.dart';
+
 import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
+
+/// What Home passed to the Search route in the last navigation.
+SearchArgs? lastSearchArgs;
 
 /// Degrees of longitude per km at Cairo's latitude.
 const _degPerKm = 1 / (111.19 * 0.8657);
@@ -71,6 +77,8 @@ Future<_Harness> _pump(
   double width = 390,
   bool holdFirstLoad = false,
   bool withRecommendation = true,
+  RecommendationRefresher? refresher,
+  DateTime? recommendationGeneratedAt,
 }) async {
   tester.view.physicalSize = Size(width * 2, 1800);
   tester.view.devicePixelRatio = 2;
@@ -144,7 +152,7 @@ Future<_Harness> _pump(
   await recs.save(
     Recommendation(
       uid: SeedData.customer1Id,
-      generatedAt: DateTime(2026, 12, 4),
+      generatedAt: recommendationGeneratedAt ?? DateTime(2026, 12, 4),
       ranking: [
         if (withRecommendation)
           const RankedDish(dishId: 'om1', reason: 'Because you like low-carb'),
@@ -184,6 +192,23 @@ Future<_Harness> _pump(
         builder: (_, _) => const Scaffold(body: Text('Cart destination')),
       ),
       GoRoute(
+        path: AppPaths.search,
+        name: AppRoutes.search,
+        builder: (_, s) {
+          lastSearchArgs = s.extra as SearchArgs?;
+          return Scaffold(
+            appBar: AppBar(title: const Text('Search destination')),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppPaths.preferences,
+        name: AppRoutes.preferences,
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(title: const Text('Preferences destination')),
+        ),
+      ),
+      GoRoute(
         path: AppPaths.profile,
         name: AppRoutes.profile,
         builder: (_, _) => const Scaffold(body: Text('Profile destination')),
@@ -201,6 +226,8 @@ Future<_Harness> _pump(
         Provider<NearbyCooksSource>.value(value: source),
         Provider<VendorStatsRepository>.value(value: stats),
         Provider<RecommendationRepository>.value(value: recs),
+        if (refresher != null)
+          Provider<RecommendationRefresher>.value(value: refresher),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -275,11 +302,14 @@ void main() {
         expect(find.byKey(const ValueKey('home-cook-abla')), findsNothing);
         expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
 
-        // Search narrows by dish name.
-        await tester.enterText(find.byKey(const Key('home-search')), 'stew');
+        // The search field opens Search (AL-5) with Home's filters.
+        await tester.tap(find.byKey(const Key('home-search')));
         await tester.pumpAndSettle();
-        expect(find.byKey(const ValueKey('home-cook-om')), findsNothing);
-        expect(find.byKey(const ValueKey('home-cook-beit')), findsOneWidget);
+        expect(find.text('Search destination'), findsOneWidget);
+        expect(lastSearchArgs!.filters!.avoidAllergens, {'gluten'});
+        expect(lastSearchArgs!.openFilters, isFalse);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
 
         // Tapping a cook opens their profile.
         await _scrollTo(tester, find.byKey(const ValueKey('home-cook-beit')));
@@ -289,6 +319,38 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    testWidgets(
+      'AL-10: Home never waits on the recommendation refresh; the cached row shows',
+      (tester) async {
+        final pending = _PendingRefresher();
+        await _pump(
+          tester,
+          refresher: pending,
+          recommendationGeneratedAt: DateTime(2000),
+        );
+        // pumpAndSettle finished while the call is still running.
+        expect(pending.calls, 1);
+        expect(pending.done, isFalse);
+        expect(find.byKey(const Key('home-loading')), findsNothing);
+        expect(find.byKey(const ValueKey('home-cook-om')), findsOneWidget);
+        expect(find.text('Molokhia with Rice'), findsOneWidget);
+        expect(find.text('Because you like low-carb'), findsOneWidget);
+      },
+    );
+
+    testWidgets('AL-10: a fresh cached ranking is not refreshed', (
+      tester,
+    ) async {
+      final pending = _PendingRefresher();
+      await _pump(
+        tester,
+        refresher: pending,
+        recommendationGeneratedAt: DateTime.now(),
+      );
+      expect(pending.calls, 0);
+      expect(find.text('Molokhia with Rice'), findsOneWidget);
+    });
 
     testWidgets('shows a skeleton while loading', (tester) async {
       final h = await _pump(tester, holdFirstLoad: true);
@@ -366,9 +428,41 @@ void main() {
 
       await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('home-all-filters')));
+      // Every filter section of the shared sheet, in Arabic at 1.3x.
+      await tester.tap(find.byKey(const Key('home-chip-diet')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('the filter button opens Search with its filter sheet', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await tester.tap(find.byKey(const Key('home-all-filters')));
+      await tester.pumpAndSettle();
+      expect(find.text('Search destination'), findsOneWidget);
+      expect(lastSearchArgs!.openFilters, isTrue);
+    });
+
+    testWidgets('Personalize opens Preferences', (tester) async {
+      await _pump(tester);
+      await tester.tap(find.byKey(const Key('home-personalize')));
+      await tester.pumpAndSettle();
+      expect(find.text('Preferences destination'), findsOneWidget);
+    });
   });
+}
+
+/// A backend call that never finishes during the test.
+class _PendingRefresher implements RecommendationRefresher {
+  int calls = 0;
+  bool done = false;
+  final _never = Completer<void>();
+
+  @override
+  Future<void> refresh(GeoPoint2 here) async {
+    calls++;
+    await _never.future;
+    done = true;
+  }
 }

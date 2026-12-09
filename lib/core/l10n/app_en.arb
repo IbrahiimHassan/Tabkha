@@ -1227,5 +1227,237 @@
   "mockReloadSuccess": "Sample orders reloaded. Your other orders were kept.",
   "mockReloadError": "Could not reload sample orders. Please try again.",
   "cookOrderAuthError": "The order request could not be authenticated. Sign in again and retry.",
-  "cookOrderActionPermissionError": "This account cannot update this order. Check that you are signed in as the verified kitchen that owns it."
+  "cookOrderActionPermissionError": "This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.",
+  "homeDietDessert": "Desserts",
+  "homePersonalize": "Personalize",
+  "filtersTitle": "Filters",
+  "filtersActive": "{count, plural, =0{None active} =1{1 active} other{{count} active}}",
+  "@filtersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersReset": "Reset",
+  "filtersExclude": "Exclude allergens",
+  "filtersExcluded": "{count, plural, =1{1 excluded} other{{count} excluded}}",
+  "@filtersExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersPriceAny": "Any price",
+  "filtersPriceFrom": "From {min} EGP",
+  "@filtersPriceFrom": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceBetween": "{min} to {max} EGP",
+  "@filtersPriceBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceMaxEnd": "{price}+ EGP",
+  "@filtersPriceMaxEnd": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersMinRating": "Minimum rating",
+  "filtersRatingAny": "Any rating",
+  "filtersRatingAtLeast": "{rating} & above",
+  "@filtersRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersStarLabel": "{count, plural, =1{1 star and up} other{{count} stars and up}}",
+  "@filtersStarLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMaxDistance": "Max distance",
+  "filtersShowResults": "{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}",
+  "@filtersShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMyPreferences": "Dietary preferences",
+  "searchTitle": "Search & Filters",
+  "searchClear": "Clear search",
+  "searchTabDishes": "Dishes",
+  "searchTabCooks": "Cooks",
+  "searchFiltersButton": "{count, plural, =0{Filters} other{Filters ({count})}}",
+  "@searchFiltersButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSort": "Sort: {order}",
+  "@searchSort": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortNearest": "Nearest",
+  "searchSortRating": "Top rated",
+  "searchSortPrice": "Lowest price",
+  "searchMatchesTaste": "Matches your taste",
+  "searchEmptyTitle": "No results",
+  "searchEmptyBody": "Try another word or reset the filters.",
+  "searchError": "Unable to search right now",
+  "searchLoading": "Searching",
+  "searchResultsCount": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsTitle": "Dietary Preferences",
+  "prefsHeaderBadge": "Custom curation",
+  "prefsHeaderTitle": "Personalize your kitchen table",
+  "prefsHeaderBody": "We use this to personalize your For You picks and filter verified dishes to your lifestyle.",
+  "prefsPreferTitle": "I prefer",
+  "prefsPreferBody": "Select dishes you often crave. These only personalize your picks.",
+  "prefsSelected": "{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}",
+  "@prefsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsAvoidTitle": "Avoid allergens",
+  "prefsAvoidBody": "Dishes containing these are hidden.",
+  "prefsFlagged": "{count, plural, =0{None} =1{1 flagged} other{{count} flagged}}",
+  "@prefsFlagged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsBudgetTitle": "Budget per meal",
+  "prefsBudgetBody": "Shows dishes in this price range.",
+  "prefsDistanceTitle": "How far I will travel",
+  "prefsDistanceBody": "Cooks further away are hidden by default.",
+  "prefsSave": "Save preferences",
+  "prefsSaved": "Preferences saved",
+  "prefsSaveFailed": "Couldn't save your preferences. Please try again.",
+  "prefsLoadError": "Unable to load your preferences",
+  "prefsLoading": "Loading preferences",
+  "rateTitle": "Rate Order",
+  "rateOrderNumber": "Order #{number}",
+  "@rateOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rateItems": "{count, plural, =1{1 item ({names})} other{{count} items ({names})}}",
+  "@rateItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rateDeliveredAt": "Delivered {when}",
+  "@rateDeliveredAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "rateQuestion": "How was your meal?",
+  "rateStar": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateStar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateLabel1": "Poor",
+  "rateLabel2": "Fair",
+  "rateLabel3": "Good",
+  "rateLabel4": "Very good",
+  "rateLabel5": "Excellent",
+  "rateLabelWithScore": "{label} ({rating}/5)",
+  "@rateLabelWithScore": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "rateTapToRate": "Tap a star to rate",
+  "rateLikedMost": "What did you like most?",
+  "rateChipTasty": "Tasty",
+  "rateChipOnTime": "On time",
+  "rateChipGoodPortion": "Good portion",
+  "rateChipFresh": "Fresh",
+  "rateChipWellPacked": "Well packed",
+  "rateCommentLabel": "Tell others about your meal...",
+  "rateCommentHint": "What did you enjoy? Anything to improve?",
+  "ratePublic": "Public feedback",
+  "rateHelps": "Your honest feedback helps {cook} and your neighbors.",
+  "@rateHelps": {
+    "placeholders": {
+      "cook": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSubmit": "Submit review",
+  "rateSubmitFailed": "Couldn't send your review. Please try again.",
+  "rateThanksTitle": "Thank you for your review!",
+  "rateThanksBody": "Your review has been published and helps the Tabkha community grow.",
+  "rateBackToOrder": "Back to order",
+  "rateReviewedTitle": "You reviewed this order",
+  "rateNotDeliveredTitle": "Not ready to rate yet",
+  "rateNotDeliveredBody": "You can rate this order once it's delivered.",
+  "rateNotYoursTitle": "Order unavailable",
+  "rateNotYoursBody": "You can only rate your own orders.",
+  "rateLoadError": "Unable to load this order",
+  "rateLoading": "Loading order",
+  "rateThisOrder": "Rate this order",
+  "rateYouRated": "You rated this order",
+  "rateView": "View"
 }

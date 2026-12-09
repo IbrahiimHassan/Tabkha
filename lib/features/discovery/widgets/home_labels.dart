@@ -13,6 +13,7 @@ String dietLabel(AppLocalizations l, String id) => switch (id) {
   'vegan' => l.homeDietVegan,
   'spicy' => l.homeDietSpicy,
   'low-carb' => l.homeDietLowCarb,
+  'dessert' => l.homeDietDessert,
   _ => id,
 };
 
@@ -55,9 +56,22 @@ String allergenChipLabel(AppLocalizations l, HomeFilters f) =>
       final n => l.homeAvoidMany(n),
     };
 
-String priceChipLabel(AppLocalizations l, HomeFilters f) => f.maxPrice == null
-    ? l.homeFilterPrice
-    : l.homePriceUpTo(formatNumber(l, f.maxPrice!, '0.##'));
+/// "40 to 150 EGP", "From 40 EGP", "Up to 150 EGP", or [any].
+String priceRangeText(
+  AppLocalizations l,
+  double? min,
+  double? max, {
+  required String any,
+}) {
+  String n(double v) => formatNumber(l, v, '0.##');
+  if (min == null && max == null) return any;
+  if (min == null) return l.homePriceUpTo(n(max!));
+  if (max == null) return l.filtersPriceFrom(n(min));
+  return l.filtersPriceBetween(n(min), n(max));
+}
+
+String priceChipLabel(AppLocalizations l, HomeFilters f) =>
+    priceRangeText(l, f.minPrice, f.maxPrice, any: l.homeFilterPrice);
 
 String ratingChipLabel(AppLocalizations l, HomeFilters f) => f.minRating == null
     ? l.homeFilterRating

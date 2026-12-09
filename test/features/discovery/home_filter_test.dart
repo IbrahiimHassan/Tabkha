@@ -124,14 +124,30 @@ void main() {
       expect(f.widened().maxDistanceKm, 50);
     });
 
-    test('starts from saved preferences', () {
-      final f = HomeFilters.fromPreferences(SeedData.preferences.first);
-      expect(f.diet, 'vegetarian');
-      expect(f.avoidAllergens, {'nuts'});
-      expect(f.maxPrice, 120);
-      expect(f.maxDistanceKm, 10);
-      expect(HomeFilters.fromPreferences(null), const HomeFilters());
-    });
+    test(
+      'starts from saved limits only: allergens, budget range, distance',
+      () {
+        final f = HomeFilters.fromPreferences(SeedData.preferences.first);
+        expect(f.diet, isNull, reason: 'diet and "I prefer" tags never filter');
+        expect(f.avoidAllergens, {'nuts'});
+        expect(f.minPrice, isNull);
+        expect(f.maxPrice, 120);
+        expect(f.maxDistanceKm, 10);
+        expect(HomeFilters.fromPreferences(null), const HomeFilters());
+        final range = HomeFilters.fromPreferences(
+          const Preferences(
+            uid: 'u',
+            preferredTags: ['spicy'],
+            budgetMin: 40,
+            budget: 150,
+            maxDistance: 500,
+          ),
+        );
+        expect((range.minPrice, range.maxPrice), (40, 150));
+        expect(range.maxDistanceKm, 50, reason: 'capped');
+        expect(range.diet, isNull);
+      },
+    );
 
     test('copyWith can clear a value, and toggleAllergen flips membership', () {
       final f = const HomeFilters(
@@ -365,6 +381,151 @@ void main() {
         ),
         isEmpty,
       );
+    });
+  });
+
+  group('AL-5 search, sort and counts', () {
+    final a = NearbyCook(_vendor('a', 0, 0, name: 'Abla Fadila'), 1.2);
+    final b = NearbyCook(_vendor('b', 0, 0, name: 'Beit Sitti'), 2.4);
+    final dishes = [
+      _dish(
+        'a1',
+        'a',
+        price: 40,
+        tags: ['vegan'],
+        title: 'Koshari',
+        titleAr: 'كشري',
+      ),
+      _dish(
+        'a2',
+        'a',
+        price: 150,
+        tags: ['traditional'],
+        allergens: ['nuts'],
+        title: 'Basbousa',
+      ),
+      _dish('b1', 'b', price: 90, tags: ['healthy'], title: 'Lentil Soup'),
+      _dish(
+        'b2',
+        'b',
+        price: 60,
+        tags: ['spicy'],
+        available: false,
+        title: 'Hawawshi',
+      ),
+    ];
+    final stats = {'a': _stats('a', 4.5, 10), 'b': _stats('b', 4.9, 3)};
+
+    List<String> search(
+      HomeFilters f, {
+      SearchSort sort = SearchSort.nearest,
+      Set<String> taste = const {},
+    }) => CookFeed.searchDishes(
+      cooks: [b, a],
+      dishes: dishes,
+      stats: stats,
+      filters: f,
+      tasteTags: taste,
+      sort: sort,
+    ).map((r) => r.dish.id).toList();
+
+    test('dish search: names in both languages, tags and kitchen name; unavailable never listed', () {
+      expect(search(const HomeFilters()), ['a1', 'a2', 'b1']);
+      expect(search(const HomeFilters(query: 'كشري')), ['a1']);
+      expect(search(const HomeFilters(query: 'SOUP')), ['b1']);
+      expect(search(const HomeFilters(query: 'healthy')), ['b1']);
+      expect(search(const HomeFilters(query: 'beit')), ['b1']);
+      expect(search(const HomeFilters(query: 'hawawshi')), isEmpty);
+    });
+
+    test('price range, allergens, rating and distance apply to dishes', () {
+      expect(search(const HomeFilters(minPrice: 50, maxPrice: 100)), ['b1']);
+      expect(search(const HomeFilters(avoidAllergens: {'nuts'})), ['a1', 'b1']);
+      expect(search(const HomeFilters(minRating: 4.8)), ['b1']);
+      expect(search(const HomeFilters(maxDistanceKm: 2)), ['a1', 'a2']);
+    });
+
+    test('sort: nearest, top rated (unrated last), lowest price', () {
+      expect(search(const HomeFilters(), sort: SearchSort.rating), [
+        'b1',
+        'a1',
+        'a2',
+      ]);
+      expect(search(const HomeFilters(), sort: SearchSort.price), [
+        'a1',
+        'b1',
+        'a2',
+      ]);
+    });
+
+    test(
+      '"I prefer" tags only break ties and mark matches; they never filter',
+      () {
+        final results = CookFeed.searchDishes(
+          cooks: [a, b],
+          dishes: dishes,
+          stats: stats,
+          filters: const HomeFilters(),
+          tasteTags: {'healthy'},
+        );
+        expect(results.map((r) => r.dish.id), [
+          'a1',
+          'a2',
+          'b1',
+        ], reason: 'distance still decides');
+        expect(results.where((r) => r.matchesTaste).map((r) => r.dish.id), [
+          'b1',
+        ]);
+        // Same distance: the taste match comes first.
+        final tie = CookFeed.searchDishes(
+          cooks: [a],
+          dishes: [
+            _dish('x', 'a', tags: ['spicy']),
+            _dish('y', 'a', tags: ['healthy']),
+          ],
+          stats: stats,
+          filters: const HomeFilters(),
+          tasteTags: {'healthy'},
+        );
+        expect(tie.map((r) => r.dish.id), ['y', 'x']);
+      },
+    );
+
+    test('cook sort by rating and by cheapest matching dish', () {
+      final cards = CookFeed.apply(
+        cooks: [a, b],
+        dishes: dishes,
+        stats: stats,
+        filters: const HomeFilters(),
+      );
+      expect(
+        CookFeed.sortCooks(cards, SearchSort.rating).map((c) => c.vendor.uid),
+        ['b', 'a'],
+      );
+      expect(
+        CookFeed.sortCooks(cards, SearchSort.price).map((c) => c.vendor.uid),
+        ['a', 'b'],
+      );
+      expect(
+        CookFeed.sortCooks(cards, SearchSort.nearest).map((c) => c.vendor.uid),
+        ['a', 'b'],
+      );
+    });
+
+    test('active count and reset', () {
+      expect(const HomeFilters().activeCount, 0);
+      const f = HomeFilters(
+        diet: 'spicy',
+        avoidAllergens: {'dairy', 'nuts'},
+        minPrice: 40,
+        maxPrice: 150,
+        minRating: 4,
+        maxDistanceKm: 5,
+        query: 'stuffed',
+      );
+      expect(f.activeCount, 6);
+      expect(f.reset(), const HomeFilters(query: 'stuffed'));
+      expect(const HomeFilters(minPrice: 40).hasPriceRange, isTrue);
     });
   });
 }

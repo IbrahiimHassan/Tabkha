@@ -16,6 +16,8 @@ import 'core/l10n/text_scale_controller.dart';
 import 'core/models/enums.dart';
 import 'core/orders/local_order_repository.dart';
 import 'core/orders/order_repository.dart';
+import 'core/preferences/mock_preferences_repository.dart';
+import 'core/preferences/preferences_repository.dart';
 import 'core/promo_codes/mock_promo_code_repository.dart';
 import 'core/promo_codes/promo_code_repository.dart';
 import 'core/recommendations/mock_recommendation_repository.dart';
@@ -44,6 +46,8 @@ import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
+import 'features/discovery/recommendation_refresher.dart';
+import 'features/reviews/order_rated_marker.dart';
 import 'features/orders/cook_orders_controller.dart';
 import 'features/snap_speak/draft_storage.dart';
 import 'features/snap_speak/image_labeler.dart';
@@ -58,6 +62,7 @@ import 'services/fcm/push_token_registrar.dart';
 import 'services/fcm/push_notification_service.dart';
 import 'services/fcm/notification_host.dart';
 import 'services/functions/firebase_listing_service.dart';
+import 'services/functions/firebase_recommendation_refresher.dart';
 import 'services/media/mlkit_image_labeler.dart';
 import 'services/media/record_voice_recorder.dart';
 import 'services/firestore/firebase_auth_repository.dart';
@@ -65,6 +70,7 @@ import 'services/firestore/firebase_checkout_repository.dart';
 import 'services/firestore/firebase_order_repository.dart';
 import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
+import 'services/firestore/firestore_preferences_repository.dart';
 import 'services/firestore/firestore_promo_code_repository.dart';
 import 'services/firestore/firestore_review_repository.dart';
 import 'services/firestore/firestore_recommendation_repository.dart';
@@ -176,6 +182,11 @@ Future<void> main() async {
           : FirestoreVerificationWriter(),
       idPhotos: kUseMockBackend ? null : FirebaseIdPhotoSource(),
       promoCodes: mockCommerce?.promos ?? FirestorePromoCodeRepository(),
+      preferences: kUseMockBackend ? null : FirestorePreferencesRepository(),
+      orderRatedMarker: kUseMockBackend ? null : const ServerOrderRatedMarker(),
+      recommendationRefresher: kUseMockBackend
+          ? null
+          : FirebaseRecommendationRefresher(),
       reviews: kUseMockBackend
           ? MockReviewRepository()
           : FirestoreReviewRepository(),
@@ -228,6 +239,9 @@ class TabkhaApp extends StatefulWidget {
     this.idPhotos,
     this.mockVendorTrigger = true,
     this.promoCodes,
+    this.recommendationRefresher,
+    this.preferences,
+    this.orderRatedMarker,
     this.mockCommerce,
   });
   final AuthController auth;
@@ -281,6 +295,16 @@ class TabkhaApp extends StatefulWidget {
   /// Admin promo codes (AL-9). Islam's collection; in-memory by default.
   final PromoCodeRepository? promoCodes;
 
+  /// AL-10 background refresh of For You. No-op by default (MOCK, tests).
+  final RecommendationRefresher? recommendationRefresher;
+
+  /// Saved customer preferences (AL-5). In-memory seed data by default.
+  final PreferencesRepository? preferences;
+
+  /// AL-8: marks an order rated after its review. The server does it on
+  /// Firestore; by default (MOCK, tests) the local orders are updated.
+  final OrderRatedMarker? orderRatedMarker;
+
   @override
   State<TabkhaApp> createState() => _TabkhaAppState();
 }
@@ -331,6 +355,8 @@ class _TabkhaAppState extends State<TabkhaApp> {
       widget.verificationWriter ?? RepositoryVerificationWriter(_vendors);
   late final IdPhotoSource _idPhotos = widget.idPhotos ?? MemoryIdPhotoSource();
   MockVendorStatusTrigger? _vendorTrigger;
+  late final PreferencesRepository _preferences =
+      widget.preferences ?? MockPreferencesRepository();
   late final PromoCodeRepository _promoCodes =
       widget.promoCodes ?? MockPromoCodeRepository();
   late final CheckoutController _checkout = CheckoutController(
@@ -451,6 +477,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<VerificationWriter>.value(value: _verificationWriter),
         Provider<IdPhotoSource>.value(value: _idPhotos),
         Provider<PromoCodeRepository>.value(value: _promoCodes),
+        Provider<PreferencesRepository>.value(value: _preferences),
+        Provider<OrderRatedMarker>.value(
+          value: widget.orderRatedMarker ?? LocalOrderRatedMarker(_orders),
+        ),
+        Provider<RecommendationRefresher>.value(
+          value:
+              widget.recommendationRefresher ??
+              const NoRecommendationRefresher(),
+        ),
         ChangeNotifierProvider.value(value: _settings),
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],

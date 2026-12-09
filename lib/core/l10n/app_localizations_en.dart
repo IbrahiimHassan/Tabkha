@@ -2386,4 +2386,383 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cookOrderActionPermissionError =>
       'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.';
+
+  @override
+  String get homeDietDessert => 'Desserts';
+
+  @override
+  String get homePersonalize => 'Personalize';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String filtersActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active',
+      one: '1 active',
+      zero: 'None active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersReset => 'Reset';
+
+  @override
+  String get filtersExclude => 'Exclude allergens';
+
+  @override
+  String filtersExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count excluded',
+      one: '1 excluded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersPriceAny => 'Any price';
+
+  @override
+  String filtersPriceFrom(String min) {
+    return 'From $min EGP';
+  }
+
+  @override
+  String filtersPriceBetween(String min, String max) {
+    return '$min to $max EGP';
+  }
+
+  @override
+  String filtersPriceMaxEnd(String price) {
+    return '$price+ EGP';
+  }
+
+  @override
+  String get filtersMinRating => 'Minimum rating';
+
+  @override
+  String get filtersRatingAny => 'Any rating';
+
+  @override
+  String filtersRatingAtLeast(String rating) {
+    return '$rating & above';
+  }
+
+  @override
+  String filtersStarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars and up',
+      one: '1 star and up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMaxDistance => 'Max distance';
+
+  @override
+  String filtersShowResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count results',
+      one: 'Show 1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersMyPreferences => 'Dietary preferences';
+
+  @override
+  String get searchTitle => 'Search & Filters';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchTabDishes => 'Dishes';
+
+  @override
+  String get searchTabCooks => 'Cooks';
+
+  @override
+  String searchFiltersButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filters ($count)',
+      zero: 'Filters',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchSort(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get searchSortNearest => 'Nearest';
+
+  @override
+  String get searchSortRating => 'Top rated';
+
+  @override
+  String get searchSortPrice => 'Lowest price';
+
+  @override
+  String get searchMatchesTaste => 'Matches your taste';
+
+  @override
+  String get searchEmptyTitle => 'No results';
+
+  @override
+  String get searchEmptyBody => 'Try another word or reset the filters.';
+
+  @override
+  String get searchError => 'Unable to search right now';
+
+  @override
+  String get searchLoading => 'Searching';
+
+  @override
+  String searchResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsTitle => 'Dietary Preferences';
+
+  @override
+  String get prefsHeaderBadge => 'Custom curation';
+
+  @override
+  String get prefsHeaderTitle => 'Personalize your kitchen table';
+
+  @override
+  String get prefsHeaderBody =>
+      'We use this to personalize your For You picks and filter verified dishes to your lifestyle.';
+
+  @override
+  String get prefsPreferTitle => 'I prefer';
+
+  @override
+  String get prefsPreferBody =>
+      'Select dishes you often crave. These only personalize your picks.';
+
+  @override
+  String prefsSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsAvoidTitle => 'Avoid allergens';
+
+  @override
+  String get prefsAvoidBody => 'Dishes containing these are hidden.';
+
+  @override
+  String prefsFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flagged',
+      one: '1 flagged',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prefsBudgetTitle => 'Budget per meal';
+
+  @override
+  String get prefsBudgetBody => 'Shows dishes in this price range.';
+
+  @override
+  String get prefsDistanceTitle => 'How far I will travel';
+
+  @override
+  String get prefsDistanceBody => 'Cooks further away are hidden by default.';
+
+  @override
+  String get prefsSave => 'Save preferences';
+
+  @override
+  String get prefsSaved => 'Preferences saved';
+
+  @override
+  String get prefsSaveFailed =>
+      'Couldn\'t save your preferences. Please try again.';
+
+  @override
+  String get prefsLoadError => 'Unable to load your preferences';
+
+  @override
+  String get prefsLoading => 'Loading preferences';
+
+  @override
+  String get rateTitle => 'Rate Order';
+
+  @override
+  String rateOrderNumber(String number) {
+    return 'Order #$number';
+  }
+
+  @override
+  String rateItems(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ($names)',
+      one: '1 item ($names)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rateDeliveredAt(String when) {
+    return 'Delivered $when';
+  }
+
+  @override
+  String get rateQuestion => 'How was your meal?';
+
+  @override
+  String rateStar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateLabel1 => 'Poor';
+
+  @override
+  String get rateLabel2 => 'Fair';
+
+  @override
+  String get rateLabel3 => 'Good';
+
+  @override
+  String get rateLabel4 => 'Very good';
+
+  @override
+  String get rateLabel5 => 'Excellent';
+
+  @override
+  String rateLabelWithScore(String label, int rating) {
+    return '$label ($rating/5)';
+  }
+
+  @override
+  String get rateTapToRate => 'Tap a star to rate';
+
+  @override
+  String get rateLikedMost => 'What did you like most?';
+
+  @override
+  String get rateChipTasty => 'Tasty';
+
+  @override
+  String get rateChipOnTime => 'On time';
+
+  @override
+  String get rateChipGoodPortion => 'Good portion';
+
+  @override
+  String get rateChipFresh => 'Fresh';
+
+  @override
+  String get rateChipWellPacked => 'Well packed';
+
+  @override
+  String get rateCommentLabel => 'Tell others about your meal...';
+
+  @override
+  String get rateCommentHint => 'What did you enjoy? Anything to improve?';
+
+  @override
+  String get ratePublic => 'Public feedback';
+
+  @override
+  String rateHelps(String cook) {
+    return 'Your honest feedback helps $cook and your neighbors.';
+  }
+
+  @override
+  String get rateSubmit => 'Submit review';
+
+  @override
+  String get rateSubmitFailed =>
+      'Couldn\'t send your review. Please try again.';
+
+  @override
+  String get rateThanksTitle => 'Thank you for your review!';
+
+  @override
+  String get rateThanksBody =>
+      'Your review has been published and helps the Tabkha community grow.';
+
+  @override
+  String get rateBackToOrder => 'Back to order';
+
+  @override
+  String get rateReviewedTitle => 'You reviewed this order';
+
+  @override
+  String get rateNotDeliveredTitle => 'Not ready to rate yet';
+
+  @override
+  String get rateNotDeliveredBody =>
+      'You can rate this order once it\'s delivered.';
+
+  @override
+  String get rateNotYoursTitle => 'Order unavailable';
+
+  @override
+  String get rateNotYoursBody => 'You can only rate your own orders.';
+
+  @override
+  String get rateLoadError => 'Unable to load this order';
+
+  @override
+  String get rateLoading => 'Loading order';
+
+  @override
+  String get rateThisOrder => 'Rate this order';
+
+  @override
+  String get rateYouRated => 'You rated this order';
+
+  @override
+  String get rateView => 'View';
 }

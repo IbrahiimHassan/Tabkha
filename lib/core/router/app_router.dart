@@ -20,11 +20,15 @@ import '../../features/discovery/screens/cook_profile_screen.dart';
 import '../../features/discovery/dish_details_controller.dart';
 import '../../features/discovery/screens/customer_home_screen.dart';
 import '../../features/discovery/screens/dish_details_screen.dart';
+import '../../features/discovery/screens/preferences_screen.dart';
+import '../../features/discovery/screens/search_screen.dart';
+import '../../features/discovery/search_controller.dart';
 import '../../features/orders/screens/cook_dashboard_screen.dart';
 import '../../features/orders/screens/cook_order_details_screen.dart';
 import '../../features/orders/screens/incoming_orders_screen.dart';
 import '../../features/orders/screens/order_tracking_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/reviews/screens/rate_order_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
 import '../../features/vendor_onboarding/screens/onboarding_step1_screen.dart';
@@ -127,6 +131,12 @@ GoRouter buildRouter(AuthController auth) {
             OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
       ),
       GoRoute(
+        path: AppPaths.rateOrder,
+        name: AppRoutes.rateOrder,
+        builder: (_, state) =>
+            RateOrderScreen(orderId: state.pathParameters['orderId']!),
+      ),
+      GoRoute(
         path: AppPaths.orderTracking,
         name: AppRoutes.orderTracking,
         builder: (_, state) =>
@@ -144,6 +154,20 @@ GoRouter buildRouter(AuthController auth) {
           vendorId: state.pathParameters['vendorId']!,
           distanceKm: state.extra is double ? state.extra as double : null,
         ),
+      ),
+      GoRoute(
+        path: AppPaths.search,
+        name: AppRoutes.search,
+        builder: (_, state) => SearchScreen(
+          args: state.extra is SearchArgs
+              ? state.extra as SearchArgs
+              : const SearchArgs(),
+        ),
+      ),
+      GoRoute(
+        path: AppPaths.preferences,
+        name: AppRoutes.preferences,
+        builder: (_, _) => const PreferencesScreen(),
       ),
       GoRoute(
         path: AppPaths.dishDetails,

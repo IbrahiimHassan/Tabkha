@@ -14,6 +14,10 @@ class Review {
   /// Null on older reviews: show a generic label instead.
   final String? customerName;
 
+  /// "What did you like most?" chip keys (AL-8): tasty, on_time,
+  /// good_portion, fresh, well_packed. Read by summarizeReviews (AL-11).
+  final List<String> highlights;
+
   const Review({
     required this.id,
     required this.orderId,
@@ -23,6 +27,7 @@ class Review {
     this.comment = '',
     required this.createdAt,
     this.customerName,
+    this.highlights = const [],
   });
 
   Map<String, dynamic> toMap() => {
@@ -34,6 +39,7 @@ class Review {
         'comment': comment,
         'createdAt': writeDate(createdAt),
         'customerName': customerName,
+        'highlights': highlights,
       };
 
   factory Review.fromMap(Map<String, dynamic> m) => Review(
@@ -45,5 +51,6 @@ class Review {
         comment: (m['comment'] ?? '') as String,
         createdAt: readDate(m['createdAt']) ?? DateTime.now(),
         customerName: m['customerName'] as String?,
+        highlights: readStrings(m['highlights']),
       );
 }

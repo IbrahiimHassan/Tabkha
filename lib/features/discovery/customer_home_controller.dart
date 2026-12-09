@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../core/dishes/dish_repository.dart';
@@ -8,6 +10,7 @@ import '../../core/vendor_stats/vendor_stats_repository.dart';
 import 'home_filter.dart';
 import 'location_source.dart';
 import 'nearby_cooks_source.dart';
+import 'recommendation_refresher.dart';
 
 enum HomeStatus { loading, ready, error }
 
@@ -22,7 +25,9 @@ class CustomerHomeController extends ChangeNotifier {
     required this.recommendations,
     this.preferences,
     this.uid,
-  });
+    this.refresher,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
 
   final LocationSource location;
   final NearbyCooksSource nearby;
@@ -31,6 +36,13 @@ class CustomerHomeController extends ChangeNotifier {
   final RecommendationRepository recommendations;
   final PreferencesRepository? preferences;
   final String? uid;
+
+  /// Rebuilds the cached For You ranking (AL-10). Never awaited by [load].
+  final RecommendationRefresher? refresher;
+  final DateTime Function() _now;
+
+  /// A cached ranking older than this is refreshed in the background.
+  static const recommendationMaxAge = Duration(hours: 24);
 
   HomeStatus status = HomeStatus.loading;
 
@@ -59,6 +71,7 @@ class CustomerHomeController extends ChangeNotifier {
   Recommendation? _recommendation;
   int _generation = 0;
   bool _disposed = false;
+  bool _recommendationRequested = false;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -100,6 +113,7 @@ class CustomerHomeController extends ChangeNotifier {
       offline = result.fromCache;
       status = HomeStatus.ready;
       _recompute();
+      _maybeRefreshRecommendations();
     } catch (_) {
       if (gen != _generation || _disposed) return;
       if (_hasData) {
@@ -116,6 +130,14 @@ class CustomerHomeController extends ChangeNotifier {
   }
 
   Future<void> retry() => load(relocate: usingDefaultLocation);
+
+  /// After the customer saves Preferences: start again from her saved
+  /// limits (allergens, budget, distance) and reload.
+  Future<void> reapplyPreferences() {
+    _prefsLoaded = false;
+    _filters = HomeFilters(query: _filters.query);
+    return load();
+  }
 
   void setFilters(HomeFilters next) {
     if (next == _filters) return;
@@ -175,6 +197,43 @@ class CustomerHomeController extends ChangeNotifier {
       return await recommendations.get(id);
     } catch (_) {
       return null;
+    }
+  }
+
+  /// True when the cached ranking is missing or older than a day.
+  bool get recommendationStale {
+    final rec = _recommendation;
+    return rec == null ||
+        _now().difference(rec.generatedAt) > recommendationMaxAge;
+  }
+
+  /// Fire-and-forget: Home and the For You row keep showing the cached doc;
+  /// when the backend has written a new one, the row is re-read quietly.
+  /// At most once per screen; failures are ignored (the old row stays).
+  void _maybeRefreshRecommendations() {
+    final r = refresher;
+    final id = uid;
+    final here = _center;
+    if (r == null || id == null || here == null) return;
+    if (_recommendationRequested || !recommendationStale) return;
+    _recommendationRequested = true;
+    unawaited(_refreshRecommendations(r, id, here));
+  }
+
+  Future<void> _refreshRecommendations(
+    RecommendationRefresher r,
+    String id,
+    GeoPoint2 here,
+  ) async {
+    try {
+      await r.refresh(here);
+      final rec = await recommendations.get(id);
+      if (_disposed || rec == null) return;
+      _recommendation = rec;
+      _recompute();
+      _notify();
+    } catch (_) {
+      // Keep the cached row.
     }
   }
 

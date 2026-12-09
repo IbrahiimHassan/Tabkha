@@ -4,7 +4,7 @@ import '../../core/models/models.dart';
 import '../../core/reviews/review_repository.dart';
 
 /// `reviews`, doc id == order id. Read by signed-in users. Client writes
-/// (once per delivered order) arrive with AL-8; until then [create] fails.
+/// (once per delivered order, by the order's customer) arrive with AL-8.
 class FirestoreReviewRepository implements ReviewRepository {
   FirestoreReviewRepository([FirebaseFirestore? db])
     : _col = (db ?? FirebaseFirestore.instance).collection('reviews');
@@ -36,7 +36,21 @@ class FirestoreReviewRepository implements ReviewRepository {
   Future<bool> existsForOrder(String orderId) async =>
       (await _col.doc(orderId).get()).exists;
 
+  /// Once per order: the doc id is the order id, and the review is refused
+  /// if one exists. firestore.rules check the customer, the delivered order
+  /// and every field; createdAt is the server time.
   @override
-  Future<void> create(Review review) async =>
-      throw UnsupportedError('Writing reviews arrives with AL-8 (rate order)');
+  Future<void> create(Review review) {
+    final ref = _col.doc(review.orderId);
+    return _col.firestore.runTransaction((tx) async {
+      if ((await tx.get(ref)).exists) {
+        throw StateError('This order was already reviewed');
+      }
+      tx.set(ref, {
+        ...review.toMap(),
+        'id': review.orderId,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    });
+  }
 }
