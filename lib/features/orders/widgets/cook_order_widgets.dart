@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +7,7 @@ import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../cook_orders_controller.dart';
+import 'stitch_business_widgets.dart';
 
 TextStyle orderButtonTextStyle(BuildContext context) =>
     Theme.of(context).textTheme.labelLarge!
@@ -458,34 +458,13 @@ class CookOrderButtons extends StatelessWidget {
 }
 
 class CookOrdersNavigation extends StatelessWidget {
-  const CookOrdersNavigation({super.key});
+  const CookOrdersNavigation({super.key, this.dashboard = false});
+  final bool dashboard;
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return NavigationBar(
-      selectedIndex: 0,
-      backgroundColor: AppColors.background,
-      indicatorColor: AppColors.mint,
-      onDestinationSelected: (index) {
-        if (index == 0) context.goNamed(AppRoutes.incomingOrders);
-        if (index == 1) context.pushNamed(AppRoutes.myDishes);
-        if (index == 2) context.pushNamed(AppRoutes.profile);
-      },
-      destinations: [
-        NavigationDestination(
-          icon: const Icon(Icons.receipt_long_outlined),
-          label: l.cookOrdersTitle,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.soup_kitchen_outlined),
-          label: l.cookOrdersDishes,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.person_outline),
-          label: l.profileTitle,
-        ),
-      ],
+    return StitchBusinessNavigation(
+      selected: dashboard ? AppRoutes.cookDashboard : AppRoutes.incomingOrders,
     );
   }
 }

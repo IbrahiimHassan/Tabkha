@@ -39,6 +39,8 @@ class CheckoutScaffold extends StatelessWidget {
     this.pinnedHeader,
     this.busy = false,
     this.showBack = true,
+    this.showHeader = true,
+    this.profileAction = false,
   });
 
   final String title;
@@ -47,72 +49,89 @@ class CheckoutScaffold extends StatelessWidget {
   final Widget? pinnedHeader;
   final bool busy;
   final bool showBack;
+  final bool showHeader;
+  final bool profileAction;
 
   @override
   Widget build(BuildContext context) => PopScope(
     canPop: !busy,
     child: Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 64,
-        backgroundColor: AppColors.background,
-        surfaceTintColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        leading: showBack
-            ? BackButton(
-                onPressed: busy
-                    ? null
-                    : () {
-                        if (context.canPop()) {
-                          context.pop();
-                        } else {
-                          context.goNamed(AppRoutes.cart);
-                        }
-                      },
-              )
-            : null,
-        titleSpacing: showBack ? 0 : 16,
-        title: Text(
-          title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12),
-            child: IconButton(
-              tooltip: AppLocalizations.of(context).settingsTooltip,
-              onPressed: busy
-                  ? null
-                  : () => context.pushNamed(AppRoutes.settings),
-              icon: const CircleAvatar(
-                radius: 17,
-                backgroundColor: AppColors.primary,
-                child: Icon(
-                  Icons.person_outline,
-                  size: 21,
-                  color: Colors.white,
+      appBar: !showHeader
+          ? null
+          : AppBar(
+              toolbarHeight: 64,
+              backgroundColor: AppColors.background,
+              surfaceTintColor: Colors.transparent,
+              automaticallyImplyLeading: false,
+              leading: showBack
+                  ? BackButton(
+                      onPressed: busy
+                          ? null
+                          : () {
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.goNamed(AppRoutes.cart);
+                              }
+                            },
+                    )
+                  : null,
+              titleSpacing: showBack ? 0 : 16,
+              title: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-          ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Column(
-            children: [
-              ?pinnedHeader,
-              Expanded(
-                child: AbsorbPointer(
-                  absorbing: busy,
-                  child: ListView(
-                    key: const PageStorageKey('checkout-content'),
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
-                    children: children,
+              actions: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 12),
+                  child: IconButton(
+                    tooltip: profileAction
+                        ? AppLocalizations.of(context).profileTooltip
+                        : AppLocalizations.of(context).settingsTooltip,
+                    onPressed: busy
+                        ? null
+                        : () => context.pushNamed(
+                            profileAction
+                                ? AppRoutes.profile
+                                : AppRoutes.settings,
+                          ),
+                    icon: const CircleAvatar(
+                      radius: 17,
+                      backgroundColor: AppColors.primary,
+                      child: Icon(
+                        Icons.person_outline,
+                        size: 21,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
+      body: SafeArea(
+        top: !showHeader,
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Column(
+              children: [
+                ?pinnedHeader,
+                Expanded(
+                  child: AbsorbPointer(
+                    absorbing: busy,
+                    child: ListView(
+                      key: const PageStorageKey('checkout-content'),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+                      children: children,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -229,17 +248,21 @@ class CheckoutHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
-    child: Wrap(
-      spacing: 12,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-        ),
-        ?trailing,
-      ],
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 12,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+          ),
+          ?trailing,
+        ],
+      ),
     ),
   );
 }

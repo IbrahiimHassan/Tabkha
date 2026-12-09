@@ -46,7 +46,7 @@ class CookDashboardScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const CookOrdersNavigation(),
+      bottomNavigationBar: const CookOrdersNavigation(dashboard: true),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(

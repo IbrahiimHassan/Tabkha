@@ -8,6 +8,7 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
 import '../../orders/widgets/order_history_labels.dart';
+import '../../orders/widgets/stitch_business_widgets.dart';
 
 String roleLabel(AppLocalizations l, UserRole role) {
   switch (role) {
@@ -42,6 +43,11 @@ class ProfileScreen extends StatelessWidget {
         user.role == UserRole.cook && auth.session.vendor?.verificationStatus == VerificationStatus.verified;
 
     return Scaffold(
+      bottomNavigationBar: isVerifiedCook && auth.session.vendor?.isVerified == true
+          ? const StitchBusinessNavigation(selected: AppRoutes.profile)
+          : user.role == UserRole.customer
+          ? const StitchBusinessNavigation(customer: true, selected: AppRoutes.profile)
+          : null,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

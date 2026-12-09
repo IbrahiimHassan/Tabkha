@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tabkha/core/models/models.dart';
+import 'package:tabkha/core/dishes/mock_dish_repository.dart';
 import 'package:tabkha/core/orders/local_order_repository.dart';
 import 'package:tabkha/core/router/app_routes.dart';
 import 'package:tabkha/core/seed_data.dart';
@@ -21,6 +22,7 @@ import 'package:tabkha/features/auth/auth_repository.dart';
 import 'package:tabkha/features/orders/screens/cook_dashboard_screen.dart';
 import 'package:tabkha/features/orders/screens/cook_order_details_screen.dart';
 import 'package:tabkha/features/orders/screens/incoming_orders_screen.dart';
+import 'package:tabkha/features/earnings/screens/earnings_screen.dart';
 import 'package:tabkha/main.dart';
 
 Order _order(
@@ -91,6 +93,7 @@ Future<_Harness> _pump(
   bool large = false,
   bool failWatch = false,
   double width = 430,
+  MockDishRepository? dishes,
 }) async {
   tester.view.physicalSize = Size(width, 932);
   tester.view.devicePixelRatio = 1;
@@ -126,6 +129,7 @@ Future<_Harness> _pump(
       child: TabkhaApp(
         auth: auth,
         vendors: vendors,
+        dishes: dishes,
         settings: settings,
         orders: orders,
         useGoogleFonts: false,
@@ -173,6 +177,82 @@ Future<void> _capture(WidgetTester tester, _Harness h, String name) async {
 }
 
 void main() {
+  testWidgets('cook navigation opens earnings from dashboard and order queue', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('stitch-nav-incomingOrders')));
+    await tester.pumpAndSettle();
+    expect(find.byType(IncomingOrdersScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stitch-nav-earnings')));
+    await tester.pumpAndSettle();
+    expect(find.byType(EarningsScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stitch-nav-incomingOrders')));
+    await tester.pumpAndSettle();
+    expect(find.byType(IncomingOrdersScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stitch-nav-earnings')));
+    await tester.pumpAndSettle();
+    expect(find.byType(EarningsScreen), findsOneWidget);
+  });
+  testWidgets(
+    'order details show current dish image and snapshot net earnings without payout claims',
+    (tester) async {
+      final dishes = MockDishRepository();
+      final dish = (await dishes.get('dish_1'))!;
+      await dishes.update(
+        dish.copyWith(photoUrl: 'assets/cart/stuffed_zucchini.jpg', price: 999),
+      );
+      final h = await _pump(tester, dishes: dishes);
+      await _queue(tester);
+      await _tap(tester, 'cook-order-details-pickup');
+      expect(
+        find.byKey(const ValueKey('cook-dish-image-dish_1')),
+        findsOneWidget,
+      );
+      await tester.runAsync(
+        () => precacheImage(
+          const AssetImage('assets/cart/stuffed_zucchini.jpg'),
+          tester.element(find.byType(CookOrderDetailsScreen)),
+        ),
+      );
+      await tester.pump();
+      expect(find.text('999 EGP'), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('cook-order-net')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('cook-order-net'))).data,
+        '162 EGP',
+      );
+      expect(find.text('Net on completion'), findsOneWidget);
+      expect(find.textContaining('Credited to Wallet'), findsNothing);
+      await _capture(tester, h, 'order-earnings');
+    },
+  );
+  testWidgets(
+    'rejected order has zero earnings instead of a promised net payout',
+    (tester) async {
+      await _pump(
+        tester,
+        seed: [_order('cancelled', status: OrderStatus.cancelled)],
+      );
+      await _queue(tester);
+      await _tap(tester, 'cook-orders-tab-done');
+      await _tap(tester, 'cook-order-details-cancelled');
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('cook-order-net')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('cook-order-net'))).data,
+        '0 EGP',
+      );
+      expect(find.text('No earnings'), findsOneWidget);
+    },
+  );
   setUpAll(() async {
     final fontPath = Platform.environment['TABKHA_PREVIEW_FONT'];
     if (fontPath == null) return;

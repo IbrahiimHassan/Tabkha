@@ -42,6 +42,7 @@ Future<_Harness> _pump(
   String language = 'en',
   bool large = false,
   double width = 430,
+  bool kitchenPhoto = false,
 }) async {
   tester.view.physicalSize = Size(width, 932);
   tester.view.devicePixelRatio = 1;
@@ -54,6 +55,12 @@ Future<_Harness> _pump(
   final accounts = MockAuthRepository(seeded: true);
   if (email != null) await accounts.signIn(email, 'password123');
   final vendors = MockVendorRepository();
+  if (kitchenPhoto) {
+    final vendor = (await vendors.get(SeedData.verifiedCookId))!;
+    await vendors.update(
+      vendor.copyWith(kitchenPhotoUrls: ['assets/cart/stuffed_zucchini.jpg']),
+    );
+  }
   final auth = AuthController(accounts, MockUserRepository(), vendors);
   final orders = repository ?? TrackingTestOrders();
   for (final order in seed ?? [trackingOrder()]) {
@@ -95,6 +102,18 @@ Future<void> _open(
 
 Future<void> _tap(WidgetTester tester, String key) async {
   final target = find.byKey(ValueKey(key));
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      250,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('tracking-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+  }
   await tester.ensureVisible(target);
   await tester.pumpAndSettle();
   expect(target.hitTestable(), findsOneWidget);
@@ -131,6 +150,36 @@ void main() {
     await (FontLoader(
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+  });
+
+  testWidgets('tracking shows the current kitchen photo and verified badge', (
+    tester,
+  ) async {
+    final h = await _pump(
+      tester,
+      kitchenPhoto: true,
+      seed: [trackingOrder(status: OrderStatus.preparing)],
+    );
+    await _open(tester, h);
+    expect(find.byKey(const Key('tracking-verified')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('tracking-kitchen-photo')),
+        matching: find.byType(Image),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('tracking-view-kitchen')), findsOneWidget);
+    expect(find.text('The kitchen is preparing your meal.'), findsOneWidget);
+    expect(find.textContaining('Est.'), findsNothing);
+    await tester.runAsync(
+      () => precacheImage(
+        const AssetImage('assets/cart/stuffed_zucchini.jpg'),
+        tester.element(find.byKey(const Key('tracking-kitchen-photo'))),
+      ),
+    );
+    await tester.pump();
+    await _capture(tester, h, 'tracking-stitch-photo');
   });
 
   testWidgets(
@@ -391,14 +440,14 @@ void main() {
   );
 
   for (final language in ['en', 'ar']) {
-    testWidgets('$language tracking and confirmation fit large text at 360px', (
+    testWidgets('$language tracking and confirmation fit large text at 320px', (
       tester,
     ) async {
       final h = await _pump(
         tester,
         language: language,
         large: true,
-        width: 360,
+        width: 320,
       );
       await _open(tester, h);
       expect(tester.takeException(), isNull);

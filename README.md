@@ -250,37 +250,55 @@ is performed by a source-code change.
 
 ## Stitch design review
 
-The full `stitch-all` export is the reference for screens **20 Order History**,
-**38 Earnings**, **40 Cook Premium Plan** and **41 Weekly Insight**. These new
-screens now follow the proposed headers, segmented selectors, rounded cards,
-navigation, charts and key actions. Test captures verify the rendered layouts,
-including Arabic large text. Mockup-only variant showcases are not simultaneously
-displayed in the live app. Example figures, deposit destinations, refunds,
-estimated gains and invoice/renewal claims are not presented as actual activity.
-The Premium price is explicitly illustrative; support and featured placement
-remain labeled previews in the simulated plan.
+The full `stitch-all` export supplies the screen references. History (20),
+Earnings (38), Premium (40) and Weekly Insight (41) follow their proposed layouts.
+The follow-up visual pass also aligns Checkout (16), Confirmation (18), Tracking
+(19), Cook Orders/Details (30/31) and the foreground notification (09).
 
-The following older **Islam** stories were reviewed without changing their
-screens or shared screen widgets during this design pass:
+Cook navigation consistently exposes Orders, Dishes, Earnings and Profile across
+its main destinations. Customer navigation exposes Home, Orders and Profile.
+The cook queue has a compact kitchen strip and segmented tabs; details show
+available dish photos plus a separate gross/commission/net earnings card. Photos
+come from current dish records while names, quantities and prices remain purchase
+snapshots. Missing/removed images have an explicit icon fallback.
 
-| Story | Stitch screen | Difference from the proposal |
+Tracking uses a photographed kitchen heading with its real verification status,
+an active step inset within the timeline, recorded timestamps and a mint payment
+summary. The cancellation action sits inside the details card for standard text;
+large-text layouts stack actions and totals so they remain readable. Contact,
+map and arrival estimates remain absent until dependable data is available.
+
+The notification is a white rounded toast with the Tabkha mark, title, message,
+real event time and grab handle. Tapping its body opens the existing authorized
+order target. It supports Close, upward swipe and the existing eight-second
+expiry. Permission requests, FCM registration and account/deep-link validation
+are unchanged. Checkout keeps the actual payment behavior while its address,
+summary and header presentation is closer to Stitch. Confirmation has saffron
+celebration marks, receipt/status hierarchy, an awaiting-cook panel and clearer
+Home/back navigation.
+
+English, Arabic, narrow-width and large-text layouts were rendered during the
+visual checks. Variant showcases from the mockups are not simultaneously shown
+in the live app. Example amounts, contact details, arrival estimates, refunds,
+deposit destinations and AI profit forecasts are never fabricated to fill a card.
+The Premium price is illustrative; support and placement remain labeled previews.
+
+The initial older-story audit was read-only. The authorized follow-up has now
+addressed the visual gaps below; remaining dependencies are recorded here:
+
+| Story | Stitch screen | Current alignment and remaining differences |
 | --- | --- | --- |
-| IS-2 Cart | 15 | Close adaptation. Kitchen header uses a generic icon/address instead of avatar/ETA; no tax-inclusion caption. Item/price differences are actual data. |
-| IS-3 Checkout | 16 | Moderate differences. Missing saved Home/Default address treatment, distance and batch badges, and illustrated closed-kitchen modal; failures use inline notices. |
-| IS-3 Card payment | 17 | Intentional functional differences: Paymob sandbox, pending/recheck and bank-verification states replace the purely simulated result. Card animation and form broadly match. |
-| IS-4 Confirmation | 18 | Moderate differences. No saffron confetti or proposed ETA/response-time claims. Shows awaiting-cook state, adds details, and uses an outlined Home action. |
-| IS-5 Cook queue | 30 | Major differences. Expanded kitchen heading; no customer avatar/name, countdown, address/distance or notes. Existing bottom navigation has three destinations and omits Earnings. |
-| IS-5 Order details | 31 | Major differences. No customer/contact card, kitchen notes, dish photography, map/address/ETA or distinct net-payout panel. Timeline uses recorded history. Rejection has confirmation without reason choices. Many proposed fields are absent from the shared Order contract. |
-| IS-6 Notifications | 08, 09 | Major visual differences. Native permission prompt is used without the custom illustrated explanation. Foreground message is a larger Close/View panel rather than a compact icon/timestamp toast. |
-| IS-7 Tracking | 19 | Major differences. No kitchen photo, prominent verified badge, call action, ETA or recipe-specific step text. Separate status card, recorded date/times and fixed cancel footer differ. Large text enlarges the main layout rather than using the proposed separate compact variant. |
-| IS-10 Status backend | None | No standalone visual design; transactional behavior supports other screens. |
-| IS-11 Order pushes/live queue | 09, 30 | Same banner and queue differences as IS-6 and IS-5. Push delivery/live updates have no independent visual mockup. |
-| IS-12 Status pushes/ledger | 09, 19 | Same banner and tracking differences as IS-6 and IS-7. Ledger writing is backend behavior; its display belongs to the new IS-9 screen. |
-
-Missing estimated times, contact details, rejection reasons or payout claims are
-listed as differences, not invented to make the screens look populated. The older
-queue/details/tracking layouts were also rendered during the audit. Source-file
-fingerprints were recorded before editing and checked to preserve those screens.
+| IS-2 Cart | 15 | Existing close adaptation. Generic kitchen icon/address remains; no unsupported ETA or tax-inclusion claim was added. |
+| IS-3 Checkout | 16 | Address action, kitchen-summary alignment, profile action and spacing updated. Saved Home/Default address metadata, distance, batch number and illustrated closed-kitchen modal still need supporting behavior/data. Errors remain inline. |
+| IS-3 Card payment | 17 | Paymob sandbox, pending/recheck and bank verification intentionally remain. Card animation/form and payment submission are unchanged. |
+| IS-4 Confirmation | 18 | Saffron celebration, receipt/status placement, awaiting-cook message and Home/back guidance updated. No unsupported ETA or five-minute response guarantee. |
+| IS-5 Cook queue | 30 | Compact kitchen header, segmented tabs, card hierarchy and four-tab navigation updated. Customer identity/contact, response deadline, address and notes are not part of the shared Order read contract. |
+| IS-5 Details | 31 | Dish photos, payment/fulfillment presentation and a separate gross/commission/net panel added. No customer/contact/map/ETA fields, payout claim or unsupported rejection-reason input. |
+| IS-6 Notifications | 08, 09 | Foreground toast updated to 09. The native permission request still replaces the custom illustrated 08 introduction; permission behavior was not changed. |
+| IS-7 Tracking | 19 | Kitchen photo/verified badge, timeline/current-step styling, payment summary, cancellation placement and responsive large-text presentation updated. No invented phone, ETA, rejection reason or future-stage times. |
+| IS-10 Status backend | None | No standalone visual design. Existing transactional status changes are unchanged. |
+| IS-11 New-order push/live queue | 09, 30 | Uses the updated toast/queue. Trigger, device token and live-list behavior remain unchanged. |
+| IS-12 Status push/ledger | 09, 19 | Uses the updated toast/tracking. Status triggers and ledger recognition remain unchanged. |
 
 ## Next steps
 - Android Firebase options are configured; configure iOS before running on iOS.

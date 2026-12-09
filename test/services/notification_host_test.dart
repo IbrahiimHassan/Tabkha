@@ -90,6 +90,38 @@ Future<({GoRouter router, AuthController auth, _Push push})> _pump(
 
 void main() {
   testWidgets(
+    'foreground toast can be swiped away and expires without navigation',
+    (tester) async {
+      final h = await _pump(tester);
+      h.push.messages.add(_message());
+      await tester.pumpAndSettle();
+      await tester.fling(
+        find.byKey(const Key('notification-banner')),
+        const Offset(0, -240),
+        1000,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notification-banner')), findsNothing);
+      final next = _message();
+      h.push.messages.add(
+        PushMessage(
+          title: next.title,
+          body: next.body,
+          data: {...next.data, 'eventId': 'e2'},
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notification-banner')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 8));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notification-banner')), findsNothing);
+      expect(
+        h.router.routerDelegate.currentConfiguration.last.matchedLocation,
+        '/home',
+      );
+    },
+  );
+  testWidgets(
     'foreground banner waits for View, opens tracking, and Back returns Home',
     (tester) async {
       final h = await _pump(tester);
@@ -175,7 +207,7 @@ void main() {
       final h = await _pump(tester, ar: true, large: true, width: 320);
       h.push.messages.add(_message(ar: true));
       await tester.pumpAndSettle();
-      expect(find.text('عرض'), findsOneWidget);
+      expect(find.byKey(const Key('notification-view')), findsOneWidget);
       expect(
         Directionality.of(
           tester.element(find.byKey(const Key('notification-banner'))),

@@ -60,6 +60,7 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
           return CheckoutScaffold(
             title: '',
             showBack: false,
+            showHeader: false,
             children: [
               const SizedBox(height: 12),
               if (context.read<CheckoutController>().isSimulated) ...[
@@ -69,43 +70,11 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
                 ),
                 const SizedBox(height: 16),
               ],
-              Center(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: .75, end: 1),
-                  duration: const Duration(milliseconds: 450),
-                  curve: Curves.easeOutBack,
-                  builder: (_, scale, child) =>
-                      Transform.scale(scale: scale, child: child),
-                  child: Container(
-                    width: 136,
-                    height: 136,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: const Color(0xFFCEF6DF),
-                        width: 9,
-                      ),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x1A005235),
-                          blurRadius: 20,
-                          offset: Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.check_rounded,
-                      size: 64,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              const _SuccessCelebration(),
               const SizedBox(height: 24),
               Center(
                 child: CheckoutBadge(
-                  l.checkoutBrand,
+                  '${l.localeName.startsWith('ar') ? 'طبخة ·' : 'TABKHA'} ${l.checkoutBrand}',
                   icon: Icons.favorite_border,
                 ),
               ),
@@ -132,18 +101,29 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
               const SizedBox(height: 28),
               _ReceiptCard(receipt: receipt),
               const SizedBox(height: 22),
-              CheckoutAction(
+              FilledButton.icon(
                 key: const Key('checkout-track-order'),
-                label: l.trackingTrackOrder,
+                style: FilledButton.styleFrom(
+                  textStyle: checkoutButtonStyle(context),
+                  minimumSize: const Size.fromHeight(54),
+                ),
+                label: Text(l.trackingTrackOrder),
+                icon: const Icon(Icons.arrow_forward),
+                iconAlignment: IconAlignment.end,
                 onPressed: () => context.goNamed(
                   AppRoutes.orderTracking,
                   pathParameters: {'orderId': receipt.order.id},
                 ),
               ),
               const SizedBox(height: 12),
-              CheckoutAction(
+              TextButton.icon(
                 key: const Key('checkout-view-receipt'),
-                label: l.checkoutViewDetails,
+                style: TextButton.styleFrom(
+                  textStyle: checkoutButtonStyle(context),
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                label: Text(l.checkoutViewDetails),
+                icon: const Icon(Icons.receipt_long_outlined, size: 20),
                 onPressed: () => showModalBottomSheet<void>(
                   context: context,
                   showDragHandle: true,
@@ -154,13 +134,48 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              OutlinedButton(
+              FilledButton.tonal(
                 key: const Key('checkout-back-home'),
-                style: OutlinedButton.styleFrom(
+                style: FilledButton.styleFrom(
                   textStyle: checkoutButtonStyle(context),
+                  backgroundColor: AppColors.surface,
+                  foregroundColor: AppColors.primary,
+                  minimumSize: const Size.fromHeight(54),
                 ),
                 onPressed: () => context.goNamed(AppRoutes.customerHome),
                 child: Text(l.checkoutBackHome),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 2),
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 18,
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l.localeName.startsWith('ar')
+                            ? 'الرجوع باستخدام زر الهاتف يعيدك إلى الرئيسية، وليس إلى الدفع.'
+                            : 'Pressing the system back button returns to Home, not Checkout.',
+                        key: const Key('checkout-back-guidance'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          height: 1.6,
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           );
@@ -168,6 +183,90 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
       ),
     );
   }
+}
+
+class _SuccessCelebration extends StatelessWidget {
+  const _SuccessCelebration();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        key: const Key('checkout-success-celebration'),
+        tween: Tween(begin: .8, end: 1),
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutBack,
+        builder: (_, scale, child) =>
+            Transform.scale(scale: scale, child: child),
+        child: SizedBox(
+          width: 150,
+          height: 140,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFCEF6DF), width: 8),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x1A005235),
+                      blurRadius: 20,
+                      offset: Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.check_rounded,
+                  size: 55,
+                  color: Colors.white,
+                ),
+              ),
+              const Positioned(
+                top: 18,
+                left: 0,
+                child: Icon(
+                  Icons.star_border_rounded,
+                  size: 24,
+                  color: AppColors.saffron,
+                ),
+              ),
+              const Positioned(
+                top: 0,
+                right: 2,
+                child: Icon(
+                  Icons.chevron_left_rounded,
+                  size: 34,
+                  color: AppColors.saffron,
+                ),
+              ),
+              const Positioned(
+                bottom: 0,
+                right: 12,
+                child: Icon(
+                  Icons.auto_awesome_outlined,
+                  size: 26,
+                  color: AppColors.saffron,
+                ),
+              ),
+              const Positioned(
+                bottom: 20,
+                left: 0,
+                child: Icon(
+                  Icons.circle_outlined,
+                  size: 14,
+                  color: AppColors.saffron,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _ReceiptCard extends StatelessWidget {
@@ -183,9 +282,68 @@ class _ReceiptCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CheckoutBadge(l.checkoutOrderLabel(reference), icon: Icons.circle),
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                Text(
+                  l.localeName.startsWith('ar') ? 'الحالة' : 'Status',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                CheckoutBadge(
+                  l.checkoutOrderLabel(reference),
+                  icon: Icons.circle,
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 18),
-          CheckoutNotice(message: l.checkoutAwaitingCook, icon: Icons.schedule),
+          CheckoutCard(
+            color: AppColors.surfaceLow,
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const CircleAvatar(
+                  backgroundColor: AppColors.surface,
+                  child: Icon(Icons.schedule, color: AppColors.primary),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.checkoutAwaitingCook,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l.checkoutOrderPending(receipt.kitchenName),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.5,
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 18),
           _DetailRow(
             icon: delivery ? Icons.moped : Icons.storefront_outlined,
@@ -230,6 +388,11 @@ class _ReceiptCard extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 18),
+          CheckoutNotice(
+            message: l.checkoutCookConfirms,
+            icon: Icons.notifications_active_outlined,
+          ),
         ],
       ),
     );
@@ -261,7 +424,11 @@ class _DetailRow extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(fontSize: 12, color: AppColors.outline),
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 5),
             Text(value, style: const TextStyle(fontSize: 14, height: 1.5)),

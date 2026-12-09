@@ -4,6 +4,7 @@ import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/features/auth/auth_controller.dart';
 import 'package:tabkha/features/auth/auth_repository.dart';
+import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
 import 'package:tabkha/main.dart';
 
 Future<void> _pumpApp(WidgetTester tester, {MockAuthRepository? auth}) async {
@@ -56,7 +57,7 @@ void main() {
       await _enter(tester, 1, 'password123');
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('Home'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(find.text('Hello Sara'), findsOneWidget);
 
       // Customer Home (AL-4) has no logout button: Profile > Settings > Log out.
@@ -75,7 +76,7 @@ void main() {
       final auth = MockAuthRepository(seeded: true);
       await auth.signIn('sara@tabkha.test', 'password123');
       await _pumpApp(tester, auth: auth);
-      expect(find.text('Home'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(find.text('User Login'), findsNothing);
     });
 
@@ -197,7 +198,7 @@ void main() {
       await tester.ensureVisible(find.text('Create account'));
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
-      expect(find.text('Home'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(find.text('Hello Fresh'), findsOneWidget);
     });
 

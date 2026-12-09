@@ -8,6 +8,7 @@ import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
+import '../../orders/widgets/stitch_business_widgets.dart';
 
 /// Title in the current language, falling back to the other one.
 String dishTitle(Dish d, bool isArabic) {
@@ -61,6 +62,7 @@ class _MyDishesScreenState extends State<MyDishesScreen> {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
+      bottomNavigationBar: const StitchBusinessNavigation(selected: AppRoutes.myDishes),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
