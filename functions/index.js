@@ -4,7 +4,7 @@ const admin = require('firebase-admin');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
-const { defineString } = require('firebase-functions/params');
+const { defineString, defineSecret } = require('firebase-functions/params');
 
 const { handleVendorChange, resubmitApplication } = require('./src/vendorStatus');
 const { generateListing } = require('./src/generateListing');
@@ -55,13 +55,16 @@ exports.resubmitApplication = onCall(async (request) => {
 // GEMINI_LOCATION or LISTING_DAILY_CAP in functions/.env.tabkha-9f4cd and redeploy.
 const geminiModel = defineString('GEMINI_MODEL', { default: 'gemini-3.1-flash-lite' });
 const geminiLocation = defineString('GEMINI_LOCATION', { default: 'global' });
+// Free Gemini Developer API key from Google AI Studio, kept in Secret Manager:
+//   firebase functions:secrets:set GEMINI_API_KEY
+const geminiKey = defineSecret('GEMINI_API_KEY');
 const dailyCap = defineString('LISTING_DAILY_CAP', { default: String(DEFAULT_DAILY_CAP) });
 
-exports.generateListing = onCall({ timeoutSeconds: 90, memory: '512MiB' }, async (request) => {
+exports.generateListing = onCall({ timeoutSeconds: 90, memory: '512MiB', secrets: [geminiKey] }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
   try {
     const gemini = createGemini({
-      apiKey: process.env.GEMINI_API_KEY || '',
+      apiKey: geminiKey.value() || '',
       project: process.env.GCLOUD_PROJECT,
       location: geminiLocation.value(),
       model: geminiModel.value(),
