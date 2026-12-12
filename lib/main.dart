@@ -61,6 +61,7 @@ import 'features/snap_speak/listing_service.dart';
 import 'features/snap_speak/snap_speak_controller.dart';
 import 'features/snap_speak/voice_recorder.dart';
 import 'features/vendor_onboarding/onboarding_controller.dart';
+import 'features/profile/profile_photo_storage.dart';
 import 'features/vendor_onboarding/onboarding_storage.dart';
 import 'features/vendor_onboarding/photo_picker.dart';
 import 'firebase_options.dart';
@@ -93,6 +94,7 @@ import 'services/mock/mock_commerce.dart';
 import 'services/media/image_picker_photo_picker.dart';
 import 'services/storage/firebase_id_photo_source.dart';
 import 'services/storage/firebase_onboarding_storage.dart';
+import 'services/storage/firebase_profile_photo_storage.dart';
 
 /// Run with `--dart-define=MOCK=true` to use in-memory data (no Firebase).
 const bool kUseMockBackend = bool.fromEnvironment('MOCK');
@@ -105,6 +107,7 @@ Future<void> main() async {
   final VendorRepository vendors;
   final DishRepository dishes;
   final OnboardingStorage onboardingStorage;
+  final ProfilePhotoStorage profilePhotos;
   final NearbyCooksSource? nearbyCooks;
   final VendorStatsRepository vendorStats;
   final RecommendationRepository recommendations;
@@ -118,6 +121,7 @@ Future<void> main() async {
     vendors = MockVendorRepository();
     dishes = MockDishRepository();
     onboardingStorage = MockOnboardingStorage();
+    profilePhotos = MockProfilePhotoStorage();
     nearbyCooks = null; // TabkhaApp reads the mock vendors live.
     vendorStats = MockVendorStatsRepository();
     recommendations = MockRecommendationRepository();
@@ -134,6 +138,7 @@ Future<void> main() async {
     vendors = FirestoreVendorRepository();
     dishes = FirestoreDishRepository();
     onboardingStorage = FirebaseOnboardingStorage();
+    profilePhotos = FirebaseProfilePhotoStorage();
     nearbyCooks = FirestoreNearbyCooksSource();
     vendorStats = FirestoreVendorStatsRepository();
     recommendations = FirestoreRecommendationRepository();
@@ -180,6 +185,7 @@ Future<void> main() async {
       dishes: dishes,
       vendors: vendors,
       onboardingStorage: onboardingStorage,
+      profilePhotos: profilePhotos,
       nearbyCooks: nearbyCooks,
       mockVendorTrigger: kUseMockBackend,
       vendorStats: vendorStats,
@@ -227,6 +233,7 @@ class TabkhaApp extends StatefulWidget {
     this.dishes,
     this.vendors,
     this.onboardingStorage,
+    this.profilePhotos,
     this.photoPicker,
     this.geocoder,
     this.pushTokens,
@@ -269,6 +276,7 @@ class TabkhaApp extends StatefulWidget {
   /// Cook onboarding (IB-9). Default to in-memory fakes when not supplied (tests).
   final VendorRepository? vendors;
   final OnboardingStorage? onboardingStorage;
+  final ProfilePhotoStorage? profilePhotos;
   final PhotoPicker? photoPicker;
   final GeocodingService? geocoder;
 
@@ -482,6 +490,9 @@ class _TabkhaAppState extends State<TabkhaApp> {
         Provider<DishRepository>.value(value: _dishes),
         Provider<PhotoPicker>.value(
           value: widget.photoPicker ?? _NoPhotoPicker(),
+        ),
+        Provider<ProfilePhotoStorage>.value(
+          value: widget.profilePhotos ?? MockProfilePhotoStorage(),
         ),
         ChangeNotifierProvider.value(value: _onboarding),
         ChangeNotifierProvider.value(value: _snap),

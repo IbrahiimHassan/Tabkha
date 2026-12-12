@@ -463,6 +463,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn\'t save your changes. Please try again.';
 
   @override
+  String get profilePhotoUploadError =>
+      'We couldn\'t upload your photo. Check your connection and try again.';
+
+  @override
   String get profileMyDishes => 'My dishes';
 
   @override

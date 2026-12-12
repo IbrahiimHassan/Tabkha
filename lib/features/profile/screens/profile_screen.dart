@@ -6,6 +6,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/user_avatar.dart';
 import '../../auth/auth_controller.dart';
 import '../../orders/widgets/order_history_labels.dart';
 import '../../orders/widgets/stitch_business_widgets.dart';
@@ -22,11 +23,7 @@ String roleLabel(AppLocalizations l, UserRole role) {
 }
 
 /// First letters of the first two words of [name], for the avatar.
-String initialsOf(String name) {
-  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
-  if (parts.isEmpty) return '?';
-  return parts.take(2).map((p) => String.fromCharCode(p.runes.first)).join().toUpperCase();
-}
+String initialsOf(String name) => UserAvatar.initialsOf(name);
 
 /// Profile overview (IB-8): who the user is, with links to edit and settings.
 class ProfileScreen extends StatelessWidget {
@@ -57,7 +54,13 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Center(child: _Avatar(name: user.name)),
+          Center(
+            child: UserAvatar(
+              key: const Key('profile-avatar'),
+              name: user.name,
+              photoUrl: user.photoUrl,
+            ),
+          ),
           const SizedBox(height: 16),
           Text(user.name,
               key: const Key('profile-name'),
@@ -129,23 +132,6 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name});
-  final String name;
-
-  @override
-  Widget build(BuildContext context) => CircleAvatar(
-        key: const Key('profile-avatar'),
-        radius: 52,
-        backgroundColor: const Color(0xFFF7E8CF),
-        child: Text(initialsOf(name),
-            style: Theme.of(context)
-                .textTheme
-                .headlineMedium
-                ?.copyWith(color: AppColors.herb, fontWeight: FontWeight.w700)),
-      );
 }
 
 class _MenuTile extends StatelessWidget {

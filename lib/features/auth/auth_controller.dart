@@ -136,10 +136,24 @@ class AuthController extends ChangeNotifier {
   /// Saves name, phone and language on the signed-in user's profile (IB-8).
   /// Role and isAdmin are never touched. Throws if the write fails; the session
   /// only changes after the write succeeds.
-  Future<void> updateProfile({required String name, required String phone, String? language}) async {
+  ///
+  /// [photoUrl] sets a new profile photo; [clearPhoto] removes the current one.
+  Future<void> updateProfile({
+    required String name,
+    required String phone,
+    String? language,
+    String? photoUrl,
+    bool clearPhoto = false,
+  }) async {
     final user = _session.user;
     if (user == null) throw StateError('not signed in');
-    final updated = user.copyWith(name: name.trim(), phone: phone.trim(), language: language);
+    final updated = user.copyWith(
+      name: name.trim(),
+      phone: phone.trim(),
+      language: language,
+      photoUrl: photoUrl,
+      clearPhoto: clearPhoto,
+    );
     await _users.update(updated);
     _set(SessionState.signedIn(updated, vendor: _session.vendor));
   }

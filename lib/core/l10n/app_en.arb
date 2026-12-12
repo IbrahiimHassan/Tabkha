@@ -200,6 +200,7 @@
   "profileSave": "Save changes",
   "profileSaved": "Profile updated",
   "profileSaveError": "We couldn't save your changes. Please try again.",
+  "profilePhotoUploadError": "We couldn't upload your photo. Check your connection and try again.",
   "profileMyDishes": "My dishes",
   "myDishesTitle": "My Dishes",
   "myDishesTooltip": "My dishes",
