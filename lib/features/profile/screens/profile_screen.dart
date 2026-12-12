@@ -7,6 +7,8 @@ import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
+import '../../orders/widgets/order_history_labels.dart';
+import '../../orders/widgets/stitch_business_widgets.dart';
 
 String roleLabel(AppLocalizations l, UserRole role) {
   switch (role) {
@@ -41,6 +43,11 @@ class ProfileScreen extends StatelessWidget {
         user.role == UserRole.cook && auth.session.vendor?.verificationStatus == VerificationStatus.verified;
 
     return Scaffold(
+      bottomNavigationBar: isVerifiedCook && auth.session.vendor?.isVerified == true
+          ? const StitchBusinessNavigation(selected: AppRoutes.profile)
+          : user.role == UserRole.customer
+          ? const StitchBusinessNavigation(customer: true, selected: AppRoutes.profile)
+          : null,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -98,6 +105,15 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.restaurant_menu,
                   label: l.profileMyDishes,
                   onTap: () => context.pushNamed(AppRoutes.myDishes),
+                ),
+              ],
+              if (user.role == UserRole.customer) ...[
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                _MenuTile(
+                  key: const Key('profile-order-history'),
+                  icon: Icons.receipt_long_outlined,
+                  label: orderHistoryTitle(context),
+                  onTap: () => context.pushNamed(AppRoutes.orderHistory),
                 ),
               ],
               const Divider(height: 1, indent: 16, endIndent: 16),

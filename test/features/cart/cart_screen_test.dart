@@ -60,7 +60,7 @@ Future<CartController> _pumpCart(
   final cart = CartController(
     storage: MemoryCartStorage(),
     promos: MockPromoCodeRepository(),
-    demoCart: empty ? null : demoCart,
+    initialCart: empty ? null : demoCart,
   );
   addTearDown(cart.dispose);
   await cart.setCustomer('cust_1');
@@ -149,7 +149,7 @@ void main() {
     expect(find.text('Your cart is empty'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.byKey(const Key('home-list')), findsOneWidget);
   });
 
   testWidgets(

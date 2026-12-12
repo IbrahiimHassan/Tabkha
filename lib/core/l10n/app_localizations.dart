@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @notificationView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notificationView;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
@@ -473,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminQueueTitle.
   ///
   /// In en, this message translates to:
-  /// **'Application queue'**
+  /// **'Applications'**
   String get adminQueueTitle;
 
   /// No description provided for @settingsTitle.
@@ -1549,6 +1555,3204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add dish'**
   String get addDish;
+
+  /// No description provided for @checkoutDeliveryMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Method'**
+  String get checkoutDeliveryMethod;
+
+  /// No description provided for @checkoutFreshKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh from kitchen'**
+  String get checkoutFreshKitchen;
+
+  /// No description provided for @checkoutPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get checkoutPickup;
+
+  /// No description provided for @checkoutCookDelivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivers'**
+  String get checkoutCookDelivers;
+
+  /// No description provided for @checkoutDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get checkoutDeliveryAddress;
+
+  /// No description provided for @checkoutAddAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add delivery address'**
+  String get checkoutAddAddress;
+
+  /// No description provided for @checkoutAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Street, building, neighborhood'**
+  String get checkoutAddressHint;
+
+  /// No description provided for @checkoutAddressDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor, apartment, delivery instructions'**
+  String get checkoutAddressDetails;
+
+  /// No description provided for @checkoutAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your delivery address.'**
+  String get checkoutAddressRequired;
+
+  /// No description provided for @checkoutAddressInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a complete street and building address.'**
+  String get checkoutAddressInvalid;
+
+  /// No description provided for @checkoutSaveAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save address'**
+  String get checkoutSaveAddress;
+
+  /// No description provided for @checkoutKitchenAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen address'**
+  String get checkoutKitchenAddress;
+
+  /// No description provided for @checkoutPickupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect your order directly from the kitchen.'**
+  String get checkoutPickupNote;
+
+  /// No description provided for @checkoutPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation & Time'**
+  String get checkoutPreparation;
+
+  /// No description provided for @checkoutAsap.
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as possible'**
+  String get checkoutAsap;
+
+  /// No description provided for @checkoutCutoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders close at {time}'**
+  String checkoutCutoff(String time);
+
+  /// No description provided for @checkoutPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get checkoutPaymentMethod;
+
+  /// No description provided for @checkoutCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get checkoutCash;
+
+  /// No description provided for @checkoutCashPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at pickup'**
+  String get checkoutCashPickup;
+
+  /// No description provided for @checkoutCashDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you receive your order'**
+  String get checkoutCashDescription;
+
+  /// No description provided for @checkoutCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get checkoutCard;
+
+  /// No description provided for @checkoutCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit or credit card'**
+  String get checkoutCardDescription;
+
+  /// No description provided for @checkoutTestBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get checkoutTestBadge;
+
+  /// No description provided for @checkoutUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout is not connected yet. You can review your order and return to your cart.'**
+  String get checkoutUnavailable;
+
+  /// No description provided for @checkoutTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get checkoutTotal;
+
+  /// No description provided for @checkoutFeesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes kitchen fees'**
+  String get checkoutFeesNote;
+
+  /// No description provided for @checkoutCookConfirms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cook confirms the order after you place it.'**
+  String get checkoutCookConfirms;
+
+  /// No description provided for @checkoutPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get checkoutPlaceOrder;
+
+  /// No description provided for @checkoutContinueCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to card payment'**
+  String get checkoutContinueCard;
+
+  /// No description provided for @checkoutProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Placing your order…'**
+  String get checkoutProcessing;
+
+  /// No description provided for @checkoutSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order could not be saved. Your cart is still here. Please try again.'**
+  String get checkoutSaveFailed;
+
+  /// No description provided for @checkoutViewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to cart'**
+  String get checkoutViewCart;
+
+  /// No description provided for @checkoutCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get checkoutCancel;
+
+  /// No description provided for @checkoutPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a promo code'**
+  String get checkoutPromo;
+
+  /// No description provided for @checkoutPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by card'**
+  String get checkoutPaymentTitle;
+
+  /// No description provided for @checkoutSecureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure card checkout'**
+  String get checkoutSecureTitle;
+
+  /// No description provided for @checkoutSecureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your card details below. Paymob securely processes your payment.'**
+  String get checkoutSecureBody;
+
+  /// No description provided for @checkoutPaymentProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing payment…'**
+  String get checkoutPaymentProcessing;
+
+  /// No description provided for @checkoutPaymentProcessingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please keep this screen open.'**
+  String get checkoutPaymentProcessingBody;
+
+  /// No description provided for @checkoutPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment declined'**
+  String get checkoutPaymentFailed;
+
+  /// No description provided for @checkoutPaymentFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.'**
+  String get checkoutPaymentFailedBody;
+
+  /// No description provided for @checkoutReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to checkout'**
+  String get checkoutReturn;
+
+  /// No description provided for @checkoutOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed!'**
+  String get checkoutOrderPlaced;
+
+  /// No description provided for @checkoutBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'FRESH & HOMEMADE'**
+  String get checkoutBrand;
+
+  /// No description provided for @checkoutOrderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} will confirm it shortly'**
+  String checkoutOrderPending(String kitchen);
+
+  /// No description provided for @checkoutOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{reference}'**
+  String checkoutOrderLabel(String reference);
+
+  /// No description provided for @checkoutAwaitingCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for cook confirmation'**
+  String get checkoutAwaitingCook;
+
+  /// No description provided for @checkoutViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View order details'**
+  String get checkoutViewDetails;
+
+  /// No description provided for @checkoutBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get checkoutBackHome;
+
+  /// No description provided for @checkoutMissingOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t find this order.'**
+  String get checkoutMissingOrder;
+
+  /// No description provided for @checkoutScheduledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested time'**
+  String get checkoutScheduledFor;
+
+  /// No description provided for @checkoutDeliveryFeeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup is free. Delivery is 15 EGP.'**
+  String get checkoutDeliveryFeeNote;
+
+  /// No description provided for @checkoutReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get checkoutReceiptTitle;
+
+  /// No description provided for @checkoutEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dish to your cart before checking out.'**
+  String get checkoutEmptyBody;
+
+  /// No description provided for @checkoutLoadTestCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Load test cart'**
+  String get checkoutLoadTestCart;
+
+  /// No description provided for @checkoutSandboxMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test mode'**
+  String get checkoutSandboxMode;
+
+  /// No description provided for @checkoutSandboxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This uses Paymob’s test gateway. No real money is charged.'**
+  String get checkoutSandboxBody;
+
+  /// No description provided for @checkoutTestCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paymob test card'**
+  String get checkoutTestCardLabel;
+
+  /// No description provided for @checkoutCopyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy test card number'**
+  String get checkoutCopyCard;
+
+  /// No description provided for @checkoutTestCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry: 12/30 · CVV: 123'**
+  String get checkoutTestCardDetails;
+
+  /// No description provided for @cardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get cardNumber;
+
+  /// No description provided for @cardHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on card'**
+  String get cardHolder;
+
+  /// No description provided for @cardHolderPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR NAME'**
+  String get cardHolderPlaceholder;
+
+  /// No description provided for @cardExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date (MM/YY)'**
+  String get cardExpiry;
+
+  /// No description provided for @cardExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get cardExpires;
+
+  /// No description provided for @cardCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// No description provided for @cardNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid card number.'**
+  String get cardNumberInvalid;
+
+  /// No description provided for @cardHolderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name on your card.'**
+  String get cardHolderRequired;
+
+  /// No description provided for @cardExpiryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid future expiry date.'**
+  String get cardExpiryInvalid;
+
+  /// No description provided for @cardCvvInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the security code on your card.'**
+  String get cardCvvInvalid;
+
+  /// No description provided for @cardPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your secure payment…'**
+  String get cardPreparing;
+
+  /// No description provided for @cardPrepareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t prepare card payment. Please try again.'**
+  String get cardPrepareFailed;
+
+  /// No description provided for @cardRetryPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare card payment'**
+  String get cardRetryPrepare;
+
+  /// No description provided for @cardCheckStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check payment status'**
+  String get cardCheckStatus;
+
+  /// No description provided for @cardConfirmationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is awaiting confirmation. Check its status before trying another payment.'**
+  String get cardConfirmationPending;
+
+  /// No description provided for @cardSecurityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card details are sent directly to Paymob.'**
+  String get cardSecurityNote;
+
+  /// No description provided for @cardSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment session has expired. Prepare a new session to continue.'**
+  String get cardSessionExpired;
+
+  /// No description provided for @cardBankVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank verification'**
+  String get cardBankVerification;
+
+  /// No description provided for @cardBankVerificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your bank’s verification, then return to check your payment.'**
+  String get cardBankVerificationHint;
+
+  /// No description provided for @cardBankLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load bank verification. Return to check your payment status.'**
+  String get cardBankLoadFailed;
+
+  /// No description provided for @cardPaymentReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment was received, but the order needs review. Please do not pay again.'**
+  String get cardPaymentReview;
+
+  /// No description provided for @homeBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabkha • طبخة'**
+  String get homeBrand;
+
+  /// No description provided for @homeSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get homeSearchTooltip;
+
+  /// No description provided for @homeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, showing saved menus'**
+  String get homeOffline;
+
+  /// No description provided for @homeLocationCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location'**
+  String get homeLocationCurrent;
+
+  /// No description provided for @homeLocationDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo (default)'**
+  String get homeLocationDefault;
+
+  /// No description provided for @homeLocationTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my location'**
+  String get homeLocationTooltip;
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// No description provided for @homeCartTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Cart, empty} =1{Cart, 1 item} other{Cart, {count} items}}'**
+  String homeCartTooltip(int count);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeGreetingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get homeGreetingNoName;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you craving today?'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search dishes or cooks'**
+  String get homeSearchHint;
+
+  /// No description provided for @homeAllFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'All filters'**
+  String get homeAllFilters;
+
+  /// No description provided for @homeFilterDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet'**
+  String get homeFilterDiet;
+
+  /// No description provided for @homeFilterAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergens'**
+  String get homeFilterAllergens;
+
+  /// No description provided for @homeFilterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get homeFilterPrice;
+
+  /// No description provided for @homeFilterRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get homeFilterRating;
+
+  /// No description provided for @homeFilterDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get homeFilterDistance;
+
+  /// No description provided for @homeAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get homeAny;
+
+  /// No description provided for @homeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get homeDone;
+
+  /// No description provided for @homeClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get homeClearFilters;
+
+  /// No description provided for @homeAvoidOne.
+  ///
+  /// In en, this message translates to:
+  /// **'No {allergen}'**
+  String homeAvoidOne(String allergen);
+
+  /// No description provided for @homeAvoidMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{Avoiding {count}}}'**
+  String homeAvoidMany(int count);
+
+  /// No description provided for @homeAvoidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide dishes that contain:'**
+  String get homeAvoidHint;
+
+  /// No description provided for @homePriceUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {price} EGP'**
+  String homePriceUpTo(String price);
+
+  /// No description provided for @homeRatingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating}★ & up'**
+  String homeRatingAtLeast(String rating);
+
+  /// No description provided for @homeDistanceWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {km} km'**
+  String homeDistanceWithin(String km);
+
+  /// No description provided for @homeDietHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get homeDietHealthy;
+
+  /// No description provided for @homeDietVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get homeDietVegetarian;
+
+  /// No description provided for @homeDietVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get homeDietVegan;
+
+  /// No description provided for @homeDietSpicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get homeDietSpicy;
+
+  /// No description provided for @homeDietLowCarb.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-carb'**
+  String get homeDietLowCarb;
+
+  /// No description provided for @homeAllergenGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get homeAllergenGluten;
+
+  /// No description provided for @homeAllergenDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy'**
+  String get homeAllergenDairy;
+
+  /// No description provided for @homeAllergenNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts'**
+  String get homeAllergenNuts;
+
+  /// No description provided for @homeAllergenEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get homeAllergenEggs;
+
+  /// No description provided for @homeAllergenSeafood.
+  ///
+  /// In en, this message translates to:
+  /// **'Seafood'**
+  String get homeAllergenSeafood;
+
+  /// No description provided for @homeAllergenSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy'**
+  String get homeAllergenSoy;
+
+  /// No description provided for @homeAllergenSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame'**
+  String get homeAllergenSesame;
+
+  /// No description provided for @homeForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For You'**
+  String get homeForYou;
+
+  /// No description provided for @homeForYouEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No picks yet'**
+  String get homeForYouEmptyTitle;
+
+  /// No description provided for @homeForYouEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order a few meals and we\'ll suggest dishes you\'ll love.'**
+  String get homeForYouEmptyBody;
+
+  /// No description provided for @homePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} EGP'**
+  String homePrice(String price);
+
+  /// No description provided for @homeCooksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified cooks near you'**
+  String get homeCooksTitle;
+
+  /// No description provided for @homeCooksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest first • Kitchen-tested hygiene'**
+  String get homeCooksSubtitle;
+
+  /// No description provided for @homeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get homeVerified;
+
+  /// No description provided for @homeNewCook.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get homeNewCook;
+
+  /// No description provided for @homeRating.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} ({count})'**
+  String homeRating(String rating, int count);
+
+  /// No description provided for @homeRatingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} from {count} reviews'**
+  String homeRatingLabel(String rating, int count);
+
+  /// No description provided for @homeDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String homeDistanceKm(String km);
+
+  /// No description provided for @homeCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Up to 1 order a day} other{Up to {count} orders a day}}'**
+  String homeCapacity(int count);
+
+  /// No description provided for @homeLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading cooks near you'**
+  String get homeLoading;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified cooks nearby'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try expanding your delivery radius'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeEmptyFilteredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No cooks match these filters. Try clearing some.'**
+  String get homeEmptyFilteredBody;
+
+  /// No description provided for @homeWidenDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Widen distance'**
+  String get homeWidenDistance;
+
+  /// No description provided for @homeErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get homeErrorTitle;
+
+  /// No description provided for @homeErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load fresh kitchen listings'**
+  String get homeErrorBody;
+
+  /// No description provided for @homeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get homeRetry;
+
+  /// No description provided for @cookProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook Profile'**
+  String get cookProfileTitle;
+
+  /// No description provided for @dishDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish details'**
+  String get dishDetailsTitle;
+
+  /// No description provided for @cookReviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String cookReviewsCount(int count);
+
+  /// No description provided for @cookDistanceAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String cookDistanceAway(String km);
+
+  /// No description provided for @cookAcceptingOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting orders'**
+  String get cookAcceptingOrders;
+
+  /// No description provided for @cookClosedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for today'**
+  String get cookClosedToday;
+
+  /// No description provided for @cookCapacityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily capacity'**
+  String get cookCapacityTitle;
+
+  /// No description provided for @cookCapacityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked fresh daily in limited portions'**
+  String get cookCapacityBody;
+
+  /// No description provided for @cookDeadlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order deadline'**
+  String get cookDeadlineTitle;
+
+  /// No description provided for @cookDeadlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Order before {time}'**
+  String cookDeadlineBody(String time);
+
+  /// No description provided for @cookClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for today, order tomorrow'**
+  String get cookClosedBody;
+
+  /// No description provided for @cookDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery & pickup'**
+  String get cookDeliveryTitle;
+
+  /// No description provided for @cookDeliveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pickup or delivery at checkout'**
+  String get cookDeliveryBody;
+
+  /// No description provided for @cookSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI review summary'**
+  String get cookSummaryTitle;
+
+  /// No description provided for @cookSummaryFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{From 1 verified order} other{From {count} verified orders}}'**
+  String cookSummaryFrom(int count);
+
+  /// No description provided for @cookNoSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary yet'**
+  String get cookNoSummaryTitle;
+
+  /// No description provided for @cookNoSummaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll summarize reviews once a few customers have rated this kitchen.'**
+  String get cookNoSummaryBody;
+
+  /// No description provided for @cookTabMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get cookTabMenu;
+
+  /// No description provided for @cookTabReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get cookTabReviews;
+
+  /// No description provided for @cookTabAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get cookTabAbout;
+
+  /// No description provided for @cookMenuEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No dishes available today'**
+  String get cookMenuEmptyTitle;
+
+  /// No description provided for @cookMenuEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back tomorrow.'**
+  String get cookMenuEmptyBody;
+
+  /// No description provided for @cookAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {dish} to cart'**
+  String cookAddToCart(String dish);
+
+  /// No description provided for @cookAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{dish} added to cart'**
+  String cookAdded(String dish);
+
+  /// No description provided for @cookAddLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the limit for this dish'**
+  String get cookAddLimit;
+
+  /// No description provided for @cookAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add this dish. Please try again.'**
+  String get cookAddFailed;
+
+  /// No description provided for @cookContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {allergen}'**
+  String cookContains(String allergen);
+
+  /// No description provided for @cookReviewsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get cookReviewsEmptyTitle;
+
+  /// No description provided for @cookReviewsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to order and rate this kitchen.'**
+  String get cookReviewsEmptyBody;
+
+  /// No description provided for @cookReviewsError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load reviews.'**
+  String get cookReviewsError;
+
+  /// No description provided for @cookCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get cookCustomer;
+
+  /// No description provided for @cookStarsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String cookStarsLabel(int rating);
+
+  /// No description provided for @cookAboutBio.
+  ///
+  /// In en, this message translates to:
+  /// **'About the kitchen'**
+  String get cookAboutBio;
+
+  /// No description provided for @cookAboutAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen location'**
+  String get cookAboutAddress;
+
+  /// No description provided for @cookAboutVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen verified by Tabkha'**
+  String get cookAboutVerified;
+
+  /// No description provided for @cookAboutPledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Took the Tabkha hygiene pledge'**
+  String get cookAboutPledge;
+
+  /// No description provided for @cookViewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'View cart'**
+  String get cookViewCart;
+
+  /// No description provided for @cookViewCartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{View cart, 1 item, {total}} other{View cart, {count} items, {total}}}'**
+  String cookViewCartLabel(int count, String total);
+
+  /// No description provided for @cookUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen unavailable'**
+  String get cookUnavailableTitle;
+
+  /// No description provided for @cookUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This kitchen isn\'t taking orders on Tabkha right now.'**
+  String get cookUnavailableBody;
+
+  /// No description provided for @cookBrowseCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cooks'**
+  String get cookBrowseCooks;
+
+  /// No description provided for @cookErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this kitchen'**
+  String get cookErrorBody;
+
+  /// No description provided for @cookLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading kitchen'**
+  String get cookLoading;
+
+  /// No description provided for @cookTabWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String cookTabWithCount(String label, int count);
+
+  /// No description provided for @dishServingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String dishServingsCount(int count);
+
+  /// No description provided for @dishOpenCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {kitchen}'**
+  String dishOpenCook(String kitchen);
+
+  /// No description provided for @dishTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get dishTags;
+
+  /// No description provided for @dishAllergenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergen notice'**
+  String get dishAllergenTitle;
+
+  /// No description provided for @dishAllergenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Always check allergens before ordering. Prepared in a home kitchen.'**
+  String get dishAllergenBody;
+
+  /// No description provided for @dishNoAllergens.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook listed no allergens.'**
+  String get dishNoAllergens;
+
+  /// No description provided for @dishAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart • {total}'**
+  String dishAddToCart(String total);
+
+  /// No description provided for @dishSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out for today'**
+  String get dishSoldOut;
+
+  /// No description provided for @dishDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get dishDecrease;
+
+  /// No description provided for @dishIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get dishIncrease;
+
+  /// No description provided for @dishQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {count}'**
+  String dishQuantity(int count);
+
+  /// No description provided for @dishAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{dish} added to cart} other{{count} × {dish} added to cart}}'**
+  String dishAdded(int count, String dish);
+
+  /// No description provided for @dishUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish unavailable'**
+  String get dishUnavailableTitle;
+
+  /// No description provided for @dishUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This dish isn\'t available to order right now.'**
+  String get dishUnavailableBody;
+
+  /// No description provided for @dishErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this dish'**
+  String get dishErrorBody;
+
+  /// No description provided for @dishLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading dish'**
+  String get dishLoading;
+
+  /// No description provided for @adminBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabkha Admin'**
+  String get adminBrand;
+
+  /// No description provided for @adminNavApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get adminNavApplications;
+
+  /// No description provided for @adminNavVendors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get adminNavVendors;
+
+  /// No description provided for @adminNavPromoCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo codes'**
+  String get adminNavPromoCodes;
+
+  /// No description provided for @adminQueueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review home kitchens and food safety details'**
+  String get adminQueueSubtitle;
+
+  /// No description provided for @adminSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search applicant or kitchen name'**
+  String get adminSearchHint;
+
+  /// No description provided for @adminTabPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get adminTabPending;
+
+  /// No description provided for @adminTabApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminTabApproved;
+
+  /// No description provided for @adminTabRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get adminTabRejected;
+
+  /// No description provided for @adminStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get adminStatusPending;
+
+  /// No description provided for @adminStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminStatusVerified;
+
+  /// No description provided for @adminStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get adminStatusRejected;
+
+  /// No description provided for @adminStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminStatusSuspended;
+
+  /// No description provided for @adminDishCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No dishes yet} =1{1 dish} other{{count} dishes}}'**
+  String adminDishCount(int count);
+
+  /// No description provided for @adminIdUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'ID uploaded'**
+  String get adminIdUploaded;
+
+  /// No description provided for @adminIdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No ID photo'**
+  String get adminIdMissing;
+
+  /// No description provided for @adminUnknownApplicant.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown applicant'**
+  String get adminUnknownApplicant;
+
+  /// No description provided for @adminEmptyPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending applications'**
+  String get adminEmptyPendingTitle;
+
+  /// No description provided for @adminEmptyPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up! Every kitchen submission has been reviewed.'**
+  String get adminEmptyPendingBody;
+
+  /// No description provided for @adminViewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'View approved kitchens'**
+  String get adminViewApproved;
+
+  /// No description provided for @adminEmptyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved kitchens yet'**
+  String get adminEmptyApproved;
+
+  /// No description provided for @adminEmptyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'No rejected applications'**
+  String get adminEmptyRejected;
+
+  /// No description provided for @adminNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications match “{query}”'**
+  String adminNoResults(String query);
+
+  /// No description provided for @adminErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load applications'**
+  String get adminErrorBody;
+
+  /// No description provided for @adminLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading applications'**
+  String get adminLoading;
+
+  /// No description provided for @adminReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application review'**
+  String get adminReviewTitle;
+
+  /// No description provided for @adminApplicant.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicant details'**
+  String get adminApplicant;
+
+  /// No description provided for @adminKitchenAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen address'**
+  String get adminKitchenAddress;
+
+  /// No description provided for @adminIdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get adminIdTitle;
+
+  /// No description provided for @adminIdPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private document'**
+  String get adminIdPrivate;
+
+  /// No description provided for @adminIdTapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to reveal the ID photo'**
+  String get adminIdTapToReveal;
+
+  /// No description provided for @adminIdHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide ID photo'**
+  String get adminIdHide;
+
+  /// No description provided for @adminIdUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo unavailable'**
+  String get adminIdUnavailable;
+
+  /// No description provided for @adminIdUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It could not be loaded. Ask the cook to upload it again if needed.'**
+  String get adminIdUnavailableBody;
+
+  /// No description provided for @adminIdNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No ID photo uploaded'**
+  String get adminIdNone;
+
+  /// No description provided for @adminKitchenPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen photos'**
+  String get adminKitchenPhotos;
+
+  /// No description provided for @adminNoKitchenPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No kitchen photos uploaded'**
+  String get adminNoKitchenPhotos;
+
+  /// No description provided for @adminPledgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hygiene pledge'**
+  String get adminPledgeTitle;
+
+  /// No description provided for @adminPledgeSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook accepted the hygiene pledge'**
+  String get adminPledgeSigned;
+
+  /// No description provided for @adminPledgeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook has not accepted the hygiene pledge'**
+  String get adminPledgeMissing;
+
+  /// No description provided for @adminReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required if rejecting)'**
+  String get adminReasonLabel;
+
+  /// No description provided for @adminReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The ID photo is blurry. Please upload a clear photo.'**
+  String get adminReasonHint;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminReject;
+
+  /// No description provided for @adminCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get adminCancel;
+
+  /// No description provided for @adminApproveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {kitchen}?'**
+  String adminApproveConfirmTitle(String kitchen);
+
+  /// No description provided for @adminApproveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen and its dishes become visible to customers, and the cook is notified.'**
+  String get adminApproveConfirmBody;
+
+  /// No description provided for @adminRejectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {kitchen}?'**
+  String adminRejectConfirmTitle(String kitchen);
+
+  /// No description provided for @adminRejectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook is notified with your reason and can resubmit.'**
+  String get adminRejectConfirmBody;
+
+  /// No description provided for @adminApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} approved'**
+  String adminApproved(String kitchen);
+
+  /// No description provided for @adminRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} rejected'**
+  String adminRejected(String kitchen);
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the decision. Please try again.'**
+  String get adminActionFailed;
+
+  /// No description provided for @adminRejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection reason'**
+  String get adminRejectionReason;
+
+  /// No description provided for @adminNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application not found'**
+  String get adminNotFoundTitle;
+
+  /// No description provided for @adminNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed.'**
+  String get adminNotFoundBody;
+
+  /// No description provided for @adminBackToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to applications'**
+  String get adminBackToQueue;
+
+  /// No description provided for @adminReviewError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this application'**
+  String get adminReviewError;
+
+  /// No description provided for @adminVendorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get adminVendorsTitle;
+
+  /// No description provided for @adminVendorsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home cooks on Tabkha'**
+  String get adminVendorsSubtitle;
+
+  /// No description provided for @adminActiveCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active cook} other{{count} active cooks}}'**
+  String adminActiveCooks(int count);
+
+  /// No description provided for @adminVendorsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search vendors by name or area'**
+  String get adminVendorsSearchHint;
+
+  /// No description provided for @adminTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminTabAll;
+
+  /// No description provided for @adminTabVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get adminTabVerified;
+
+  /// No description provided for @adminTabSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get adminTabSuspended;
+
+  /// No description provided for @adminVendorsEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendors yet'**
+  String get adminVendorsEmptyAll;
+
+  /// No description provided for @adminVendorsEmptyVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified kitchens'**
+  String get adminVendorsEmptyVerified;
+
+  /// No description provided for @adminVendorsEmptySuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'No suspended kitchens'**
+  String get adminVendorsEmptySuspended;
+
+  /// No description provided for @adminVendorsNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendors match “{query}”'**
+  String adminVendorsNoResults(String query);
+
+  /// No description provided for @adminVendorsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load vendors'**
+  String get adminVendorsError;
+
+  /// No description provided for @adminVendorsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading vendors'**
+  String get adminVendorsLoading;
+
+  /// No description provided for @adminCookId.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook ID: {id}'**
+  String adminCookId(String id);
+
+  /// No description provided for @adminRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get adminRating;
+
+  /// No description provided for @adminCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get adminCapacity;
+
+  /// No description provided for @adminCutoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cutoff'**
+  String get adminCutoff;
+
+  /// No description provided for @adminShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details for {kitchen}'**
+  String adminShowDetails(String kitchen);
+
+  /// No description provided for @adminHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details for {kitchen}'**
+  String adminHideDetails(String kitchen);
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend kitchen'**
+  String get adminSuspend;
+
+  /// No description provided for @adminReinstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate kitchen'**
+  String get adminReinstate;
+
+  /// No description provided for @adminSuspendConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {kitchen}?'**
+  String adminSuspendConfirmTitle(String kitchen);
+
+  /// No description provided for @adminSuspendConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.'**
+  String get adminSuspendConfirmBody;
+
+  /// No description provided for @adminReinstateConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate {kitchen}?'**
+  String adminReinstateConfirmTitle(String kitchen);
+
+  /// No description provided for @adminReinstateConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Her kitchen and dishes become visible to customers again and she is notified.'**
+  String get adminReinstateConfirmBody;
+
+  /// No description provided for @adminSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} suspended'**
+  String adminSuspended(String kitchen);
+
+  /// No description provided for @adminReinstated.
+  ///
+  /// In en, this message translates to:
+  /// **'{kitchen} reinstated'**
+  String adminReinstated(String kitchen);
+
+  /// No description provided for @adminPromoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount vouchers for Tabkha customers'**
+  String get adminPromoSubtitle;
+
+  /// No description provided for @adminPromoCreateTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Create promo code'**
+  String get adminPromoCreateTooltip;
+
+  /// No description provided for @adminPromoLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live vouchers'**
+  String get adminPromoLive;
+
+  /// No description provided for @adminPromoOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total} total'**
+  String adminPromoOfTotal(int total);
+
+  /// No description provided for @adminPromoRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get adminPromoRedeemed;
+
+  /// No description provided for @adminPromoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'orders'**
+  String get adminPromoOrders;
+
+  /// No description provided for @adminPromoSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code'**
+  String get adminPromoSearchHint;
+
+  /// No description provided for @adminPromoFilterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminPromoFilterActive;
+
+  /// No description provided for @adminPromoFilterInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminPromoFilterInactive;
+
+  /// No description provided for @adminPromoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get adminPromoActive;
+
+  /// No description provided for @adminPromoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminPromoInactive;
+
+  /// No description provided for @adminPromoExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhausted'**
+  String get adminPromoExhausted;
+
+  /// No description provided for @adminPromoPercentOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String adminPromoPercentOff(int percent);
+
+  /// No description provided for @adminPromoUsesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses left: {left} of {max}'**
+  String adminPromoUsesLeft(int left, int max);
+
+  /// No description provided for @adminPromoRedeemedPct.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% redeemed'**
+  String adminPromoRedeemedPct(int percent);
+
+  /// No description provided for @adminPromoToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} active'**
+  String adminPromoToggleLabel(String code);
+
+  /// No description provided for @adminPromoEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {code}'**
+  String adminPromoEdit(String code);
+
+  /// No description provided for @adminPromoEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No promo codes yet'**
+  String get adminPromoEmptyTitle;
+
+  /// No description provided for @adminPromoEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first discount voucher to welcome new customers.'**
+  String get adminPromoEmptyBody;
+
+  /// No description provided for @adminPromoCreateVoucher.
+  ///
+  /// In en, this message translates to:
+  /// **'Create voucher'**
+  String get adminPromoCreateVoucher;
+
+  /// No description provided for @adminPromoEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No codes in this list'**
+  String get adminPromoEmptyFilter;
+
+  /// No description provided for @adminPromoNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No codes match “{query}”'**
+  String adminPromoNoResults(String query);
+
+  /// No description provided for @adminPromoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load promo codes'**
+  String get adminPromoError;
+
+  /// No description provided for @adminPromoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading promo codes'**
+  String get adminPromoLoading;
+
+  /// No description provided for @adminPromoCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create promo code'**
+  String get adminPromoCreateTitle;
+
+  /// No description provided for @adminPromoCreateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a discount voucher'**
+  String get adminPromoCreateSubtitle;
+
+  /// No description provided for @adminPromoEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The code itself can\'t be changed.'**
+  String get adminPromoEditSubtitle;
+
+  /// No description provided for @adminPromoCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code'**
+  String get adminPromoCodeLabel;
+
+  /// No description provided for @adminPromoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. SUMMER20'**
+  String get adminPromoCodeHint;
+
+  /// No description provided for @adminPromoPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount percent'**
+  String get adminPromoPercentLabel;
+
+  /// No description provided for @adminPromoPercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1–100'**
+  String get adminPromoPercentHint;
+
+  /// No description provided for @adminPromoMaxUsesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum uses'**
+  String get adminPromoMaxUsesLabel;
+
+  /// No description provided for @adminPromoMaxUsesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 150'**
+  String get adminPromoMaxUsesHint;
+
+  /// No description provided for @adminPromoUsedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Used so far: {count}'**
+  String adminPromoUsedSoFar(int count);
+
+  /// No description provided for @adminPromoCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create code'**
+  String get adminPromoCreateButton;
+
+  /// No description provided for @adminPromoSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get adminPromoSave;
+
+  /// No description provided for @adminPromoErrCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get adminPromoErrCodeRequired;
+
+  /// No description provided for @adminPromoErrCodeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–20 letters or digits, no spaces'**
+  String get adminPromoErrCodeFormat;
+
+  /// No description provided for @adminPromoErrCodeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This code already exists'**
+  String get adminPromoErrCodeTaken;
+
+  /// No description provided for @adminPromoErrPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100'**
+  String get adminPromoErrPercent;
+
+  /// No description provided for @adminPromoErrMaxUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 100,000'**
+  String get adminPromoErrMaxUses;
+
+  /// No description provided for @adminPromoErrBelowUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be less than the {count} uses so far'**
+  String adminPromoErrBelowUsed(int count);
+
+  /// No description provided for @adminPromoCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} created'**
+  String adminPromoCreated(String code);
+
+  /// No description provided for @adminPromoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} saved'**
+  String adminPromoSaved(String code);
+
+  /// No description provided for @adminPromoActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} activated'**
+  String adminPromoActivated(String code);
+
+  /// No description provided for @adminPromoDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} deactivated'**
+  String adminPromoDeactivated(String code);
+
+  /// No description provided for @cookOrdersKitchenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'TABKHA KITCHEN'**
+  String get cookOrdersKitchenLabel;
+
+  /// No description provided for @cookOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get cookOrdersTitle;
+
+  /// No description provided for @cookOrdersDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get cookOrdersDishes;
+
+  /// No description provided for @cookOrdersVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified kitchen'**
+  String get cookOrdersVerified;
+
+  /// No description provided for @cookOrdersNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get cookOrdersNew;
+
+  /// No description provided for @cookOrdersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get cookOrdersActive;
+
+  /// No description provided for @cookOrdersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cookOrdersDone;
+
+  /// No description provided for @cookOrdersNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh homestyle request! Review the order to accept it or decline.'**
+  String get cookOrdersNewHint;
+
+  /// No description provided for @cookOrdersEmptyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'No new orders yet'**
+  String get cookOrdersEmptyNew;
+
+  /// No description provided for @cookOrdersEmptyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No active orders'**
+  String get cookOrdersEmptyActive;
+
+  /// No description provided for @cookOrdersEmptyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished orders yet'**
+  String get cookOrdersEmptyDone;
+
+  /// No description provided for @cookOrdersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders appear here automatically as your kitchen receives and completes them.'**
+  String get cookOrdersEmptyHint;
+
+  /// No description provided for @cookOrdersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load live orders. Check your connection and try again.'**
+  String get cookOrdersLoadError;
+
+  /// No description provided for @cookOrdersRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get cookOrdersRetry;
+
+  /// No description provided for @cookOrdersViewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'View orders'**
+  String get cookOrdersViewOrders;
+
+  /// No description provided for @cookOrdersAddDish.
+  ///
+  /// In en, this message translates to:
+  /// **'Add dish'**
+  String get cookOrdersAddDish;
+
+  /// No description provided for @cookOrdersGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String cookOrdersGreeting(String name);
+
+  /// No description provided for @cookOrdersWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new orders waiting} =1{1 new order waiting} other{{count} new orders waiting}}'**
+  String cookOrdersWaiting(int count);
+
+  /// No description provided for @cookOrdersActiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No orders in progress} =1{1 order in progress} other{{count} orders in progress}}'**
+  String cookOrdersActiveCount(int count);
+
+  /// No description provided for @cookOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{id}'**
+  String cookOrderNumber(String id);
+
+  /// No description provided for @cookOrderDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get cookOrderDetailsTitle;
+
+  /// No description provided for @cookOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get cookOrderPlaced;
+
+  /// No description provided for @cookOrderAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get cookOrderAccepted;
+
+  /// No description provided for @cookOrderPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get cookOrderPreparing;
+
+  /// No description provided for @cookOrderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get cookOrderReady;
+
+  /// No description provided for @cookOrderOutForDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get cookOrderOutForDelivery;
+
+  /// No description provided for @cookOrderPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get cookOrderPickedUp;
+
+  /// No description provided for @cookOrderDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get cookOrderDelivered;
+
+  /// No description provided for @cookOrderRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get cookOrderRated;
+
+  /// No description provided for @cookOrderRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get cookOrderRejected;
+
+  /// No description provided for @cookOrderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cookOrderCancelled;
+
+  /// No description provided for @cookOrderAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept order'**
+  String get cookOrderAccept;
+
+  /// No description provided for @cookOrderReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject order'**
+  String get cookOrderReject;
+
+  /// No description provided for @cookOrderStartPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start preparing'**
+  String get cookOrderStartPreparing;
+
+  /// No description provided for @cookOrderMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready'**
+  String get cookOrderMarkReady;
+
+  /// No description provided for @cookOrderDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Out for delivery'**
+  String get cookOrderDispatch;
+
+  /// No description provided for @cookOrderPickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark picked up'**
+  String get cookOrderPickUp;
+
+  /// No description provided for @cookOrderMarkDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark delivered'**
+  String get cookOrderMarkDelivered;
+
+  /// No description provided for @cookOrderUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating order…'**
+  String get cookOrderUpdating;
+
+  /// No description provided for @cookOrderNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the order. Check your connection, then try the action again.'**
+  String get cookOrderNetworkError;
+
+  /// No description provided for @cookOrderStaleError.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has changed. Check its latest status before trying again.'**
+  String get cookOrderStaleError;
+
+  /// No description provided for @cookOrderPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'A verified kitchen account is required to manage these orders.'**
+  String get cookOrderPermissionError;
+
+  /// No description provided for @cookOrderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found or is unavailable to your kitchen.'**
+  String get cookOrderMissing;
+
+  /// No description provided for @cookOrderUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the order. Please try again.'**
+  String get cookOrderUpdateError;
+
+  /// No description provided for @cookOrderRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject order #{id}?'**
+  String cookOrderRejectTitle(String id);
+
+  /// No description provided for @cookOrderRejectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order will be marked as rejected. You cannot undo this action.'**
+  String get cookOrderRejectBody;
+
+  /// No description provided for @cookOrderRejectCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejecting this order does not automatically refund its card payment.'**
+  String get cookOrderRejectCardNote;
+
+  /// No description provided for @cookOrderKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep order'**
+  String get cookOrderKeep;
+
+  /// No description provided for @cookOrderDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivers'**
+  String get cookOrderDelivery;
+
+  /// No description provided for @cookOrderPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer pickup'**
+  String get cookOrderPickup;
+
+  /// No description provided for @cookOrderCardPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid online'**
+  String get cookOrderCardPayment;
+
+  /// No description provided for @cookOrderCashPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on handoff'**
+  String get cookOrderCashPayment;
+
+  /// No description provided for @cookOrderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Order total'**
+  String get cookOrderTotal;
+
+  /// No description provided for @cookOrderViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get cookOrderViewDetails;
+
+  /// No description provided for @cookOrderItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered dishes'**
+  String get cookOrderItemsTitle;
+
+  /// No description provided for @cookOrderSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Items subtotal'**
+  String get cookOrderSubtotal;
+
+  /// No description provided for @cookOrderPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code: {code}'**
+  String cookOrderPromo(String code);
+
+  /// No description provided for @cookOrderCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform commission'**
+  String get cookOrderCommission;
+
+  /// No description provided for @cookOrderTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation timeline'**
+  String get cookOrderTimeline;
+
+  /// No description provided for @cookOrderFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is finished. No further actions are available.'**
+  String get cookOrderFinished;
+
+  /// No description provided for @trackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order tracking'**
+  String get trackingTitle;
+
+  /// No description provided for @trackingTrackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get trackingTrackOrder;
+
+  /// No description provided for @trackingUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates automatically'**
+  String get trackingUpdates;
+
+  /// No description provided for @trackingLargeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text enabled'**
+  String get trackingLargeText;
+
+  /// No description provided for @trackingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get trackingDetails;
+
+  /// No description provided for @trackingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook delivery'**
+  String get trackingDelivery;
+
+  /// No description provided for @trackingPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup from the kitchen'**
+  String get trackingPickup;
+
+  /// No description provided for @trackingPaidOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid online'**
+  String get trackingPaidOnline;
+
+  /// No description provided for @trackingCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on handoff'**
+  String get trackingCash;
+
+  /// No description provided for @trackingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get trackingTotal;
+
+  /// No description provided for @trackingCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cancel only before the kitchen accepts your order.'**
+  String get trackingCancelHint;
+
+  /// No description provided for @trackingFindCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse kitchens'**
+  String get trackingFindCooks;
+
+  /// No description provided for @trackingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was not found or is unavailable to your account.'**
+  String get trackingUnavailable;
+
+  /// No description provided for @trackingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your order. Check your connection and try again.'**
+  String get trackingLoadError;
+
+  /// No description provided for @trackingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get trackingRetry;
+
+  /// No description provided for @trackingBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get trackingBackHome;
+
+  /// No description provided for @trackingCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get trackingCancelTitle;
+
+  /// No description provided for @trackingCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll cancel your order if the kitchen hasn’t accepted it yet. This cannot be undone.'**
+  String get trackingCancelBody;
+
+  /// No description provided for @trackingCardRefundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling or rejecting an order does not automatically refund its card payment.'**
+  String get trackingCardRefundNote;
+
+  /// No description provided for @trackingKeepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my order'**
+  String get trackingKeepOrder;
+
+  /// No description provided for @trackingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get trackingCancel;
+
+  /// No description provided for @trackingCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get trackingCancelling;
+
+  /// No description provided for @trackingNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Check your connection, then try again.'**
+  String get trackingNetworkError;
+
+  /// No description provided for @trackingStaleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has changed. Cancellation is available only before the kitchen accepts it.'**
+  String get trackingStaleError;
+
+  /// No description provided for @trackingCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel your order. Please try again.'**
+  String get trackingCancelError;
+
+  /// No description provided for @trackingKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen'**
+  String get trackingKitchen;
+
+  /// No description provided for @trackingViewKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'View kitchen'**
+  String get trackingViewKitchen;
+
+  /// No description provided for @trackingPlacedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is waiting for the kitchen to accept it.'**
+  String get trackingPlacedHint;
+
+  /// No description provided for @trackingAcceptedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen has accepted your order.'**
+  String get trackingAcceptedHint;
+
+  /// No description provided for @trackingPreparingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen is preparing your meal.'**
+  String get trackingPreparingHint;
+
+  /// No description provided for @trackingReadyPickupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready to collect from the kitchen.'**
+  String get trackingReadyPickupHint;
+
+  /// No description provided for @trackingReadyDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal is ready and waiting to leave the kitchen.'**
+  String get trackingReadyDeliveryHint;
+
+  /// No description provided for @trackingDeliveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is on its way to you.'**
+  String get trackingDeliveryHint;
+
+  /// No description provided for @trackingPickedUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been collected from the kitchen.'**
+  String get trackingPickedUpHint;
+
+  /// No description provided for @trackingDeliveredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is complete. Thank you for choosing home cooking.'**
+  String get trackingDeliveredHint;
+
+  /// No description provided for @trackingRejectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kitchen could not accept this order.'**
+  String get trackingRejectedHint;
+
+  /// No description provided for @trackingCancelledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has been cancelled.'**
+  String get trackingCancelledHint;
+
+  /// No description provided for @trackingRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not accepted'**
+  String get trackingRejectedTitle;
+
+  /// No description provided for @trackingEnjoyMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your meal!'**
+  String get trackingEnjoyMeal;
+
+  /// No description provided for @trackingDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered at {time}'**
+  String trackingDeliveredAt(String time);
+
+  /// No description provided for @trackingNoCashDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No cash payment is due for this order.'**
+  String get trackingNoCashDue;
+
+  /// No description provided for @trackingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Order history'**
+  String get trackingHistory;
+
+  /// No description provided for @trackingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Order progress'**
+  String get trackingProgress;
+
+  /// No description provided for @trackingCurrentStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current stage'**
+  String get trackingCurrentStage;
+
+  /// No description provided for @trackingActiveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your active orders.'**
+  String get trackingActiveLoadError;
+
+  /// No description provided for @trackingActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active order'**
+  String get trackingActiveTitle;
+
+  /// No description provided for @mockCheckoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo checkout'**
+  String get mockCheckoutTitle;
+
+  /// No description provided for @mockCheckoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders are saved on this device only. Cash and card payments are simulated; no money is taken.'**
+  String get mockCheckoutBody;
+
+  /// No description provided for @mockReloadOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload sample orders'**
+  String get mockReloadOrders;
+
+  /// No description provided for @mockReloadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample orders reloaded. Your other orders were kept.'**
+  String get mockReloadSuccess;
+
+  /// No description provided for @mockReloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reload sample orders. Please try again.'**
+  String get mockReloadError;
+
+  /// No description provided for @cookOrderAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'The order request could not be authenticated. Sign in again and retry.'**
+  String get cookOrderAuthError;
+
+  /// No description provided for @cookOrderActionPermissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.'**
+  String get cookOrderActionPermissionError;
+
+  /// No description provided for @homeDietDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Desserts'**
+  String get homeDietDessert;
+
+  /// No description provided for @homePersonalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize'**
+  String get homePersonalize;
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersTitle;
+
+  /// No description provided for @filtersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None active} =1{1 active} other{{count} active}}'**
+  String filtersActive(int count);
+
+  /// No description provided for @filtersReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filtersReset;
+
+  /// No description provided for @filtersExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude allergens'**
+  String get filtersExclude;
+
+  /// No description provided for @filtersExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 excluded} other{{count} excluded}}'**
+  String filtersExcluded(int count);
+
+  /// No description provided for @filtersPriceAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any price'**
+  String get filtersPriceAny;
+
+  /// No description provided for @filtersPriceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} EGP'**
+  String filtersPriceFrom(String min);
+
+  /// No description provided for @filtersPriceBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} EGP'**
+  String filtersPriceBetween(String min, String max);
+
+  /// No description provided for @filtersPriceMaxEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}+ EGP'**
+  String filtersPriceMaxEnd(String price);
+
+  /// No description provided for @filtersMinRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rating'**
+  String get filtersMinRating;
+
+  /// No description provided for @filtersRatingAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any rating'**
+  String get filtersRatingAny;
+
+  /// No description provided for @filtersRatingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} & above'**
+  String filtersRatingAtLeast(String rating);
+
+  /// No description provided for @filtersStarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star and up} other{{count} stars and up}}'**
+  String filtersStarLabel(int count);
+
+  /// No description provided for @filtersMaxDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Max distance'**
+  String get filtersMaxDistance;
+
+  /// No description provided for @filtersShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}'**
+  String filtersShowResults(int count);
+
+  /// No description provided for @filtersMyPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary preferences'**
+  String get filtersMyPreferences;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search & Filters'**
+  String get searchTitle;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchTabDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get searchTabDishes;
+
+  /// No description provided for @searchTabCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks'**
+  String get searchTabCooks;
+
+  /// No description provided for @searchFiltersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Filters} other{Filters ({count})}}'**
+  String searchFiltersButton(int count);
+
+  /// No description provided for @searchSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String searchSort(String order);
+
+  /// No description provided for @searchSortNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get searchSortNearest;
+
+  /// No description provided for @searchSortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get searchSortRating;
+
+  /// No description provided for @searchSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get searchSortPrice;
+
+  /// No description provided for @searchMatchesTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your taste'**
+  String get searchMatchesTaste;
+
+  /// No description provided for @searchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get searchEmptyTitle;
+
+  /// No description provided for @searchEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or reset the filters.'**
+  String get searchEmptyBody;
+
+  /// No description provided for @searchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to search right now'**
+  String get searchError;
+
+  /// No description provided for @searchLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching'**
+  String get searchLoading;
+
+  /// No description provided for @searchResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String searchResultsCount(int count);
+
+  /// No description provided for @prefsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary Preferences'**
+  String get prefsTitle;
+
+  /// No description provided for @prefsHeaderBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom curation'**
+  String get prefsHeaderBadge;
+
+  /// No description provided for @prefsHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize your kitchen table'**
+  String get prefsHeaderTitle;
+
+  /// No description provided for @prefsHeaderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to personalize your For You picks and filter verified dishes to your lifestyle.'**
+  String get prefsHeaderBody;
+
+  /// No description provided for @prefsPreferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I prefer'**
+  String get prefsPreferTitle;
+
+  /// No description provided for @prefsPreferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Select dishes you often crave. These only personalize your picks.'**
+  String get prefsPreferBody;
+
+  /// No description provided for @prefsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}'**
+  String prefsSelected(int count);
+
+  /// No description provided for @prefsAvoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid allergens'**
+  String get prefsAvoidTitle;
+
+  /// No description provided for @prefsAvoidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes containing these are hidden.'**
+  String get prefsAvoidBody;
+
+  /// No description provided for @prefsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None} =1{1 flagged} other{{count} flagged}}'**
+  String prefsFlagged(int count);
+
+  /// No description provided for @prefsBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget per meal'**
+  String get prefsBudgetTitle;
+
+  /// No description provided for @prefsBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows dishes in this price range.'**
+  String get prefsBudgetBody;
+
+  /// No description provided for @prefsDistanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How far I will travel'**
+  String get prefsDistanceTitle;
+
+  /// No description provided for @prefsDistanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks further away are hidden by default.'**
+  String get prefsDistanceBody;
+
+  /// No description provided for @prefsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preferences'**
+  String get prefsSave;
+
+  /// No description provided for @prefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved'**
+  String get prefsSaved;
+
+  /// No description provided for @prefsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your preferences. Please try again.'**
+  String get prefsSaveFailed;
+
+  /// No description provided for @prefsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your preferences'**
+  String get prefsLoadError;
+
+  /// No description provided for @prefsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading preferences'**
+  String get prefsLoading;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Order'**
+  String get rateTitle;
+
+  /// No description provided for @rateOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{number}'**
+  String rateOrderNumber(String number);
+
+  /// No description provided for @rateItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item ({names})} other{{count} items ({names})}}'**
+  String rateItems(int count, String names);
+
+  /// No description provided for @rateDeliveredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered {when}'**
+  String rateDeliveredAt(String when);
+
+  /// No description provided for @rateQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your meal?'**
+  String get rateQuestion;
+
+  /// No description provided for @rateStar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String rateStar(int count);
+
+  /// No description provided for @rateLabel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get rateLabel1;
+
+  /// No description provided for @rateLabel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get rateLabel2;
+
+  /// No description provided for @rateLabel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rateLabel3;
+
+  /// No description provided for @rateLabel4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get rateLabel4;
+
+  /// No description provided for @rateLabel5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get rateLabel5;
+
+  /// No description provided for @rateLabelWithScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({rating}/5)'**
+  String rateLabelWithScore(String label, int rating);
+
+  /// No description provided for @rateTapToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get rateTapToRate;
+
+  /// No description provided for @rateLikedMost.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you like most?'**
+  String get rateLikedMost;
+
+  /// No description provided for @rateChipTasty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasty'**
+  String get rateChipTasty;
+
+  /// No description provided for @rateChipOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get rateChipOnTime;
+
+  /// No description provided for @rateChipGoodPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Good portion'**
+  String get rateChipGoodPortion;
+
+  /// No description provided for @rateChipFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh'**
+  String get rateChipFresh;
+
+  /// No description provided for @rateChipWellPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'Well packed'**
+  String get rateChipWellPacked;
+
+  /// No description provided for @rateCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell others about your meal...'**
+  String get rateCommentLabel;
+
+  /// No description provided for @rateCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you enjoy? Anything to improve?'**
+  String get rateCommentHint;
+
+  /// No description provided for @ratePublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public feedback'**
+  String get ratePublic;
+
+  /// No description provided for @rateHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your honest feedback helps {cook} and your neighbors.'**
+  String rateHelps(String cook);
+
+  /// No description provided for @rateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get rateSubmit;
+
+  /// No description provided for @rateSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your review. Please try again.'**
+  String get rateSubmitFailed;
+
+  /// No description provided for @rateThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get rateThanksTitle;
+
+  /// No description provided for @rateThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review has been published and helps the Tabkha community grow.'**
+  String get rateThanksBody;
+
+  /// No description provided for @rateBackToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to order'**
+  String get rateBackToOrder;
+
+  /// No description provided for @rateReviewedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You reviewed this order'**
+  String get rateReviewedTitle;
+
+  /// No description provided for @rateNotDeliveredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready to rate yet'**
+  String get rateNotDeliveredTitle;
+
+  /// No description provided for @rateNotDeliveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate this order once it\'s delivered.'**
+  String get rateNotDeliveredBody;
+
+  /// No description provided for @rateNotYoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order unavailable'**
+  String get rateNotYoursTitle;
+
+  /// No description provided for @rateNotYoursBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only rate your own orders.'**
+  String get rateNotYoursBody;
+
+  /// No description provided for @rateLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this order'**
+  String get rateLoadError;
+
+  /// No description provided for @rateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading order'**
+  String get rateLoading;
+
+  /// No description provided for @rateThisOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this order'**
+  String get rateThisOrder;
+
+  /// No description provided for @rateYouRated.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated this order'**
+  String get rateYouRated;
+
+  /// No description provided for @rateView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get rateView;
 }
 
 class _AppLocalizationsDelegate

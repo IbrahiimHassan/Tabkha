@@ -1,16 +1,27 @@
 {
-  "name": "tabkha-accounts-functions",
+  "name": "tabkha-checkout-functions",
+  "version": "1.0.0",
   "private": true,
-  "main": "index.js",
-  "engines": {
-    "node": "22"
-  },
+  "description": "Firebase checkout and Paymob sandbox backend for Tabkha",
+  "main": "lib/index.js",
+  "engines": {"node": "22"},
   "scripts": {
-    "test": "firebase emulators:exec --config ../firebase.json --only firestore --project demo-tabkha \"node --test --test-concurrency=1 test/*.test.mjs\""
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "deploy:checkout": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout:quoteCheckout,functions:checkout:placeCashOrder,functions:checkout:getCheckoutStatus --project tabkha-9f4cd",
+    "deploy:paymob": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout:createPaymobIntention,functions:checkout:paymobWebhook --project tabkha-9f4cd",
+    "deploy:orders": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout:updateOrderStatus --project tabkha-9f4cd",
+    "deploy:notifications": "npx --yes firebase-tools@15.37.0 deploy --config ../firebase.json --only functions:checkout:onOrderCreate,functions:checkout:onOrderStatusChange,firestore:rules --project tabkha-9f4cd",
+    "deploy:stories": "npx --yes firebase-tools@15.37.0 deploy --config ../firebase.json --only functions:checkout:setSimulatedPlan,functions:checkout:requestWeeklyInsight,functions:checkout:autoCancelUnansweredOrders,functions:checkout:weeklyCookInsights,functions:checkout:continueWeeklyCookInsights,firestore:rules,firestore:indexes --project tabkha-9f4cd",
+    "deploy:insights": "npx --yes firebase-tools@15.37.0 deploy --config ../firebase.json --only functions:checkout:requestWeeklyInsight,functions:checkout:weeklyCookInsights,functions:checkout:continueWeeklyCookInsights --project tabkha-9f4cd",
+    "deploy": "npx --yes firebase-tools@15.37.0 deploy --only functions:checkout --project tabkha-9f4cd"
   },
   "dependencies": {
-    "@google/genai": "^3.7.0",
-    "firebase-admin": "^13.0.0",
-    "firebase-functions": "^6.0.0"
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
   }
 }

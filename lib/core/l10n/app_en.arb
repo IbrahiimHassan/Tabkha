@@ -1,4 +1,5 @@
 {
+  "notificationView": "View",
   "@@locale": "en",
   "appName": "Tabkha",
   "appNameAr": "طبخة",
@@ -69,7 +70,7 @@
   "rejectedTitle": "Your application was rejected",
   "suspendedTitle": "Your kitchen is suspended",
   "onboardingTitle": "Set up your kitchen",
-  "adminQueueTitle": "Application queue",
+  "adminQueueTitle": "Applications",
   "settingsTitle": "Settings",
   "languageSection": "Language",
   "languageLabel": "Language",
@@ -310,5 +311,1153 @@
   "allergenShellfish": "Shellfish",
   "allergenSoy": "Soy",
   "allergenSesame": "Sesame",
-  "addDish": "Add dish"
+  "addDish": "Add dish",
+  "checkoutDeliveryMethod": "Delivery Method",
+  "checkoutFreshKitchen": "Fresh from kitchen",
+  "checkoutPickup": "Pickup",
+  "checkoutCookDelivers": "Cook delivers",
+  "checkoutDeliveryAddress": "Delivery address",
+  "checkoutAddAddress": "Add delivery address",
+  "checkoutAddressHint": "Street, building, neighborhood",
+  "checkoutAddressDetails": "Floor, apartment, delivery instructions",
+  "checkoutAddressRequired": "Please add your delivery address.",
+  "checkoutAddressInvalid": "Enter a complete street and building address.",
+  "checkoutSaveAddress": "Save address",
+  "checkoutKitchenAddress": "Kitchen address",
+  "checkoutPickupNote": "Collect your order directly from the kitchen.",
+  "checkoutPreparation": "Preparation & Time",
+  "checkoutAsap": "As soon as possible",
+  "checkoutCutoff": "Orders close at {time}",
+  "checkoutPaymentMethod": "Payment Method",
+  "checkoutCash": "Cash on delivery",
+  "checkoutCashPickup": "Cash at pickup",
+  "checkoutCashDescription": "Pay when you receive your order",
+  "checkoutCard": "Card",
+  "checkoutCardDescription": "Debit or credit card",
+  "checkoutTestBadge": "Test",
+  "checkoutUnavailable": "Checkout is not connected yet. You can review your order and return to your cart.",
+  "checkoutTotal": "Total Amount",
+  "checkoutFeesNote": "Includes kitchen fees",
+  "checkoutCookConfirms": "Your cook confirms the order after you place it.",
+  "checkoutPlaceOrder": "Place order",
+  "checkoutContinueCard": "Continue to card payment",
+  "checkoutProcessing": "Placing your order…",
+  "checkoutSaveFailed": "Your order could not be saved. Your cart is still here. Please try again.",
+  "checkoutViewCart": "Back to cart",
+  "checkoutCancel": "Cancel",
+  "checkoutPromo": "Add a promo code",
+  "checkoutPaymentTitle": "Pay by card",
+  "checkoutSecureTitle": "Secure card checkout",
+  "checkoutSecureBody": "Enter your card details below. Paymob securely processes your payment.",
+  "checkoutPaymentProcessing": "Processing payment…",
+  "checkoutPaymentProcessingBody": "Please keep this screen open.",
+  "checkoutPaymentFailed": "Payment declined",
+  "checkoutPaymentFailedBody": "Nothing was charged. Your cart and checkout details are saved. Try again or choose cash.",
+  "checkoutReturn": "Return to checkout",
+  "checkoutOrderPlaced": "Order placed!",
+  "checkoutBrand": "FRESH & HOMEMADE",
+  "checkoutOrderPending": "{kitchen} will confirm it shortly",
+  "checkoutOrderLabel": "Order #{reference}",
+  "checkoutAwaitingCook": "Waiting for cook confirmation",
+  "checkoutViewDetails": "View order details",
+  "checkoutBackHome": "Back to home",
+  "checkoutMissingOrder": "We couldn’t find this order.",
+  "checkoutScheduledFor": "Requested time",
+  "checkoutDeliveryFeeNote": "Pickup is free. Delivery is 15 EGP.",
+  "checkoutReceiptTitle": "Order details",
+  "checkoutEmptyBody": "Add a dish to your cart before checking out.",
+  "@checkoutCutoff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderPending": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "@checkoutOrderLabel": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutLoadTestCart": "Load test cart",
+  "checkoutSandboxMode": "Paymob test mode",
+  "checkoutSandboxBody": "This uses Paymob’s test gateway. No real money is charged.",
+  "checkoutTestCardLabel": "Paymob test card",
+  "checkoutCopyCard": "Copy test card number",
+  "checkoutTestCardDetails": "Expiry: 12/30 · CVV: 123",
+  "cardNumber": "Card number",
+  "cardHolder": "Name on card",
+  "cardHolderPlaceholder": "YOUR NAME",
+  "cardExpiry": "Expiry date (MM/YY)",
+  "cardExpires": "Expires",
+  "cardCvv": "CVV",
+  "cardNumberInvalid": "Enter a valid card number.",
+  "cardHolderRequired": "Enter the name on your card.",
+  "cardExpiryInvalid": "Enter a valid future expiry date.",
+  "cardCvvInvalid": "Enter the security code on your card.",
+  "cardPreparing": "Preparing your secure payment…",
+  "cardPrepareFailed": "We couldn’t prepare card payment. Please try again.",
+  "cardRetryPrepare": "Prepare card payment",
+  "cardCheckStatus": "Check payment status",
+  "cardConfirmationPending": "Your payment is awaiting confirmation. Check its status before trying another payment.",
+  "cardSecurityNote": "Your card details are sent directly to Paymob.",
+  "cardSessionExpired": "This payment session has expired. Prepare a new session to continue.",
+  "cardBankVerification": "Bank verification",
+  "cardBankVerificationHint": "Complete your bank’s verification, then return to check your payment.",
+  "cardBankLoadFailed": "We couldn’t load bank verification. Return to check your payment status.",
+  "cardPaymentReview": "Your payment was received, but the order needs review. Please do not pay again.",
+  "homeBrand": "Tabkha • طبخة",
+  "homeSearchTooltip": "Search",
+  "homeOffline": "No connection, showing saved menus",
+  "homeLocationCurrent": "Current location",
+  "homeLocationDefault": "Cairo (default)",
+  "homeLocationTooltip": "Update my location",
+  "homeNotifications": "Notifications",
+  "homeCartTooltip": "{count, plural, =0{Cart, empty} =1{Cart, 1 item} other{Cart, {count} items}}",
+  "@homeCartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Hello {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingNoName": "Hello",
+  "homeSubtitle": "What are you craving today?",
+  "homeSearchHint": "Search dishes or cooks",
+  "homeAllFilters": "All filters",
+  "homeFilterDiet": "Diet",
+  "homeFilterAllergens": "Allergens",
+  "homeFilterPrice": "Price",
+  "homeFilterRating": "Rating",
+  "homeFilterDistance": "Distance",
+  "homeAny": "Any",
+  "homeDone": "Done",
+  "homeClearFilters": "Clear filters",
+  "homeAvoidOne": "No {allergen}",
+  "@homeAvoidOne": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAvoidMany": "{count, plural, other{Avoiding {count}}}",
+  "@homeAvoidMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAvoidHint": "Hide dishes that contain:",
+  "homePriceUpTo": "Up to {price} EGP",
+  "@homePriceUpTo": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRatingAtLeast": "{rating}★ & up",
+  "@homeRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDistanceWithin": "Within {km} km",
+  "@homeDistanceWithin": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDietHealthy": "Healthy",
+  "homeDietVegetarian": "Vegetarian",
+  "homeDietVegan": "Vegan",
+  "homeDietSpicy": "Spicy",
+  "homeDietLowCarb": "Low-carb",
+  "homeAllergenGluten": "Gluten",
+  "homeAllergenDairy": "Dairy",
+  "homeAllergenNuts": "Nuts",
+  "homeAllergenEggs": "Eggs",
+  "homeAllergenSeafood": "Seafood",
+  "homeAllergenSoy": "Soy",
+  "homeAllergenSesame": "Sesame",
+  "homeForYou": "For You",
+  "homeForYouEmptyTitle": "No picks yet",
+  "homeForYouEmptyBody": "Order a few meals and we'll suggest dishes you'll love.",
+  "homePrice": "{price} EGP",
+  "@homePrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCooksTitle": "Verified cooks near you",
+  "homeCooksSubtitle": "Nearest first • Kitchen-tested hygiene",
+  "homeVerified": "Verified",
+  "homeNewCook": "New",
+  "homeRating": "{rating} ({count})",
+  "@homeRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRatingLabel": "Rated {rating} from {count} reviews",
+  "@homeRatingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDistanceKm": "{km} km",
+  "@homeDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCapacity": "{count, plural, =1{Up to 1 order a day} other{Up to {count} orders a day}}",
+  "@homeCapacity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLoading": "Loading cooks near you",
+  "homeEmptyTitle": "No verified cooks nearby",
+  "homeEmptyBody": "Try expanding your delivery radius",
+  "homeEmptyFilteredBody": "No cooks match these filters. Try clearing some.",
+  "homeWidenDistance": "Widen distance",
+  "homeErrorTitle": "Something went wrong",
+  "homeErrorBody": "Unable to load fresh kitchen listings",
+  "homeRetry": "Try again",
+  "cookProfileTitle": "Cook Profile",
+  "dishDetailsTitle": "Dish details",
+  "cookReviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@cookReviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookDistanceAway": "{km} km away",
+  "@cookDistanceAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAcceptingOrders": "Accepting orders",
+  "cookClosedToday": "Closed for today",
+  "cookCapacityTitle": "Daily capacity",
+  "cookCapacityBody": "Cooked fresh daily in limited portions",
+  "cookDeadlineTitle": "Order deadline",
+  "cookDeadlineBody": "Order before {time}",
+  "@cookDeadlineBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookClosedBody": "Closed for today, order tomorrow",
+  "cookDeliveryTitle": "Delivery & pickup",
+  "cookDeliveryBody": "Choose pickup or delivery at checkout",
+  "cookSummaryTitle": "AI review summary",
+  "cookSummaryFrom": "{count, plural, =1{From 1 verified order} other{From {count} verified orders}}",
+  "@cookSummaryFrom": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookNoSummaryTitle": "No summary yet",
+  "cookNoSummaryBody": "We'll summarize reviews once a few customers have rated this kitchen.",
+  "cookTabMenu": "Menu",
+  "cookTabReviews": "Reviews",
+  "cookTabAbout": "About",
+  "cookMenuEmptyTitle": "No dishes available today",
+  "cookMenuEmptyBody": "Check back tomorrow.",
+  "cookAddToCart": "Add {dish} to cart",
+  "@cookAddToCart": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAdded": "{dish} added to cart",
+  "@cookAdded": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "cookAddLimit": "You've reached the limit for this dish",
+  "cookAddFailed": "Couldn't add this dish. Please try again.",
+  "cookContains": "Contains {allergen}",
+  "@cookContains": {
+    "placeholders": {
+      "allergen": {
+        "type": "String"
+      }
+    }
+  },
+  "cookReviewsEmptyTitle": "No reviews yet",
+  "cookReviewsEmptyBody": "Be the first to order and rate this kitchen.",
+  "cookReviewsError": "We couldn't load reviews.",
+  "cookCustomer": "Customer",
+  "cookStarsLabel": "Rated {rating} out of 5",
+  "@cookStarsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "cookAboutBio": "About the kitchen",
+  "cookAboutAddress": "Kitchen location",
+  "cookAboutVerified": "Kitchen verified by Tabkha",
+  "cookAboutPledge": "Took the Tabkha hygiene pledge",
+  "cookViewCart": "View cart",
+  "cookViewCartLabel": "{count, plural, =1{View cart, 1 item, {total}} other{View cart, {count} items, {total}}}",
+  "@cookViewCartLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "cookUnavailableTitle": "Kitchen unavailable",
+  "cookUnavailableBody": "This kitchen isn't taking orders on Tabkha right now.",
+  "cookBrowseCooks": "Browse cooks",
+  "cookErrorBody": "Unable to load this kitchen",
+  "cookLoading": "Loading kitchen",
+  "cookTabWithCount": "{label} ({count})",
+  "@cookTabWithCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dishServingsCount": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "@dishServingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dishOpenCook": "Open {kitchen}",
+  "@dishOpenCook": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "dishTags": "Tags",
+  "dishAllergenTitle": "Allergen notice",
+  "dishAllergenBody": "Always check allergens before ordering. Prepared in a home kitchen.",
+  "dishNoAllergens": "The cook listed no allergens.",
+  "dishAddToCart": "Add to cart • {total}",
+  "@dishAddToCart": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dishSoldOut": "Sold out for today",
+  "dishDecrease": "Decrease quantity",
+  "dishIncrease": "Increase quantity",
+  "dishQuantity": "Quantity {count}",
+  "@dishQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dishAdded": "{count, plural, =1{{dish} added to cart} other{{count} × {dish} added to cart}}",
+  "@dishAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "dishUnavailableTitle": "Dish unavailable",
+  "dishUnavailableBody": "This dish isn't available to order right now.",
+  "dishErrorBody": "Unable to load this dish",
+  "dishLoading": "Loading dish",
+  "adminBrand": "Tabkha Admin",
+  "adminNavApplications": "Applications",
+  "adminNavVendors": "Vendors",
+  "adminNavPromoCodes": "Promo codes",
+  "adminQueueSubtitle": "Review home kitchens and food safety details",
+  "adminSearchHint": "Search applicant or kitchen name",
+  "adminTabPending": "Pending",
+  "adminTabApproved": "Approved",
+  "adminTabRejected": "Rejected",
+  "adminStatusPending": "Pending review",
+  "adminStatusVerified": "Approved",
+  "adminStatusRejected": "Rejected",
+  "adminStatusSuspended": "Suspended",
+  "adminDishCount": "{count, plural, =0{No dishes yet} =1{1 dish} other{{count} dishes}}",
+  "@adminDishCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminIdUploaded": "ID uploaded",
+  "adminIdMissing": "No ID photo",
+  "adminUnknownApplicant": "Unknown applicant",
+  "adminEmptyPendingTitle": "No pending applications",
+  "adminEmptyPendingBody": "All caught up! Every kitchen submission has been reviewed.",
+  "adminViewApproved": "View approved kitchens",
+  "adminEmptyApproved": "No approved kitchens yet",
+  "adminEmptyRejected": "No rejected applications",
+  "adminNoResults": "No applications match “{query}”",
+  "@adminNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminErrorBody": "Unable to load applications",
+  "adminLoading": "Loading applications",
+  "adminReviewTitle": "Application review",
+  "adminApplicant": "Applicant details",
+  "adminKitchenAddress": "Kitchen address",
+  "adminIdTitle": "National ID",
+  "adminIdPrivate": "Private document",
+  "adminIdTapToReveal": "Tap to reveal the ID photo",
+  "adminIdHide": "Hide ID photo",
+  "adminIdUnavailable": "ID photo unavailable",
+  "adminIdUnavailableBody": "It could not be loaded. Ask the cook to upload it again if needed.",
+  "adminIdNone": "No ID photo uploaded",
+  "adminKitchenPhotos": "Kitchen photos",
+  "adminNoKitchenPhotos": "No kitchen photos uploaded",
+  "adminPledgeTitle": "Hygiene pledge",
+  "adminPledgeSigned": "The cook accepted the hygiene pledge",
+  "adminPledgeMissing": "The cook has not accepted the hygiene pledge",
+  "adminReasonLabel": "Reason (required if rejecting)",
+  "adminReasonHint": "e.g. The ID photo is blurry. Please upload a clear photo.",
+  "adminApprove": "Approve",
+  "adminReject": "Reject",
+  "adminCancel": "Cancel",
+  "adminApproveConfirmTitle": "Approve {kitchen}?",
+  "@adminApproveConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminApproveConfirmBody": "The kitchen and its dishes become visible to customers, and the cook is notified.",
+  "adminRejectConfirmTitle": "Reject {kitchen}?",
+  "@adminRejectConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectConfirmBody": "The cook is notified with your reason and can resubmit.",
+  "adminApproved": "{kitchen} approved",
+  "@adminApproved": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejected": "{kitchen} rejected",
+  "@adminRejected": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionFailed": "Couldn't save the decision. Please try again.",
+  "adminRejectionReason": "Rejection reason",
+  "adminNotFoundTitle": "Application not found",
+  "adminNotFoundBody": "It may have been removed.",
+  "adminBackToQueue": "Back to applications",
+  "adminReviewError": "Unable to load this application",
+  "adminVendorsTitle": "Vendors",
+  "adminVendorsSubtitle": "Home cooks on Tabkha",
+  "adminActiveCooks": "{count, plural, =1{1 active cook} other{{count} active cooks}}",
+  "@adminActiveCooks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminVendorsSearchHint": "Search vendors by name or area",
+  "adminTabAll": "All",
+  "adminTabVerified": "Verified",
+  "adminTabSuspended": "Suspended",
+  "adminVendorsEmptyAll": "No vendors yet",
+  "adminVendorsEmptyVerified": "No verified kitchens",
+  "adminVendorsEmptySuspended": "No suspended kitchens",
+  "adminVendorsNoResults": "No vendors match “{query}”",
+  "@adminVendorsNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVendorsError": "Unable to load vendors",
+  "adminVendorsLoading": "Loading vendors",
+  "adminCookId": "Cook ID: {id}",
+  "@adminCookId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRating": "Rating",
+  "adminCapacity": "Capacity",
+  "adminCutoff": "Order cutoff",
+  "adminShowDetails": "Show details for {kitchen}",
+  "@adminShowDetails": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHideDetails": "Hide details for {kitchen}",
+  "@adminHideDetails": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspend": "Suspend kitchen",
+  "adminReinstate": "Reinstate kitchen",
+  "adminSuspendConfirmTitle": "Suspend {kitchen}?",
+  "@adminSuspendConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendConfirmBody": "Her kitchen and dishes are hidden from customers and she is notified. You can reinstate her later.",
+  "adminReinstateConfirmTitle": "Reinstate {kitchen}?",
+  "@adminReinstateConfirmTitle": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReinstateConfirmBody": "Her kitchen and dishes become visible to customers again and she is notified.",
+  "adminSuspended": "{kitchen} suspended",
+  "@adminSuspended": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReinstated": "{kitchen} reinstated",
+  "@adminReinstated": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoSubtitle": "Discount vouchers for Tabkha customers",
+  "adminPromoCreateTooltip": "Create promo code",
+  "adminPromoLive": "Live vouchers",
+  "adminPromoOfTotal": "/ {total} total",
+  "@adminPromoOfTotal": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoRedeemed": "Redeemed",
+  "adminPromoOrders": "orders",
+  "adminPromoSearchHint": "Search by code",
+  "adminPromoFilterActive": "Active",
+  "adminPromoFilterInactive": "Inactive",
+  "adminPromoActive": "Active",
+  "adminPromoInactive": "Inactive",
+  "adminPromoExhausted": "Exhausted",
+  "adminPromoPercentOff": "{percent}% off",
+  "@adminPromoPercentOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoUsesLeft": "Uses left: {left} of {max}",
+  "@adminPromoUsesLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoRedeemedPct": "{percent}% redeemed",
+  "@adminPromoRedeemedPct": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoToggleLabel": "{code} active",
+  "@adminPromoToggleLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoEdit": "Edit {code}",
+  "@adminPromoEdit": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoEmptyTitle": "No promo codes yet",
+  "adminPromoEmptyBody": "Create your first discount voucher to welcome new customers.",
+  "adminPromoCreateVoucher": "Create voucher",
+  "adminPromoEmptyFilter": "No codes in this list",
+  "adminPromoNoResults": "No codes match “{query}”",
+  "@adminPromoNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoError": "Unable to load promo codes",
+  "adminPromoLoading": "Loading promo codes",
+  "adminPromoCreateTitle": "Create promo code",
+  "adminPromoCreateSubtitle": "Generate a discount voucher",
+  "adminPromoEditSubtitle": "The code itself can't be changed.",
+  "adminPromoCodeLabel": "Promo code",
+  "adminPromoCodeHint": "e.g. SUMMER20",
+  "adminPromoPercentLabel": "Discount percent",
+  "adminPromoPercentHint": "1–100",
+  "adminPromoMaxUsesLabel": "Maximum uses",
+  "adminPromoMaxUsesHint": "e.g. 150",
+  "adminPromoUsedSoFar": "Used so far: {count}",
+  "@adminPromoUsedSoFar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoCreateButton": "Create code",
+  "adminPromoSave": "Save changes",
+  "adminPromoErrCodeRequired": "Enter a code",
+  "adminPromoErrCodeFormat": "Use 3–20 letters or digits, no spaces",
+  "adminPromoErrCodeTaken": "This code already exists",
+  "adminPromoErrPercent": "Enter a whole number from 1 to 100",
+  "adminPromoErrMaxUses": "Enter a whole number from 1 to 100,000",
+  "adminPromoErrBelowUsed": "Can't be less than the {count} uses so far",
+  "@adminPromoErrBelowUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPromoCreated": "{code} created",
+  "@adminPromoCreated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoSaved": "{code} saved",
+  "@adminPromoSaved": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoActivated": "{code} activated",
+  "@adminPromoActivated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPromoDeactivated": "{code} deactivated",
+  "@adminPromoDeactivated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrdersKitchenLabel": "TABKHA KITCHEN",
+  "cookOrdersTitle": "Orders",
+  "cookOrdersDishes": "Dishes",
+  "cookOrdersVerified": "Verified kitchen",
+  "cookOrdersNew": "New",
+  "cookOrdersActive": "Active",
+  "cookOrdersDone": "Done",
+  "cookOrdersNewHint": "A fresh homestyle request! Review the order to accept it or decline.",
+  "cookOrdersEmptyNew": "No new orders yet",
+  "cookOrdersEmptyActive": "No active orders",
+  "cookOrdersEmptyDone": "No finished orders yet",
+  "cookOrdersEmptyHint": "Orders appear here automatically as your kitchen receives and completes them.",
+  "cookOrdersLoadError": "Could not load live orders. Check your connection and try again.",
+  "cookOrdersRetry": "Retry",
+  "cookOrdersViewOrders": "View orders",
+  "cookOrdersAddDish": "Add dish",
+  "cookOrdersGreeting": "Welcome, {name}",
+  "@cookOrdersGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrdersWaiting": "{count, plural, =0{No new orders waiting} =1{1 new order waiting} other{{count} new orders waiting}}",
+  "@cookOrdersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrdersActiveCount": "{count, plural, =0{No orders in progress} =1{1 order in progress} other{{count} orders in progress}}",
+  "@cookOrdersActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookOrderNumber": "Order #{id}",
+  "@cookOrderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderDetailsTitle": "Order details",
+  "cookOrderPlaced": "Placed",
+  "cookOrderAccepted": "Accepted",
+  "cookOrderPreparing": "Preparing",
+  "cookOrderReady": "Ready",
+  "cookOrderOutForDelivery": "Out for delivery",
+  "cookOrderPickedUp": "Picked up",
+  "cookOrderDelivered": "Delivered",
+  "cookOrderRated": "Rated",
+  "cookOrderRejected": "Rejected",
+  "cookOrderCancelled": "Cancelled",
+  "cookOrderAccept": "Accept order",
+  "cookOrderReject": "Reject order",
+  "cookOrderStartPreparing": "Start preparing",
+  "cookOrderMarkReady": "Mark ready",
+  "cookOrderDispatch": "Out for delivery",
+  "cookOrderPickUp": "Mark picked up",
+  "cookOrderMarkDelivered": "Mark delivered",
+  "cookOrderUpdating": "Updating order…",
+  "cookOrderNetworkError": "Could not update the order. Check your connection, then try the action again.",
+  "cookOrderStaleError": "This order has changed. Check its latest status before trying again.",
+  "cookOrderPermissionError": "A verified kitchen account is required to manage these orders.",
+  "cookOrderMissing": "This order was not found or is unavailable to your kitchen.",
+  "cookOrderUpdateError": "Could not update the order. Please try again.",
+  "cookOrderRejectTitle": "Reject order #{id}?",
+  "@cookOrderRejectTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderRejectBody": "The order will be marked as rejected. You cannot undo this action.",
+  "cookOrderRejectCardNote": "Rejecting this order does not automatically refund its card payment.",
+  "cookOrderKeep": "Keep order",
+  "cookOrderDelivery": "Cook delivers",
+  "cookOrderPickup": "Customer pickup",
+  "cookOrderCardPayment": "Paid online",
+  "cookOrderCashPayment": "Cash on handoff",
+  "cookOrderTotal": "Order total",
+  "cookOrderViewDetails": "View details",
+  "cookOrderItemsTitle": "Ordered dishes",
+  "cookOrderSubtotal": "Items subtotal",
+  "cookOrderPromo": "Promo code: {code}",
+  "@cookOrderPromo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cookOrderCommission": "Platform commission",
+  "cookOrderTimeline": "Preparation timeline",
+  "cookOrderFinished": "This order is finished. No further actions are available.",
+  "trackingTitle": "Order tracking",
+  "trackingTrackOrder": "Track order",
+  "trackingUpdates": "Updates automatically",
+  "trackingLargeText": "Large text enabled",
+  "trackingDetails": "Order details",
+  "trackingDelivery": "Cook delivery",
+  "trackingPickup": "Pickup from the kitchen",
+  "trackingPaidOnline": "Paid online",
+  "trackingCash": "Cash on handoff",
+  "trackingTotal": "Total",
+  "trackingCancelHint": "You can cancel only before the kitchen accepts your order.",
+  "trackingFindCooks": "Browse kitchens",
+  "trackingUnavailable": "This order was not found or is unavailable to your account.",
+  "trackingLoadError": "Could not load your order. Check your connection and try again.",
+  "trackingRetry": "Retry",
+  "trackingBackHome": "Back to Home",
+  "trackingCancelTitle": "Cancel this order?",
+  "trackingCancelBody": "We’ll cancel your order if the kitchen hasn’t accepted it yet. This cannot be undone.",
+  "trackingCardRefundNote": "Cancelling or rejecting an order does not automatically refund its card payment.",
+  "trackingKeepOrder": "Keep my order",
+  "trackingCancel": "Cancel order",
+  "trackingCancelling": "Cancelling…",
+  "trackingNetworkError": "Could not cancel your order. Check your connection, then try again.",
+  "trackingStaleError": "Your order has changed. Cancellation is available only before the kitchen accepts it.",
+  "trackingCancelError": "Could not cancel your order. Please try again.",
+  "trackingKitchen": "Your kitchen",
+  "trackingViewKitchen": "View kitchen",
+  "trackingPlacedHint": "Your order is waiting for the kitchen to accept it.",
+  "trackingAcceptedHint": "The kitchen has accepted your order.",
+  "trackingPreparingHint": "The kitchen is preparing your meal.",
+  "trackingReadyPickupHint": "Your meal is ready to collect from the kitchen.",
+  "trackingReadyDeliveryHint": "Your meal is ready and waiting to leave the kitchen.",
+  "trackingDeliveryHint": "Your order is on its way to you.",
+  "trackingPickedUpHint": "Your order has been collected from the kitchen.",
+  "trackingDeliveredHint": "Your order is complete. Thank you for choosing home cooking.",
+  "trackingRejectedHint": "The kitchen could not accept this order.",
+  "trackingCancelledHint": "This order has been cancelled.",
+  "trackingRejectedTitle": "Order not accepted",
+  "trackingEnjoyMeal": "Enjoy your meal!",
+  "trackingDeliveredAt": "Delivered at {time}",
+  "trackingNoCashDue": "No cash payment is due for this order.",
+  "trackingHistory": "Order history",
+  "trackingProgress": "Order progress",
+  "trackingCurrentStage": "Current stage",
+  "trackingActiveLoadError": "Could not load your active orders.",
+  "trackingActiveTitle": "Your active order",
+  "@trackingDeliveredAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mockCheckoutTitle": "Demo checkout",
+  "mockCheckoutBody": "Orders are saved on this device only. Cash and card payments are simulated; no money is taken.",
+  "mockReloadOrders": "Reload sample orders",
+  "mockReloadSuccess": "Sample orders reloaded. Your other orders were kept.",
+  "mockReloadError": "Could not reload sample orders. Please try again.",
+  "cookOrderAuthError": "The order request could not be authenticated. Sign in again and retry.",
+  "cookOrderActionPermissionError": "This account cannot update this order. Check that you are signed in as the verified kitchen that owns it.",
+  "homeDietDessert": "Desserts",
+  "homePersonalize": "Personalize",
+  "filtersTitle": "Filters",
+  "filtersActive": "{count, plural, =0{None active} =1{1 active} other{{count} active}}",
+  "@filtersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersReset": "Reset",
+  "filtersExclude": "Exclude allergens",
+  "filtersExcluded": "{count, plural, =1{1 excluded} other{{count} excluded}}",
+  "@filtersExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersPriceAny": "Any price",
+  "filtersPriceFrom": "From {min} EGP",
+  "@filtersPriceFrom": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceBetween": "{min} to {max} EGP",
+  "@filtersPriceBetween": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersPriceMaxEnd": "{price}+ EGP",
+  "@filtersPriceMaxEnd": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersMinRating": "Minimum rating",
+  "filtersRatingAny": "Any rating",
+  "filtersRatingAtLeast": "{rating} & above",
+  "@filtersRatingAtLeast": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersStarLabel": "{count, plural, =1{1 star and up} other{{count} stars and up}}",
+  "@filtersStarLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMaxDistance": "Max distance",
+  "filtersShowResults": "{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}",
+  "@filtersShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersMyPreferences": "Dietary preferences",
+  "searchTitle": "Search & Filters",
+  "searchClear": "Clear search",
+  "searchTabDishes": "Dishes",
+  "searchTabCooks": "Cooks",
+  "searchFiltersButton": "{count, plural, =0{Filters} other{Filters ({count})}}",
+  "@searchFiltersButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSort": "Sort: {order}",
+  "@searchSort": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortNearest": "Nearest",
+  "searchSortRating": "Top rated",
+  "searchSortPrice": "Lowest price",
+  "searchMatchesTaste": "Matches your taste",
+  "searchEmptyTitle": "No results",
+  "searchEmptyBody": "Try another word or reset the filters.",
+  "searchError": "Unable to search right now",
+  "searchLoading": "Searching",
+  "searchResultsCount": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsTitle": "Dietary Preferences",
+  "prefsHeaderBadge": "Custom curation",
+  "prefsHeaderTitle": "Personalize your kitchen table",
+  "prefsHeaderBody": "We use this to personalize your For You picks and filter verified dishes to your lifestyle.",
+  "prefsPreferTitle": "I prefer",
+  "prefsPreferBody": "Select dishes you often crave. These only personalize your picks.",
+  "prefsSelected": "{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}",
+  "@prefsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsAvoidTitle": "Avoid allergens",
+  "prefsAvoidBody": "Dishes containing these are hidden.",
+  "prefsFlagged": "{count, plural, =0{None} =1{1 flagged} other{{count} flagged}}",
+  "@prefsFlagged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefsBudgetTitle": "Budget per meal",
+  "prefsBudgetBody": "Shows dishes in this price range.",
+  "prefsDistanceTitle": "How far I will travel",
+  "prefsDistanceBody": "Cooks further away are hidden by default.",
+  "prefsSave": "Save preferences",
+  "prefsSaved": "Preferences saved",
+  "prefsSaveFailed": "Couldn't save your preferences. Please try again.",
+  "prefsLoadError": "Unable to load your preferences",
+  "prefsLoading": "Loading preferences",
+  "rateTitle": "Rate Order",
+  "rateOrderNumber": "Order #{number}",
+  "@rateOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rateItems": "{count, plural, =1{1 item ({names})} other{{count} items ({names})}}",
+  "@rateItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "rateDeliveredAt": "Delivered {when}",
+  "@rateDeliveredAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "rateQuestion": "How was your meal?",
+  "rateStar": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateStar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateLabel1": "Poor",
+  "rateLabel2": "Fair",
+  "rateLabel3": "Good",
+  "rateLabel4": "Very good",
+  "rateLabel5": "Excellent",
+  "rateLabelWithScore": "{label} ({rating}/5)",
+  "@rateLabelWithScore": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "rateTapToRate": "Tap a star to rate",
+  "rateLikedMost": "What did you like most?",
+  "rateChipTasty": "Tasty",
+  "rateChipOnTime": "On time",
+  "rateChipGoodPortion": "Good portion",
+  "rateChipFresh": "Fresh",
+  "rateChipWellPacked": "Well packed",
+  "rateCommentLabel": "Tell others about your meal...",
+  "rateCommentHint": "What did you enjoy? Anything to improve?",
+  "ratePublic": "Public feedback",
+  "rateHelps": "Your honest feedback helps {cook} and your neighbors.",
+  "@rateHelps": {
+    "placeholders": {
+      "cook": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSubmit": "Submit review",
+  "rateSubmitFailed": "Couldn't send your review. Please try again.",
+  "rateThanksTitle": "Thank you for your review!",
+  "rateThanksBody": "Your review has been published and helps the Tabkha community grow.",
+  "rateBackToOrder": "Back to order",
+  "rateReviewedTitle": "You reviewed this order",
+  "rateNotDeliveredTitle": "Not ready to rate yet",
+  "rateNotDeliveredBody": "You can rate this order once it's delivered.",
+  "rateNotYoursTitle": "Order unavailable",
+  "rateNotYoursBody": "You can only rate your own orders.",
+  "rateLoadError": "Unable to load this order",
+  "rateLoading": "Loading order",
+  "rateThisOrder": "Rate this order",
+  "rateYouRated": "You rated this order",
+  "rateView": "View"
 }

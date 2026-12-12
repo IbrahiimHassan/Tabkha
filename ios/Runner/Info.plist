@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Tabkha uses the camera to photograph your ID, kitchen and dishes.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Tabkha uses your location to show verified home cooks near you.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Tabkha records your voice note so we can write your dish listing for you.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

@@ -27,7 +27,7 @@ abstract class AuthRepository {
   String? get currentEmail;
 }
 
-/// In-memory auth for tests and for `--dart-define=MOCK=true`.
+/// In-memory auth for automated tests and `--dart-define=MOCK=true` builds.
 class MockAuthRepository implements AuthRepository {
   /// [seeded] pre-creates accounts for the seed users (password: password123).
   MockAuthRepository({bool seeded = false}) {

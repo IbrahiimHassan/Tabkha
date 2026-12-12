@@ -2,7 +2,8 @@
   "name": "tabkha-rules-tests",
   "private": true,
   "scripts": {
-    "test": "firebase emulators:exec --config ../firebase.json --only firestore,storage --project demo-tabkha \"node --test\""
+    "test": "npm --prefix ../functions run build && npx --yes firebase-tools@15.37.0 emulators:exec --config ../firebase.json --only firestore,storage --project demo-tabkha \"node --test --test-concurrency=1\"",
+    "test:orders": "npm --prefix ../functions run build && npx --yes firebase-tools@15.37.0 emulators:exec --config ../firebase.json --only firestore --project demo-tabkha \"node --test orders.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^4.0.1",

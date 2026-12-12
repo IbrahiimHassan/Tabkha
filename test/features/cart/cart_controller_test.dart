@@ -12,7 +12,7 @@ void main() {
   CartController controller(CartStorage storage) => CartController(
     storage: storage,
     promos: MockPromoCodeRepository(),
-    demoCart: demoCart,
+    initialCart: demoCart,
   );
 
   test('quantities, discounts and removals recalculate in cents', () async {
@@ -93,7 +93,7 @@ void main() {
       await cart.setCustomer(null);
       expect(cart.state.isEmpty, isTrue);
       await cart.setCustomer('cust_2');
-      expect(cart.state.isEmpty, isTrue);
+      expect(cart.state.items.first.quantity, 1);
       await cart.setCustomer('cust_1');
       expect(cart.state.items.first.quantity, 3);
       await cart.setQuantity('stitch_zucchini', 0);
@@ -102,6 +102,32 @@ void main() {
       addTearDown(restarted.dispose);
       await restarted.setCustomer('cust_1');
       expect(restarted.state.isEmpty, isTrue);
+    },
+  );
+
+  test(
+    'loading the test cart restores matching dishes without a sample promo',
+    () async {
+      final storage = MemoryCartStorage();
+      final cart = CartController(storage: storage, initialCart: demoCart);
+      addTearDown(cart.dispose);
+      await cart.setCustomer('firebase-customer');
+      await cart.clear();
+      await cart.loadTestCart();
+      expect(cart.state.vendor!.uid, 'stitch_om_ahmed');
+      expect(
+        cart.state.items.every(
+          (i) => i.dish.vendorId == cart.state.vendor!.uid,
+        ),
+        isTrue,
+      );
+      expect(cart.state.items.map((i) => i.quantity), [1, 2]);
+      expect(cart.state.promoCode, isNull);
+      expect(cart.state.totalCents, 25500);
+      final restored = CartController(storage: storage);
+      addTearDown(restored.dispose);
+      await restored.setCustomer('firebase-customer');
+      expect(restored.state.totalCents, 25500);
     },
   );
 

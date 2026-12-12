@@ -4,6 +4,7 @@ import 'package:tabkha/core/users/mock_user_repository.dart';
 import 'package:tabkha/core/vendors/mock_vendor_repository.dart';
 import 'package:tabkha/features/auth/auth_controller.dart';
 import 'package:tabkha/features/auth/auth_repository.dart';
+import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
 import 'package:tabkha/main.dart';
 
 Future<void> _pumpApp(WidgetTester tester, {MockAuthRepository? auth}) async {
@@ -56,10 +57,17 @@ void main() {
       await _enter(tester, 1, 'password123');
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Sara Ali'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
+      expect(find.text('Hello Sara'), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('logout-button')));
+      // Customer Home (AL-4) has no logout button: Profile > Settings > Log out.
+      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('profile-settings')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-logout')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('logout-confirm')));
       await tester.pumpAndSettle();
       expect(find.text('User Login'), findsOneWidget);
     });
@@ -68,7 +76,7 @@ void main() {
       final auth = MockAuthRepository(seeded: true);
       await auth.signIn('sara@tabkha.test', 'password123');
       await _pumpApp(tester, auth: auth);
-      expect(find.text('Home'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(find.text('User Login'), findsNothing);
     });
 
@@ -87,7 +95,8 @@ void main() {
       await _enter(tester, 1, 'password123');
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('Application queue'), findsOneWidget);
+      // AL-2: heading and bottom-nav label both read "Applications".
+      expect(find.text('Applications'), findsWidgets);
     });
   });
 
@@ -189,8 +198,8 @@ void main() {
       await tester.ensureVisible(find.text('Create account'));
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
-      expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Fresh User'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
+      expect(find.text('Hello Fresh'), findsOneWidget);
     });
 
     testWidgets('cook registers and is sent to kitchen onboarding', (tester) async {

@@ -52,7 +52,7 @@ exports.resubmitApplication = onCall(async (request) => {
 
 // ---- IB-10: Snap & Speak ----------------------------------------------------
 // Model, region and daily cap can be changed without code: set GEMINI_MODEL,
-// GEMINI_LOCATION or LISTING_DAILY_CAP in functions/.env.tabkha-9f4cd and redeploy.
+// GEMINI_LOCATION or LISTING_DAILY_CAP in functions/accounts/.env.tabkha-9f4cd and redeploy.
 const geminiModel = defineString('GEMINI_MODEL', { default: 'gemini-3.1-flash-lite' });
 const geminiLocation = defineString('GEMINI_LOCATION', { default: 'global' });
 // Free Gemini Developer API key from Google AI Studio, kept in Secret Manager:

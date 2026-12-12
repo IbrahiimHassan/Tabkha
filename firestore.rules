@@ -1,5 +1,5 @@
 rules_version = '2';
-// IB-4: Firestore security rules for the accounts / cook-onboarding domain.
+// Accounts, cook onboarding, dishes, and server-owned orders.
 // Cloud Functions use the Admin SDK and bypass these rules, so server-owned
 // fields below are writable only by functions or by an admin account.
 // Deploy with: firebase deploy --only firestore:rules
@@ -48,6 +48,63 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // IS-10: owners can subscribe to orders. Checkout and status changes are
+    // written only by Cloud Functions, including for admin clients.
+    match /orders/{orderId} {
+      allow read: if signedIn()
+                  && (resource.data.customerId == request.auth.uid
+                      || resource.data.vendorId == request.auth.uid
+                      || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // IS-12: one immutable revenue entry per delivered order, server-written.
+    match /ledger/{orderId} {
+      allow read: if signedIn() && (resource.data.vendorId == request.auth.uid || isAdmin());
+      allow write: if false;
+    }
+    match /orderNotificationEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // IS-1: a cook may simulate her own plan. Managed Premium can only be
+    // changed by an admin or Function. Simulations never renew or take payment.
+    function validSubscription(d, uid) {
+      return d.keys().hasOnly(['vendorId', 'plan', 'status', 'renewsAt'])
+          && d.keys().hasAll(['vendorId', 'plan', 'status', 'renewsAt'])
+          && d.vendorId == uid && d.plan in ['free', 'premium']
+          && d.status in ['simulated', 'active']
+          && (d.renewsAt == null || d.renewsAt is timestamp);
+    }
+    function cookOwner(uid) {
+      return isOwner(uid)
+          && get(/databases/$(database)/documents/users/$(uid)).data.role == 'cook'
+          && exists(/databases/$(database)/documents/vendors/$(uid));
+    }
+    match /subscriptions/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if validSubscription(request.resource.data, uid)
+          && (isAdmin() || (cookOwner(uid)
+              && request.resource.data.status == 'simulated' && request.resource.data.renewsAt == null));
+      allow update: if validSubscription(request.resource.data, uid)
+          && (isAdmin() || (cookOwner(uid) && request.resource.data.status == 'simulated'
+              && request.resource.data.renewsAt == null
+              && !(resource.data.status == 'active' && resource.data.plan == 'premium')));
+      allow delete: if false;
+    }
+
+    // IS-14: summaries are server-written and private to the Premium cook.
+    match /insights/{insightId} {
+      allow read: if isAdmin() || (isOwner(resource.data.vendorId)
+          && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.plan == 'premium'
+          && get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.status in ['simulated', 'active']
+          && (get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.renewsAt == null
+              || get(/databases/$(database)/documents/subscriptions/$(request.auth.uid)).data.renewsAt > request.time));
+      allow write: if false;
+    }
+    match /insightGenerationJobs/{id} { allow read, write: if false; }
+    match /weeklyInsightRuns/{id} { allow read, write: if false; }
+
     // IB-5: dishes. vendorVerified is a server-maintained copy of the cook's
     // status (proposal 5.5), and new dishes are published by Cloud Functions
     // (Snap & Speak), so clients can only read, edit and delete their own.
@@ -61,6 +118,93 @@ service cloud.firestore {
                     && resource.data.vendorId == request.auth.uid
                     && !changed().hasAny(['id', 'vendorId', 'vendorVerified']);
       allow delete: if signedIn() && resource.data.vendorId == request.auth.uid;
+    }
+
+    // AL-4: rating aggregates and AI review summaries. Written only by Cloud
+    // Functions (Admin SDK); any signed-in user can read them.
+    match /vendorStats/{vendorId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // AL-4/AL-10: cached getRecommendations ranking, one doc per customer.
+    // Written only by Cloud Functions; each customer reads their own.
+    match /recommendations/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // AL-9 admin promo codes. promoCodes is Islam's collection (doc id ==
+    // code). Admins manage codes; usedCount is written only by the checkout
+    // Cloud Function (Admin SDK), never by a client. Customers have no client
+    // access: checkout validates codes on the server.
+    function validPromoNumbers(d) {
+      return d.percent is int && d.percent >= 1 && d.percent <= 100
+          && d.maxUses is int && d.maxUses >= 1 && d.maxUses <= 100000
+          && d.active is bool;
+    }
+    match /promoCodes/{code} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['code', 'percent', 'maxUses', 'usedCount', 'active'])
+                    && request.resource.data.code == code
+                    && code.matches('^[A-Z0-9]{3,20}$')
+                    && request.resource.data.usedCount == 0
+                    && validPromoNumbers(request.resource.data);
+      allow update: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['code', 'percent', 'maxUses', 'usedCount', 'active'])
+                    && !changed().hasAny(['code', 'usedCount'])
+                    && validPromoNumbers(request.resource.data)
+                    && request.resource.data.maxUses >= resource.data.usedCount;
+      allow delete: if false;
+    }
+
+    // AL-5: a customer's saved preferences. Only she reads and writes her own
+    // doc; getRecommendations reads it with the Admin SDK. Rules check the
+    // fields and list sizes; the app checks list entries.
+    function validPreferences(d, uid) {
+      return d.keys().hasOnly(['uid', 'diet', 'preferredTags', 'avoidAllergens', 'budgetMin', 'budget', 'maxDistance'])
+          && d.uid == uid
+          && (!('diet' in d) || d.diet == null || (d.diet is string && d.diet.size() <= 30))
+          && (!('preferredTags' in d) || (d.preferredTags is list && d.preferredTags.size() <= 10))
+          && (!('avoidAllergens' in d) || (d.avoidAllergens is list && d.avoidAllergens.size() <= 10))
+          && (!('budgetMin' in d) || d.budgetMin == null || (d.budgetMin is number && d.budgetMin >= 0 && d.budgetMin <= 10000))
+          && (!('budget' in d) || d.budget == null || (d.budget is number && d.budget >= 0 && d.budget <= 10000))
+          && (!('budgetMin' in d) || !('budget' in d) || d.budgetMin == null || d.budget == null || d.budgetMin <= d.budget)
+          && (!('maxDistance' in d) || d.maxDistance == null || (d.maxDistance is number && d.maxDistance >= 1 && d.maxDistance <= 50));
+    }
+    match /preferences/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validPreferences(request.resource.data, uid);
+      allow delete: if false;
+    }
+
+    // AL-6/AL-8: reviews are shown on Cook Profile to any signed-in user.
+    // Doc id == order id. Only the order's customer creates one, once, while
+    // the order is delivered; the name is her account's first name, the time
+    // is the server's. Reviews are never edited or deleted.
+    match /reviews/{orderId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && validReview(request.resource.data, orderId,
+                         get(/databases/$(database)/documents/orders/$(orderId)).data,
+                         get(/databases/$(database)/documents/users/$(request.auth.uid)).data);
+      allow update, delete: if false;
+    }
+    function validReview(d, orderId, order, user) {
+      return d.keys().hasOnly(['id', 'orderId', 'customerId', 'vendorId', 'rating', 'comment', 'createdAt', 'customerName', 'highlights'])
+          && d.keys().hasAll(['id', 'orderId', 'customerId', 'vendorId', 'rating', 'createdAt'])
+          && d.id == orderId
+          && d.orderId == orderId
+          && d.customerId == request.auth.uid
+          && order.customerId == request.auth.uid
+          && order.status == 'delivered'
+          && d.vendorId == order.vendorId
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && (!('comment' in d) || (d.comment is string && d.comment.size() <= 300))
+          && (!('highlights' in d) || (d.highlights is list && d.highlights.size() <= 5))
+          && (!('customerName' in d) || d.customerName == user.name.trim().split(' ')[0])
+          && d.createdAt == request.time;
     }
   }
 }
