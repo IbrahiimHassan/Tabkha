@@ -3,6 +3,7 @@ rules_version = '2';
 //   vendors/{uid}/private/*  ID photos: readable only by the owner and admins.
 //   vendors/{uid}/public/*   kitchen photos: readable by signed-in users.
 //   dishes/{uid}/*           dish photos: readable by signed-in users.
+//   users/{uid}/*            profile photo: owner and admins only.
 // Uploads are limited to the owner, images only, 5 MB. Nothing may be deleted by
 // anyone but the owner. Deploy with: firebase deploy --only storage
 service firebase.storage {
@@ -33,6 +34,14 @@ service firebase.storage {
     match /vendors/{uid}/public/{file} {
       allow read: if signedIn();
       allow write: if isOwner(uid) && isCook() && validImage();
+      allow delete: if isOwner(uid);
+    }
+
+    // IB-8: profile photos for any signed-in user (customers too, so no cook
+    // lookup). Readable by the owner and admins only; nobody else needs it.
+    match /users/{uid}/{file} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) && validImage();
       allow delete: if isOwner(uid);
     }
 

@@ -18,6 +18,7 @@ import 'package:tabkha/features/snap_speak/draft_storage.dart';
 import 'package:tabkha/features/snap_speak/image_labeler.dart';
 import 'package:tabkha/features/snap_speak/listing_service.dart';
 import 'package:tabkha/features/snap_speak/voice_recorder.dart';
+import 'package:tabkha/features/profile/profile_photo_storage.dart';
 import 'package:tabkha/features/vendor_onboarding/onboarding_storage.dart';
 import 'package:tabkha/features/vendor_onboarding/photo_picker.dart';
 import 'package:tabkha/main.dart';
@@ -36,6 +37,7 @@ class TestApp {
     required this.prefs,
     required this.dishes,
     required this.storage,
+    required this.profilePhotos,
     required this.picker,
     required this.listing,
     required this.recorder,
@@ -51,6 +53,7 @@ class TestApp {
   final SharedPreferences prefs;
   final MockDishRepository dishes;
   final MockOnboardingStorage storage;
+  final MockProfilePhotoStorage profilePhotos;
   final FakePhotoPicker picker;
   final MockListingService listing;
   final FakeVoiceRecorder recorder;
@@ -167,6 +170,7 @@ Future<TestApp> pumpTabkha(
   addTearDown(orders.dispose);
   final dishes = MockDishRepository();
   final storage = MockOnboardingStorage();
+  final profilePhotos = MockProfilePhotoStorage();
   final picker = FakePhotoPicker();
   final listing = MockListingService(
     dishes,
@@ -183,6 +187,7 @@ Future<TestApp> pumpTabkha(
       dishes: dishes,
       vendors: vendors,
       onboardingStorage: storage,
+      profilePhotos: profilePhotos,
       photoPicker: picker,
       listingService: listing,
       voiceRecorder: recorder,
@@ -205,6 +210,7 @@ Future<TestApp> pumpTabkha(
     prefs: prefs,
     dishes: dishes,
     storage: storage,
+    profilePhotos: profilePhotos,
     picker: picker,
     listing: listing,
     recorder: recorder,

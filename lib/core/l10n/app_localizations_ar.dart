@@ -460,6 +460,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileSaveError => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
 
   @override
+  String get profilePhotoUploadError =>
+      'تعذر رفع الصورة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
   String get profileMyDishes => 'أطباقي';
 
   @override

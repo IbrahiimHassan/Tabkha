@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -8,12 +10,14 @@ import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/language_toggle.dart';
+import '../../../core/widgets/user_avatar.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/registration_validator.dart';
-import 'profile_screen.dart' show initialsOf;
+import '../../vendor_onboarding/screens/onboarding_page.dart' show pickPhoto;
+import '../profile_photo_storage.dart';
 
-/// Edit name, phone and language (IB-8). The email is shown but locked.
-/// Profile photo upload is not part of this screen yet (needs Cloud Storage).
+/// Edit name, phone, language and profile photo (IB-8). The email is shown
+/// but locked. A picked photo is only uploaded when the user taps Save.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -27,6 +31,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController _phone;
   late final TextEditingController _email;
   String? _language; // null until the user touches the toggle
+  Uint8List? _newPhoto; // picked, not saved yet
+  bool _removePhoto = false;
   bool _saving = false;
   String? _error;
 
@@ -48,11 +54,26 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
+  Future<void> _changePhoto() async {
+    final bytes = await pickPhoto(context);
+    if (bytes == null || !mounted) return;
+    setState(() {
+      _newPhoto = bytes;
+      _removePhoto = false;
+    });
+  }
+
+  void _dropPhoto() => setState(() {
+    _newPhoto = null;
+    _removePhoto = true;
+  });
+
   Future<void> _save() async {
     if (_saving || !_form.currentState!.validate()) return;
     final l = AppLocalizations.of(context);
     final auth = context.read<AuthController>();
     final settings = context.read<SettingsController>();
+    final photos = context.read<ProfilePhotoStorage>();
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     setState(() {
@@ -60,7 +81,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       _error = null;
     });
     try {
-      await auth.updateProfile(name: _name.text, phone: _phone.text, language: _language);
+      final photo = _newPhoto;
+      String? photoUrl;
+      if (photo != null) {
+        try {
+          photoUrl = await photos.upload(auth.session.user!.uid, photo);
+        } catch (_) {
+          if (mounted) setState(() => _error = l.profilePhotoUploadError);
+          return;
+        }
+      }
+      await auth.updateProfile(
+        name: _name.text,
+        phone: _phone.text,
+        language: _language,
+        photoUrl: photoUrl,
+        clearPhoto: _removePhoto,
+      );
       messenger.showSnackBar(SnackBar(content: Text(l.profileSaved)));
       if (router.canPop()) router.pop();
       // Applied last: it rebuilds the whole app in the new language.
@@ -95,13 +132,36 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
-                  child: CircleAvatar(
-                    radius: 44,
-                    backgroundColor: const Color(0xFFF7E8CF),
-                    child: Text(initialsOf(user?.name ?? ''),
-                        style: t.headlineSmall?.copyWith(color: AppColors.herb, fontWeight: FontWeight.w700)),
+                  child: GestureDetector(
+                    key: const Key('edit-photo'),
+                    onTap: _saving ? null : _changePhoto,
+                    child: Stack(
+                      alignment: AlignmentDirectional.bottomEnd,
+                      children: [
+                        UserAvatar(
+                          key: const Key('edit-avatar'),
+                          name: user?.name ?? '',
+                          photoUrl: _removePhoto ? null : user?.photoUrl,
+                          bytes: _newPhoto,
+                          radius: 44,
+                        ),
+                        const CircleAvatar(
+                          radius: 14,
+                          backgroundColor: AppColors.primary,
+                          child: Icon(Icons.photo_camera_outlined, size: 16, color: Colors.white),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
+                if (_newPhoto != null || (!_removePhoto && user?.photoUrl != null))
+                  Center(
+                    child: TextButton(
+                      key: const Key('edit-photo-remove'),
+                      onPressed: _saving ? null : _dropPhoto,
+                      child: Text(l.photoRemove),
+                    ),
+                  ),
                 FieldLabel(l.fullName),
                 TextFormField(
                   key: const Key('edit-name'),

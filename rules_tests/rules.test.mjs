@@ -265,6 +265,32 @@ describe('storage', () => {
     await assertFails(getBytes(ref(env.unauthenticatedContext().storage(), 'dishes/cook/d.png')));
   });
 
+  test('any signed-in user, customers included, uploads their own profile photo', async () => {
+    await assertSucceeds(upload('cust', 'users/cust/profile.jpg', png(), 'image/jpeg'));
+    await assertSucceeds(upload('cook', 'users/cook/profile.jpg', png(), 'image/jpeg'));
+  });
+
+  test("nobody uploads into another user's profile folder", async () => {
+    await assertFails(upload('cust', 'users/other/profile.jpg'));
+    await assertFails(upload('admin', 'users/cust/profile.jpg'));
+    await assertFails(uploadBytes(ref(env.unauthenticatedContext().storage(), 'users/cust/profile.jpg'), png(), { contentType: 'image/png' }));
+  });
+
+  test('profile photos accept images under 5 MB only', async () => {
+    await assertFails(upload('cust', 'users/cust/profile.pdf', png(), 'application/pdf'));
+    await assertFails(upload('cust', 'users/cust/big.png', png(6 * 1024 * 1024)));
+  });
+
+  test('a profile photo is readable by its owner and admins only', async () => {
+    await seed('users/cust/profile.jpg');
+    const get = (uid) => getBytes(ref(env.authenticatedContext(uid).storage(), 'users/cust/profile.jpg'));
+    await assertSucceeds(get('cust'));
+    await assertSucceeds(get('admin'));
+    await assertFails(get('other'));
+    await assertFails(get('cook'));
+    await assertFails(getBytes(ref(env.unauthenticatedContext().storage(), 'users/cust/profile.jpg')));
+  });
+
   test('unknown paths are denied', async () => {
     await assertFails(upload('cook', 'random/cook/x.png'));
   });

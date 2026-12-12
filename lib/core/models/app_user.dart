@@ -20,12 +20,19 @@ class AppUser {
     this.isAdmin = false,
   });
 
-  AppUser copyWith({String? name, String? phone, String? photoUrl, String? language}) => AppUser(
+  /// [clearPhoto] removes the profile photo (a null [photoUrl] means "keep").
+  AppUser copyWith({
+    String? name,
+    String? phone,
+    String? photoUrl,
+    bool clearPhoto = false,
+    String? language,
+  }) => AppUser(
         uid: uid,
         role: role,
         name: name ?? this.name,
         phone: phone ?? this.phone,
-        photoUrl: photoUrl ?? this.photoUrl,
+        photoUrl: clearPhoto ? null : (photoUrl ?? this.photoUrl),
         language: language ?? this.language,
         isAdmin: isAdmin,
       );

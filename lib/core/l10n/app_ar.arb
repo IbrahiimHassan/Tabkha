@@ -200,6 +200,7 @@
   "profileSave": "حفظ التغييرات",
   "profileSaved": "تم تحديث الملف الشخصي",
   "profileSaveError": "تعذر حفظ التغييرات. حاول مرة أخرى.",
+  "profilePhotoUploadError": "تعذر رفع الصورة. تحقق من الاتصال وحاول مرة أخرى.",
   "profileMyDishes": "أطباقي",
   "myDishesTitle": "أطباقي",
   "myDishesTooltip": "أطباقي",

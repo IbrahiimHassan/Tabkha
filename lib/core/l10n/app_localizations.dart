@@ -944,6 +944,12 @@ abstract class AppLocalizations {
   /// **'We couldn\'t save your changes. Please try again.'**
   String get profileSaveError;
 
+  /// No description provided for @profilePhotoUploadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t upload your photo. Check your connection and try again.'**
+  String get profilePhotoUploadError;
+
   /// No description provided for @profileMyDishes.
   ///
   /// In en, this message translates to:
