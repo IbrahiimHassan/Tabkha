@@ -84,32 +84,7 @@ class CheckoutScaffold extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: IconButton(
-                    tooltip: profileAction
-                        ? AppLocalizations.of(context).profileTooltip
-                        : AppLocalizations.of(context).settingsTooltip,
-                    onPressed: busy
-                        ? null
-                        : () => context.pushNamed(
-                            profileAction
-                                ? AppRoutes.profile
-                                : AppRoutes.settings,
-                          ),
-                    icon: const CircleAvatar(
-                      radius: 17,
-                      backgroundColor: AppColors.primary,
-                      child: Icon(
-                        Icons.person_outline,
-                        size: 21,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              actions: [],
             ),
       body: SafeArea(
         top: !showHeader,
@@ -158,18 +133,18 @@ class CheckoutCard extends StatelessWidget {
   const CheckoutCard({
     super.key,
     required this.child,
-    this.color = Colors.white,
+    this.color,
     this.padding = const EdgeInsets.all(16),
   });
   final Widget child;
-  final Color color;
+  final Color? color;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: color,
+      color: (color ?? AppColors.card),
       borderRadius: BorderRadius.circular(16),
       boxShadow: const [
         BoxShadow(
@@ -290,7 +265,7 @@ class CheckoutBadge extends StatelessWidget {
           Flexible(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 color: AppColors.primary,
                 fontWeight: FontWeight.w600,

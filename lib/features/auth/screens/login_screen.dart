@@ -68,10 +68,21 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Center(child: TabkhaLogo(size: 72)),
                 const SizedBox(height: 16),
-                Text(l.loginTitle, textAlign: TextAlign.center, style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  l.loginTitle,
+                  textAlign: TextAlign.center,
+                  style: t.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(l.loginSubtitle,
-                    textAlign: TextAlign.center, style: t.bodyMedium?.copyWith(color: AppColors.onSurfaceVariant)),
+                Text(
+                  l.loginSubtitle,
+                  textAlign: TextAlign.center,
+                  style: t.bodyMedium?.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 FieldLabel(l.emailLabel),
                 AppTextField(
@@ -81,23 +92,27 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   autofillHints: const [AutofillHints.email],
                   textInputAction: TextInputAction.next,
-                  validator: (v) => validationMessage(l, RegistrationValidator.email(v)),
+                  validator: (v) =>
+                      validationMessage(l, RegistrationValidator.email(v)),
                 ),
                 FieldLabel(l.passwordLabel),
                 AppTextField(
                   controller: _password,
                   icon: Icons.lock_outline,
+                  hint: l.passwordLabel,
                   obscure: true,
                   autofillHints: const [AutofillHints.password],
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _submit(),
                   // Login only requires a value; strength is enforced at sign-up.
-                  validator: (v) => (v == null || v.isEmpty) ? l.passwordRequired : null,
+                  validator: (v) =>
+                      (v == null || v.isEmpty) ? l.passwordRequired : null,
                 ),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
-                    onPressed: () => context.pushNamed(AppRoutes.forgotPassword),
+                    onPressed: () =>
+                        context.pushNamed(AppRoutes.forgotPassword),
                     child: Text(l.forgotPasswordLink),
                   ),
                 ),
@@ -112,14 +127,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: _submit,
                 ),
                 const SizedBox(height: 20),
-                Row(children: [
-                  const Expanded(child: Divider(color: AppColors.outlineVariant)),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(l.or, style: const TextStyle(color: AppColors.outline)),
-                  ),
-                  const Expanded(child: Divider(color: AppColors.outlineVariant)),
-                ]),
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: AppColors.outlineVariant)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        l.or,
+                        style: TextStyle(color: AppColors.outline),
+                      ),
+                    ),
+                    Expanded(child: Divider(color: AppColors.outlineVariant)),
+                  ],
+                ),
                 const SizedBox(height: 20),
                 OutlinedButton.icon(
                   onPressed: () => context.pushNamed(AppRoutes.register),
@@ -127,14 +147,21 @@ class _LoginScreenState extends State<LoginScreen> {
                   label: Text(l.createNewAccount),
                 ),
                 const SizedBox(height: 24),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  const Icon(Icons.verified_user, size: 18, color: AppColors.herb),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(l.trustBadge,
-                        style: t.bodySmall?.copyWith(color: AppColors.onSurfaceVariant)),
-                  ),
-                ]),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.verified_user, size: 18, color: AppColors.herb),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        l.trustBadge,
+                        style: t.bodySmall?.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

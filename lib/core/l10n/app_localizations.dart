@@ -164,6 +164,12 @@ abstract class AppLocalizations {
   /// **'name@domain.com'**
   String get emailHint;
 
+  /// No description provided for @errNoAccountForEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account with this email.'**
+  String get errNoAccountForEmail;
+
   /// No description provided for @passwordLabel.
   ///
   /// In en, this message translates to:
@@ -944,6 +950,36 @@ abstract class AppLocalizations {
   /// **'We couldn\'t save your changes. Please try again.'**
   String get profileSaveError;
 
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooks near you'**
+  String get mapTitle;
+
+  /// No description provided for @mapNoCooks.
+  ///
+  /// In en, this message translates to:
+  /// **'No cooks to show on the map right now.'**
+  String get mapNoCooks;
+
+  /// No description provided for @mapViewKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'View kitchen'**
+  String get mapViewKitchen;
+
+  /// No description provided for @mapYouAreHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get mapYouAreHere;
+
+  /// No description provided for @mapDefaultLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the area around Cairo. Turn on location to see cooks near you.'**
+  String get mapDefaultLocation;
+
   /// No description provided for @profilePhotoUploadError.
   ///
   /// In en, this message translates to:
@@ -1591,6 +1627,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery address'**
   String get checkoutDeliveryAddress;
+
+  /// No description provided for @cookContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the cook'**
+  String get cookContactTitle;
+
+  /// No description provided for @cookContactSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a note or something to add? Reach the cook now that they accepted your order.'**
+  String get cookContactSub;
+
+  /// No description provided for @cookContactCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get cookContactCall;
+
+  /// No description provided for @cookContactWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get cookContactWhatsapp;
+
+  /// No description provided for @cookContactNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The cook has not added a phone number.'**
+  String get cookContactNoPhone;
+
+  /// No description provided for @cookContactError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the contact. Tap to retry.'**
+  String get cookContactError;
+
+  /// No description provided for @cookContactOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the app.'**
+  String get cookContactOpenFailed;
+
+  /// No description provided for @checkoutAddShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get checkoutAddShort;
 
   /// No description provided for @checkoutAddAddress.
   ///
@@ -3731,13 +3815,13 @@ abstract class AppLocalizations {
   /// No description provided for @cookOrderAccept.
   ///
   /// In en, this message translates to:
-  /// **'Accept order'**
+  /// **'Accept'**
   String get cookOrderAccept;
 
   /// No description provided for @cookOrderReject.
   ///
   /// In en, this message translates to:
-  /// **'Reject order'**
+  /// **'Reject'**
   String get cookOrderReject;
 
   /// No description provided for @cookOrderStartPreparing.
@@ -3761,7 +3845,7 @@ abstract class AppLocalizations {
   /// No description provided for @cookOrderPickUp.
   ///
   /// In en, this message translates to:
-  /// **'Mark picked up'**
+  /// **'Picked up'**
   String get cookOrderPickUp;
 
   /// No description provided for @cookOrderMarkDelivered.
@@ -4759,6 +4843,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get rateView;
+
+  /// No description provided for @dishChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get dishChangePhoto;
+
+  /// No description provided for @onboardingLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin your kitchen'**
+  String get onboardingLocationTitle;
+
+  /// No description provided for @onboardingLocationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to drop a pin on your kitchen. Customers within 10 km will find you.'**
+  String get onboardingLocationSub;
+
+  /// No description provided for @onboardingLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place your pin'**
+  String get onboardingLocationHint;
+
+  /// No description provided for @onboardingLocationUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get onboardingLocationUse;
+
+  /// No description provided for @onboardingLocationFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the address…'**
+  String get onboardingLocationFinding;
+
+  /// No description provided for @onboardingLocationPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned location ({lat}, {lng})'**
+  String onboardingLocationPinned(String lat, String lng);
+
+  /// No description provided for @onboardingLocationAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kitchen address'**
+  String get onboardingLocationAddressLabel;
+
+  /// No description provided for @onboardingLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t get your location. Turn on Location on your phone, or tap the map.'**
+  String get onboardingLocationUnavailable;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// No description provided for @darkModeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Easier on the eyes in low light.'**
+  String get darkModeSub;
+
+  /// No description provided for @mapFartherLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey pins are farther than {km} km'**
+  String mapFartherLegend(int km);
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import '../../../core/models/models.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
+import '../../discovery/widgets/shared_widgets.dart' show PhotoThumb;
 import '../../orders/widgets/stitch_business_widgets.dart';
 
 /// Title in the current language, falling back to the other one.
@@ -58,16 +59,16 @@ class _MyDishesScreenState extends State<MyDishesScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
-      bottomNavigationBar: const StitchBusinessNavigation(selected: AppRoutes.myDishes),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: context.canPop() ? const BackButton() : null,
-        title: Text(l.myDishesTitle, style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+      bottomNavigationBar: const StitchBusinessNavigation(
+        selected: AppRoutes.myDishes,
+      ),
+      appBar: StitchBusinessHeader(
+        title: l.myDishesTitle,
+        subtitle: context.watch<AuthController>().session.vendor?.kitchenName,
+        icon: Icons.restaurant_outlined,
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add-dish'),
@@ -136,7 +137,7 @@ class _DishCard extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final on = dish.isAvailable;
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
@@ -147,32 +148,61 @@ class _DishCard extends StatelessWidget {
         onTap: onEdit,
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(children: [
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: on ? AppColors.mint : AppColors.surface,
-              child: Icon(Icons.restaurant, color: on ? AppColors.primary : AppColors.outline),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text('${formatPrice(dish.price)} ${l.cartCurrency}',
-                    style: t.bodyMedium?.copyWith(color: AppColors.onSurfaceVariant)),
-                const SizedBox(height: 2),
-                Text(on ? l.dishAvailable : l.dishHidden,
-                    key: Key('dish-status-${dish.id}'),
-                    style: t.labelMedium?.copyWith(color: on ? AppColors.primary : AppColors.outline)),
-              ]),
-            ),
-            Switch(
-              key: Key('dish-switch-${dish.id}'),
-              value: on,
-              activeTrackColor: AppColors.primary,
-              onChanged: busy ? null : onToggle,
-            ),
-          ]),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: PhotoThumb(
+                  key: Key('dish-photo-${dish.id}'),
+                  url: dish.photoUrl,
+                  width: 64,
+                  height: 64,
+                  icon: Icons.restaurant,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: t.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${formatPrice(dish.price)} ${l.cartCurrency}',
+                      style: t.bodyMedium?.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      on ? l.dishAvailable : l.dishHidden,
+                      key: Key('dish-status-${dish.id}'),
+                      style: t.labelMedium?.copyWith(
+                        color: on ? AppColors.primary : AppColors.outline,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                key: Key('dish-edit-photo-${dish.id}'),
+                tooltip: l.dishChangePhoto,
+                onPressed: onEdit,
+                icon: const Icon(Icons.photo_camera_outlined),
+              ),
+              Switch(
+                key: Key('dish-switch-${dish.id}'),
+                value: on,
+                activeTrackColor: AppColors.primary,
+                onChanged: busy ? null : onToggle,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        icon: const CircleAvatar(
+        icon: CircleAvatar(
           radius: 24,
           backgroundColor: AppColors.errorContainer,
           child: Icon(Icons.logout, color: AppColors.error),
@@ -70,59 +70,97 @@ class SettingsScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
           _Section(l.languageSection),
-          _Card(children: [
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(children: [
-                const Icon(Icons.translate, color: AppColors.onSurfaceVariant),
-                const SizedBox(width: 12),
-                Expanded(child: Text(l.languageLabel, style: t.titleMedium)),
-                LanguageToggle(
-                  isArabic: isArabic,
-                  arabicLabel: l.languageArabic,
-                  englishLabel: l.languageEnglish,
-                  onChanged: (code) {
-                    settings.setLanguage(code);
-                    context.read<AuthController>().updateLanguage(code);
-                  },
+          _Card(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(14),
+                child: Row(
+                  children: [
+                    Icon(Icons.translate, color: AppColors.onSurfaceVariant),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(l.languageLabel, style: t.titleMedium),
+                    ),
+                    LanguageToggle(
+                      isArabic: isArabic,
+                      arabicLabel: l.languageArabic,
+                      englishLabel: l.languageEnglish,
+                      onChanged: (code) {
+                        settings.setLanguage(code);
+                        context.read<AuthController>().updateLanguage(code);
+                      },
+                    ),
+                  ],
                 ),
-              ]),
-            ),
-          ]),
+              ),
+            ],
+          ),
           _Section(l.appearanceSection),
-          _Card(children: [
-            SwitchListTile(
-              key: const Key('large-text-switch'),
-              secondary: const Icon(Icons.format_size, color: AppColors.onSurfaceVariant),
-              title: Text(l.largeTextMode, style: t.titleMedium),
-              subtitle: Text(l.largeTextSub),
-              value: settings.isLarge,
-              activeTrackColor: AppColors.primary,
-              onChanged: settings.setLarge,
-            ),
-          ]),
+          _Card(
+            children: [
+              SwitchListTile(
+                key: const Key('dark-mode-switch'),
+                secondary: Icon(
+                  Icons.dark_mode_outlined,
+                  color: AppColors.onSurfaceVariant,
+                ),
+                title: Text(l.darkMode, style: t.titleMedium),
+                subtitle: Text(l.darkModeSub),
+                value: settings.isDark,
+                activeTrackColor: AppColors.primary,
+                onChanged: settings.setDark,
+              ),
+              Divider(height: 1, indent: 16, endIndent: 16),
+              SwitchListTile(
+                key: const Key('large-text-switch'),
+                secondary: Icon(
+                  Icons.format_size,
+                  color: AppColors.onSurfaceVariant,
+                ),
+                title: Text(l.largeTextMode, style: t.titleMedium),
+                subtitle: Text(l.largeTextSub),
+                value: settings.isLarge,
+                activeTrackColor: AppColors.primary,
+                onChanged: settings.setLarge,
+              ),
+            ],
+          ),
           _Section(l.aboutSection),
-          _Card(children: [
-            ListTile(
-              leading: const Icon(Icons.policy_outlined, color: AppColors.onSurfaceVariant),
-              title: Text(l.termsPrivacy),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _info(context, l.termsPrivacy, l.termsComingSoon),
-            ),
-            const Divider(height: 1, indent: 16, endIndent: 16),
-            ListTile(
-              leading: const Icon(Icons.info_outline, color: AppColors.onSurfaceVariant),
-              title: Text(l.aboutTabkha),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _info(context, l.aboutTabkha, l.aboutBody),
-            ),
-            const Divider(height: 1, indent: 16, endIndent: 16),
-            ListTile(
-              leading: const Icon(Icons.verified_outlined, color: AppColors.onSurfaceVariant),
-              title: Text(l.versionLabel),
-              trailing: const Text(kAppVersion, style: TextStyle(color: AppColors.onSurfaceVariant)),
-            ),
-          ]),
+          _Card(
+            children: [
+              ListTile(
+                leading: Icon(
+                  Icons.policy_outlined,
+                  color: AppColors.onSurfaceVariant,
+                ),
+                title: Text(l.termsPrivacy),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _info(context, l.termsPrivacy, l.termsComingSoon),
+              ),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              ListTile(
+                leading: Icon(
+                  Icons.info_outline,
+                  color: AppColors.onSurfaceVariant,
+                ),
+                title: Text(l.aboutTabkha),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _info(context, l.aboutTabkha, l.aboutBody),
+              ),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              ListTile(
+                leading: Icon(
+                  Icons.verified_outlined,
+                  color: AppColors.onSurfaceVariant,
+                ),
+                title: Text(l.versionLabel),
+                trailing: Text(
+                  kAppVersion,
+                  style: TextStyle(color: AppColors.onSurfaceVariant),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 24),
           Center(
             child: TextButton.icon(
@@ -172,12 +210,12 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(children: children),
-      );
+    color: AppColors.card,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Column(children: children),
+  );
 }

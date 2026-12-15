@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tabkha · Reset password</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --primary:#005235; --herb:#1F6B4A; --saffron:#F4A62A; --bg:#EFFDF3; --low:#E9F7ED; --surface:#E3F1E8; --ink:#121E18; --mut:#3F4942; --outline:#6F7972; --mint:#A8F3C8; --err:#BA1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); font-family: "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); }
+  body.ar { font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+  .lang { display:flex; justify-content:flex-end; padding:12px 16px 0; }
+  .lang button { border:1px solid #BFC9C0; background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; font-size:13px; color:var(--primary); }
+  .page { max-width:580px; margin:0 auto; padding:14px 20px 40px; }
+  .brand { text-align:center; margin-bottom:18px; }
+  .brand img { width:84px; height:84px; border-radius:20px; box-shadow:0 4px 14px rgba(0,82,53,.25); }
+  .brand .name { font-weight:700; font-size:22px; color:var(--primary); margin-top:8px; }
+  .brand .tag { font-size:12.5px; color:var(--outline); margin-top:2px; }
+  .card { background:#fff; border-radius:18px; padding:26px 22px; box-shadow:0 2px 10px rgba(0,82,53,.08); border:1px solid #d9eadf; }
+  h1 { font-size:21px; margin:0 0 6px; }
+  .sub { font-size:14px; line-height:1.65; color:var(--mut); margin:0 0 18px; }
+  .sub b { color:var(--ink); }
+  .lines { white-space:pre-line; }
+  label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; }
+  .field { position:relative; }
+  .field input { width:100%; height:52px; border:1.5px solid transparent; background:var(--low); border-radius:14px; padding:0 48px 0 16px; font:inherit; font-size:15px; color:var(--ink); outline:none; }
+  body.ar .field input { padding:0 16px 0 48px; }
+  .field input:focus { border-color:var(--herb); background:#fff; }
+  .field input.bad { border-color:var(--err); }
+  .eye { position:absolute; top:0; bottom:0; inset-inline-end:6px; width:40px; border:0; background:none; cursor:pointer; color:var(--outline); font-size:18px; }
+  .err { color:var(--err); font-size:13px; margin-top:8px; min-height:18px; }
+  .btn { width:100%; height:54px; border:0; border-radius:14px; background:var(--primary); color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; margin-top:16px; }
+  .btn:disabled { background:#9fb8ab; cursor:not-allowed; }
+  .center { text-align:center; }
+  .badge { width:76px; height:76px; border-radius:50%; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .badge.ok { background:var(--mint); color:var(--primary); }
+  .badge.warn { background:#FFF0D2; color:#8a5a00; }
+  .hint { background:#FFF4DD; color:#674500; border-radius:10px; padding:11px 13px; font-size:13px; line-height:1.6; margin-top:16px; text-align:start; }
+  .foot { text-align:center; font-size:12px; color:var(--outline); margin-top:18px; line-height:1.7; }
+  .state { display:none; } .state.show { display:block; }
+  .spin { width:34px; height:34px; border:4px solid var(--surface); border-top-color:var(--herb); border-radius:50%; animation:r 1s linear infinite; margin:30px auto; }
+  @keyframes r { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="lang"><button id="langBtn" type="button">العربية</button></div>
+<div class="page">
+  <div class="brand">
+    <img src="/icon.png" alt="Tabkha">
+    <div class="name">Tabkha · طبخة</div>
+    <div class="tag" data-i="tag"></div>
+  </div>
+
+  <div class="card center state show" id="s_load"><div class="spin"></div></div>
+
+  <form class="card state" id="s_form" autocomplete="off">
+    <h1 data-i="h1"></h1>
+    <label for="p1" data-i="newpw"></label>
+    <div class="field"><input id="p1" type="password" autocomplete="new-password"><button class="eye" type="button" data-eye="p1" aria-label="show">👁</button></div>
+    <label for="p2" data-i="confirm"></label>
+    <div class="field"><input id="p2" type="password" autocomplete="new-password"><button class="eye" type="button" data-eye="p2" aria-label="show">👁</button></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="save" type="submit" disabled data-i="save"></button>
+  </form>
+
+  <div class="card center state" id="s_done">
+    <div class="badge ok">✓</div>
+    <h1 data-i="doneH"></h1>
+    <p class="sub lines" data-i="doneP"></p>
+  </div>
+
+  <div class="card center state" id="s_bad">
+    <div class="badge warn">⏳</div>
+    <h1 data-i="expH"></h1>
+    <p class="sub lines" data-i="expP"></p>
+    <div class="hint lines" data-i="expHint"></div>
+  </div>
+
+  <div class="foot">© Tabkha · طبخة</div>
+</div>
+
+<script>
+const T = {
+ en:{tag:'Home-cooked food from verified cooks near you',h1:'Choose a new password',newpw:'New password',confirm:'Confirm new password',
+  save:'Save new password',saving:'Saving…',mismatch:'The two passwords do not match.',weak:'Firebase needs at least 6 characters.',net:'No connection. Please try again.',gen:'Something went wrong. Please try again.',
+  doneH:'Password changed',doneP:'Your password was updated. Go back to the Tabkha app and log in with your new password.',
+  expH:'This link has expired',expP:'For your security, reset links work for 1 hour and only once. Please request a new one.',expHint:'In the app: Log in → Forgot password → enter your email again.'},
+ ar:{tag:'أكل بيتي من طهاة موثّقين بالقرب منك',h1:'اختر كلمة مرور جديدة',newpw:'كلمة المرور الجديدة',confirm:'تأكيد كلمة المرور الجديدة',
+  save:'حفظ كلمة المرور الجديدة',saving:'جارٍ الحفظ…',mismatch:'كلمتا المرور غير متطابقتين.',weak:'يجب أن تتكون من 6 أحرف على الأقل (شرط من Firebase).',net:'لا يوجد اتصال. حاول مرة أخرى.',gen:'حدث خطأ ما. حاول مرة أخرى.',
+  doneH:'تم تغيير كلمة المرور',doneP:'تم تحديث كلمة مرورك. ارجع إلى تطبيق طبخة وسجّل الدخول بكلمة المرور الجديدة.',
+  expH:'انتهت صلاحية هذا الرابط',expP:'حفاظاً على أمانك، تعمل روابط إعادة التعيين لمدة ساعة واحدة ومرة واحدة فقط. من فضلك اطلب رابطاً جديداً.',expHint:'من التطبيق: تسجيل الدخول ← نسيت كلمة المرور ← أدخل بريدك مرة أخرى.'}
+};
+const q=new URLSearchParams(location.search);
+const oob=q.get('oobCode'), key=q.get('apiKey');
+let lang=(q.get('lang')||navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en';
+const $=id=>document.getElementById(id);
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.body.className=lang==='ar'?'ar':'';
+  document.querySelectorAll('[data-i]').forEach(e=>{
+    if(e.id==='save'&&busy) return;
+    const v=t[e.dataset.i];
+    // One sentence per line.
+    e.textContent=e.classList.contains('lines')?v.split(/(?<=[.。])\s+/).join('\n'):v;
+  });
+
+  $('langBtn').textContent=lang==='ar'?'English':'العربية';
+  check();
+}
+function show(s){ ['load','form','done','bad'].forEach(k=>$('s_'+k).classList.toggle('show',k===s)); }
+const API='https://identitytoolkit.googleapis.com/v1/accounts:resetPassword?key='+encodeURIComponent(key||'');
+async function call(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!r.ok) throw new Error((j.error&&j.error.message)||'ERR');
+  return j;
+}
+let busy=false;
+function check(){
+  const a=$('p1').value,b=$('p2').value;
+  const mismatch=b.length>0&&a!==b;
+  $('p2').classList.toggle('bad',mismatch);
+  if(!busy && $('err').dataset.kind!=='server') $('err').textContent=mismatch?T[lang].mismatch:'';
+  $('save').disabled=busy||!(a.length>0&&a===b);
+}
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';});
+$('p1').oninput=()=>{$('err').dataset.kind='';check();};
+$('p2').oninput=()=>{$('err').dataset.kind='';check();};
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';render();};
+$('s_form').onsubmit=async e=>{
+  e.preventDefault();
+  busy=true; $('save').textContent=T[lang].saving; check();
+  try{
+    await call({oobCode:oob,newPassword:$('p1').value});
+    show('done');
+  }catch(err){
+    const m=String(err.message);
+    if(m.indexOf('EXPIRED_OOB_CODE')===0||m.indexOf('INVALID_OOB_CODE')===0){ show('bad'); }
+    else{
+      $('err').dataset.kind='server';
+      $('err').textContent=m.indexOf('WEAK_PASSWORD')===0?T[lang].weak:(err instanceof TypeError?T[lang].net:T[lang].gen);
+    }
+  }finally{ busy=false; $('save').textContent=T[lang].save; check(); }
+};
+render();
+(async()=>{
+  if(q.get('mode')!=='resetPassword'||!oob||!key){ show('bad'); return; }
+  try{ const j=await call({oobCode:oob}); show('form'); }
+  catch(err){ show('bad'); }
+})();
+</script>
+</body>
+</html>

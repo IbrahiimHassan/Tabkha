@@ -18,6 +18,7 @@ import '../widgets/cook_order_widgets.dart'
         orderDate,
         orderReference,
         orderMoney;
+import '../widgets/cook_contact_card.dart';
 import '../widgets/order_tracking_widgets.dart';
 
 class OrderTrackingScreen extends StatelessWidget {
@@ -101,7 +102,7 @@ class _TrackingView extends StatelessWidget {
                 Container(
                   width: 8,
                   height: 8,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
                   ),
@@ -110,14 +111,14 @@ class _TrackingView extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l.trackingUpdates,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.primary,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
-                const Icon(Icons.sync, size: 15, color: AppColors.primary),
+                Icon(Icons.sync, size: 15, color: AppColors.primary),
               ],
             ),
           ),
@@ -131,7 +132,7 @@ class _TrackingView extends StatelessWidget {
               ),
               child: Text(
                 l.trackingLargeText,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -145,6 +146,10 @@ class _TrackingView extends StatelessWidget {
             vendorId: order.vendorId,
           ),
           const SizedBox(height: 16),
+          if (contactAvailable(order.status)) ...[
+            CookContactCard(key: ValueKey('contact-${order.id}'), order: order),
+            const SizedBox(height: 16),
+          ],
           if (finished) ...[
             Semantics(
               liveRegion: true,
@@ -201,7 +206,7 @@ class _TrackingView extends StatelessWidget {
                   order.deliveryType == 'delivery'
                       ? l.trackingDelivery
                       : l.trackingPickup,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -230,7 +235,7 @@ class _TrackingView extends StatelessWidget {
                           children: [
                             Text(
                               orderMoney(context, order.total),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.primary,
@@ -267,7 +272,7 @@ class _TrackingView extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.card,
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Text(
@@ -299,7 +304,7 @@ class _TrackingView extends StatelessWidget {
                   Text(
                     l.trackingCancelHint,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.onSurfaceVariant,
                       height: 1.6,
@@ -309,10 +314,7 @@ class _TrackingView extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   orderDate(context, order.createdAt),
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.outline,
-                  ),
+                  style: TextStyle(fontSize: 11, color: AppColors.outline),
                 ),
               ],
             ),
@@ -366,22 +368,7 @@ class TrackingScaffold extends StatelessWidget {
                 : l.cookOrderNumber(orderReference(order!.id)),
             style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 17),
           ),
-          actions: [
-            IconButton(
-              key: const Key('profile-button'),
-              tooltip: l.profileTooltip,
-              onPressed: () => context.pushNamed(AppRoutes.profile),
-              icon: const CircleAvatar(
-                radius: 17,
-                backgroundColor: AppColors.primary,
-                child: Icon(
-                  Icons.person_outline,
-                  color: Colors.white,
-                  size: 20,
-                ),
-              ),
-            ),
-          ],
+          actions: [],
         ),
         bottomNavigationBar: footer == null
             ? null
@@ -426,7 +413,7 @@ class TrackingUnavailable extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.receipt_long_outlined,
                 size: 44,
                 color: AppColors.outline,
@@ -528,7 +515,7 @@ class _CancelOrder extends StatelessWidget {
       key: const Key('tracking-cancel'),
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.error,
-        side: const BorderSide(color: AppColors.error),
+        side: BorderSide(color: AppColors.error),
         textStyle: orderButtonTextStyle(context),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       ),

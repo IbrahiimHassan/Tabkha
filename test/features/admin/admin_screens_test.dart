@@ -362,6 +362,20 @@ void main() {
       },
     );
 
+    testWidgets('the reason box has a Done key that closes the keyboard', (tester) async {
+      await _pump(tester);
+      await _openReview(tester, SeedData.pendingCookId);
+      await _scrollTo(tester, find.byKey(const Key('admin-reason')));
+      await tester.tap(find.byKey(const Key('admin-reason')));
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isTrue);
+      final field = tester.widget<TextField>(find.byKey(const Key('admin-reason')));
+      expect(field.textInputAction, TextInputAction.done);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isFalse);
+    });
+
     testWidgets(
       'reject needs a reason and a confirmation; writes once and returns to the queue',
       (tester) async {

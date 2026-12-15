@@ -57,6 +57,9 @@ dependencies:
   google_mlkit_image_labeling: ^1.0.3
   webview_flutter: 4.14.1
   geolocator: ^14.1.2
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

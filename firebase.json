@@ -31,7 +31,8 @@
         ".secret*",
         "test",
         "accounts",
-        "discovery"
+        "discovery",
+        "mailer"
       ],
       "predeploy": [
         "npm --prefix \"$RESOURCE_DIR\" run build"
@@ -49,6 +50,18 @@
         ".env*",
         ".secret*"
       ]
+    },
+    {
+      "source": "functions/mailer",
+      "codebase": "mailer",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        "test",
+        "*.log",
+        ".env*",
+        ".secret*"
+      ]
     }
   ],
   "emulators": {
@@ -61,5 +74,28 @@
     "ui": {
       "enabled": false
     }
+  },
+  "hosting": {
+    "public": "hosting",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/reset/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      }
+    ]
   }
 }

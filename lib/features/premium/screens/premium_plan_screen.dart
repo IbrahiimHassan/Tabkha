@@ -206,7 +206,7 @@ class _PlanViewState extends State<_PlanView> {
                 children: [
                   TextSpan(
                     text: l.text('199 EGP', '١٩٩ جنيه'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,
                       fontSize: 27,
@@ -295,10 +295,7 @@ class _PlanViewState extends State<_PlanView> {
           l.free,
           key: const Key('premium-status'),
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
       ],
     ),
@@ -320,7 +317,7 @@ class _PlanViewState extends State<_PlanView> {
                 ),
               ),
             ),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 21,
               backgroundColor: AppColors.surface,
               child: Icon(Icons.verified_outlined, color: AppColors.primary),

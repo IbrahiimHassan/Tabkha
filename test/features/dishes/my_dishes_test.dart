@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:tabkha/core/dishes/mock_dish_repository.dart';
 import 'package:tabkha/core/models/models.dart';
 import 'package:tabkha/core/seed_data.dart';
+import 'package:tabkha/features/discovery/widgets/shared_widgets.dart';
 import 'package:tabkha/features/dishes/dish_validator.dart';
+import 'package:tabkha/features/orders/widgets/stitch_business_widgets.dart';
 
 import '../../support/test_app.dart';
 
@@ -87,6 +89,85 @@ void main() {
       GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/cook/dishes');
       await tester.pumpAndSettle();
       expect(find.text('My Dishes'), findsNothing);
+    });
+  });
+
+  group('dish photos', () {
+    testWidgets('each dish shows its photo, with a placeholder when it has none', (tester) async {
+      final app = await pumpTabkha(tester);
+      final dish = (await app.dishes.get('dish_1'))!;
+      await app.dishes.update(dish.copyWith(photoUrl: 'assets/cart/stuffed_zucchini.jpg'));
+      await loginAs(tester, 'cook@tabkha.test');
+      await tester.tap(find.byKey(const Key('my-dishes-button')));
+      await tester.pumpAndSettle();
+      final withPhoto = tester.widget<PhotoThumb>(find.byKey(const Key('dish-photo-dish_1')));
+      expect(withPhoto.url, 'assets/cart/stuffed_zucchini.jpg');
+      expect(withPhoto.width, 64);
+      // A dish with no photo still gets a thumbnail slot (the placeholder).
+      expect(find.byKey(const Key('dish-photo-dish_2')), findsOneWidget);
+      expect(find.byKey(const Key('dish-edit-photo-dish_1')), findsOneWidget);
+    });
+
+    testWidgets('the page has the same header as the other cook pages', (tester) async {
+      await _openMyDishes(tester);
+      expect(find.byType(StitchBusinessHeader), findsOneWidget);
+      expect(find.text('My Dishes'), findsOneWidget);
+    });
+
+    testWidgets('the camera button on a card opens the edit page', (tester) async {
+      await _openMyDishes(tester);
+      await tester.tap(find.byKey(const Key('dish-edit-photo-dish_1')));
+      await tester.pumpAndSettle();
+      expect(find.text('Edit dish'), findsOneWidget);
+      expect(find.byKey(const Key('dish-photo-change')), findsOneWidget);
+    });
+
+    testWidgets('changing the photo uploads it and saves the new address on the dish', (tester) async {
+      final app = await _openMyDishes(tester);
+      await _openEdit(tester, 'dish_1');
+      app.picker.queue.add(kTestPhoto);
+      await tester.tap(find.byKey(const Key('dish-photo-change')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('source-gallery')));
+      await tester.pumpAndSettle();
+      // The new photo shows straight away, before saving.
+      expect(find.byKey(const Key('dish-photo-new')), findsOneWidget);
+      expect(app.profilePhotos.dishUploads, isEmpty);
+
+      await _tapSave(tester);
+      expect(app.profilePhotos.dishUploads, hasLength(1));
+      expect(app.profilePhotos.dishUploads.single.uid, SeedData.verifiedCookId);
+      final d = (await app.dishes.get('dish_1'))!;
+      expect(d.photoUrl, startsWith('mock://dishes/${SeedData.verifiedCookId}/'));
+      expect(d.titleEn, 'Stuffed Cabbage'); // nothing else changed
+    });
+
+    testWidgets('saving without picking a photo keeps the old one and uploads nothing', (tester) async {
+      final app = await pumpTabkha(tester);
+      final dish = (await app.dishes.get('dish_1'))!;
+      await app.dishes.update(dish.copyWith(photoUrl: 'assets/cart/stuffed_zucchini.jpg'));
+      await loginAs(tester, 'cook@tabkha.test');
+      await tester.tap(find.byKey(const Key('my-dishes-button')));
+      await tester.pumpAndSettle();
+      await _openEdit(tester, 'dish_1');
+      await _tapSave(tester);
+      expect(app.profilePhotos.dishUploads, isEmpty);
+      expect((await app.dishes.get('dish_1'))!.photoUrl, 'assets/cart/stuffed_zucchini.jpg');
+    });
+
+    testWidgets('a failed upload keeps the form open with an error and changes nothing', (tester) async {
+      final app = await _openMyDishes(tester);
+      await _openEdit(tester, 'dish_1');
+      app.profilePhotos.failing = true;
+      app.picker.queue.add(kTestPhoto);
+      await tester.tap(find.byKey(const Key('dish-photo-change')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('source-gallery')));
+      await tester.pumpAndSettle();
+      await _tapSave(tester);
+      expect(find.text('Edit dish'), findsOneWidget);
+      expect(find.text("We couldn't save this dish. Please try again."), findsOneWidget);
+      expect((await app.dishes.get('dish_1'))!.photoUrl, isNot(startsWith('mock://')));
     });
   });
 

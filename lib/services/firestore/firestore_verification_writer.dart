@@ -28,12 +28,10 @@ class FirestoreVerificationWriter implements VerificationWriter {
       );
 
   @override
-  Future<void> suspend(String vendorId) => _col
-      .doc(vendorId)
-      .update(statusOnlyUpdate(VerificationStatus.suspended));
+  Future<void> suspend(String vendorId) =>
+      _col.doc(vendorId).update(statusOnlyUpdate(VerificationStatus.suspended));
 
   @override
-  Future<void> reinstate(String vendorId) => _col
-      .doc(vendorId)
-      .update(statusOnlyUpdate(VerificationStatus.verified));
+  Future<void> reinstate(String vendorId) =>
+      _col.doc(vendorId).update(statusOnlyUpdate(VerificationStatus.verified));
 }

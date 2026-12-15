@@ -133,7 +133,17 @@ class _EarningsView extends StatelessWidget {
                     TextButton(
                       onPressed: () =>
                           controller.selectPeriod(EarningsPeriod.all),
-                child: Text(ar ? 'عرض الكل' : 'View all', style: TextStyle(fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily ?? 'Roboto')),
+                      child: Text(
+                        ar ? 'عرض الكل' : 'View all',
+                        style: TextStyle(
+                          fontFamily:
+                              Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.fontFamily ??
+                              'Roboto',
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -192,7 +202,7 @@ class _BalanceCard extends StatelessWidget {
                   ),
                   child: Text(
                     '${change >= 0 ? '↗ +' : '↘ '}${change.toStringAsFixed(0)}% ${l.ar ? 'عن الأسبوع السابق' : 'vs last week'}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
@@ -205,7 +215,7 @@ class _BalanceCard extends StatelessWidget {
           Text(
             '${l.ar ? 'أرباحك' : 'You earned'} ${orderMoney(context, totals.net)}',
             key: const Key('earnings-net-total'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
@@ -220,10 +230,7 @@ class _BalanceCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '${l.gross}: ${orderMoney(context, totals.gross)}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           Container(
@@ -235,7 +242,7 @@ class _BalanceCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   Icons.account_balance_wallet_outlined,
                   color: AppColors.primary,
                   size: 23,
@@ -448,7 +455,7 @@ class _LedgerCard extends StatelessWidget {
               ),
               child: Text(
                 l.ar ? 'مسجّل' : 'Recorded',
-                style: const TextStyle(fontSize: 10, color: AppColors.primary),
+                style: TextStyle(fontSize: 10, color: AppColors.primary),
               ),
             ),
           ],
@@ -456,10 +463,7 @@ class _LedgerCard extends StatelessWidget {
         const SizedBox(height: 5),
         Text(
           orderDate(context, entry.createdAt),
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
         const SizedBox(height: 9),
         Wrap(
@@ -472,7 +476,7 @@ class _LedgerCard extends StatelessWidget {
             ),
             Text(
               '•  ${l.ar ? 'الرسوم' : 'Fee'}: −${orderMoney(context, entry.commission)}',
-              style: const TextStyle(fontSize: 11, color: AppColors.error),
+              style: TextStyle(fontSize: 11, color: AppColors.error),
             ),
           ],
         ),
@@ -483,7 +487,7 @@ class _LedgerCard extends StatelessWidget {
       children: [
         Text(
           '+${orderMoney(context, entry.net)}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             color: AppColors.primary,
             fontWeight: FontWeight.w700,
@@ -492,15 +496,12 @@ class _LedgerCard extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           l.net,
-          style: const TextStyle(
-            fontSize: 10,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 10, color: AppColors.onSurfaceVariant),
         ),
       ],
     );
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         key: ValueKey('ledger-order-${entry.orderId}'),
@@ -515,7 +516,7 @@ class _LedgerCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 21,
                 backgroundColor: AppColors.surface,
                 child: Icon(
@@ -562,7 +563,7 @@ class _EmptyEarnings extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             radius: 56,
             backgroundColor: AppColors.surface,
             child: Icon(
@@ -586,7 +587,7 @@ class _EmptyEarnings extends StatelessWidget {
           const SizedBox(height: 20),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
               side: BorderSide.none,
             ),
             onPressed: () => GoRouter.maybeOf(context)?.pushNamed(

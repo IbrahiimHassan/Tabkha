@@ -35,7 +35,7 @@ class RejectedScreen extends StatelessWidget {
             children: [
               Text(
                 l.rejectionReasonLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppColors.error,
                 ),

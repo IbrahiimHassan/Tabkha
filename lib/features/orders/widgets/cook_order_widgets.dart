@@ -66,15 +66,15 @@ String orderFailureLabel(AppLocalizations l, CookOrderFailure error) =>
     };
 
 class OrderPanel extends StatelessWidget {
-  const OrderPanel({super.key, required this.child, this.color = Colors.white});
+  const OrderPanel({super.key, required this.child, this.color});
   final Widget child;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: color,
+      color: (color ?? AppColors.card),
       borderRadius: BorderRadius.circular(16),
       border: Border.all(
         color: AppColors.outlineVariant.withValues(alpha: 0.25),
@@ -151,7 +151,7 @@ class OrderFailureBanner extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.error_outline, color: AppColors.error, size: 22),
+              Icon(Icons.error_outline, color: AppColors.error, size: 22),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -201,7 +201,7 @@ class OrderItems extends StatelessWidget {
                 child: Text(
                   '${item.quantity}×',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,
                   ),
@@ -392,46 +392,50 @@ class CookOrderButtons extends StatelessWidget {
         if (actions.isNotEmpty)
           LayoutBuilder(
             builder: (context, constraints) {
+              // Two actions (Reject / Accept) always sit side by side, unless
+              // the text is so large that they could not fit.
               final stacked =
-                  MediaQuery.textScalerOf(context).scale(16) > 19 ||
-                  constraints.maxWidth < 320;
-              final buttons = [
-                for (final action in actions)
-                  SizedBox(
-                    width: stacked
-                        ? constraints.maxWidth
-                        : actions.length == 1
-                        ? constraints.maxWidth
-                        : (constraints.maxWidth - 10) / 2,
-                    child: FilledButton.icon(
-                      key: ValueKey('order-${order.id}-${action.name}'),
-                      style: FilledButton.styleFrom(
-                        textStyle: orderButtonTextStyle(context),
-                        backgroundColor: action == CookOrderAction.reject
-                            ? AppColors.errorContainer
-                            : AppColors.primary,
-                        foregroundColor: action == CookOrderAction.reject
-                            ? AppColors.error
-                            : Colors.white,
-                        disabledBackgroundColor: AppColors.surface,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 14,
-                        ),
-                      ),
-                      onPressed:
-                          busy ||
-                              controller.loading ||
-                              controller.streamError != null
-                          ? null
-                          : () => _act(context, action),
-                      icon: busy
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Icon(switch (action) {
+                  MediaQuery.textScalerOf(context).scale(16) > 22 ||
+                  constraints.maxWidth < 220;
+              final disabled =
+                  busy || controller.loading || controller.streamError != null;
+              Widget button(CookOrderAction action) {
+                final reject = action == CookOrderAction.reject;
+                final background = reject
+                    ? AppColors.errorContainer
+                    : AppColors.primary;
+                final foreground = reject ? AppColors.error : Colors.white;
+                return FilledButton(
+                  key: ValueKey('order-${order.id}-${action.name}'),
+                  style: FilledButton.styleFrom(
+                    textStyle: orderButtonTextStyle(context),
+                    backgroundColor: background,
+                    foregroundColor: foreground,
+                    // Keep the button's own colours while it works, so the
+                    // spinner is clearly visible on it.
+                    disabledBackgroundColor: background.withValues(alpha: .7),
+                    disabledForegroundColor: foreground,
+                    minimumSize: const Size(0, 52),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                  ),
+                  onPressed: disabled ? null : () => _act(context, action),
+                  child: busy
+                      ? SizedBox(
+                          key: ValueKey(
+                            'order-${order.id}-${action.name}-spinner',
+                          ),
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: foreground,
+                          ),
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(switch (action) {
                               CookOrderAction.reject => Icons.close,
                               CookOrderAction.prepare =>
                                 Icons.soup_kitchen_outlined,
@@ -442,14 +446,39 @@ class CookOrderButtons extends StatelessWidget {
                                 Icons.shopping_bag_outlined,
                               _ => Icons.check_circle_outline,
                             }, size: 20),
-                      label: Text(
-                        orderActionLabel(l, action),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-              ];
-              return Wrap(spacing: 10, runSpacing: 10, children: buttons);
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                orderActionLabel(l, action),
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                );
+              }
+
+              if (stacked || actions.length == 1) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final action in actions) ...[
+                      button(action),
+                      if (action != actions.last) const SizedBox(height: 10),
+                    ],
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  for (final action in actions) ...[
+                    Expanded(child: button(action)),
+                    if (action != actions.last) const SizedBox(width: 10),
+                  ],
+                ],
+              );
             },
           ),
       ],

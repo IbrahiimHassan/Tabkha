@@ -14,11 +14,15 @@ class SplashScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF6EBD3), AppColors.background, Color(0xFFF8E6CB)],
+            colors: [
+              Color(0xFFF6EBD3),
+              AppColors.background,
+              Color(0xFFF8E6CB),
+            ],
           ),
         ),
         child: SafeArea(
@@ -32,23 +36,37 @@ class SplashScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   Text(
                     'Tabkha',
-                    style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: AppColors.herb),
+                    style: TextStyle(
+                      fontSize: 40,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.herb,
+                    ),
                   ),
                   Text(
                     l.appNameAr,
-                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     l.tagline,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, height: 1.6, color: AppColors.onSurfaceVariant),
+                    style: TextStyle(
+                      fontSize: 16,
+                      height: 1.6,
+                      color: AppColors.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 32),
-                  const SizedBox(
+                  SizedBox(
                     width: 28,
                     height: 28,
-                    child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.herb),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: AppColors.herb,
+                    ),
                   ),
                 ],
               ),

@@ -9,6 +9,8 @@ const { defineString, defineSecret } = require('firebase-functions/params');
 const { handleVendorChange, resubmitApplication } = require('./src/vendorStatus');
 const { generateListing } = require('./src/generateListing');
 const { publishDish } = require('./src/publishDish');
+const { checkPromo } = require('./src/checkPromo');
+const { getOrderContact } = require('./src/orderContact');
 const { createGemini } = require('./src/gemini');
 const { DEFAULT_DAILY_CAP } = require('./src/usage');
 
@@ -84,6 +86,27 @@ exports.publishDish = onCall(async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
   try {
     return await publishDish(admin.firestore(), request.auth.uid, request.data);
+  } catch (e) {
+    throw toHttpsError(e);
+  }
+});
+
+// The cart's promo box: tells a signed-in customer whether a code is valid and
+// its percent. (Customers cannot read promoCodes directly.)
+exports.checkPromoCode = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
+  try {
+    return await checkPromo(admin.firestore(), request.data && request.data.code);
+  } catch (e) {
+    throw toHttpsError(e);
+  }
+});
+
+// The cook's phone number for the customer of an order the cook has accepted.
+exports.getOrderContact = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in first.');
+  try {
+    return await getOrderContact(admin.firestore(), request.auth.uid, request.data);
   } catch (e) {
     throw toHttpsError(e);
   }

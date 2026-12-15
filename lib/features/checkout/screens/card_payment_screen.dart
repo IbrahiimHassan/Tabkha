@@ -203,7 +203,7 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
             errorMaxLines: 3,
             prefixIcon: Icon(icon, size: 22, color: AppColors.primary),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: AppColors.card,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 17,
@@ -218,10 +218,7 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
-              borderSide: const BorderSide(
-                color: AppColors.primary,
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: AppColors.primary, width: 1.5),
             ),
           ),
         ),
@@ -393,7 +390,7 @@ class _CardPaymentScreenState extends State<CardPaymentScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.verified_user_outlined,
                           color: AppColors.primary,
                           size: 18,

@@ -5,7 +5,8 @@ import '../../../core/theme/app_theme.dart';
 /// Card corner radius shared by Customer Home and Cook Profile.
 const kCardRadius = BorderRadius.all(Radius.circular(16));
 
-/// Photo from a URL, or a tinted icon placeholder when missing or broken.
+/// Photo from a web link or a bundled `assets/...` path, or a tinted icon
+/// placeholder when missing or broken. (Some sample dishes store an asset path.)
 class PhotoThumb extends StatelessWidget {
   const PhotoThumb({
     super.key,
@@ -33,6 +34,12 @@ class PhotoThumb extends StatelessWidget {
       height: height,
       child: url == null || url!.isEmpty
           ? placeholder
+          : url!.startsWith('assets/')
+          ? Image.asset(
+              url!,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => placeholder,
+            )
           : Image.network(
               url!,
               fit: BoxFit.cover,
@@ -48,26 +55,26 @@ class InfoPill extends StatelessWidget {
     super.key,
     required this.text,
     this.icon,
-    this.background = AppColors.mint,
-    this.foreground = AppColors.primary,
+    this.background,
+    this.foreground,
   });
   final String text;
   final IconData? icon;
-  final Color background;
-  final Color foreground;
+  final Color? background;
+  final Color? foreground;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: background,
+      color: (background ?? AppColors.mint),
       borderRadius: BorderRadius.circular(8),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (icon != null) ...[
-          Icon(icon, size: 14, color: foreground),
+          Icon(icon, size: 14, color: (foreground ?? AppColors.primary)),
           const SizedBox(width: 4),
         ],
         Flexible(
@@ -76,7 +83,7 @@ class InfoPill extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: foreground,
+              color: (foreground ?? AppColors.primary),
             ),
           ),
         ),

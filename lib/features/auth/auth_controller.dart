@@ -158,7 +158,8 @@ class AuthController extends ChangeNotifier {
     _set(SessionState.signedIn(updated, vendor: _session.vendor));
   }
 
-  Future<void> sendPasswordReset(String email) => _auth.sendPasswordReset(email.trim());
+  Future<void> sendPasswordReset(String email, {String lang = 'en'}) =>
+      _auth.sendPasswordReset(email.trim(), lang: lang);
 
   @override
   void dispose() {

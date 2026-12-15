@@ -100,7 +100,7 @@ class _ActiveOrdersState extends State<_ActiveOrders> {
                     children: [
                       Text(
                         l.trackingActiveTitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w700,
                         ),

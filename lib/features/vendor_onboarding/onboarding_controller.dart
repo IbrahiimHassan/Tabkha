@@ -8,9 +8,6 @@ import 'onboarding_storage.dart';
 
 const kMaxKitchenPhotos = 5;
 
-/// Outcome of looking up the kitchen address.
-enum AddressLookup { found, notFound, failed }
-
 /// Thrown by [OnboardingController.submit]. [key] is localized by the UI.
 class OnboardingException implements Exception {
   const OnboardingException(this.key);
@@ -19,7 +16,7 @@ class OnboardingException implements Exception {
   String toString() => 'OnboardingException($key)';
 }
 
-/// Holds the 3-step cook onboarding draft (IB-9) and submits it as a pending
+/// Holds the 3-step cook onboarding draft (step 1 includes pinning the kitchen on a map) (IB-9) and submits it as a pending
 /// application. Lives above the router so the draft survives moving between
 /// steps, and is cleared when the signed-in user changes.
 class OnboardingController extends ChangeNotifier {
@@ -40,7 +37,6 @@ class OnboardingController extends ChangeNotifier {
   String bio = '';
   String address = '';
   GeoData? _geo;
-  String? _geoForAddress; // the address text [_geo] was resolved for
   Uint8List? idPhoto;
   final List<Uint8List> kitchenPhotos = [];
   bool hygienePledge = false;
@@ -62,7 +58,6 @@ class OnboardingController extends ChangeNotifier {
     bio = '';
     address = '';
     _geo = null;
-    _geoForAddress = null;
     idPhoto = null;
     kitchenPhotos.clear();
     hygienePledge = false;
@@ -93,7 +88,6 @@ class OnboardingController extends ChangeNotifier {
       bio = rejected.bio;
       address = rejected.address;
       _geo = rejected.geo;
-      _geoForAddress = rejected.address;
       idPhoto = null;
       kitchenPhotos.clear();
       hygienePledge = false;
@@ -103,32 +97,31 @@ class OnboardingController extends ChangeNotifier {
 
   // ---- step 1: kitchen ----------------------------------------------------
 
-  /// Saves the step-1 text fields. Changing the address invalidates its lookup.
-  void setKitchen({
-    required String name,
-    required String bio,
-    required String address,
-  }) {
+  /// Saves the step-1 text fields.
+  void setKitchen({required String name, required String bio}) {
     kitchenName = name.trim();
     this.bio = bio.trim();
-    this.address = address.trim();
-    if (_geoForAddress != this.address) _geo = null;
     notifyListeners();
   }
 
-  /// Turns the address into lat/lng/geohash (Nominatim). Reuses a previous
-  /// lookup of the same address so going back and forth costs nothing.
-  Future<AddressLookup> resolveAddress() async {
-    if (_geo != null && _geoForAddress == address) return AddressLookup.found;
+  /// The pinned kitchen location, if the cook has placed one.
+  GeoPoint2? get pinned =>
+      _geo == null ? null : GeoPoint2(_geo!.lat, _geo!.lng);
+
+  /// Saves the pin the cook placed on the map, with its [address] text.
+  void setLocation(GeoPoint2 point, String address) {
+    _geo = geoDataFor(point.lat, point.lng);
+    this.address = address.trim();
+    notifyListeners();
+  }
+
+  /// The street address of a pin, or null when it cannot be found (offline,
+  /// or nothing mapped there). Never throws.
+  Future<String?> addressFor(GeoPoint2 point) async {
     try {
-      final p = await _geocoder.geocode(address);
-      if (p == null) return AddressLookup.notFound;
-      _geo = geoDataFor(p.lat, p.lng);
-      _geoForAddress = address;
-      notifyListeners();
-      return AddressLookup.found;
+      return await _geocoder.reverse(point.lat, point.lng);
     } catch (_) {
-      return AddressLookup.failed;
+      return null;
     }
   }
 
@@ -165,7 +158,8 @@ class OnboardingController extends ChangeNotifier {
   String? get kitchenNameError =>
       kitchenName.isEmpty ? 'kitchenNameRequired' : null;
   String? get addressError => address.isEmpty ? 'addressRequired' : null;
-  bool get step1Valid => kitchenNameError == null && addressError == null;
+  bool get step1Valid =>
+      kitchenNameError == null && addressError == null && _geo != null;
   bool get step2Valid => idPhoto != null;
   bool get step3Valid => kitchenPhotos.isNotEmpty && hygienePledge;
 

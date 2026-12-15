@@ -36,7 +36,7 @@ class UnderReviewScreen extends StatelessWidget {
           color: AppColors.surface,
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.notifications_active_outlined,
                 color: AppColors.primary,
               ),

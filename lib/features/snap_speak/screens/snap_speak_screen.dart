@@ -179,9 +179,14 @@ class _ResumeCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l.draftResumeTitle,
-                  key: const Key('draft-restored'),
-                  style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary)),
+              Text(
+                l.draftResumeTitle,
+                key: const Key('draft-restored'),
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
               const SizedBox(height: 6),
               Wrap(spacing: 8, children: [
                 if (controller.hasDraft)
@@ -221,7 +226,7 @@ class _PhotoBox extends StatelessWidget {
         AspectRatio(
           aspectRatio: 1.5,
           child: Material(
-            color: Colors.white,
+            color: AppColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
               side: BorderSide(color: error ? AppColors.error : AppColors.outlineVariant),
@@ -231,11 +236,18 @@ class _PhotoBox extends StatelessWidget {
                 ? InkWell(
                     key: const Key('snap-photo-add'),
                     onTap: onPick,
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      const Icon(Icons.add_a_photo_outlined, size: 44, color: AppColors.primary),
-                      const SizedBox(height: 8),
-                      Text(l.snapPhotoAdd, style: t.titleMedium),
-                    ]),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.add_a_photo_outlined,
+                          size: 44,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(l.snapPhotoAdd, style: t.titleMedium),
+                      ],
+                    ),
                   )
                 : Image.memory(photo, key: const Key('snap-photo-preview'), fit: BoxFit.cover),
           ),
@@ -298,15 +310,24 @@ class _VoiceBox extends StatelessWidget {
                 key: const Key('voice-recording'), style: t.bodySmall?.copyWith(color: AppColors.error)),
           ),
         if (c.voice != null && !c.recording)
-          Row(children: [
-            const Icon(Icons.check_circle, size: 18, color: AppColors.primary),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(l.voiceRecorded,
-                  key: const Key('voice-recorded'), style: t.bodyMedium?.copyWith(color: AppColors.primary)),
-            ),
-            TextButton(key: const Key('voice-remove'), onPressed: c.removeVoice, child: Text(l.photoRemove)),
-          ]),
+          Row(
+            children: [
+              Icon(Icons.check_circle, size: 18, color: AppColors.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l.voiceRecorded,
+                  key: const Key('voice-recorded'),
+                  style: t.bodyMedium?.copyWith(color: AppColors.primary),
+                ),
+              ),
+              TextButton(
+                key: const Key('voice-remove'),
+                onPressed: c.removeVoice,
+                child: Text(l.photoRemove),
+              ),
+            ],
+          ),
         if (c.micDenied)
           Padding(
             padding: const EdgeInsets.only(top: 8),

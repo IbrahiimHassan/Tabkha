@@ -109,7 +109,7 @@ void main() {
         );
         await _openHome(tester);
 
-        expect(find.text('Current location'), findsOneWidget);
+        expect(find.text('Current location'), findsNothing);
         await _scrollTo(tester, _ummKarim);
         expect(_ummKarim, findsOneWidget);
         expect(find.byKey(const Key('home-empty')), findsNothing);
@@ -118,7 +118,7 @@ void main() {
         await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
         await tester.pumpAndSettle();
         final before = gps.requested.length;
-        await tester.tap(find.byKey(const Key('home-location')));
+        await tester.fling(find.byKey(const Key('home-list')), const Offset(0, 400), 1000);
         await tester.pumpAndSettle();
         expect(gps.requested.length, before + 1);
         await _scrollTo(tester, _ummKarim);
@@ -157,7 +157,7 @@ void main() {
           ),
         );
         await _openHome(tester);
-        expect(find.text('Cairo (default)'), findsOneWidget);
+        expect(find.text('Cairo (default)'), findsNothing);
         await _scrollTo(tester, _ummKarim);
         expect(
           _ummKarim,
@@ -174,7 +174,7 @@ void main() {
         ),
       );
       await _openHome(tester);
-      expect(find.text('Current location'), findsOneWidget);
+      expect(find.text('Current location'), findsNothing);
       await _scrollTo(tester, _ummKarim);
       expect(find.text('0.1 km'), findsOneWidget);
     });

@@ -177,7 +177,7 @@ class _HistoryView extends StatelessWidget {
                             ),
                             Text(
                               labels.recorded(history.visible.length),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 color: AppColors.outline,
                               ),
@@ -223,7 +223,7 @@ class _ActiveHint extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 19,
                 backgroundColor: AppColors.mint,
                 child: Icon(
@@ -239,7 +239,7 @@ class _ActiveHint extends StatelessWidget {
                   children: [
                     Text(
                       labels.cookingNow,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.primary,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -256,11 +256,7 @@ class _ActiveHint extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(
-                Icons.chevron_right,
-                color: AppColors.outline,
-                size: 19,
-              ),
+              Icon(Icons.chevron_right, color: AppColors.outline, size: 19),
             ],
           ),
         ),
@@ -424,10 +420,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                             p.isEmpty ? '' : String.fromCharCode(p.runes.first),
                       )
                       .join(),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: AppColors.primary,
-                  ),
+                  style: TextStyle(fontSize: 15, color: AppColors.primary),
                 ),
               ),
               const SizedBox(width: 10),
@@ -461,7 +454,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                             ),
                             child: Text(
                               l.homeVerified,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 10,
                                 color: AppColors.primary,
                               ),
@@ -474,10 +467,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                       '${DateFormat.MMMd(Localizations.localeOf(context).languageCode).add_jm().format(order.createdAt.toLocal())} · ${l.cookOrderNumber(orderReference(order.id))}',
                       maxLines: large ? null : 1,
                       overflow: large ? null : TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.outline,
-                      ),
+                      style: TextStyle(fontSize: 12, color: AppColors.outline),
                     ),
                   ],
                 ),
@@ -543,7 +533,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                               const SizedBox(height: 4),
                               Text(
                                 payment,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   color: AppColors.outline,
                                 ),
@@ -571,7 +561,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.info_outline,
                         size: 18,
                         color: AppColors.outline,
@@ -582,7 +572,7 @@ class _HistoryCardState extends State<_HistoryCard> {
                           order.status == OrderStatus.rejected
                               ? l.trackingRejectedHint
                               : l.trackingCancelledHint,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             color: AppColors.onSurfaceVariant,
                           ),
@@ -614,7 +604,14 @@ class _HistoryCardState extends State<_HistoryCard> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.replay, size: 19),
-              label: Text(labels.reorder, style: TextStyle(fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily ?? 'Roboto')),
+                  label: Text(
+                    labels.reorder,
+                    style: TextStyle(
+                      fontFamily:
+                          Theme.of(context).textTheme.bodyMedium?.fontFamily ??
+                          'Roboto',
+                    ),
+                  ),
                 ),
               ],
             ],
@@ -632,7 +629,7 @@ class _DishPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final fallback = Container(
       color: AppColors.surface,
-      child: const Icon(
+      child: Icon(
         Icons.restaurant_outlined,
         color: AppColors.primary,
         size: 24,
@@ -773,7 +770,7 @@ class _HistoryRatingState extends State<_HistoryRating> {
                         ),
                       Text(
                         l.rateYouRated,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -854,7 +851,7 @@ class _HistoryEmpty extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 24),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 56,
               backgroundColor: AppColors.surfaceLow,
               child: CircleAvatar(
@@ -878,7 +875,7 @@ class _HistoryEmpty extends StatelessWidget {
               Text(
                 labels.emptyDetail,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   color: AppColors.outline,
                   height: 1.6,
@@ -908,8 +905,9 @@ class _HistoryLabels {
   String get noPast => ar ? 'لا توجد طلبات سابقة بعد.' : 'No past orders yet.';
   String get noActive => ar ? 'لا توجد طلبات حالية.' : 'No active orders.';
   String get recent => ar ? 'الطلبات الأخيرة' : 'Recent orders';
-  String recorded(int count) =>
-      ar ? '$count طلبات مسجّلة' : '$count ${count == 1 ? 'order' : 'orders'} recorded';
+  String recorded(int count) => ar
+      ? '$count طلبات مسجّلة'
+      : '$count ${count == 1 ? 'order' : 'orders'} recorded';
   String get cookingNow => ar ? 'طلبك قيد التنفيذ' : 'Cooking right now';
   String get emptyDetail => ar
       ? 'اكتشف وجبات مصرية بيتيّة من مطابخ موثوقة في منطقتك.'

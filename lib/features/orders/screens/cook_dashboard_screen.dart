@@ -33,12 +33,6 @@ class CookDashboardScreen extends StatelessWidget {
             icon: const Icon(Icons.restaurant_menu),
           ),
           IconButton(
-            key: const Key('profile-button'),
-            tooltip: l.profileTooltip,
-            onPressed: () => context.pushNamed(AppRoutes.profile),
-            icon: const Icon(Icons.account_circle_outlined),
-          ),
-          IconButton(
             key: const Key('open-settings'),
             tooltip: l.settingsTooltip,
             onPressed: () => context.pushNamed(AppRoutes.settings),
@@ -101,9 +95,7 @@ class CookDashboardScreen extends StatelessWidget {
                         l.cookOrdersActiveCount(
                           orders.ordersFor(CookOrderTab.active).length,
                         ),
-                        style: const TextStyle(
-                          color: AppColors.onSurfaceVariant,
-                        ),
+                        style: TextStyle(color: AppColors.onSurfaceVariant),
                       ),
                       const SizedBox(height: 20),
                       FilledButton.icon(

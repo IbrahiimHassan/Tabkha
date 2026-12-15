@@ -92,7 +92,7 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
               Text(
                 l.checkoutOrderPending(receipt.kitchenName),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   height: 1.6,
                   color: AppColors.onSurfaceVariant,
@@ -151,7 +151,7 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(top: 2),
                       child: Icon(
                         Icons.info_outline,
@@ -167,7 +167,7 @@ class _OrderPlacedScreenState extends State<OrderPlacedScreen> {
                             : 'Pressing the system back button returns to Home, not Checkout.',
                         key: const Key('checkout-back-guidance'),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           height: 1.6,
                           color: AppColors.onSurfaceVariant,
@@ -292,7 +292,7 @@ class _ReceiptCard extends StatelessWidget {
               children: [
                 Text(
                   l.localeName.startsWith('ar') ? 'الحالة' : 'Status',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.onSurfaceVariant,
@@ -312,7 +312,7 @@ class _ReceiptCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   backgroundColor: AppColors.surface,
                   child: Icon(Icons.schedule, color: AppColors.primary),
                 ),
@@ -332,7 +332,7 @@ class _ReceiptCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         l.checkoutOrderPending(receipt.kitchenName),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           height: 1.5,
                           color: AppColors.onSurfaceVariant,
@@ -361,7 +361,7 @@ class _ReceiptCard extends StatelessWidget {
                 : l.checkoutCashPickup,
           ),
           const SizedBox(height: 22),
-          const Divider(color: AppColors.surface),
+          Divider(color: AppColors.surface),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
@@ -379,7 +379,7 @@ class _ReceiptCard extends StatelessWidget {
                 ),
                 Text(
                   checkoutMoney(context, receipt.quote.totalCents),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w600,
                     color: AppColors.primary,
@@ -424,7 +424,7 @@ class _DetailRow extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: AppColors.onSurfaceVariant,

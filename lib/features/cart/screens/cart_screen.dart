@@ -53,7 +53,7 @@ class CartScreen extends StatelessWidget {
             child: IconButton(
               tooltip: l.settingsTooltip,
               onPressed: () => context.pushNamed(AppRoutes.settings),
-              icon: const CircleAvatar(
+              icon: CircleAvatar(
                 radius: 17,
                 backgroundColor: AppColors.primary,
                 child: Icon(
@@ -101,16 +101,12 @@ class CartScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          const Icon(
-                            Icons.swipe,
-                            size: 15,
-                            color: AppColors.outline,
-                          ),
+                          Icon(Icons.swipe, size: 15, color: AppColors.outline),
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
                               l.cartSwipeHint,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 color: AppColors.onSurfaceVariant,
                               ),
@@ -180,7 +176,7 @@ class _CartCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: BorderRadius.circular(14),
       boxShadow: const [
         BoxShadow(
@@ -207,7 +203,7 @@ class _KitchenCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 backgroundColor: AppColors.mint,
                 child: Icon(
                   Icons.soup_kitchen_outlined,
@@ -245,7 +241,7 @@ class _KitchenCard extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.verified_outlined,
                                   size: 13,
                                   color: AppColors.primary,
@@ -253,7 +249,7 @@ class _KitchenCard extends StatelessWidget {
                                 const SizedBox(width: 3),
                                 Text(
                                   l.cartVerified,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.w600,
@@ -267,7 +263,7 @@ class _KitchenCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       vendor.address,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -276,7 +272,7 @@ class _KitchenCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 5),
-              const Icon(
+              Icon(
                 Icons.storefront_outlined,
                 color: AppColors.outlineVariant,
                 size: 21,
@@ -292,16 +288,12 @@ class _KitchenCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.info_outline,
-                  size: 16,
-                  color: AppColors.primary,
-                ),
+                Icon(Icons.info_outline, size: 16, color: AppColors.primary),
                 const SizedBox(width: 7),
                 Expanded(
                   child: Text(
                     l.cartOneCook,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       height: 1.3,
                       color: AppColors.onSurfaceVariant,
@@ -333,7 +325,7 @@ class _CartItemRow extends StatelessWidget {
     final remove = l.cartRemoveItem(name);
     final fallback = Container(
       color: AppColors.surface,
-      child: const Icon(Icons.ramen_dining, color: AppColors.herb, size: 30),
+      child: Icon(Icons.ramen_dining, color: AppColors.herb, size: 30),
     );
     final photo = item.dish.photoUrl;
     final image = photo == null
@@ -378,7 +370,7 @@ class _CartItemRow extends StatelessWidget {
                   description,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -386,7 +378,7 @@ class _CartItemRow extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 _money(context, item.unitPriceCents),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.primary,
@@ -501,7 +493,7 @@ class _QuantityButton extends StatelessWidget {
     onPressed: onPressed,
     icon: Icon(icon, size: 19),
     style: IconButton.styleFrom(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card,
       disabledBackgroundColor: AppColors.surface,
       padding: EdgeInsets.zero,
       minimumSize: const Size(36, 40),
@@ -580,7 +572,7 @@ class _PromoSectionState extends State<_PromoSection> {
                   ),
                   child: Text(
                     l.cartPromoApplied(state.promoCode!, state.promoPercent),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
@@ -700,7 +692,7 @@ class _PromoSectionState extends State<_PromoSection> {
               _error == ApplyPromoResult.invalid
                   ? l.cartPromoInvalid
                   : l.cartPromoUnavailable,
-              style: const TextStyle(fontSize: 12, color: AppColors.error),
+              style: TextStyle(fontSize: 12, color: AppColors.error),
             ),
           ],
         ],
@@ -716,23 +708,23 @@ class _OrderSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    Widget line(
-      String label,
-      String value, {
-      Color color = AppColors.onSurfaceVariant,
-    }) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(label, style: TextStyle(fontSize: 14, color: color)),
-          ),
-          const SizedBox(width: 12),
-          Text(value, style: TextStyle(fontSize: 14, color: color)),
-        ],
-      ),
-    );
+    Widget line(String label, String value, {Color? color}) {
+      final c = color ?? AppColors.onSurfaceVariant;
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(label, style: TextStyle(fontSize: 14, color: c)),
+            ),
+            const SizedBox(width: 12),
+            Text(value, style: TextStyle(fontSize: 14, color: c)),
+          ],
+        ),
+      );
+    }
+
     return _CartCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -750,7 +742,7 @@ class _OrderSummary extends StatelessWidget {
               color: AppColors.primary,
             ),
           line(l.cartDelivery, l.cartFree),
-          const Divider(height: 24, color: AppColors.surface),
+          Divider(height: 24, color: AppColors.surface),
           SizedBox(
             width: double.infinity,
             child: Wrap(
@@ -770,7 +762,7 @@ class _OrderSummary extends StatelessWidget {
                   _money(context, state.totalCents),
                   key: const Key('cart-total'),
                   textAlign: TextAlign.end,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
@@ -798,7 +790,7 @@ class _EmptyCart extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 8),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 44,
               backgroundColor: AppColors.surface,
               child: Icon(
@@ -817,7 +809,7 @@ class _EmptyCart extends StatelessWidget {
             Text(
               l.cartEmptyBody,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 height: 1.5,
                 color: AppColors.onSurfaceVariant,
@@ -864,7 +856,7 @@ Future<AddToCartResult> addDishToCart(
   final replace = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       icon: const Align(
         alignment: AlignmentDirectional.centerStart,

@@ -20,6 +20,7 @@ import '../../features/discovery/screens/cook_profile_screen.dart';
 import '../../features/discovery/dish_details_controller.dart';
 import '../../features/discovery/screens/customer_home_screen.dart';
 import '../../features/discovery/screens/dish_details_screen.dart';
+import '../../features/discovery/screens/nearby_map_screen.dart';
 import '../../features/discovery/screens/preferences_screen.dart';
 import '../../features/discovery/screens/search_screen.dart';
 import '../../features/discovery/search_controller.dart';
@@ -35,6 +36,7 @@ import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/reviews/screens/rate_order_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/settings_screen.dart';
+import '../../features/vendor_onboarding/screens/onboarding_location_screen.dart';
 import '../../features/vendor_onboarding/screens/onboarding_step1_screen.dart';
 import '../../features/vendor_onboarding/screens/onboarding_step2_screen.dart';
 import '../../features/vendor_onboarding/screens/onboarding_step3_screen.dart';
@@ -189,6 +191,15 @@ GoRouter buildRouter(AuthController auth) {
         ),
       ),
       GoRoute(
+        path: AppPaths.nearbyMap,
+        name: AppRoutes.nearbyMap,
+        builder: (_, state) => NearbyMapScreen(
+          args: state.extra is NearbyMapArgs
+              ? state.extra as NearbyMapArgs
+              : const NearbyMapArgs(cooks: []),
+        ),
+      ),
+      GoRoute(
         path: AppPaths.preferences,
         name: AppRoutes.preferences,
         builder: (_, _) => const PreferencesScreen(),
@@ -241,6 +252,11 @@ GoRouter buildRouter(AuthController auth) {
         builder: (_, _) => const OnboardingStep1Screen(),
       ),
       GoRoute(
+        path: AppPaths.onboardingLocation,
+        name: AppRoutes.onboardingLocation,
+        builder: (_, _) => const OnboardingLocationScreen(),
+      ),
+      GoRoute(
         path: AppPaths.onboardingStep2,
         name: AppRoutes.onboardingStep2,
         builder: (_, _) => const OnboardingStep2Screen(),
@@ -278,6 +294,15 @@ GoRouter buildRouter(AuthController auth) {
                 path: AppPaths.adminPromoCodes,
                 name: AppRoutes.adminPromoCodes,
                 builder: (_, _) => const AdminPromoCodesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppPaths.adminProfile,
+                name: AppRoutes.adminProfile,
+                builder: (_, _) => const ProfileScreen(),
               ),
             ],
           ),

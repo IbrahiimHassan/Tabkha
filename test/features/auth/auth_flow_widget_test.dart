@@ -7,6 +7,8 @@ import 'package:tabkha/features/auth/auth_repository.dart';
 import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
 import 'package:tabkha/main.dart';
 
+import '../../support/test_app.dart' show profileTab;
+
 Future<void> _pumpApp(WidgetTester tester, {MockAuthRepository? auth}) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 2;
@@ -61,7 +63,7 @@ void main() {
       expect(find.text('Hello Sara'), findsOneWidget);
 
       // Customer Home (AL-4) has no logout button: Profile > Settings > Log out.
-      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.tap(profileTab());
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('profile-settings')));
       await tester.pumpAndSettle();
@@ -100,6 +102,26 @@ void main() {
     });
   });
 
+  group('keyboard and placeholders', () {
+    testWidgets('the password box shows a "Password" placeholder when empty', (tester) async {
+      await _pumpApp(tester);
+      expect(find.text('Password'), findsWidgets);
+      final field = tester.widget<TextField>(find.byType(TextField).at(1));
+      expect(field.decoration!.hintText, 'Password');
+    });
+
+    testWidgets('tapping outside a text box closes the keyboard', (tester) async {
+      await _pumpApp(tester);
+      await tester.tap(find.byType(TextFormField).at(0));
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.context, isNotNull);
+      expect(tester.testTextInput.isVisible, isTrue);
+      await tester.tapAt(const Offset(5, 300));
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isFalse);
+    });
+  });
+
   group('forgot password screen', () {
     testWidgets('sends a reset link and shows the confirmation', (tester) async {
       final auth = MockAuthRepository(seeded: true);
@@ -115,13 +137,22 @@ void main() {
       expect(auth.resetRequests, ['sara@tabkha.test']);
     });
 
-    testWidgets('unknown email gets the same confirmation (no account leak)', (tester) async {
-      await _pumpApp(tester);
+    testWidgets('unknown email shows a red "no account" error and sends nothing', (tester) async {
+      final auth = MockAuthRepository(seeded: true);
+      await _pumpApp(tester, auth: auth);
       await tester.tap(find.text('Forgot password?'));
       await tester.pumpAndSettle();
       await _enter(tester, 0, 'nobody@tabkha.test');
       await tester.tap(find.text('Send reset link'));
       await tester.pumpAndSettle();
+      expect(find.text('There is no account with this email.'), findsOneWidget);
+      expect(find.text('Link sent. Check your inbox.'), findsNothing);
+      expect(auth.resetRequests, isEmpty);
+      // Typing again and using a real account clears the error.
+      await _enter(tester, 0, 'sara@tabkha.test');
+      await tester.tap(find.text('Send reset link'));
+      await tester.pumpAndSettle();
+      expect(find.text('There is no account with this email.'), findsNothing);
       expect(find.text('Link sent. Check your inbox.'), findsOneWidget);
     });
 

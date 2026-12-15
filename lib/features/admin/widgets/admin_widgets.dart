@@ -123,7 +123,7 @@ class AdminTabPill extends StatelessWidget {
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? AppColors.primary : Colors.white,
+        color: selected ? AppColors.primary : AppColors.card,
         shape: StadiumBorder(
           side: BorderSide(
             color: selected ? AppColors.primary : AppColors.outlineVariant,
@@ -193,7 +193,7 @@ Future<bool> confirmAdminAction(
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card,
       title: Text(title),
       content: Text(body),
       actions: [

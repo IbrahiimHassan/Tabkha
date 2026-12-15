@@ -1,4 +1,4 @@
-﻿/// Shared go_router route names (Table 7) and paths. Everyone builds against these.
+/// Shared go_router route names (Table 7) and paths. Everyone builds against these.
 /// Path params: :vendorId, :dishId, :orderId.
 class AppRoutes {
   AppRoutes._();
@@ -29,6 +29,7 @@ class AppRoutes {
 
   // Cook
   static const onboardingStep1 = 'onboardingStep1';
+  static const onboardingLocation = 'onboardingLocation';
   static const onboardingStep2 = 'onboardingStep2';
   static const onboardingStep3 = 'onboardingStep3';
   static const underReview = 'underReview';
@@ -53,6 +54,7 @@ class AppRoutes {
   static const adminApplicationReview = 'adminApplicationReview';
   static const adminVendors = 'adminVendors';
   static const adminPromoCodes = 'adminPromoCodes';
+  static const adminProfile = 'adminProfile';
 }
 
 class AppPaths {
@@ -81,6 +83,7 @@ class AppPaths {
   static const preferences = '/preferences';
 
   static const onboardingStep1 = '/cook/onboarding/1';
+  static const onboardingLocation = '/cook/onboarding/location';
   static const onboardingStep2 = '/cook/onboarding/2';
   static const onboardingStep3 = '/cook/onboarding/3';
   static const underReview = '/cook/under-review';
@@ -104,5 +107,5 @@ class AppPaths {
   static const adminApplicationReview = '/admin/queue/:vendorId';
   static const adminVendors = '/admin/vendors';
   static const adminPromoCodes = '/admin/promo-codes';
+  static const adminProfile = '/admin/profile';
 }
-

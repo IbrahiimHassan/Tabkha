@@ -164,6 +164,18 @@ class CookOrdersController extends ChangeNotifier {
         expectedStatus: order.status,
         by: _vendorId, // Local mocks only; Firebase derives the actor from auth.
       );
+      // A pickup order is complete the moment the customer collects it, so the
+      // cook's last tap is "Picked up": the order then moves to delivered by
+      // itself. If that second step fails the order stays at picked up and the
+      // "Mark delivered" button reappears as a retry.
+      if (action == CookOrderAction.pickUp && order.deliveryType == 'pickup') {
+        await repository.updateStatus(
+          order.id,
+          OrderStatus.delivered,
+          expectedStatus: OrderStatus.pickedUp,
+          by: _vendorId,
+        );
+      }
       return !_disposed && revision == _revision;
     } catch (error) {
       if (!_disposed && revision == _revision) {

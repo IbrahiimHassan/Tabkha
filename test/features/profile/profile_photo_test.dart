@@ -8,7 +8,7 @@ import '../../support/test_app.dart';
 Future<TestApp> _openEdit(WidgetTester tester, String email) async {
   final app = await pumpTabkha(tester);
   await loginAs(tester, email);
-  await tester.tap(find.byKey(const Key('profile-button')));
+  await tester.tap(profileTab());
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('profile-edit')));
   await tester.pumpAndSettle();
@@ -110,7 +110,7 @@ void main() {
       final app = await pumpTabkha(tester);
       await loginAs(tester, 'sara@tabkha.test');
       await app.controller.updateProfile(name: 'Sara Ali', phone: '+201000000003', photoUrl: 'mock://users/cust_1/profile.jpg');
-      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.tap(profileTab());
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('profile-edit')));
       await tester.pumpAndSettle();
@@ -130,7 +130,7 @@ void main() {
       final app = await pumpTabkha(tester);
       await loginAs(tester, 'sara@tabkha.test');
       await app.controller.updateProfile(name: 'Sara Ali', phone: '+201000000003', photoUrl: 'mock://users/cust_1/profile.jpg');
-      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.tap(profileTab());
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('profile-edit')));
       await tester.pumpAndSettle();
@@ -148,7 +148,7 @@ void main() {
       final app = await pumpTabkha(tester);
       await loginAs(tester, 'sara@tabkha.test');
       await app.controller.updateProfile(name: 'Sara Ali', phone: '+201000000003', photoUrl: 'mock://users/cust_1/profile.jpg');
-      await tester.tap(find.byKey(const Key('profile-button')));
+      await tester.tap(profileTab());
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('profile-avatar')), findsOneWidget);
       expect(find.text('SA'), findsOneWidget);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
-import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// Admin frame: "Tabkha Admin" bar and the Applications / Vendors /
@@ -14,65 +13,50 @@ class AdminShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // The Profile tab brings its own title bar.
+    final onProfile = shell.currentIndex == 3;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        surfaceTintColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        toolbarHeight: 64,
-        titleSpacing: 16,
-        title: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(
-                Icons.admin_panel_settings_outlined,
-                color: Colors.white,
-                size: 22,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Flexible(
-              child: Text(
-                l.adminBrand,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12),
-            child: IconButton(
-              key: const Key('profile-button'),
-              tooltip: l.profileTooltip,
-              onPressed: () => context.pushNamed(AppRoutes.profile),
-              icon: const CircleAvatar(
-                radius: 17,
-                backgroundColor: AppColors.primary,
-                child: Icon(
-                  Icons.person_outline,
-                  size: 21,
-                  color: Colors.white,
-                ),
+      appBar: onProfile
+          ? null
+          : AppBar(
+              backgroundColor: AppColors.background,
+              surfaceTintColor: Colors.transparent,
+              automaticallyImplyLeading: false,
+              toolbarHeight: 64,
+              titleSpacing: 16,
+              title: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.admin_panel_settings_outlined,
+                      color: Colors.white,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      l.adminBrand,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
-      ),
       body: shell,
       bottomNavigationBar: NavigationBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.card,
         indicatorColor: AppColors.mint,
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
@@ -95,6 +79,12 @@ class AdminShell extends StatelessWidget {
             icon: const Icon(Icons.local_offer_outlined),
             selectedIcon: const Icon(Icons.local_offer),
             label: l.adminNavPromoCodes,
+          ),
+          NavigationDestination(
+            key: const Key('admin-nav-profile'),
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: l.profileTitle,
           ),
         ],
       ),

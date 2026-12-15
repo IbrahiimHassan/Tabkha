@@ -40,7 +40,7 @@ class CookOrderItemList extends StatelessWidget {
                   ),
                   child: Text(
                     '${item.quantity}×',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
@@ -96,7 +96,7 @@ class _CookDishThumbnailState extends State<CookDishThumbnail> {
     }
   }
 
-  Widget _fallback() => const ColoredBox(
+  Widget _fallback() => ColoredBox(
     color: AppColors.surfaceLow,
     child: Center(
       child: Icon(

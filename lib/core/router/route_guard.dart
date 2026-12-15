@@ -12,6 +12,7 @@ const _sharedPaths = {
 };
 const _onboardingPaths = {
   AppPaths.onboardingStep1,
+  AppPaths.onboardingLocation,
   AppPaths.onboardingStep2,
   AppPaths.onboardingStep3,
 };

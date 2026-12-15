@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -10,19 +9,20 @@ import '../../../core/recommendations/recommendation_repository.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/vendor_stats/vendor_stats_repository.dart';
+import '../../../core/widgets/count_badge.dart';
 import '../../../core/widgets/tabkha_logo.dart';
 import '../../../services/location/device_location_source.dart';
 import '../../auth/auth_controller.dart';
 import '../../cart/cart_controller.dart';
 import '../../orders/widgets/active_order_tracking.dart';
 import '../../orders/widgets/mock_order_tools.dart';
-import '../../orders/widgets/order_history_labels.dart';
 import '../../orders/widgets/stitch_business_widgets.dart';
 import '../customer_home_controller.dart';
 import '../location_source.dart';
 import '../nearby_cooks_source.dart';
 import '../recommendation_refresher.dart';
 import '../search_controller.dart' show SearchArgs;
+import 'nearby_map_screen.dart' show NearbyMapArgs;
 import '../widgets/filter_sheet.dart';
 import '../widgets/home_labels.dart';
 import '../widgets/home_widgets.dart';
@@ -92,7 +92,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           titleSpacing: 16,
           title: Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 20,
                 backgroundColor: AppColors.surface,
                 child: TabkhaLogo(size: 26),
@@ -114,7 +114,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       l.homeBrand,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -126,33 +126,27 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           ),
           actions: [
             IconButton(
-              key: const Key('home-order-history'),
-              tooltip: orderHistoryTitle(context),
-              icon: const Icon(Icons.receipt_long_outlined),
-              onPressed: () => context.pushNamed(AppRoutes.orderHistory),
-            ),
-            IconButton(
-              tooltip: l.homeSearchTooltip,
-              icon: const Icon(Icons.search),
-              onPressed: () => openSearch(context, _home),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: IconButton(
-                key: const Key('profile-button'),
-                tooltip: l.profileTooltip,
-                onPressed: () => context.pushNamed(AppRoutes.profile),
-                icon: const CircleAvatar(
-                  radius: 17,
-                  backgroundColor: AppColors.primary,
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 21,
-                    color: Colors.white,
+              key: const Key('home-map'),
+              tooltip: l.mapTitle,
+              icon: const Icon(Icons.map_outlined),
+              onPressed: () => context.pushNamed(
+                AppRoutes.nearbyMap,
+                extra: NearbyMapArgs(
+                  cooks: _home.cooks,
+                  center: _home.center,
+                  usingDefaultLocation: _home.usingDefaultLocation,
+                  listenable: _home,
+                  nearKm: _home.nearKm,
+                  loadFarther: _home.loadFartherCooks,
+                  latest: () => NearbyMapArgs(
+                    cooks: _home.cooks,
+                    center: _home.center,
+                    usingDefaultLocation: _home.usingDefaultLocation,
                   ),
                 ),
               ),
             ),
+            const _CartButton(),
           ],
         ),
         body: const _HomeBody(),
@@ -218,7 +212,6 @@ class _HomeBody extends StatelessWidget {
                   key: const Key('home-list'),
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
                   children: [
-                    _TopRow(usingDefault: home.usingDefaultLocation),
                     const ActiveOrderTracking(),
                     const MockOrderTools(),
                     const SizedBox(height: 20),
@@ -249,7 +242,7 @@ class _HomeBody extends StatelessWidget {
                             onTap: () => openSearch(context, home),
                             decoration: InputDecoration(
                               hintText: l.homeSearchHint,
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 Icons.search,
                                 color: AppColors.outline,
                               ),
@@ -343,9 +336,6 @@ class _HomeBody extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     ..._cooks(context, home),
-                    if (kDebugMode &&
-                        context.watch<CartController>().initialCart != null)
-                      const _LoadTestCartButton(),
                   ],
                 ),
               ),
@@ -392,99 +382,22 @@ class _HomeBody extends StatelessWidget {
   }
 }
 
-class _TopRow extends StatelessWidget {
-  const _TopRow({required this.usingDefault});
-  final bool usingDefault;
+/// Cart icon with a red count of the items in the cart.
+class _CartButton extends StatelessWidget {
+  const _CartButton();
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final count = context.watch<CartController>().state.quantity;
-    final home = context.read<CustomerHomeController>();
-    final circle = IconButton.styleFrom(
-      backgroundColor: Colors.white,
-      side: const BorderSide(color: AppColors.outlineVariant),
-      minimumSize: const Size(48, 48),
-    );
-    return Row(
-      children: [
-        Flexible(
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Tooltip(
-              message: l.homeLocationTooltip,
-              child: Material(
-                color: Colors.white,
-                shape: const StadiumBorder(
-                  side: BorderSide(color: AppColors.outlineVariant),
-                ),
-                child: InkWell(
-                  key: const Key('home-location'),
-                  customBorder: const StadiumBorder(),
-                  onTap: () => home.load(relocate: true),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 48),
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        12,
-                        8,
-                        10,
-                        8,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 20,
-                            color: AppColors.primary,
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              usingDefault
-                                  ? l.homeLocationDefault
-                                  : l.homeLocationCurrent,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          const Icon(Icons.expand_more, size: 20),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        // Visual only until notifications exist.
-        IconButton(
-          key: const Key('home-notifications'),
-          tooltip: l.homeNotifications,
-          style: circle,
-          onPressed: () {},
-          icon: const Icon(Icons.notifications_none),
-        ),
-        const SizedBox(width: 8),
-        IconButton(
-          key: const Key('cart-button'),
-          tooltip: l.homeCartTooltip(count),
-          style: circle,
-          onPressed: () => context.pushNamed(AppRoutes.cart),
-          icon: Badge(
-            isLabelVisible: count > 0,
-            backgroundColor: AppColors.primary,
-            label: Text('$count'),
-            child: const Icon(Icons.shopping_bag_outlined),
-          ),
-        ),
-      ],
+    return IconButton(
+      key: const Key('cart-button'),
+      tooltip: l.homeCartTooltip(count),
+      onPressed: () => context.pushNamed(AppRoutes.cart),
+      icon: CountBadge(
+        count: count,
+        child: const Icon(Icons.shopping_bag_outlined),
+      ),
     );
   }
 }
@@ -581,39 +494,6 @@ class _ForYouRow extends StatelessWidget {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-/// Debug-only helper (from the old placeholder) that loads Islam's demo cart.
-class _LoadTestCartButton extends StatefulWidget {
-  const _LoadTestCartButton();
-  @override
-  State<_LoadTestCartButton> createState() => _LoadTestCartButtonState();
-}
-
-class _LoadTestCartButtonState extends State<_LoadTestCartButton> {
-  bool _busy = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final cart = context.watch<CartController>();
-    return Align(
-      child: TextButton.icon(
-        key: const Key('load-test-cart'),
-        icon: const Icon(Icons.shopping_bag_outlined),
-        label: Text(AppLocalizations.of(context).checkoutLoadTestCart),
-        onPressed: _busy || cart.isLoading || cart.customerId == null
-            ? null
-            : () async {
-                setState(() => _busy = true);
-                final uid = cart.customerId;
-                await cart.loadTestCart();
-                if (!context.mounted) return;
-                setState(() => _busy = false);
-                if (uid == cart.customerId) context.pushNamed(AppRoutes.cart);
-              },
       ),
     );
   }

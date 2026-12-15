@@ -54,7 +54,7 @@ class _AdminPromoCodesScreenState extends State<AdminPromoCodesScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card,
       builder: (_) => PromoCodeSheet(controller: _promos, editing: editing),
     );
     if (saved == null) return;
@@ -116,9 +116,7 @@ class _AdminPromoCodesScreenState extends State<AdminPromoCodesScreen> {
                           const SizedBox(height: 2),
                           Text(
                             l.adminPromoSubtitle,
-                            style: const TextStyle(
-                              color: AppColors.onSurfaceVariant,
-                            ),
+                            style: TextStyle(color: AppColors.onSurfaceVariant),
                           ),
                         ],
                       ),
@@ -173,10 +171,7 @@ class _AdminPromoCodesScreenState extends State<AdminPromoCodesScreen> {
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: l.adminPromoSearchHint,
-                      prefixIcon: const Icon(
-                        Icons.search,
-                        color: AppColors.outline,
-                      ),
+                      prefixIcon: Icon(Icons.search, color: AppColors.outline),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -223,7 +218,7 @@ class _AdminPromoCodesScreenState extends State<AdminPromoCodesScreen> {
             key: const Key('promo-retry'),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(120, 48),
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
             ),
             onPressed: _promos.start,
             child: Text(l.homeRetry),
@@ -313,10 +308,7 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(14),
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      borderRadius: kCardRadius,
-    ),
+    decoration: BoxDecoration(color: AppColors.card, borderRadius: kCardRadius),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -348,7 +340,7 @@ class _SummaryCard extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 4),
               child: Text(
                 suffix,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -422,7 +414,7 @@ class _PromoCard extends StatelessWidget {
     return Opacity(
       opacity: exhausted || !p.active ? 0.85 : 1,
       child: Material(
-        color: exhausted || !p.active ? AppColors.surfaceLow : Colors.white,
+        color: exhausted || !p.active ? AppColors.surfaceLow : AppColors.card,
         borderRadius: kCardRadius,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -496,10 +488,7 @@ class _PromoCard extends StatelessWidget {
                     ),
                     Text(
                       l.adminPromoRedeemedPct(pct),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.herb,
-                      ),
+                      style: TextStyle(fontSize: 13, color: AppColors.herb),
                     ),
                   ],
                 ),
@@ -659,14 +648,12 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
                         _editing
                             ? l.adminPromoEditSubtitle
                             : l.adminPromoCreateSubtitle,
-                        style: const TextStyle(
-                          color: AppColors.onSurfaceVariant,
-                        ),
+                        style: TextStyle(color: AppColors.onSurfaceVariant),
                       ),
                     ],
                   ),
                 ),
-                const CircleAvatar(
+                CircleAvatar(
                   backgroundColor: AppColors.surface,
                   child: Icon(
                     Icons.confirmation_number_outlined,
@@ -738,7 +725,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
               const SizedBox(height: 6),
               Text(
                 l.adminPromoUsedSoFar(widget.editing!.usedCount),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -749,7 +736,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
               Text(
                 l.adminActionFailed,
                 key: const Key('promo-sheet-failed'),
-                style: const TextStyle(color: AppColors.error),
+                style: TextStyle(color: AppColors.error),
               ),
             ],
             const SizedBox(height: 20),

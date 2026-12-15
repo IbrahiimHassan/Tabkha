@@ -23,7 +23,7 @@ class SuspendedScreen extends StatelessWidget {
           color: AppColors.surface,
           child: Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 18,
                 backgroundColor: AppColors.saffronContainer,
                 child: Icon(

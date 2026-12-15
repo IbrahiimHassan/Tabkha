@@ -106,24 +106,7 @@ class _SearchScreenState extends State<SearchScreen> {
           l.searchTitle,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12),
-            child: IconButton(
-              tooltip: l.profileTooltip,
-              onPressed: () => context.pushNamed(AppRoutes.profile),
-              icon: const CircleAvatar(
-                radius: 17,
-                backgroundColor: AppColors.primary,
-                child: Icon(
-                  Icons.person_outline,
-                  size: 21,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
-        ],
+        actions: [],
       ),
       body: ListenableBuilder(
         listenable: _search,
@@ -147,7 +130,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           onTapOutside: (_) => FocusScope.of(context).unfocus(),
                           decoration: InputDecoration(
                             hintText: l.homeSearchHint,
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.search,
                               color: AppColors.outline,
                             ),
@@ -233,7 +216,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   vertical: 10,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: AppColors.card,
                                   borderRadius: BorderRadius.circular(22),
                                   border: Border.all(
                                     color: AppColors.outlineVariant,
@@ -306,7 +289,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 key: const Key('search-retry'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(120, 48),
-                  backgroundColor: Colors.white,
+                  backgroundColor: AppColors.card,
                 ),
                 onPressed: s.load,
                 child: Text(l.homeRetry),
@@ -343,7 +326,7 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Text(
             l.searchResultsCount(count),
             key: const Key('search-count'),
-            style: const TextStyle(color: AppColors.onSurfaceVariant),
+            style: TextStyle(color: AppColors.onSurfaceVariant),
           ),
         );
         if (s.tab == SearchTab.dishes) {
@@ -418,7 +401,7 @@ class _DishResultCard extends StatelessWidget {
       color: AppColors.onSurfaceVariant,
     );
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: kCardRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -449,7 +432,7 @@ class _DishResultCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.card,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -518,7 +501,7 @@ class _DishResultCard extends StatelessWidget {
                     runSpacing: 6,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.soup_kitchen_outlined,
                         size: 16,
                         color: AppColors.herb,

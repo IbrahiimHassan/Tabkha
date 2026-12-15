@@ -134,7 +134,7 @@ class _AdminVendorsScreenState extends State<AdminVendorsScreen> {
               const SizedBox(height: 2),
               Text(
                 l.adminVendorsSubtitle,
-                style: const TextStyle(color: AppColors.onSurfaceVariant),
+                style: TextStyle(color: AppColors.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -143,10 +143,7 @@ class _AdminVendorsScreenState extends State<AdminVendorsScreen> {
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: l.adminVendorsSearchHint,
-                  prefixIcon: const Icon(
-                    Icons.search,
-                    color: AppColors.outline,
-                  ),
+                  prefixIcon: Icon(Icons.search, color: AppColors.outline),
                 ),
               ),
               const SizedBox(height: 12),
@@ -191,7 +188,7 @@ class _AdminVendorsScreenState extends State<AdminVendorsScreen> {
             key: const Key('admin-vendors-retry'),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(120, 48),
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
             ),
             onPressed: _list.retry,
             child: Text(l.homeRetry),
@@ -279,7 +276,7 @@ class _VendorCard extends StatelessWidget {
         : l.homeNewCook;
 
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: kCardRadius,
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -325,7 +322,7 @@ class _VendorCard extends StatelessWidget {
                                       : AppColors.herb,
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: Colors.white,
+                                    color: AppColors.card,
                                     width: 2,
                                   ),
                                 ),
@@ -358,7 +355,7 @@ class _VendorCard extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               v.address.trim(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.onSurfaceVariant,
                               ),
                             ),
@@ -466,10 +463,7 @@ class _VendorCard extends StatelessWidget {
           const SizedBox(height: 12),
           SelectableText(
             l.adminCookId(v.uid),
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           Row(
