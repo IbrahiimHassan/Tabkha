@@ -90,24 +90,7 @@ class _CookProfileScreenState extends State<CookProfileScreen>
             l.cookProfileTitle,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
-          actions: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: IconButton(
-                tooltip: l.profileTooltip,
-                onPressed: () => context.pushNamed(AppRoutes.profile),
-                icon: const CircleAvatar(
-                  radius: 17,
-                  backgroundColor: AppColors.primary,
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 21,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-          ],
+          actions: [],
         ),
         body: Consumer<CookProfileController>(
           builder: (context, p, _) => switch (p.status) {
@@ -145,7 +128,7 @@ class _CookProfileScreenState extends State<CookProfileScreen>
                   key: const Key('profile-retry'),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(120, 48),
-                    backgroundColor: Colors.white,
+                    backgroundColor: AppColors.card,
                   ),
                   onPressed: p.load,
                   child: Text(l.homeRetry),
@@ -280,7 +263,7 @@ class _Loaded extends StatelessWidget {
                         ),
                       if (profile.distanceKm != null) ...[
                         ExcludeSemantics(child: Text('•', style: muted)),
-                        const Icon(
+                        Icon(
                           Icons.near_me_outlined,
                           size: 16,
                           color: AppColors.onSurfaceVariant,
@@ -433,12 +416,12 @@ class _Loaded extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.schedule, color: AppColors.error),
+                Icon(Icons.schedule, color: AppColors.error),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l.cookClosedBody,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.error,
                       fontWeight: FontWeight.w600,
                     ),
@@ -498,7 +481,7 @@ class _Loaded extends StatelessWidget {
           action: OutlinedButton(
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(120, 48),
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
             ),
             onPressed: p.reloadReviews,
             child: Text(l.homeRetry),
@@ -568,13 +551,13 @@ class _Hero extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.card,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.location_on_outlined,
                         size: 16,
                         color: AppColors.primary,

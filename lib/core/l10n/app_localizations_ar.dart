@@ -43,6 +43,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailHint => 'name@domain.com';
 
   @override
+  String get errNoAccountForEmail => 'لا يوجد حساب بهذا البريد الإلكتروني.';
+
+  @override
   String get passwordLabel => 'كلمة المرور';
 
   @override
@@ -460,6 +463,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileSaveError => 'تعذر حفظ التغييرات. حاول مرة أخرى.';
 
   @override
+  String get mapTitle => 'الطهاة بالقرب منك';
+
+  @override
+  String get mapNoCooks => 'لا يوجد طهاة لعرضهم على الخريطة الآن.';
+
+  @override
+  String get mapViewKitchen => 'عرض المطبخ';
+
+  @override
+  String get mapYouAreHere => 'أنت هنا';
+
+  @override
+  String get mapDefaultLocation =>
+      'نعرض المنطقة حول القاهرة. فعّل الموقع لرؤية الطهاة القريبين منك.';
+
+  @override
   String get profilePhotoUploadError =>
       'تعذر رفع الصورة. تحقق من الاتصال وحاول مرة أخرى.';
 
@@ -801,6 +820,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkoutDeliveryAddress => 'عنوان التوصيل';
+
+  @override
+  String get cookContactTitle => 'تواصل مع الطباخ';
+
+  @override
+  String get cookContactSub =>
+      'عندك ملاحظة أو شيء تضيفه؟ تواصل مع الطباخ الآن بعد قبول طلبك.';
+
+  @override
+  String get cookContactCall => 'اتصال';
+
+  @override
+  String get cookContactWhatsapp => 'واتساب';
+
+  @override
+  String get cookContactNoPhone => 'لم يضف الطباخ رقم هاتف.';
+
+  @override
+  String get cookContactError =>
+      'تعذر تحميل بيانات التواصل. اضغط للمحاولة مرة أخرى.';
+
+  @override
+  String get cookContactOpenFailed => 'تعذر فتح التطبيق.';
+
+  @override
+  String get checkoutAddShort => 'إضافة';
 
   @override
   String get checkoutAddAddress => 'إضافة عنوان التوصيل';
@@ -2133,10 +2178,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cookOrderCancelled => 'ملغي';
 
   @override
-  String get cookOrderAccept => 'قبول الطلب';
+  String get cookOrderAccept => 'قبول';
 
   @override
-  String get cookOrderReject => 'رفض الطلب';
+  String get cookOrderReject => 'رفض';
 
   @override
   String get cookOrderStartPreparing => 'بدء التجهيز';
@@ -2802,4 +2847,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rateView => 'عرض';
+
+  @override
+  String get dishChangePhoto => 'تغيير الصورة';
+
+  @override
+  String get onboardingLocationTitle => 'حدّد موقع مطبخك';
+
+  @override
+  String get onboardingLocationSub =>
+      'اضغط على الخريطة لوضع دبوس على مطبخك. سيجدك العملاء ضمن 10 كم.';
+
+  @override
+  String get onboardingLocationHint => 'اضغط على الخريطة لوضع الدبوس';
+
+  @override
+  String get onboardingLocationUse => 'استخدم موقعي الحالي';
+
+  @override
+  String get onboardingLocationFinding => 'جارٍ البحث عن العنوان…';
+
+  @override
+  String onboardingLocationPinned(String lat, String lng) {
+    return 'الموقع المحدد ($lat، $lng)';
+  }
+
+  @override
+  String get onboardingLocationAddressLabel => 'عنوان مطبخك';
+
+  @override
+  String get onboardingLocationUnavailable =>
+      'تعذّر تحديد موقعك. فعّل الموقع في هاتفك أو اضغط على الخريطة.';
+
+  @override
+  String get darkMode => 'الوضع الداكن';
+
+  @override
+  String get darkModeSub => 'أريح للعين في الإضاءة المنخفضة.';
+
+  @override
+  String mapFartherLegend(int km) {
+    return 'الدبابيس الرمادية أبعد من $km كم';
+  }
 }

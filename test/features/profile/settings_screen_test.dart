@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:tabkha/core/settings/settings_controller.dart';
+import 'package:tabkha/core/theme/app_theme.dart';
 
 import '../../support/test_app.dart';
 
@@ -11,7 +12,7 @@ Future<TestApp> _openSettings(WidgetTester tester,
   await loginAs(tester, email);
   // Customer Home (AL-4) reaches Settings through Profile.
   if (find.byKey(const Key('open-settings')).evaluate().isEmpty) {
-    await tester.tap(find.byKey(const Key('profile-button')));
+    await tester.tap(profileTab());
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('profile-settings')));
   } else {
@@ -105,6 +106,57 @@ void main() {
       final fromTree = Provider.of<SettingsController>(tester.element(find.text('Settings')), listen: false);
       expect(identical(fromTree, app.settings), isTrue);
     });
+  });
+
+  group('dark mode', () {
+    tearDown(() => AppColors.dark = false);
+
+    Brightness brightnessOf(WidgetTester tester) =>
+        Theme.of(tester.element(find.byType(Scaffold).first)).brightness;
+
+    testWidgets('is an option under Appearance and starts off', (tester) async {
+      await _openSettings(tester);
+      expect(find.byKey(const Key('dark-mode-switch')), findsOneWidget);
+      expect(find.text('Dark mode'), findsOneWidget);
+      expect(tester.widget<SwitchListTile>(find.byKey(const Key('dark-mode-switch'))).value, isFalse);
+      expect(brightnessOf(tester), Brightness.light);
+      expect(AppColors.dark, isFalse);
+    });
+
+    testWidgets('turning it on switches the whole app to the dark theme and is saved', (tester) async {
+      final app = await _openSettings(tester);
+      final lightBackground = AppColors.background;
+      await tester.tap(find.byKey(const Key('dark-mode-switch')));
+      await tester.pumpAndSettle();
+
+      expect(app.settings.isDark, isTrue);
+      expect(app.prefs.getBool(SettingsController.darkModeKey), isTrue);
+      expect(AppColors.dark, isTrue);
+      expect(brightnessOf(tester), Brightness.dark);
+      expect(AppColors.background, isNot(lightBackground));
+      expect(Theme.of(tester.element(find.byType(Scaffold).first)).scaffoldBackgroundColor, AppColors.background);
+      // Still on the Settings page, which is now dark too.
+      expect(find.text('Settings'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a saved dark choice is applied on start, and can be turned off', (tester) async {
+      await _openSettings(tester, prefs: {SettingsController.darkModeKey: true});
+      expect(brightnessOf(tester), Brightness.dark);
+      await tester.tap(find.byKey(const Key('dark-mode-switch')));
+      await tester.pumpAndSettle();
+      expect(brightnessOf(tester), Brightness.light);
+      expect(AppColors.dark, isFalse);
+    });
+
+    for (final email in ['sara@tabkha.test', 'cook@tabkha.test']) {
+      testWidgets('the $email home screen builds in dark mode without errors', (tester) async {
+        await pumpTabkha(tester, storedPrefs: {SettingsController.darkModeKey: true});
+        await loginAs(tester, email);
+        expect(tester.takeException(), isNull);
+        expect(brightnessOf(tester), Brightness.dark);
+      });
+    }
   });
 
   group('account options', () {

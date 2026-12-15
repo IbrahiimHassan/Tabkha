@@ -126,24 +126,7 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: IconButton(
-                    tooltip: l.profileTooltip,
-                    onPressed: () => context.pushNamed(AppRoutes.profile),
-                    icon: const CircleAvatar(
-                      radius: 17,
-                      backgroundColor: AppColors.primary,
-                      child: Icon(
-                        Icons.person_outline,
-                        size: 21,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              actions: [],
             ),
             body: switch (c.status) {
               DishStatus.loading => Semantics(
@@ -180,7 +163,7 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
                     key: const Key('dish-retry'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(120, 48),
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.card,
                     ),
                     onPressed: c.load,
                     child: Text(l.homeRetry),
@@ -344,7 +327,7 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
                       color: AppColors.surface,
                       child: Row(
                         children: [
-                          const Icon(Icons.schedule, color: AppColors.error),
+                          Icon(Icons.schedule, color: AppColors.error),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -358,9 +341,7 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
                                 ),
                                 Text(
                                   l.cookClosedBody,
-                                  style: const TextStyle(
-                                    color: AppColors.error,
-                                  ),
+                                  style: TextStyle(color: AppColors.error),
                                 ),
                               ],
                             ),
@@ -387,7 +368,7 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
     final total = priceText(l, c.dish!.price * c.quantity);
     final busy = _adding || context.watch<CartController>().isLoading;
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       elevation: 8,
       child: SafeArea(
         minimum: const EdgeInsets.fromLTRB(16, 10, 16, 12),
@@ -421,14 +402,10 @@ class _DishDetailsScreenState extends State<DishDetailsScreen> {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.icon,
-    required this.text,
-    this.iconColor = AppColors.onSurface,
-  });
+  const _Chip({required this.icon, required this.text, this.iconColor});
   final IconData icon;
   final String text;
-  final Color iconColor;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -440,7 +417,7 @@ class _Chip extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 18, color: iconColor),
+        Icon(icon, size: 18, color: (iconColor ?? AppColors.onSurface)),
         const SizedBox(width: 6),
         Flexible(
           child: Text(

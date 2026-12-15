@@ -106,37 +106,57 @@ void main() {
     },
   );
 
-  for (final delivery in ['pickup', 'delivery']) {
-    test(
-      '$delivery progresses from new to active to done with the expected handoff',
-      () async {
-        await repository.create(testOrder(delivery: delivery));
-        await controller.setVendor('cook');
-        await flush();
-        final handoff = delivery == 'pickup'
-            ? CookOrderAction.pickUp
-            : CookOrderAction.dispatch;
-        for (final action in [
-          CookOrderAction.accept,
-          CookOrderAction.prepare,
-          CookOrderAction.ready,
-          handoff,
-          CookOrderAction.deliver,
-        ]) {
-          final before = controller.find('order')!;
-          expect(await controller.act(before, action), isTrue);
-          await flush();
-          expect(controller.find('order')!.status, action.status);
-          expect(repository.calls.last.expected, before.status);
-          expect(repository.calls.last.by, 'cook');
-        }
-        expect(controller.ordersFor(CookOrderTab.newOrders), isEmpty);
-        expect(controller.ordersFor(CookOrderTab.active), isEmpty);
-        expect(controller.ordersFor(CookOrderTab.done).single.id, 'order');
-        expect(cookOrderActions(controller.find('order')!), isEmpty);
-      },
+  test('delivery progresses from new to active to done: dispatch, then delivered', () async {
+    await repository.create(testOrder(delivery: 'delivery'));
+    await controller.setVendor('cook');
+    await flush();
+    for (final action in [
+      CookOrderAction.accept,
+      CookOrderAction.prepare,
+      CookOrderAction.ready,
+      CookOrderAction.dispatch,
+      CookOrderAction.deliver,
+    ]) {
+      final before = controller.find('order')!;
+      expect(await controller.act(before, action), isTrue);
+      await flush();
+      expect(controller.find('order')!.status, action.status);
+      expect(repository.calls.last.expected, before.status);
+      expect(repository.calls.last.by, 'cook');
+    }
+    expect(controller.ordersFor(CookOrderTab.newOrders), isEmpty);
+    expect(controller.ordersFor(CookOrderTab.active), isEmpty);
+    expect(controller.ordersFor(CookOrderTab.done).single.id, 'order');
+    expect(cookOrderActions(controller.find('order')!), isEmpty);
+  });
+
+  test('pickup ends at "Picked up": the order is completed by that one tap', () async {
+    await repository.create(testOrder(delivery: 'pickup'));
+    await controller.setVendor('cook');
+    await flush();
+    for (final action in [
+      CookOrderAction.accept,
+      CookOrderAction.prepare,
+      CookOrderAction.ready,
+    ]) {
+      expect(await controller.act(controller.find('order')!, action), isTrue);
+      await flush();
+    }
+    // The only handoff offered for a pickup order is "Picked up".
+    expect(cookOrderActions(controller.find('order')!), [CookOrderAction.pickUp]);
+    expect(await controller.act(controller.find('order')!, CookOrderAction.pickUp), isTrue);
+    await flush();
+
+    // Picked up, then delivered straight away (so the ledger and the customer's
+    // review, which need "delivered", still work).
+    expect(
+      repository.calls.map((c) => c.status).toList().sublist(repository.calls.length - 2),
+      [OrderStatus.pickedUp, OrderStatus.delivered],
     );
-  }
+    expect(controller.find('order')!.status, OrderStatus.delivered);
+    expect(controller.ordersFor(CookOrderTab.done).single.id, 'order');
+    expect(cookOrderActions(controller.find('order')!), isEmpty);
+  });
 
   test('busy guard prevents duplicate calls and never changes status optimistically', () async {
     await repository.create(testOrder());

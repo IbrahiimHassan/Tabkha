@@ -36,6 +36,7 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
   double width = 390,
   bool live = false,
   bool fromCart = false,
+  bool withAddress = true,
 }) async {
   tester.view.physicalSize = Size(width * 2, 1688);
   tester.view.devicePixelRatio = 2;
@@ -84,12 +85,14 @@ Future<(CartController, CheckoutController, LocalOrderRepository)> pumpCheckout(
         ? const UnavailableCheckoutRepository()
         : FakeCheckoutRepository(orders),
   );
-  checkout.update(
-    address: const CheckoutAddress(
-      street: 'Nasr City, Street 9, Building 12',
-      details: 'Floor 3, Apt 6 · Ring bell',
-    ),
-  );
+  if (withAddress) {
+    checkout.update(
+      address: const CheckoutAddress(
+        street: 'Nasr City, Street 9, Building 12',
+        details: 'Floor 3, Apt 6 · Ring bell',
+      ),
+    );
+  }
   addTearDown(checkout.dispose);
   addTearDown(cart.dispose);
   addTearDown(orders.dispose);
@@ -209,26 +212,38 @@ Future<void> fillCard(WidgetTester tester) async {
 
 void main() {
   setUpAll(loadStitchPreviewFonts);
-  testWidgets('checkout header opens profile without changing payment state', (
-    tester,
-  ) async {
-    final (_, checkout, _) = await pumpCheckout(tester);
-    final method = checkout.draft.paymentMethod;
+  testWidgets('the add-address button is a short label that fits', (tester) async {
+    for (final width in [320.0, 360.0]) {
+      final (_, checkout, _) = await pumpCheckout(tester, width: width, withAddress: false);
+      checkout.update(deliveryMethod: DeliveryMethod.delivery);
+      await tester.pumpAndSettle();
+      final button = find.byKey(const Key('checkout-edit-address'));
+      await reveal(tester, button);
+      expect(find.descendant(of: button, matching: find.text('Add')), findsOneWidget);
+      final hint = find.text('Add delivery address');
+      expect(hint, findsOneWidget);
+      // The short button label stays on one line (the old long label wrapped
+      // letter by letter), and the row does not overflow.
+      final label = find.descendant(of: button, matching: find.text('Add'));
+      expect(tester.getSize(label).height, lessThan(30), reason: 'width $width');
+      expect(tester.getSize(button).width, greaterThan(tester.getSize(label).width));
+      expect(tester.takeException(), isNull);
+    }
+  });
+  testWidgets('checkout header has no profile or settings icon', (tester) async {
+    await pumpCheckout(tester);
     final context = tester.element(find.byType(CheckoutScreen));
-    await tester.tap(
-      find.byTooltip(AppLocalizations.of(context).profileTooltip),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Profile destination'), findsOneWidget);
-    expect(checkout.draft.paymentMethod, method);
+    final l = AppLocalizations.of(context);
+    expect(find.byTooltip(l.profileTooltip), findsNothing);
+    expect(find.byTooltip(l.settingsTooltip), findsNothing);
+    expect(find.byIcon(Icons.person_outline), findsNothing);
   });
   testWidgets(
     'app providers connect Sara login, cart, checkout and confirmation',
     (tester) async {
       await support.pumpTabkha(tester, seedCart: true);
       await support.loginAs(tester, 'sara@tabkha.test');
-      await tester.tap(find.byKey(const Key('load-test-cart')));
-      await tester.pumpAndSettle();
+      await support.openDemoCart(tester);
       await tester.tap(find.byKey(const Key('cart-checkout')));
       await tester.pumpAndSettle();
       expect(find.byType(CheckoutScreen), findsOneWidget);
@@ -289,33 +304,22 @@ void main() {
   );
 
   testWidgets(
-    'checkout promo entry validates and changes the calculated total',
+    'the promo is entered in the cart only; checkout just shows its discount',
     (tester) async {
       final (cart, checkout, _) = await pumpCheckout(tester);
+      // Checkout never offers a promo box, with or without a code applied.
+      expect(find.byKey(const Key('checkout-add-promo')), findsNothing);
+      expect(find.byKey(const Key('checkout-promo-input')), findsNothing);
+      expect(cart.state.promoCode, isNotNull);
       await cart.removePromo();
       await tester.pumpAndSettle();
-      await reveal(tester, find.byKey(const Key('checkout-add-promo')));
-      await tester.tap(find.byKey(const Key('checkout-add-promo')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('checkout-promo-input')),
-        'WRONG',
-      );
-      await tester.tap(find.text('Apply'));
-      await tester.pumpAndSettle();
-      expect(
-        find.text('This code is invalid or no longer available.'),
-        findsOneWidget,
-      );
-      await tester.enterText(
-        find.byKey(const Key('checkout-promo-input')),
-        ' welcome10 ',
-      );
-      await tester.tap(find.text('Apply'));
+      expect(find.byKey(const Key('checkout-add-promo')), findsNothing);
+      // A code applied in the cart changes the total checkout shows.
+      expect(await cart.applyPromo('WRONG'), ApplyPromoResult.invalid);
+      expect(await cart.applyPromo(' welcome10 '), ApplyPromoResult.applied);
       await tester.pumpAndSettle();
       expect(checkout.quote.totalCents, 24450);
       await reveal(tester, find.byKey(const Key('checkout-total')));
-      await preview(tester, 'checkout-summary');
       expect(tester.takeException(), isNull);
     },
   );

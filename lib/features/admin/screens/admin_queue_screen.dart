@@ -96,7 +96,7 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
               const SizedBox(height: 2),
               Text(
                 l.adminQueueSubtitle,
-                style: const TextStyle(color: AppColors.onSurfaceVariant),
+                style: TextStyle(color: AppColors.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -105,10 +105,7 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: l.adminSearchHint,
-                  prefixIcon: const Icon(
-                    Icons.search,
-                    color: AppColors.outline,
-                  ),
+                  prefixIcon: Icon(Icons.search, color: AppColors.outline),
                 ),
               ),
               const SizedBox(height: 12),
@@ -153,7 +150,7 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
             key: const Key('admin-retry'),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(120, 48),
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card,
             ),
             onPressed: _queue.retry,
             child: Text(l.homeRetry),
@@ -234,7 +231,7 @@ class _ApplicationCard extends StatelessWidget {
       hasId ? l.adminIdUploaded : l.adminIdMissing,
     ].join(' • ');
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: kCardRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -254,7 +251,7 @@ class _ApplicationCard extends StatelessWidget {
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.soup_kitchen_outlined,
                       color: AppColors.herb,
                     ),
@@ -281,16 +278,14 @@ class _ApplicationCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           entry.applicant?.name ?? l.adminUnknownApplicant,
-                          style: const TextStyle(
-                            color: AppColors.onSurfaceVariant,
-                          ),
+                          style: TextStyle(color: AppColors.onSurfaceVariant),
                         ),
                         if (v.address.trim().isNotEmpty) ...[
                           const SizedBox(height: 4),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.location_on_outlined,
                                 size: 16,
                                 color: AppColors.outline,
@@ -299,7 +294,7 @@ class _ApplicationCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   v.address.trim(),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
                                     color: AppColors.onSurfaceVariant,
                                   ),

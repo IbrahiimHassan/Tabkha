@@ -18,7 +18,7 @@ Future<void> _tapVisible(WidgetTester tester, Finder f) async {
 }
 
 Future<void> _logOutViaProfile(WidgetTester tester) async {
-  await tester.tap(find.byKey(const Key('profile-button')));
+  await tester.tap(profileTab());
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('profile-settings')));
   await tester.pumpAndSettle();

@@ -303,8 +303,7 @@ void main() {
         'accept',
         'prepare',
         'ready',
-        'pickUp',
-        'deliver',
+        'pickUp', // the last tap: picked up, then completed by itself
       ]) {
         if (action != 'accept') {
           expect(
@@ -331,6 +330,94 @@ void main() {
       expect(find.byType(FilledButton), findsNothing);
     },
   );
+
+  testWidgets('new order: Reject and Accept sit side by side with short labels', (tester) async {
+    await _pump(tester);
+    await _queue(tester);
+    final accept = find.byKey(const ValueKey('order-pickup-accept'));
+    final reject = find.byKey(const ValueKey('order-pickup-reject'));
+    await tester.ensureVisible(accept);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: accept, matching: find.text('Accept')), findsOneWidget);
+    expect(find.descendant(of: reject, matching: find.text('Reject')), findsOneWidget);
+    expect(find.text('Accept order'), findsNothing);
+    expect(find.text('Reject order'), findsNothing);
+    // Same row, equal size.
+    expect(tester.getCenter(accept).dy, tester.getCenter(reject).dy);
+    expect(tester.getSize(accept).width, tester.getSize(reject).width);
+    expect(tester.getCenter(accept).dx, isNot(tester.getCenter(reject).dx));
+  });
+
+  testWidgets('tapping Accept shows a spinner on the button until the server answers', (tester) async {
+    final h = await _pump(tester);
+    await _queue(tester);
+    h.orders.gate = Completer<void>();
+    final accept = find.byKey(const ValueKey('order-pickup-accept'));
+    await tester.ensureVisible(accept);
+    await tester.pumpAndSettle();
+    await tester.tap(accept);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('order-pickup-accept-spinner')), findsOneWidget);
+    expect(find.descendant(of: accept, matching: find.text('Accept')), findsNothing);
+    // Both buttons are locked while it works.
+    expect(tester.widget<FilledButton>(accept).onPressed, isNull);
+    expect(tester.widget<FilledButton>(find.byKey(const ValueKey('order-pickup-reject'))).onPressed, isNull);
+    h.orders.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('order-pickup-accept-spinner')), findsNothing);
+    expect((await h.orders.get('pickup'))!.status, OrderStatus.accepted);
+  });
+
+  testWidgets('a cash delivery order is dispatched, then delivered; a pickup order ends at Picked up', (tester) async {
+    final h = await _pump(
+      tester,
+      seed: [
+        _order('cash', delivery: 'delivery', status: OrderStatus.ready),
+        _order('card', status: OrderStatus.ready),
+      ],
+    );
+    await _queue(tester);
+    await tester.tap(find.byKey(const ValueKey('cook-orders-tab-active')));
+    await tester.pumpAndSettle();
+    final out = find.byKey(const ValueKey('order-cash-dispatch'));
+    await tester.ensureVisible(out);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: out, matching: find.text('Out for delivery')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-cash-pickUp')), findsNothing);
+    final picked = find.byKey(const ValueKey('order-card-pickUp'));
+    await tester.ensureVisible(picked);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: picked, matching: find.text('Picked up')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-card-dispatch')), findsNothing);
+    expect(find.text('Mark delivered'), findsNothing);
+    await tester.tap(picked);
+    await tester.pumpAndSettle();
+    expect((await h.orders.get('card'))!.status, OrderStatus.delivered);
+  });
+
+  testWidgets('the Orders tab shows a red count of new orders, and there is no bell', (tester) async {
+    await _pump(
+      tester,
+      seed: [_order('a'), _order('b'), _order('c', status: OrderStatus.accepted)],
+    );
+    final tab = find.byKey(const ValueKey('stitch-nav-incomingOrders'));
+    // Two orders wait for an answer.
+    expect(find.descendant(of: tab, matching: find.text('2')), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_none_outlined), findsNothing);
+    final badge = tester.widget<Badge>(find.descendant(of: tab, matching: find.byType(Badge)));
+    expect(badge.backgroundColor, const Color(0xFFD32F2F));
+    expect(badge.textColor, Colors.white);
+    expect(badge.isLabelVisible, isTrue);
+  });
+
+  testWidgets('no badge when there are no new orders', (tester) async {
+    await _pump(tester, seed: [_order('a', status: OrderStatus.accepted)]);
+    final badge = tester.widget<Badge>(find.descendant(
+      of: find.byKey(const ValueKey('stitch-nav-incomingOrders')),
+      matching: find.byType(Badge),
+    ));
+    expect(badge.isLabelVisible, isFalse);
+  });
 
   testWidgets('delivery only exposes dispatch, then completion', (
     tester,

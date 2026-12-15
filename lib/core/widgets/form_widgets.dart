@@ -59,7 +59,7 @@ class _AppTextFieldState extends State<AppTextField> {
       obscureText: _hidden,
       readOnly: widget.readOnly,
       maxLines: widget.obscure ? 1 : widget.maxLines,
-      style: widget.readOnly ? const TextStyle(color: AppColors.outline) : null,
+      style: widget.readOnly ? TextStyle(color: AppColors.outline) : null,
       keyboardType: widget.keyboardType,
       validator: widget.validator,
       autofillHints: widget.autofillHints,
@@ -120,7 +120,7 @@ class MessageBanner extends StatelessWidget {
 class LoadingButton extends StatelessWidget {
   const LoadingButton({super.key, required this.label, required this.onPressed, this.loading = false, this.icon});
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool loading;
   final IconData? icon;
 

@@ -48,18 +48,7 @@ class _IncomingOrdersScreenState extends State<IncomingOrdersScreen> {
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            key: const Key('profile-button'),
-            tooltip: l.profileTooltip,
-            onPressed: () => context.pushNamed(AppRoutes.profile),
-            icon: const CircleAvatar(
-              radius: 18,
-              backgroundColor: AppColors.primary,
-              child: Icon(Icons.person_outline, color: Colors.white, size: 21),
-            ),
-          ),
-        ],
+        actions: [],
       ),
       bottomNavigationBar: const CookOrdersNavigation(),
       body: Align(
@@ -158,7 +147,7 @@ class CookKitchenHeading extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -188,7 +177,7 @@ class CookKitchenHeading extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     vendor!.address,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -209,11 +198,7 @@ class CookKitchenHeading extends StatelessWidget {
               ),
               child: Tooltip(
                 message: l.cookOrdersVerified,
-                child: const Icon(
-                  Icons.verified,
-                  size: 20,
-                  color: AppColors.primary,
-                ),
+                child: Icon(Icons.verified, size: 20, color: AppColors.primary),
               ),
             ),
           ],
@@ -304,11 +289,11 @@ class CookOrdersEmpty extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.surfaceLow,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.soup_kitchen_outlined,
                 color: AppColors.primary,
                 size: 42,
@@ -328,10 +313,7 @@ class CookOrdersEmpty extends StatelessWidget {
             Text(
               l.cookOrdersEmptyHint,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.onSurfaceVariant,
-                height: 1.5,
-              ),
+              style: TextStyle(color: AppColors.onSurfaceVariant, height: 1.5),
             ),
           ],
         ),
@@ -356,7 +338,7 @@ class CookOrderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 21,
                 backgroundColor: AppColors.surface,
                 child: Icon(
@@ -383,7 +365,7 @@ class CookOrderCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     Text(
                       orderDate(context, order.createdAt),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.onSurfaceVariant,
                         fontSize: 12,
                       ),
@@ -421,7 +403,7 @@ class CookOrderCard extends StatelessWidget {
                     Localizations.localeOf(context).languageCode == 'ar'
                         ? 'طريقة الدفع'
                         : 'Payment Method',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -444,7 +426,7 @@ class CookOrderCard extends StatelessWidget {
                 children: [
                   Text(
                     l.cookOrderTotal,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -452,7 +434,7 @@ class CookOrderCard extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     orderMoney(context, order.total),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 23,
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,

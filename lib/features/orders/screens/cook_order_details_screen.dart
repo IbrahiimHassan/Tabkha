@@ -32,18 +32,7 @@ class CookOrderDetailsScreen extends StatelessWidget {
           l.cookOrderDetailsTitle,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
-        actions: [
-          IconButton(
-            key: const Key('profile-button'),
-            tooltip: l.profileTooltip,
-            onPressed: () => context.pushNamed(AppRoutes.profile),
-            icon: const CircleAvatar(
-              radius: 18,
-              backgroundColor: AppColors.primary,
-              child: Icon(Icons.person_outline, color: Colors.white, size: 21),
-            ),
-          ),
-        ],
+        actions: [],
       ),
       bottomNavigationBar: order == null || cookOrderActions(order).isEmpty
           ? null
@@ -83,7 +72,7 @@ class CookOrderDetailsScreen extends StatelessWidget {
                         key: const Key('cook-order-missing'),
                         child: Column(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.receipt_long_outlined,
                               size: 44,
                               color: AppColors.outline,
@@ -127,9 +116,7 @@ class CookOrderDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         orderDate(context, order.createdAt),
-                        style: const TextStyle(
-                          color: AppColors.onSurfaceVariant,
-                        ),
+                        style: TextStyle(color: AppColors.onSurfaceVariant),
                       ),
                       const SizedBox(height: 20),
                       OrderPanel(
@@ -257,13 +244,13 @@ class _Earnings extends StatelessWidget {
             children: [
               Text(
                 l.cookOrderCommission,
-                style: const TextStyle(color: AppColors.error, fontSize: 14),
+                style: TextStyle(color: AppColors.error, fontSize: 14),
               ),
               Text(
                 cancelled
                     ? orderMoney(context, 0)
                     : '−${orderMoney(context, order.commission)}',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.error,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -298,7 +285,7 @@ class _Earnings extends StatelessWidget {
                 Text(
                   orderMoney(context, net.toDouble()),
                   key: const Key('cook-order-net'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
@@ -320,7 +307,7 @@ class _Earnings extends StatelessWidget {
                 : (ar
                       ? 'تُسجّل الإيرادات بعد توصيل الطلب.'
                       : 'Revenue is recorded after delivery.'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               height: 1.5,
               color: AppColors.onSurfaceVariant,
@@ -373,7 +360,7 @@ class _Timeline extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           orderDate(context, order.statusHistory[i].at),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: AppColors.onSurfaceVariant,
                           ),

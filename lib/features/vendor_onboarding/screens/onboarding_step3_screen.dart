@@ -121,7 +121,7 @@ class _OnboardingStep3ScreenState extends State<OnboardingStep3Screen> {
                   width: 96,
                   height: 96,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.card,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: noPhotos
@@ -132,7 +132,7 @@ class _OnboardingStep3ScreenState extends State<OnboardingStep3Screen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.add_a_photo_outlined,
                         color: AppColors.primary,
                       ),
@@ -159,7 +159,7 @@ class _OnboardingStep3ScreenState extends State<OnboardingStep3Screen> {
           ),
         const SizedBox(height: 20),
         Material(
-          color: Colors.white,
+          color: AppColors.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(

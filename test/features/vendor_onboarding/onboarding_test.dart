@@ -24,7 +24,13 @@ Future<TestApp> _newCook(WidgetTester tester, {GeocodingService? geocoder}) asyn
 
 Future<void> _fillStep1(WidgetTester tester) async {
   await tester.enterText(find.byKey(const Key('kitchen-name')), "Umm Ali's Kitchen");
-  await tester.enterText(find.byKey(const Key('kitchen-address')), '12 Tahrir St, Cairo');
+}
+
+/// Drops a pin by tapping the middle of the map, then waits for the address.
+Future<void> _pinOnMap(WidgetTester tester) async {
+  await tester.tapAt(tester.getCenter(find.byKey(const Key('onboarding-map'))));
+  await tester.pump(const Duration(seconds: 1)); // flutter_map waits out a possible double tap
+  await tester.pumpAndSettle();
 }
 
 Future<void> _tapNext(WidgetTester tester) async {
@@ -42,8 +48,14 @@ Future<void> _addPhoto(WidgetTester tester, TestApp app, Key trigger, PhotoSourc
   await tester.pumpAndSettle();
 }
 
-Future<void> _toStep2(WidgetTester tester) async {
+Future<void> _toMap(WidgetTester tester) async {
   await _fillStep1(tester);
+  await _tapNext(tester);
+}
+
+Future<void> _toStep2(WidgetTester tester) async {
+  await _toMap(tester);
+  await _pinOnMap(tester);
   await _tapNext(tester);
 }
 
@@ -71,41 +83,76 @@ void main() {
   });
 
   group('step 1: kitchen', () {
-    testWidgets('requires a kitchen name and an address', (tester) async {
+    testWidgets('requires a kitchen name', (tester) async {
       await _newCook(tester);
       await _tapNext(tester);
       expect(find.text('Enter your kitchen name'), findsOneWidget);
-      expect(find.text('Enter your kitchen address'), findsOneWidget);
       expect(find.text('Step 1 of 3'), findsOneWidget);
+      expect(find.byKey(const Key('kitchen-address')), findsNothing);
     });
 
-    testWidgets('a found address moves to step 2', (tester) async {
+    testWidgets('Next opens the map instead of asking for a typed address', (tester) async {
       await _newCook(tester);
-      await _toStep2(tester);
+      await _toMap(tester);
+      expect(find.byKey(const Key('onboarding-map')), findsOneWidget);
+      expect(find.text('Pin your kitchen'), findsOneWidget);
+      expect(find.byType(TextFormField), findsNothing);
+    });
+
+    testWidgets('Next stays disabled until a pin is placed', (tester) async {
+      await _newCook(tester);
+      await _toMap(tester);
+      final next = find.descendant(
+        of: find.byKey(const Key('onboarding-next')),
+        matching: find.byType(FilledButton),
+      );
+      expect(tester.widget<FilledButton>(next).onPressed, isNull);
+      expect(find.byKey(const Key('onboarding-pin')), findsNothing);
+    });
+
+    testWidgets('a pin shows the address read from the map and moves to step 2', (tester) async {
+      await _newCook(tester);
+      await _toMap(tester);
+      await _pinOnMap(tester);
+      expect(find.byKey(const Key('onboarding-pin')), findsOneWidget);
+      expect(find.text('12 Tahrir St, Cairo'), findsOneWidget);
+      await _tapNext(tester);
       expect(find.text('Step 2 of 3'), findsOneWidget);
     });
 
-    testWidgets('an address that cannot be found stays on step 1 with a message', (tester) async {
+    testWidgets('an address that cannot be found falls back to the coordinates', (tester) async {
       await _newCook(tester, geocoder: fakeGeocoder(body: '[]'));
-      await _toStep2(tester);
-      expect(find.text('Step 1 of 3'), findsOneWidget);
-      expect(find.text("We couldn't find this address. Check it and try again."), findsOneWidget);
+      await _toMap(tester);
+      await _pinOnMap(tester);
+      expect(find.textContaining('Pinned location ('), findsOneWidget);
+      await _tapNext(tester);
+      expect(find.text('Step 2 of 3'), findsOneWidget);
     });
 
-    testWidgets('a network failure stays on step 1 with a different message', (tester) async {
+    testWidgets('an offline address lookup still lets the cook continue', (tester) async {
       await _newCook(tester, geocoder: fakeGeocoder(throws: true));
-      await _toStep2(tester);
-      expect(find.text('Step 1 of 3'), findsOneWidget);
-      expect(find.text("We couldn't check the address. Check your connection and try again."), findsOneWidget);
+      await _toMap(tester);
+      await _pinOnMap(tester);
+      expect(find.textContaining('Pinned location ('), findsOneWidget);
+      await _tapNext(tester);
+      expect(find.text('Step 2 of 3'), findsOneWidget);
     });
 
-    testWidgets('going back keeps what was typed', (tester) async {
+    testWidgets('going back from the map keeps the kitchen name', (tester) async {
+      await _newCook(tester);
+      await _toMap(tester);
+      await tester.tap(find.byKey(const Key('onboarding-back')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextFormField, "Umm Ali's Kitchen"), findsOneWidget);
+    });
+
+    testWidgets('going back from step 2 keeps the pin', (tester) async {
       await _newCook(tester);
       await _toStep2(tester);
       await tester.tap(find.byKey(const Key('onboarding-back')));
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(TextFormField, "Umm Ali's Kitchen"), findsOneWidget);
-      expect(find.widgetWithText(TextFormField, '12 Tahrir St, Cairo'), findsOneWidget);
+      expect(find.byKey(const Key('onboarding-pin')), findsOneWidget);
+      expect(find.text('12 Tahrir St, Cairo'), findsOneWidget);
     });
   });
 
@@ -253,7 +300,10 @@ void main() {
       final rejected = (await app.vendors.get('cook_rejected'))!;
       expect(find.text('Step 1 of 3'), findsOneWidget);
       expect(find.widgetWithText(TextFormField, rejected.kitchenName), findsOneWidget);
-      await _tapNext(tester); // location is reused: no lookup, straight to step 2
+      await _tapNext(tester); // the map opens with the old pin already placed
+      expect(find.byKey(const Key('onboarding-pin')), findsOneWidget);
+      expect(find.text(rejected.address), findsOneWidget);
+      await _tapNext(tester);
       expect(find.text('Step 2 of 3'), findsOneWidget);
       expect(find.byKey(const Key('resubmit-note')), findsOneWidget);
 
@@ -291,23 +341,42 @@ void main() {
 
     test('the draft is cleared when a different user signs in', () {
       final c = make();
-      c.setKitchen(name: 'K', bio: '', address: 'A');
+      c.setKitchen(name: 'K', bio: '');
       c.setHygienePledge(true);
       c.setUser('u2');
       expect(c.kitchenName, isEmpty);
       expect(c.hygienePledge, isFalse);
     });
 
-    test('changing the address invalidates the earlier lookup', () async {
+    test('a draft without a pin on the map cannot be submitted', () async {
       final c = make();
-      c.setKitchen(name: 'K', bio: '', address: 'A');
-      expect(await c.resolveAddress(), AddressLookup.found);
-      c.setKitchen(name: 'K', bio: '', address: 'B');
+      c.setKitchen(name: 'K', bio: '');
       c.setIdPhoto(kTestPhoto);
       c.addKitchenPhoto(kTestPhoto);
       c.setHygienePledge(true);
-      // Address B was never looked up, so submitting is refused.
+      expect(c.pinned, isNull);
       expect(c.submit(), throwsA(isA<OnboardingException>()));
+    });
+
+    test('setLocation stores the pin and its address', () {
+      final c = make();
+      c.setKitchen(name: 'K', bio: '');
+      c.setLocation(const GeoPoint2(30.05, 31.24), '  12 Tahrir St  ');
+      expect(c.pinned!.lat, 30.05);
+      expect(c.pinned!.lng, 31.24);
+      expect(c.address, '12 Tahrir St');
+      expect(c.step1Valid, isTrue);
+    });
+
+    test('addressFor reads the address of a pin, or null when it cannot', () async {
+      final c = make();
+      expect(await c.addressFor(const GeoPoint2(30, 31)), '12 Tahrir St, Cairo');
+      final offline = OnboardingController(
+        vendors: MockVendorRepository(),
+        storage: MockOnboardingStorage(),
+        geocoder: fakeGeocoder(throws: true),
+      );
+      expect(await offline.addressFor(const GeoPoint2(30, 31)), isNull);
     });
 
     test('submit refuses incomplete drafts without touching storage or the database', () async {
@@ -325,8 +394,8 @@ void main() {
         final before = await vendors.get(uid);
         final c = OnboardingController(vendors: vendors, storage: MockOnboardingStorage(), geocoder: fakeGeocoder())
           ..setUser(uid);
-        c.setKitchen(name: 'K', bio: '', address: 'A');
-        await c.resolveAddress();
+        c.setKitchen(name: 'K', bio: '');
+        c.setLocation(const GeoPoint2(30.0, 31.0), 'A');
         c.setIdPhoto(kTestPhoto);
         c.addKitchenPhoto(kTestPhoto);
         c.setHygienePledge(true);
@@ -345,7 +414,7 @@ void main() {
         ..setUser('cook_rejected');
       c.prefillFrom(await vendors.get('cook_rejected'));
       expect(c.isResubmission, isTrue);
-      c.setKitchen(name: 'Fixed Kitchen', bio: c.bio, address: c.address);
+      c.setKitchen(name: 'Fixed Kitchen', bio: c.bio);
       c.setIdPhoto(kTestPhoto);
       c.addKitchenPhoto(kTestPhoto);
       c.setHygienePledge(true);
@@ -371,8 +440,8 @@ void main() {
       expect(c.step1Valid, isTrue);
       expect(c.step2Valid, isFalse);
       expect(c.step3Valid, isFalse);
-      // The stored location is reused, so no new address lookup is needed.
-      expect(await c.resolveAddress(), AddressLookup.found);
+      // The stored location is reused as the starting pin.
+      expect(c.pinned, isNotNull);
     });
 
     test('prefill ignores vendors that are not rejected and keeps edits on later refreshes', () async {
@@ -385,7 +454,7 @@ void main() {
 
       final rejected = (await vendors.get('cook_rejected'))!;
       c.prefillFrom(rejected);
-      c.setKitchen(name: 'Edited', bio: '', address: rejected.address);
+      c.setKitchen(name: 'Edited', bio: '');
       c.prefillFrom(rejected); // the session refreshes while she is typing
       expect(c.kitchenName, 'Edited');
     });

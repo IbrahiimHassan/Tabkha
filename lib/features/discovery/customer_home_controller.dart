@@ -62,6 +62,9 @@ class CustomerHomeController extends ChangeNotifier {
   List<ForYouItem> forYou = const [];
 
   GeoPoint2? _center;
+
+  /// The point results are centred on (the GPS fix, or Cairo when unavailable).
+  GeoPoint2? get center => _center;
   bool _prefsLoaded = false;
   bool _hasData = false;
   double _fetchedRadius = 0;
@@ -236,6 +239,24 @@ class CustomerHomeController extends ChangeNotifier {
       // Keep the cached row.
     }
   }
+
+  /// Every verified cook within 50 km, for the map's grey "farther" pins.
+  /// Separate from Home's list, which stays within the chosen distance.
+  Future<List<CookCard>> loadFartherCooks() async {
+    final result = await nearby.fetch(
+      _center ?? kCairoDefault,
+      HomeFilters.maxDistanceLimitKm,
+    );
+    return CookFeed.apply(
+      cooks: result.cooks,
+      dishes: const [],
+      stats: _stats,
+      filters: const HomeFilters(maxDistanceKm: HomeFilters.maxDistanceLimitKm),
+    );
+  }
+
+  /// The distance Home currently searches within.
+  double get nearKm => _filters.maxDistanceKm;
 
   void _recompute() {
     cooks = CookFeed.apply(

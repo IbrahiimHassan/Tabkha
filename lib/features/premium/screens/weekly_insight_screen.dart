@@ -78,7 +78,7 @@ class _LockedInsight extends StatelessWidget {
           padding: 24,
           child: Column(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 25,
                 backgroundColor: AppColors.surfaceLow,
                 child: Icon(Icons.lock_outline, color: AppColors.primary),
@@ -164,7 +164,7 @@ class _InsightFeed extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 3),
                 child: Icon(Icons.schedule, size: 15, color: AppColors.primary),
               ),
@@ -217,7 +217,7 @@ class _InsightFeed extends StatelessWidget {
               padding: 24,
               child: Column(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.insights_outlined,
                     size: 40,
                     color: AppColors.primary,
@@ -403,10 +403,7 @@ class _Spotlight extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             '${instant ? l.text('Latest seven days', 'آخر سبعة أيام') : l.text('Weekly recap', 'ملخص الأسبوع')} · ${_period(context, m, report.weekOf)}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
           PremiumPanel(
@@ -609,7 +606,7 @@ class _TopDishes extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(Icons.restaurant, size: 20, color: AppColors.primary),
+              Icon(Icons.restaurant, size: 20, color: AppColors.primary),
             ],
           ),
           const SizedBox(height: 4),
@@ -649,7 +646,7 @@ class _TopDishes extends StatelessWidget {
                       ),
                       Text(
                         '${dishes[index]['quantity']} · ${units > 0 ? ((dishes[index]['quantity'] as num) / units * 100).round() : 0}%',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.primary,

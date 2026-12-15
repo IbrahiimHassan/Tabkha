@@ -88,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Material(
-            color: Colors.white,
+            color: AppColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
               side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.5)),

@@ -82,6 +82,32 @@ class _DelayedPreparation extends FakeCheckoutRepository {
 }
 
 void main() {
+  group('payment and fulfilment', () {
+    test('paying by card means pickup: the customer collects a card order', () async {
+      final (_, checkout, _) = await setup();
+      expect(checkout.draft.deliveryMethod, DeliveryMethod.delivery);
+      checkout.update(paymentMethod: CheckoutPaymentMethod.card);
+      expect(checkout.draft.paymentMethod, CheckoutPaymentMethod.card);
+      expect(checkout.draft.deliveryMethod, DeliveryMethod.pickup);
+      expect(checkout.quote.deliveryFeeCents, 0);
+    });
+
+    test('choosing delivery means cash at the door', () async {
+      final (_, checkout, _) = await setup();
+      checkout.update(paymentMethod: CheckoutPaymentMethod.card);
+      checkout.update(deliveryMethod: DeliveryMethod.delivery);
+      expect(checkout.draft.deliveryMethod, DeliveryMethod.delivery);
+      expect(checkout.draft.paymentMethod, CheckoutPaymentMethod.cash);
+    });
+
+    test('cash with pickup is still possible', () async {
+      final (_, checkout, _) = await setup();
+      checkout.update(deliveryMethod: DeliveryMethod.pickup);
+      expect(checkout.draft.deliveryMethod, DeliveryMethod.pickup);
+      expect(checkout.draft.paymentMethod, CheckoutPaymentMethod.cash);
+    });
+  });
+
   test(
     'pending card confirmation reuses the original request after cart edits',
     () async {

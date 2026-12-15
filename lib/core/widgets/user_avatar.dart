@@ -25,9 +25,17 @@ class UserAvatar extends StatefulWidget {
 
   /// First letters of the first two words of [name].
   static String initialsOf(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
-    return parts.take(2).map((p) => String.fromCharCode(p.runes.first)).join().toUpperCase();
+    return parts
+        .take(2)
+        .map((p) => String.fromCharCode(p.runes.first))
+        .join()
+        .toUpperCase();
   }
 
   @override
@@ -42,7 +50,9 @@ class _UserAvatarState extends State<UserAvatar> {
     final url = widget.photoUrl;
     if (url == null || url == _failedUrl) return null;
     final uri = Uri.tryParse(url);
-    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) return null;
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return null;
+    }
     return NetworkImage(url);
   }
 
@@ -63,10 +73,10 @@ class _UserAvatarState extends State<UserAvatar> {
           : Text(
               UserAvatar.initialsOf(widget.name),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: AppColors.herb,
-                    fontWeight: FontWeight.w700,
-                    fontSize: widget.radius * 0.7,
-                  ),
+                color: AppColors.herb,
+                fontWeight: FontWeight.w700,
+                fontSize: widget.radius * 0.7,
+              ),
             ),
     );
   }

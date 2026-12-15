@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart' show TileCoordinates, TileLayer, TileProvider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart' as http_testing;
@@ -20,6 +21,9 @@ import 'package:tabkha/features/snap_speak/listing_service.dart';
 import 'package:tabkha/features/snap_speak/voice_recorder.dart';
 import 'package:tabkha/features/profile/profile_photo_storage.dart';
 import 'package:tabkha/features/vendor_onboarding/onboarding_storage.dart';
+import 'package:provider/provider.dart';
+import 'package:tabkha/features/cart/cart_controller.dart';
+import 'package:tabkha/features/discovery/location_source.dart';
 import 'package:tabkha/features/vendor_onboarding/photo_picker.dart';
 import 'package:tabkha/main.dart';
 import 'package:tabkha/services/location/geocoding_service.dart';
@@ -126,6 +130,13 @@ final Uint8List kTestPhoto = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
 );
 
+/// Serves a 1x1 picture for every map tile so no network is used.
+class _FakeMapTiles extends TileProvider {
+  @override
+  ImageProvider getImage(TileCoordinates coordinates, TileLayer options) =>
+      MemoryImage(kTestPhoto);
+}
+
 /// Geocoder backed by a canned HTTP response.
 GeocodingService fakeGeocoder({
   int status = 200,
@@ -134,6 +145,13 @@ GeocodingService fakeGeocoder({
 }) => GeocodingService(
   client: http_testing.MockClient((http.Request r) async {
     if (throws) throw http.ClientException('offline');
+    if (r.url.path == '/reverse') {
+      // Reverse geocoding (a pin on the map): one address object.
+      return http.Response(
+        body ?? jsonEncode({'display_name': '12 Tahrir St, Cairo'}),
+        status,
+      );
+    }
     return http.Response(
       body ??
           jsonEncode([
@@ -189,6 +207,8 @@ Future<TestApp> pumpTabkha(
       onboardingStorage: storage,
       profilePhotos: profilePhotos,
       photoPicker: picker,
+      mapTiles: _FakeMapTiles(),
+      locationSource: const NoLocationSource(),
       listingService: listing,
       voiceRecorder: recorder,
       imageLabeler: labeler,
@@ -230,3 +250,20 @@ Future<void> loginAs(
   await tester.tap(find.text('Log in'));
   await tester.pumpAndSettle();
 }
+
+/// Puts the demo dishes in the signed-in customer's cart (the app itself no
+/// longer has a "load test cart" button) and opens the cart from Home's bar.
+Future<void> openDemoCart(WidgetTester tester) async {
+  final context = tester.element(find.byType(Scaffold).first);
+  await context.read<CartController>().loadTestCart();
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('cart-button')));
+  await tester.pumpAndSettle();
+}
+
+/// The Profile tab of the bottom navigation (customer, cook or admin). The
+/// top-right profile icon no longer exists.
+Finder profileTab() => find.byWidgetPredicate(
+      (w) => w.key == const ValueKey('stitch-nav-profile') || w.key == const Key('admin-nav-profile'),
+      description: 'Profile tab',
+    );

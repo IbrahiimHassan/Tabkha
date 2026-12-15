@@ -6,7 +6,7 @@ import '../../support/test_app.dart';
 Future<TestApp> _openProfile(WidgetTester tester, String email) async {
   final app = await pumpTabkha(tester);
   await loginAs(tester, email);
-  await tester.tap(find.byKey(const Key('profile-button')));
+  await tester.tap(profileTab());
   await tester.pumpAndSettle();
   return app;
 }

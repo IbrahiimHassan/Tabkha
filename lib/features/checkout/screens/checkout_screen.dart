@@ -64,11 +64,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         title: l.checkoutTitle,
         children: [
           const SizedBox(height: 80),
-          const Icon(
-            Icons.shopping_bag_outlined,
-            size: 64,
-            color: AppColors.herb,
-          ),
+          Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.herb),
           const SizedBox(height: 20),
           Text(l.checkoutEmptyBody, textAlign: TextAlign.center),
           const SizedBox(height: 24),
@@ -125,7 +121,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   backgroundColor: AppColors.mint,
                   child: Icon(
                     Icons.location_on_outlined,
@@ -134,7 +130,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  flex: 3,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -154,7 +149,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         const SizedBox(height: 5),
                         Text(
                           draft.address!.details,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             height: 1.6,
                             color: AppColors.outline,
@@ -166,9 +161,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Flexible(
-                  flex: 1,
-                  child: TextButton(
+                TextButton(
                     key: const Key('checkout-edit-address'),
                     style: TextButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -192,11 +185,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     },
                     child: Text(
                       draft.address == null
-                          ? l.checkoutAddAddress
+                          ? l.checkoutAddShort
                           : l.cartChange,
                     ),
                   ),
-                ),
               ],
             ),
           )
@@ -212,11 +204,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.storefront_outlined,
-                color: AppColors.herb,
-                size: 20,
-              ),
+              Icon(Icons.storefront_outlined, color: AppColors.herb, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text.rich(
@@ -266,12 +254,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.schedule, size: 16, color: AppColors.herb),
+            Icon(Icons.schedule, size: 16, color: AppColors.herb),
             const SizedBox(width: 7),
             Expanded(
               child: Text(
                 l.checkoutCutoff(state.vendor!.cutoffTime),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -428,7 +416,7 @@ class _TimeChip extends StatelessWidget {
       onSelected: (_) => onPressed(),
       showCheckmark: false,
       selectedColor: AppColors.primary,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       shape: const StadiumBorder(side: BorderSide(color: Colors.transparent)),
     ),
@@ -457,7 +445,7 @@ class _PaymentOption extends StatelessWidget {
     button: true,
     selected: selected,
     child: Material(
-      color: Colors.white,
+      color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: selected ? AppColors.mint : Colors.transparent),
@@ -502,7 +490,7 @@ class _PaymentOption extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -553,7 +541,7 @@ class _CheckoutSummary extends StatelessWidget {
                 );
                 final kitchen = Text(
                   state.vendor!.kitchenName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -626,7 +614,7 @@ class _CheckoutSummary extends StatelessWidget {
                 ],
               ),
             ),
-          const Divider(color: AppColors.surface, height: 18),
+          Divider(color: AppColors.surface, height: 18),
           CheckoutAmountRow(l.cartSubtotal, quote.subtotalCents),
           CheckoutAmountRow(
             l.cartDelivery,
@@ -638,7 +626,7 @@ class _CheckoutSummary extends StatelessWidget {
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l.checkoutDeliveryFeeNote)),
               ),
-              icon: const Icon(Icons.info_outline, color: AppColors.outline),
+              icon: Icon(Icons.info_outline, color: AppColors.outline),
             ),
           ),
           if (state.promoCode != null) ...[
@@ -647,33 +635,8 @@ class _CheckoutSummary extends StatelessWidget {
               quote.discountCents,
               discount: true,
             ),
-            Row(
-              children: [
-                TextButton(
-                  onPressed: () => _editPromo(context),
-                  style: TextButton.styleFrom(
-                    textStyle: checkoutButtonStyle(context),
-                  ),
-                  child: Text(l.cartChange),
-                ),
-                IconButton(
-                  tooltip: l.cartRemovePromo,
-                  onPressed: cart.removePromo,
-                  icon: const Icon(Icons.close, size: 18),
-                ),
-              ],
-            ),
-          ] else
-            TextButton.icon(
-              key: const Key('checkout-add-promo'),
-              style: TextButton.styleFrom(
-                textStyle: checkoutButtonStyle(context),
-              ),
-              onPressed: () => _editPromo(context),
-              icon: const Icon(Icons.local_offer_outlined, size: 18),
-              label: Text(l.checkoutPromo),
-            ),
-          const Divider(color: AppColors.surface, height: 24),
+          ],
+          Divider(color: AppColors.surface, height: 24),
           SizedBox(
             width: double.infinity,
             child: Wrap(
@@ -691,7 +654,7 @@ class _CheckoutSummary extends StatelessWidget {
                 Text(
                   checkoutMoney(context, quote.totalCents),
                   key: const Key('checkout-total'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 23,
                     fontWeight: FontWeight.w600,
                     color: AppColors.primary,
@@ -705,7 +668,7 @@ class _CheckoutSummary extends StatelessWidget {
             alignment: AlignmentDirectional.centerEnd,
             child: Text(
               l.checkoutFeesNote,
-              style: const TextStyle(fontSize: 11, color: AppColors.outline),
+              style: TextStyle(fontSize: 11, color: AppColors.outline),
             ),
           ),
           const SizedBox(height: 20),
@@ -715,82 +678,6 @@ class _CheckoutSummary extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Future<void> _editPromo(BuildContext context) async {
-    final cart = context.read<CartController>();
-    await showDialog<void>(
-      context: context,
-      builder: (_) => _PromoEditor(cart: cart),
-    );
-  }
-}
-
-class _PromoEditor extends StatefulWidget {
-  const _PromoEditor({required this.cart});
-  final CartController cart;
-  @override
-  State<_PromoEditor> createState() => _PromoEditorState();
-}
-
-class _PromoEditorState extends State<_PromoEditor> {
-  late final _input = TextEditingController(text: widget.cart.state.promoCode);
-  bool _busy = false;
-  ApplyPromoResult? _result;
-
-  Future<void> _apply() async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _result = null;
-    });
-    final result = await widget.cart.applyPromo(_input.text);
-    if (!mounted) return;
-    if (result == ApplyPromoResult.applied) {
-      Navigator.pop(context);
-    } else {
-      setState(() {
-        _busy = false;
-        _result = result;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _input.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l.cartPromoTitle),
-      content: TextField(
-        controller: _input,
-        autofocus: true,
-        key: const Key('checkout-promo-input'),
-        textCapitalization: TextCapitalization.characters,
-        decoration: InputDecoration(
-          hintText: l.cartPromoHint,
-          errorMaxLines: 3,
-          errorText: _result == null
-              ? null
-              : _result == ApplyPromoResult.invalid
-              ? l.cartPromoInvalid
-              : l.cartPromoUnavailable,
-        ),
-        onSubmitted: (_) => _apply(),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.pop(context),
-          child: Text(l.checkoutCancel),
-        ),
-        TextButton(onPressed: _busy ? null : _apply, child: Text(l.cartApply)),
-      ],
     );
   }
 }

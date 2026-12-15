@@ -271,7 +271,11 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Hello Sara'), findsOneWidget);
-        expect(find.text('Cairo (default)'), findsOneWidget);
+        // The old location pill is gone: refreshing is pull-down only.
+        expect(find.text('Cairo (default)'), findsNothing);
+        expect(find.byKey(const Key('home-location')), findsNothing);
+        expect(find.byKey(const Key('home-notifications')), findsNothing);
+        expect(find.byKey(const Key('home-order-history')), findsNothing);
 
         // For You reads the cached ranking.
         expect(find.text('Molokhia with Rice'), findsOneWidget);
@@ -407,7 +411,7 @@ void main() {
         h.nearby.error = StateError('offline');
         await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('home-location')));
+        await tester.fling(find.byKey(const Key('home-list')), const Offset(0, 400), 1000);
         await tester.pumpAndSettle();
         expect(find.text('No connection, showing saved menus'), findsOneWidget);
         await _scrollTo(tester, find.byKey(const ValueKey('home-cook-om')));

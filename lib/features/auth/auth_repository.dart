@@ -21,7 +21,7 @@ abstract class AuthRepository {
 
   Future<void> signOut();
 
-  Future<void> sendPasswordReset(String email);
+  Future<void> sendPasswordReset(String email, {String lang = 'en'});
 
   /// Email of the signed-in account, or null when signed out.
   String? get currentEmail;
@@ -103,8 +103,10 @@ class MockAuthRepository implements AuthRepository {
   Future<void> signOut() async => _set(null);
 
   @override
-  Future<void> sendPasswordReset(String email) async {
-    if (!_accounts.containsKey(_key(email))) throw const AuthException('user-not-found');
+  Future<void> sendPasswordReset(String email, {String lang = 'en'}) async {
+    if (!_accounts.containsKey(_key(email))) {
+      throw const AuthException('user-not-found');
+    }
     resetRequests.add(_key(email));
   }
 }

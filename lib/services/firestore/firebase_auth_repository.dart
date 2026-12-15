@@ -1,13 +1,16 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../features/auth/auth_repository.dart';
+import '../functions/password_reset_sender.dart';
 
 /// Firebase Auth implementation. The mobile SDK persists the session on
 /// disk, so [authStateChanges] restores the user after the app is closed.
 class FirebaseAuthRepository implements AuthRepository {
-  FirebaseAuthRepository([FirebaseAuth? auth])
-    : _auth = auth ?? FirebaseAuth.instance;
+  FirebaseAuthRepository([FirebaseAuth? auth, PasswordResetSender? resetSender])
+    : _auth = auth ?? FirebaseAuth.instance,
+      _resetSender = resetSender ?? PasswordResetSender();
   final FirebaseAuth _auth;
+  final PasswordResetSender _resetSender;
 
   /// Detach this installation before losing the old user's write permissions.
   Future<void> Function()? beforeSessionChange;
@@ -59,6 +62,6 @@ class FirebaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> sendPasswordReset(String email) =>
-      _wrap(() => _auth.sendPasswordResetEmail(email: email));
+  Future<void> sendPasswordReset(String email, {String lang = 'en'}) =>
+      _resetSender.send(email, lang: lang);
 }

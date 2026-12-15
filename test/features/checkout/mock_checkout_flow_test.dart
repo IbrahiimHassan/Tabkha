@@ -20,6 +20,8 @@ import 'package:tabkha/features/orders/screens/order_tracking_screen.dart';
 import 'package:tabkha/main.dart';
 import 'package:tabkha/services/mock/mock_commerce.dart';
 
+import '../../support/test_app.dart' as support;
+
 class _Harness {
   _Harness(this.accounts, this.commerce, this.auth);
   final MockAuthRepository accounts;
@@ -103,7 +105,7 @@ Future<void> _tap(
 }
 
 Future<void> _checkout(WidgetTester tester) async {
-  await _tap(tester, 'load-test-cart', scroll: true);
+  await support.openDemoCart(tester);
   await _tap(tester, 'cart-checkout');
   expect(find.byType(CheckoutScreen), findsOneWidget);
   final l = AppLocalizations.of(tester.element(find.byType(CheckoutScreen)));

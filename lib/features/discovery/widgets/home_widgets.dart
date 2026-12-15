@@ -28,7 +28,7 @@ class OfflineBanner extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
+            Icon(
               Icons.cloud_off_outlined,
               size: 18,
               color: AppColors.onSurfaceVariant,
@@ -38,7 +38,7 @@ class OfflineBanner extends StatelessWidget {
               child: Text(
                 l.homeOffline,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -71,7 +71,7 @@ class HomeFilterChip extends StatelessWidget {
       button: true,
       selected: active,
       child: Material(
-        color: active ? AppColors.primary : Colors.white,
+        color: active ? AppColors.primary : AppColors.card,
         shape: shape.copyWith(
           side: BorderSide(
             color: active ? AppColors.primary : AppColors.outlineVariant,
@@ -121,7 +121,7 @@ class CookTile extends StatelessWidget {
       color: AppColors.onSurfaceVariant,
     );
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: _cardRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -234,7 +234,7 @@ class ForYouCard extends StatelessWidget {
     return SizedBox(
       width: 220,
       child: Material(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: _cardRadius,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -259,7 +259,7 @@ class ForYouCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.card,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -290,7 +290,7 @@ class ForYouCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.restaurant,
                             size: 14,
                             color: AppColors.herb,
@@ -337,13 +337,13 @@ class ForYouEmpty extends StatelessWidget {
     return Container(
       key: const Key('home-for-you-empty'),
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.card,
         borderRadius: _cardRadius,
       ),
       child: Row(
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             backgroundColor: AppColors.surface,
             child: Icon(Icons.auto_awesome_outlined, color: AppColors.saffron),
           ),
@@ -359,7 +359,7 @@ class ForYouEmpty extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l.homeForYouEmptyBody,
-                  style: const TextStyle(color: AppColors.onSurfaceVariant),
+                  style: TextStyle(color: AppColors.onSurfaceVariant),
                 ),
               ],
             ),
@@ -399,8 +399,8 @@ class HomeLoadingSkeleton extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: AppColors.card,
                   borderRadius: _cardRadius,
                 ),
                 child: Row(
@@ -456,13 +456,13 @@ class HomeEmptyState extends StatelessWidget {
     return Container(
       key: const Key('home-empty'),
       padding: const EdgeInsets.all(20),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.card,
         borderRadius: _cardRadius,
       ),
       child: Column(
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             radius: 26,
             backgroundColor: AppColors.surface,
             child: Icon(Icons.storefront_outlined, color: AppColors.herb),
@@ -479,7 +479,7 @@ class HomeEmptyState extends StatelessWidget {
           Text(
             filtered ? l.homeEmptyFilteredBody : l.homeEmptyBody,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.onSurfaceVariant),
+            style: TextStyle(color: AppColors.onSurfaceVariant),
           ),
           if (onWiden != null) ...[
             const SizedBox(height: 16),
@@ -528,7 +528,7 @@ class HomeErrorState extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 backgroundColor: AppColors.errorContainer,
                 child: Icon(
                   Icons.warning_amber_rounded,
@@ -550,7 +550,7 @@ class HomeErrorState extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       l.homeErrorBody,
-                      style: const TextStyle(color: AppColors.onSurfaceVariant),
+                      style: TextStyle(color: AppColors.onSurfaceVariant),
                     ),
                   ],
                 ),
@@ -564,7 +564,7 @@ class HomeErrorState extends StatelessWidget {
               key: const Key('home-retry'),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(120, 48),
-                backgroundColor: Colors.white,
+                backgroundColor: AppColors.card,
               ),
               onPressed: onRetry,
               child: Text(l.homeRetry),

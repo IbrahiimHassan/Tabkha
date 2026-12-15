@@ -130,7 +130,7 @@ Future<PhotoSource?> showPhotoSourceSheet(BuildContext context) {
         children: [
           ListTile(
             key: const Key('source-camera'),
-            leading: const Icon(
+            leading: Icon(
               Icons.photo_camera_outlined,
               color: AppColors.primary,
             ),
@@ -139,7 +139,7 @@ Future<PhotoSource?> showPhotoSourceSheet(BuildContext context) {
           ),
           ListTile(
             key: const Key('source-gallery'),
-            leading: const Icon(
+            leading: Icon(
               Icons.photo_library_outlined,
               color: AppColors.primary,
             ),

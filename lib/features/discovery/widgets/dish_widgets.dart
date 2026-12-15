@@ -34,7 +34,7 @@ class DishCookCard extends StatelessWidget {
       button: true,
       label: l.dishOpenCook(vendor.kitchenName),
       child: Material(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: kCardRadius,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -76,7 +76,7 @@ class DishCookCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           vendor.address.trim(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: AppColors.onSurfaceVariant,
                           ),
@@ -112,7 +112,7 @@ class AllergenNotice extends StatelessWidget {
       key: const Key('dish-allergens'),
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surfaceLow,
         borderRadius: kCardRadius,
       ),
@@ -137,7 +137,7 @@ class AllergenNotice extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             l.dishAllergenBody,
-            style: const TextStyle(color: AppColors.onSurfaceVariant),
+            style: TextStyle(color: AppColors.onSurfaceVariant),
           ),
           const SizedBox(height: 10),
           if (dish.allergens.isEmpty)
@@ -216,7 +216,7 @@ class QuantityStepper extends StatelessWidget {
     final enabled = onDecrease != null || onIncrease != null;
     return Container(
       decoration: BoxDecoration(
-        color: enabled ? Colors.white : AppColors.surface,
+        color: enabled ? AppColors.card : AppColors.surface,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.outlineVariant),
       ),

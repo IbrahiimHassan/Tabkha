@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
@@ -45,11 +46,11 @@ import 'features/admin/verification_writer.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/auth_repository.dart';
 import 'features/cart/cart_controller.dart';
-import 'features/cart/cart_demo_data.dart';
 import 'features/cart/cart_storage.dart';
 import 'features/cart/cart_state.dart';
 import 'features/checkout/checkout_controller.dart';
 import 'features/checkout/checkout_repository.dart';
+import 'features/discovery/location_source.dart';
 import 'features/discovery/kitchen_source.dart';
 import 'features/discovery/nearby_cooks_source.dart';
 import 'features/discovery/recommendation_refresher.dart';
@@ -82,6 +83,9 @@ import 'services/firestore/firestore_kitchen_source.dart';
 import 'services/firestore/firestore_nearby_cooks_source.dart';
 import 'services/firestore/firestore_preferences_repository.dart';
 import 'services/firestore/firestore_promo_code_repository.dart';
+import 'services/functions/callable_promo_code_repository.dart';
+import 'services/functions/firebase_order_contact_source.dart';
+import 'features/orders/order_contact.dart';
 import 'services/firestore/firestore_review_repository.dart';
 import 'services/firestore/firestore_recommendation_repository.dart';
 import 'services/firestore/firestore_vendor_stats_repository.dart';
@@ -213,7 +217,6 @@ Future<void> main() async {
       pushTokens: pushTokens,
       notifications: notifications,
       cartStorage: cartStorage,
-      initialCart: kDebugMode ? (mockCommerce?.initialCart ?? demoCart) : null,
       orderCache: orders,
       orders: kUseMockBackend ? orders : FirebaseOrderRepository(),
       ledger: kUseMockBackend ? null : FirestoreLedgerRepository(),
@@ -235,6 +238,9 @@ class TabkhaApp extends StatefulWidget {
     this.onboardingStorage,
     this.profilePhotos,
     this.photoPicker,
+    this.mapTiles,
+    this.locationSource,
+    this.orderContact,
     this.geocoder,
     this.pushTokens,
     this.notifications,
@@ -278,6 +284,16 @@ class TabkhaApp extends StatefulWidget {
   final OnboardingStorage? onboardingStorage;
   final ProfilePhotoStorage? profilePhotos;
   final PhotoPicker? photoPicker;
+
+  /// Map tile source; null means OpenStreetMap over the network. Tests pass a
+  /// fake so no network is used.
+  final TileProvider? mapTiles;
+
+  /// Where the phone is, for the cook's map pin; null means the real GPS.
+  final LocationSource? locationSource;
+
+  /// Where the customer gets the cook's phone once the order is accepted.
+  final OrderContactSource? orderContact;
   final GeocodingService? geocoder;
 
   /// Saves the device push token for the signed-in user. No-op when omitted.
@@ -358,7 +374,7 @@ class _TabkhaAppState extends State<TabkhaApp> {
   late final CartController _cart = CartController(
     storage: widget.cartStorage ?? MemoryCartStorage(),
     initialCart: widget.initialCart ?? widget.mockCommerce?.initialCart,
-    promos: widget.mockCommerce?.promos,
+    promos: widget.mockCommerce?.promos ?? CallablePromoCodeRepository(),
   );
 
   late final LocalOrderRepository _orderCache =
@@ -488,6 +504,15 @@ class _TabkhaAppState extends State<TabkhaApp> {
     return MultiProvider(
       providers: [
         Provider<DishRepository>.value(value: _dishes),
+        Provider<TileProvider?>.value(value: widget.mapTiles),
+        Provider<LocationSource?>.value(value: widget.locationSource),
+        Provider<OrderContactSource?>.value(
+          value:
+              widget.orderContact ??
+              (widget.mockCommerce != null
+                  ? MockOrderContactSource()
+                  : FirebaseOrderContactSource()),
+        ),
         Provider<PhotoPicker>.value(
           value: widget.photoPicker ?? _NoPhotoPicker(),
         ),
@@ -528,31 +553,42 @@ class _TabkhaAppState extends State<TabkhaApp> {
         ChangeNotifierProvider<TextScaleController>.value(value: _settings),
       ],
       child: Consumer<SettingsController>(
-        builder: (context, scale, _) => MaterialApp.router(
-          title: 'Tabkha',
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(useGoogleFonts: widget.useGoogleFonts),
-          routerConfig: _router,
-          locale: scale.locale,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => scale.wrap(
-            context,
-            NotificationHost(
-              service:
-                  widget.notifications ?? const NoopPushNotificationService(),
-              auth: widget.auth,
-              orders: _orders,
-              router: _router,
-              child: child!,
+        builder: (context, scale, _) {
+          // The palette is global, so set it before anything is built, and
+          // key the app on it so every screen rebuilds with the new colours.
+          AppColors.dark = scale.isDark;
+          return MaterialApp.router(
+            key: ValueKey(scale.isDark),
+            title: 'Tabkha',
+            debugShowCheckedModeBanner: false,
+            theme: scale.isDark
+                ? AppTheme.dark(useGoogleFonts: widget.useGoogleFonts)
+                : AppTheme.light(useGoogleFonts: widget.useGoogleFonts),
+            routerConfig: _router,
+            locale: scale.locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => scale.wrap(
+              context,
+              _DismissKeyboard(
+                child: NotificationHost(
+                  service:
+                      widget.notifications ??
+                      const NoopPushNotificationService(),
+                  auth: widget.auth,
+                  orders: _orders,
+                  router: _router,
+                  child: child!,
+                ),
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -574,4 +610,17 @@ class _NoVoiceRecorder implements VoiceRecorder {
   Future<void> cancel() async {}
   @override
   Future<void> dispose() async {}
+}
+
+/// Tapping anywhere outside a text field closes the keyboard, on every screen.
+class _DismissKeyboard extends StatelessWidget {
+  const _DismissKeyboard({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+    child: child,
+  );
 }

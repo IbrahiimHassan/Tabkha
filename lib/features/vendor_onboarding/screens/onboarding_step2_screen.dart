@@ -67,7 +67,7 @@ class _OnboardingStep2ScreenState extends State<OnboardingStep2Screen> {
         AspectRatio(
           aspectRatio: 1.6,
           child: Material(
-            color: Colors.white,
+            color: AppColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
               side: BorderSide(
@@ -84,7 +84,7 @@ class _OnboardingStep2ScreenState extends State<OnboardingStep2Screen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.badge_outlined,
                           size: 48,
                           color: AppColors.primary,
@@ -110,7 +110,7 @@ class _OnboardingStep2ScreenState extends State<OnboardingStep2Screen> {
         const SizedBox(height: 10),
         Row(
           children: [
-            const Icon(Icons.lock_outline, size: 16, color: AppColors.primary),
+            Icon(Icons.lock_outline, size: 16, color: AppColors.primary),
             const SizedBox(width: 6),
             Expanded(
               child: Text(

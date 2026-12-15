@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/preferences/preferences_repository.dart';
-import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/auth_controller.dart';
 import '../home_filter.dart';
@@ -62,24 +61,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               l.prefsTitle,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
-            actions: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12),
-                child: IconButton(
-                  tooltip: l.profileTooltip,
-                  onPressed: () => context.pushNamed(AppRoutes.profile),
-                  icon: const CircleAvatar(
-                    radius: 17,
-                    backgroundColor: AppColors.primary,
-                    child: Icon(
-                      Icons.person_outline,
-                      size: 21,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            actions: [],
           ),
           body: switch (p.status) {
             PrefsStatus.loading => Semantics(
@@ -101,7 +83,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     key: const Key('prefs-retry'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(120, 48),
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.card,
                     ),
                     onPressed: p.load,
                     child: Text(l.homeRetry),
@@ -174,7 +156,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         ),
       ],
     );
-    const muted = TextStyle(color: AppColors.onSurfaceVariant);
+    final muted = TextStyle(color: AppColors.onSurfaceVariant);
     final rangeMin = p.budgetMin ?? kPriceSliderMin;
     final rangeMax = p.budgetMax ?? kPriceSliderMax;
 
@@ -201,7 +183,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.tune, size: 14, color: AppColors.herb),
+                        Icon(Icons.tune, size: 14, color: AppColors.herb),
                         const SizedBox(width: 4),
                         Flexible(
                           child: Text(
@@ -280,7 +262,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                           selected: p.avoidAllergens.contains(a),
                           showCheckmark: false,
                           avatar: p.avoidAllergens.contains(a)
-                              ? const Icon(
+                              ? Icon(
                                   Icons.close,
                                   size: 16,
                                   color: AppColors.error,
@@ -384,17 +366,11 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       children: [
         Text(
           start,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
         Text(
           end,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
       ],
     ),

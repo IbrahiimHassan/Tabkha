@@ -43,6 +43,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailHint => 'name@domain.com';
 
   @override
+  String get errNoAccountForEmail => 'There is no account with this email.';
+
+  @override
   String get passwordLabel => 'Password';
 
   @override
@@ -463,6 +466,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn\'t save your changes. Please try again.';
 
   @override
+  String get mapTitle => 'Cooks near you';
+
+  @override
+  String get mapNoCooks => 'No cooks to show on the map right now.';
+
+  @override
+  String get mapViewKitchen => 'View kitchen';
+
+  @override
+  String get mapYouAreHere => 'You are here';
+
+  @override
+  String get mapDefaultLocation =>
+      'Showing the area around Cairo. Turn on location to see cooks near you.';
+
+  @override
   String get profilePhotoUploadError =>
       'We couldn\'t upload your photo. Check your connection and try again.';
 
@@ -807,6 +826,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkoutDeliveryAddress => 'Delivery address';
+
+  @override
+  String get cookContactTitle => 'Contact the cook';
+
+  @override
+  String get cookContactSub =>
+      'Have a note or something to add? Reach the cook now that they accepted your order.';
+
+  @override
+  String get cookContactCall => 'Call';
+
+  @override
+  String get cookContactWhatsapp => 'WhatsApp';
+
+  @override
+  String get cookContactNoPhone => 'The cook has not added a phone number.';
+
+  @override
+  String get cookContactError => 'Could not load the contact. Tap to retry.';
+
+  @override
+  String get cookContactOpenFailed => 'Could not open the app.';
+
+  @override
+  String get checkoutAddShort => 'Add';
 
   @override
   String get checkoutAddAddress => 'Add delivery address';
@@ -2114,10 +2158,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cookOrderCancelled => 'Cancelled';
 
   @override
-  String get cookOrderAccept => 'Accept order';
+  String get cookOrderAccept => 'Accept';
 
   @override
-  String get cookOrderReject => 'Reject order';
+  String get cookOrderReject => 'Reject';
 
   @override
   String get cookOrderStartPreparing => 'Start preparing';
@@ -2129,7 +2173,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cookOrderDispatch => 'Out for delivery';
 
   @override
-  String get cookOrderPickUp => 'Mark picked up';
+  String get cookOrderPickUp => 'Picked up';
 
   @override
   String get cookOrderMarkDelivered => 'Mark delivered';
@@ -2769,4 +2813,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateView => 'View';
+
+  @override
+  String get dishChangePhoto => 'Change photo';
+
+  @override
+  String get onboardingLocationTitle => 'Pin your kitchen';
+
+  @override
+  String get onboardingLocationSub =>
+      'Tap the map to drop a pin on your kitchen. Customers within 10 km will find you.';
+
+  @override
+  String get onboardingLocationHint => 'Tap the map to place your pin';
+
+  @override
+  String get onboardingLocationUse => 'Use my current location';
+
+  @override
+  String get onboardingLocationFinding => 'Finding the address…';
+
+  @override
+  String onboardingLocationPinned(String lat, String lng) {
+    return 'Pinned location ($lat, $lng)';
+  }
+
+  @override
+  String get onboardingLocationAddressLabel => 'Your kitchen address';
+
+  @override
+  String get onboardingLocationUnavailable =>
+      'We couldn\'t get your location. Turn on Location on your phone, or tap the map.';
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get darkModeSub => 'Easier on the eyes in low light.';
+
+  @override
+  String mapFartherLegend(int km) {
+    return 'Grey pins are farther than $km km';
+  }
 }

@@ -19,7 +19,7 @@ Future<void> _scrollTo(WidgetTester tester, Finder f) async {
 }
 
 Future<void> _logOutViaProfile(WidgetTester tester) async {
-  await tester.tap(find.byKey(const Key('profile-button')));
+  await tester.tap(profileTab());
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('profile-settings')));
   await tester.pumpAndSettle();
@@ -64,7 +64,7 @@ void main() {
       // Sara, in Nasr City, now finds Hanan on Home...
       await loginAs(tester, 'sara@tabkha.test');
       expect(find.text('Hello Sara'), findsOneWidget);
-      expect(find.text('Current location'), findsOneWidget);
+      expect(find.text('Current location'), findsNothing);
       await _scrollTo(tester, _hananTile);
       expect(find.byKey(const Key('home-empty')), findsNothing);
       expect(find.text('Hanan Homemade'), findsOneWidget);

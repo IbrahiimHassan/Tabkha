@@ -46,7 +46,7 @@ class NotificationBanner extends StatelessWidget {
       onDismissed: (_) => onDismiss(),
       child: Material(
         key: const Key('notification-banner'),
-        color: Colors.white,
+        color: AppColors.card,
         elevation: 4,
         shadowColor: Colors.black.withValues(alpha: .08),
         borderRadius: BorderRadius.circular(18),
@@ -153,7 +153,7 @@ class NotificationBanner extends StatelessWidget {
                           key: const Key('notification-dismiss'),
                           onPressed: onDismiss,
                           padding: EdgeInsets.zero,
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.close,
                             size: 17,
                             color: AppColors.outline,

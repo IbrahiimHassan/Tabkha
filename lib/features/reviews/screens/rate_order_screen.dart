@@ -102,24 +102,7 @@ class _RateOrderScreenState extends State<RateOrderScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: IconButton(
-                    tooltip: l.profileTooltip,
-                    onPressed: () => context.pushNamed(AppRoutes.profile),
-                    icon: const CircleAvatar(
-                      radius: 17,
-                      backgroundColor: AppColors.primary,
-                      child: Icon(
-                        Icons.person_outline,
-                        size: 21,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              actions: [],
             ),
             body: switch (r.status) {
               RateStatus.loading => Semantics(
@@ -139,7 +122,7 @@ class _RateOrderScreenState extends State<RateOrderScreen> {
                     key: const Key('rate-retry'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(120, 48),
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.card,
                     ),
                     onPressed: r.load,
                     child: Text(l.homeRetry),
@@ -269,7 +252,7 @@ class _RateOrderScreenState extends State<RateOrderScreen> {
                         hintText: l.rateCommentHint,
                         fillColor: AppColors.surfaceLow,
                         helperText: l.ratePublic,
-                        helperStyle: const TextStyle(
+                        helperStyle: TextStyle(
                           color: AppColors.onSurfaceVariant,
                         ),
                       ),
@@ -278,7 +261,7 @@ class _RateOrderScreenState extends State<RateOrderScreen> {
                       const SizedBox(height: 4),
                       Text(
                         l.rateHelps(cookName),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -289,7 +272,7 @@ class _RateOrderScreenState extends State<RateOrderScreen> {
                       Text(
                         l.rateSubmitFailed,
                         key: const Key('rate-submit-failed'),
-                        style: const TextStyle(color: AppColors.error),
+                        style: TextStyle(color: AppColors.error),
                       ),
                     ],
                     const SizedBox(height: 16),
@@ -423,7 +406,7 @@ class _OrderHeader extends StatelessWidget {
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.schedule,
                         size: 14,
                         color: AppColors.onSurfaceVariant,
@@ -520,7 +503,7 @@ class _Reviewed extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.verified_user, color: AppColors.primary),
+            Icon(Icons.verified_user, color: AppColors.primary),
             const SizedBox(width: 8),
             Expanded(
               child: Semantics(
@@ -579,7 +562,7 @@ class _Reviewed extends StatelessWidget {
                 ),
                 Text(
                   DateFormat.yMMMd(l.localeName).format(r.createdAt),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.onSurfaceVariant,
                   ),

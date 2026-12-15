@@ -94,6 +94,16 @@ class CheckoutController extends ChangeNotifier {
     bool asSoonAsPossible = false,
   }) {
     if (isBusy || cardConfirmationPending) return;
+    // A card order is collected by the customer, so paying by card means
+    // pickup, and choosing delivery means paying cash at the door. Cash with
+    // pickup stays possible. Whichever the customer changes, the other follows
+    // only when it has to.
+    if (paymentMethod == CheckoutPaymentMethod.card && deliveryMethod == null) {
+      deliveryMethod = DeliveryMethod.pickup;
+    } else if (deliveryMethod == DeliveryMethod.delivery &&
+        paymentMethod == null) {
+      paymentMethod = CheckoutPaymentMethod.cash;
+    }
     _draft = CheckoutDraft(
       deliveryMethod: deliveryMethod ?? _draft.deliveryMethod,
       paymentMethod: paymentMethod ?? _draft.paymentMethod,

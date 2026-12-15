@@ -109,7 +109,7 @@ class _RateOrderEntryState extends State<RateOrderEntry> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.verified_user, color: AppColors.primary),
+                    Icon(Icons.verified_user, color: AppColors.primary),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -131,7 +131,7 @@ class _RateOrderEntryState extends State<RateOrderEntry> {
                     ],
                     Text(
                       l.rateView,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
                       ),

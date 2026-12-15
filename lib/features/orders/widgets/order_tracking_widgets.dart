@@ -12,18 +12,14 @@ import '../order_tracking_controller.dart';
 import 'cook_order_widgets.dart' show OrderPanel, orderDate, orderStatusLabel;
 
 class TrackingPanel extends StatelessWidget {
-  const TrackingPanel({
-    super.key,
-    required this.child,
-    this.color = Colors.white,
-  });
+  const TrackingPanel({super.key, required this.child, this.color});
   final Widget child;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: color,
+      color: (color ?? AppColors.card),
       borderRadius: BorderRadius.circular(14),
       boxShadow: [
         BoxShadow(
@@ -143,7 +139,7 @@ class _TrackingKitchenHeaderState extends State<TrackingKitchenHeader> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.verified_outlined,
                                       size: 12,
                                       color: AppColors.primary,
@@ -151,7 +147,7 @@ class _TrackingKitchenHeaderState extends State<TrackingKitchenHeader> {
                                     const SizedBox(width: 3),
                                     Text(
                                       l.homeVerified,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.primary,
@@ -166,7 +162,7 @@ class _TrackingKitchenHeaderState extends State<TrackingKitchenHeader> {
                           const SizedBox(height: 5),
                           Text(
                             vendor!.address,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.onSurfaceVariant,
                               fontSize: 12,
                             ),
@@ -207,7 +203,7 @@ class _KitchenPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final placeholder = Container(
       color: AppColors.surfaceLow,
-      child: const Icon(Icons.soup_kitchen_outlined, color: AppColors.primary),
+      child: Icon(Icons.soup_kitchen_outlined, color: AppColors.primary),
     );
     final photo = url == null || url!.isEmpty
         ? placeholder
@@ -291,7 +287,7 @@ class TrackingStatusPanel extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               l.trackingEnjoyMeal,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
@@ -301,7 +297,7 @@ class TrackingStatusPanel extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 l.trackingDeliveredAt(orderDate(context, deliveredAt)),
-                style: const TextStyle(color: AppColors.primary, fontSize: 14),
+                style: TextStyle(color: AppColors.primary, fontSize: 14),
               ),
             ],
           ],

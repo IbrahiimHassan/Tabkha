@@ -74,10 +74,18 @@ void main() {
       reason: 'the mock repository mirrors the trigger',
     );
 
-    // Admins can still reach their own profile from the shell.
-    await tester.tap(find.byKey(const Key('profile-button')));
+    // Admins reach their own profile from the Profile tab, not a top icon.
+    expect(find.byKey(const Key('profile-button')), findsNothing);
+    expect(find.byKey(const Key('admin-nav-profile')), findsOneWidget);
+    await tester.tap(profileTab());
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('profile-name')), findsOneWidget);
+    // The Profile tab has one title bar, not the admin bar on top of it.
+    expect(find.byType(AppBar), findsOneWidget);
+    // And the other tabs still work.
+    await tester.tap(find.byKey(const Key('admin-nav-vendors')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profile-name')), findsNothing);
   });
 
   testWidgets('MOCK app: admin creates SUMMER20 and switches it off', (

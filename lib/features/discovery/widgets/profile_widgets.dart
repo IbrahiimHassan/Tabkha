@@ -13,17 +13,20 @@ class ProfileCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.color = Colors.white,
+    this.color,
   });
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: padding,
-    decoration: BoxDecoration(color: color, borderRadius: kCardRadius),
+    decoration: BoxDecoration(
+      color: (color ?? AppColors.card),
+      borderRadius: kCardRadius,
+    ),
     child: child,
   );
 }
@@ -36,13 +39,13 @@ class InfoRow extends StatelessWidget {
     required this.title,
     required this.body,
     this.trailing,
-    this.bodyColor = AppColors.onSurfaceVariant,
+    this.bodyColor,
   });
   final IconData icon;
   final String title;
   final String body;
   final Widget? trailing;
-  final Color bodyColor;
+  final Color? bodyColor;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -71,7 +74,12 @@ class InfoRow extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 2),
-            Text(body, style: TextStyle(color: bodyColor)),
+            Text(
+              body,
+              style: TextStyle(
+                color: (bodyColor ?? AppColors.onSurfaceVariant),
+              ),
+            ),
           ],
         ),
       ),
@@ -110,10 +118,7 @@ class ReviewSummaryCard extends StatelessWidget {
           if (text.isNotEmpty && ratingCount > 0)
             Text(
               l.cookSummaryFrom(ratingCount),
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.onSurfaceVariant,
-              ),
+              style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
             ),
         ],
       ),
@@ -131,7 +136,7 @@ class ReviewSummaryCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             l.cookNoSummaryBody,
-            style: const TextStyle(color: AppColors.onSurfaceVariant),
+            style: TextStyle(color: AppColors.onSurfaceVariant),
           ),
         ],
       );
@@ -145,7 +150,7 @@ class ReviewSummaryCard extends StatelessWidget {
     return ClipRRect(
       borderRadius: kCardRadius,
       child: ColoredBox(
-        color: Colors.white,
+        color: AppColors.card,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -186,7 +191,7 @@ class ReviewSummaryCard extends StatelessWidget {
               header: true,
               child: Text(
                 line.substring(0, line.length - 1),
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
                 ),
@@ -227,7 +232,7 @@ class MenuDishCard extends StatelessWidget {
         ? dish.descAr
         : dish.descEn;
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       borderRadius: kCardRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -381,7 +386,7 @@ class ReviewTile extends StatelessWidget {
               ),
               Text(
                 DateFormat.yMMMd(l.localeName).format(review.createdAt),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -419,7 +424,7 @@ class ProfileMessage extends StatelessWidget {
     padding: const EdgeInsets.all(20),
     color: error
         ? AppColors.errorContainer.withValues(alpha: 0.5)
-        : Colors.white,
+        : AppColors.card,
     child: Column(
       children: [
         CircleAvatar(
@@ -438,7 +443,7 @@ class ProfileMessage extends StatelessWidget {
         Text(
           body,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.onSurfaceVariant),
+          style: TextStyle(color: AppColors.onSurfaceVariant),
         ),
         if (action != null) ...[const SizedBox(height: 16), action!],
       ],

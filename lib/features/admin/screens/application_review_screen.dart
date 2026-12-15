@@ -128,24 +128,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
               l.adminReviewTitle,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
-            actions: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12),
-                child: IconButton(
-                  tooltip: l.profileTooltip,
-                  onPressed: () => context.pushNamed(AppRoutes.profile),
-                  icon: const CircleAvatar(
-                    radius: 17,
-                    backgroundColor: AppColors.primary,
-                    child: Icon(
-                      Icons.person_outline,
-                      size: 21,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            actions: [],
           ),
           body: switch (r.status) {
             ReviewStatus.loading => Semantics(
@@ -181,7 +164,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                 action: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(120, 48),
-                    backgroundColor: Colors.white,
+                    backgroundColor: AppColors.card,
                   ),
                   onPressed: r.load,
                   child: Text(l.homeRetry),
@@ -262,7 +245,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                               const SizedBox(height: 4),
                               Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.phone_outlined,
                                     size: 16,
                                     color: AppColors.onSurfaceVariant,
@@ -338,7 +321,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                   if (v.kitchenPhotoUrls.isEmpty)
                     Text(
                       l.adminNoKitchenPhotos,
-                      style: const TextStyle(color: AppColors.onSurfaceVariant),
+                      style: TextStyle(color: AppColors.onSurfaceVariant),
                     )
                   else
                     SingleChildScrollView(
@@ -438,6 +421,10 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                       minLines: 3,
                       maxLines: 6,
                       maxLength: 500,
+                      // A multi-line box would show an Enter key; Done closes the keyboard.
+                      keyboardType: TextInputType.text,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => FocusScope.of(context).unfocus(),
                       decoration: InputDecoration(
                         hintText: l.adminReasonHint,
                         fillColor: AppColors.surfaceLow,
@@ -457,7 +444,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
     final l = AppLocalizations.of(context);
     final canReject = r.canDecide && _reason.text.trim().isNotEmpty;
     return Material(
-      color: Colors.white,
+      color: AppColors.card,
       elevation: 8,
       child: SafeArea(
         minimum: const EdgeInsets.fromLTRB(16, 10, 16, 12),
@@ -578,9 +565,7 @@ class _IdPhoto extends StatelessWidget {
                     if (body != null)
                       Text(
                         body,
-                        style: const TextStyle(
-                          color: AppColors.onSurfaceVariant,
-                        ),
+                        style: TextStyle(color: AppColors.onSurfaceVariant),
                       ),
                   ],
                 ),
@@ -654,7 +639,7 @@ class _IdPhoto extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.card,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -676,7 +661,7 @@ class _IdPhoto extends StatelessWidget {
                                   ),
                                   Text(
                                     l.adminIdTapToReveal,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppColors.onSurfaceVariant,
                                     ),
                                   ),
@@ -693,7 +678,7 @@ class _IdPhoto extends StatelessWidget {
                       top: 8,
                       end: 8,
                       child: CircleAvatar(
-                        backgroundColor: Colors.white,
+                        backgroundColor: AppColors.card,
                         child: Icon(
                           Icons.visibility_off_outlined,
                           color: AppColors.onSurface,

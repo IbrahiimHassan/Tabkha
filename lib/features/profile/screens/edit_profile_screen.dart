@@ -145,7 +145,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           bytes: _newPhoto,
                           radius: 44,
                         ),
-                        const CircleAvatar(
+                        CircleAvatar(
                           radius: 14,
                           backgroundColor: AppColors.primary,
                           child: Icon(Icons.photo_camera_outlined, size: 16, color: Colors.white),
@@ -167,15 +167,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   key: const Key('edit-name'),
                   controller: _name,
                   textInputAction: TextInputAction.next,
-                  validator: (v) => validationMessage(l, RegistrationValidator.name(v)),
-                  decoration: const InputDecoration(prefixIcon: Icon(Icons.person_outline, color: AppColors.outline)),
+                  validator: (v) =>
+                      validationMessage(l, RegistrationValidator.name(v)),
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(
+                      Icons.person_outline,
+                      color: AppColors.outline,
+                    ),
+                  ),
                 ),
-                Row(children: [
-                  Expanded(child: FieldLabel(l.emailLabel)),
-                  const Icon(Icons.lock_outline, size: 14, color: AppColors.outline),
-                  const SizedBox(width: 4),
-                  Text(l.profileEmailProtected, style: t.labelSmall?.copyWith(color: AppColors.outline)),
-                ]),
+                Row(
+                  children: [
+                    Expanded(child: FieldLabel(l.emailLabel)),
+                    Icon(
+                      Icons.lock_outline,
+                      size: 14,
+                      color: AppColors.outline,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      l.profileEmailProtected,
+                      style: t.labelSmall?.copyWith(color: AppColors.outline),
+                    ),
+                  ],
+                ),
                 AppTextField(
                   key: const Key('edit-email'),
                   controller: _email,
@@ -191,8 +206,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   key: const Key('edit-phone'),
                   controller: _phone,
                   keyboardType: TextInputType.phone,
-                  validator: (v) => validationMessage(l, RegistrationValidator.phone(v)),
-                  decoration: const InputDecoration(prefixIcon: Icon(Icons.phone_outlined, color: AppColors.outline)),
+                  validator: (v) =>
+                      validationMessage(l, RegistrationValidator.phone(v)),
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(
+                      Icons.phone_outlined,
+                      color: AppColors.outline,
+                    ),
+                  ),
                 ),
                 FieldLabel(l.languageLabel),
                 Align(

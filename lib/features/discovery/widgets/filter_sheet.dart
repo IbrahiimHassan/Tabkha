@@ -23,7 +23,7 @@ Future<void> showFiltersSheet(
   isScrollControlled: true,
   useSafeArea: true,
   showDragHandle: true,
-  backgroundColor: Colors.white,
+  backgroundColor: AppColors.card,
   builder: (_) => FiltersSheet(
     listenable: listenable,
     filters: filters,
@@ -169,7 +169,7 @@ class FiltersSheet extends StatelessWidget {
                                 selected: f.avoidAllergens.contains(a),
                                 showCheckmark: false,
                                 avatar: f.avoidAllergens.contains(a)
-                                    ? const Icon(
+                                    ? Icon(
                                         Icons.close,
                                         size: 16,
                                         color: AppColors.error,
@@ -275,7 +275,7 @@ class _Section extends StatelessWidget {
                 child: Text(
                   trailing!,
                   textAlign: TextAlign.end,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -411,17 +411,11 @@ class _Ends extends StatelessWidget {
       children: [
         Text(
           start,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
         Text(
           end,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.onSurfaceVariant,
-          ),
+          style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
         ),
       ],
     ),

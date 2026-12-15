@@ -19,6 +19,7 @@ import 'package:tabkha/features/auth/auth_controller.dart';
 import 'package:tabkha/features/auth/auth_repository.dart';
 import 'package:tabkha/features/checkout/screens/order_placed_screen.dart';
 import 'package:tabkha/features/discovery/screens/customer_home_screen.dart';
+import 'package:tabkha/features/orders/order_contact.dart';
 import 'package:tabkha/features/orders/screens/cook_dashboard_screen.dart';
 import 'package:tabkha/features/orders/screens/order_tracking_screen.dart';
 import 'package:tabkha/main.dart';
@@ -43,6 +44,7 @@ Future<_Harness> _pump(
   bool large = false,
   double width = 430,
   bool kitchenPhoto = false,
+  OrderContactSource? contact,
 }) async {
   tester.view.physicalSize = Size(width, 932);
   tester.view.devicePixelRatio = 1;
@@ -75,6 +77,7 @@ Future<_Harness> _pump(
         vendors: vendors,
         settings: settings,
         orders: orders,
+        orderContact: contact ?? MockOrderContactSource(),
         useGoogleFonts: false,
       ),
     ),
@@ -417,8 +420,7 @@ void main() {
     (tester) async {
       await support.pumpTabkha(tester, seedCart: true);
       await support.loginAs(tester, 'sara@tabkha.test');
-      await tester.tap(find.byKey(const Key('load-test-cart')));
-      await tester.pumpAndSettle();
+      await support.openDemoCart(tester);
       await tester.tap(find.byKey(const Key('cart-checkout')));
       await tester.pumpAndSettle();
       await _tap(tester, 'checkout-delivery-pickup');
@@ -467,4 +469,25 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  group('contact the cook', () {
+    testWidgets('appears once the cook accepts, with the phone number', (tester) async {
+      final h = await _pump(tester, seed: [trackingOrder(status: OrderStatus.accepted)]);
+      await _open(tester, h);
+      expect(find.byKey(const Key('cook-contact-card')), findsOneWidget);
+      expect(find.byKey(const Key('cook-contact-phone')), findsOneWidget);
+    });
+
+    testWidgets('is hidden while the order is still waiting for the cook', (tester) async {
+      final h = await _pump(tester);
+      await _open(tester, h);
+      expect(find.byKey(const Key('cook-contact-card')), findsNothing);
+    });
+
+    testWidgets('is hidden for a rejected order', (tester) async {
+      final h = await _pump(tester, seed: [trackingOrder(status: OrderStatus.rejected)]);
+      await _open(tester, h);
+      expect(find.byKey(const Key('cook-contact-card')), findsNothing);
+    });
+  });
 }

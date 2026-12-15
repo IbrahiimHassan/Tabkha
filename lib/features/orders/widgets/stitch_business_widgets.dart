@@ -1,8 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/count_badge.dart';
+import '../cook_orders_controller.dart';
+
+/// How many orders are waiting for the cook to accept or reject.
+int _newOrderCount(BuildContext context) {
+  try {
+    return context
+        .watch<CookOrdersController>()
+        .ordersFor(CookOrderTab.newOrders)
+        .length;
+  } on ProviderNotFoundException {
+    return 0;
+  }
+}
 
 /// Stitch navigation used by the new business screens only.
 class StitchBusinessNavigation extends StatelessWidget {
@@ -89,14 +104,24 @@ class StitchBusinessNavigation extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(item.$1, size: 25),
+                        item.$3 == AppRoutes.incomingOrders && !customer
+                            ? CountBadge(
+                                count: _newOrderCount(context),
+                                child: Icon(item.$1, size: 25),
+                              )
+                            : Icon(item.$1, size: 25),
                         const SizedBox(height: 4),
                         Text(
                           item.$2,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,
-                          fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily ?? 'Roboto',
+                            fontFamily:
+                                Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.fontFamily ??
+                                'Roboto',
                             fontWeight: selected == item.$3
                                 ? FontWeight.w700
                                 : FontWeight.w500,
@@ -123,7 +148,6 @@ class StitchBusinessHeader extends StatelessWidget
     this.customer = false,
     this.icon = Icons.soup_kitchen_outlined,
     this.onBack,
-    this.showNotifications = true,
     this.toolbarHeight = 72,
     this.titleSize = 20,
   });
@@ -132,7 +156,6 @@ class StitchBusinessHeader extends StatelessWidget
   final bool customer;
   final IconData icon;
   final VoidCallback? onBack;
-  final bool showNotifications;
   final double toolbarHeight;
   final double titleSize;
 
@@ -141,7 +164,6 @@ class StitchBusinessHeader extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
     return AppBar(
       automaticallyImplyLeading: false,
       toolbarHeight: toolbarHeight,
@@ -167,7 +189,7 @@ class StitchBusinessHeader extends StatelessWidget
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (customer)
-                  const Text(
+                  Text(
                     'TABKHA · طبخة',
                     style: TextStyle(
                       fontSize: 12,
@@ -213,28 +235,7 @@ class StitchBusinessHeader extends StatelessWidget
           ),
         ],
       ),
-      actions: [
-        if (!customer && showNotifications)
-          IconButton(
-            tooltip: ar ? 'الطلبات' : 'Orders',
-            onPressed: () =>
-                GoRouter.maybeOf(context)?.pushNamed(AppRoutes.incomingOrders),
-            icon: const Icon(Icons.notifications_none_outlined),
-          ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8),
-          child: IconButton(
-            tooltip: ar ? 'حسابي' : 'Profile',
-            onPressed: () =>
-                GoRouter.maybeOf(context)?.pushNamed(AppRoutes.profile),
-            icon: const CircleAvatar(
-              radius: 18,
-              backgroundColor: AppColors.primary,
-              child: Icon(Icons.person_outline, color: Colors.white, size: 21),
-            ),
-          ),
-        ),
-      ],
+      actions: [],
     );
   }
 }
@@ -265,7 +266,7 @@ class StitchSegmentedTabs<T> extends StatelessWidget {
           Expanded(
             child: Material(
               color: selected == item.$1
-                  ? (whiteSelection ? Colors.white : AppColors.primary)
+                  ? (whiteSelection ? AppColors.card : AppColors.primary)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(whiteSelection ? 9 : 40),
               child: InkWell(

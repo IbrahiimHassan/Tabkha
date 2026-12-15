@@ -33,7 +33,7 @@ class _Ledger implements LedgerRepository {
                     gross: 100,
                     commission: 10,
                     net: 90,
-                    createdAt: DateTime(2026, 12, 8, 14),
+                    createdAt: DateTime.now(), // always inside "this week"
                   ),
                 ],
         );

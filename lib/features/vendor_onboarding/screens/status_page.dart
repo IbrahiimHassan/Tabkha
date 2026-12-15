@@ -80,7 +80,7 @@ class StatusPage extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.lock_outline,
                                 size: 14,
                                 color: AppColors.onSurfaceVariant,
@@ -142,15 +142,15 @@ class StatusPage extends StatelessWidget {
 
 /// White rounded card used inside the status pages.
 class InfoCard extends StatelessWidget {
-  const InfoCard({super.key, required this.child, this.color = Colors.white});
+  const InfoCard({super.key, required this.child, this.color});
   final Widget child;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: color,
+      color: (color ?? AppColors.card),
       borderRadius: BorderRadius.circular(16),
       border: Border.all(
         color: AppColors.outlineVariant.withValues(alpha: 0.5),
