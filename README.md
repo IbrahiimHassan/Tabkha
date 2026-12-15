@@ -171,6 +171,13 @@ permission, place a fresh order, and test both recipients with the app open,
 backgrounded, and normally closed. Check pickup/delivery, rejection/cancellation,
 notification taps, logout/login, and one `ledger/{orderId}` after delivery.
 
+Create each test AVD with fresh Android user data. Copying a populated AVD also
+copies its Android and Google Play services registration state, which can route
+pushes to another copy or invalidate tokens with `UNREGISTERED`. Clearing only
+Tabkha's app data does not reset that device state. Create separate AVDs, or use
+Device Manager's **Wipe Data** on copied AVDs before installing and signing in
+again. Wipe Data resets the whole virtual device, including its other apps.
+
 The backend records delivered cook revenue independently of push success. See
 [order trigger contracts and targeted deployment](functions/README.md#order-notifications-and-delivery-ledger-is-1112).
 The cook earnings screen reads these ledger entries (IS-9), as described below.

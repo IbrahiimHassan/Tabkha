@@ -49,6 +49,7 @@ Future<_Harness> _pump(
   LocationSource location = const NoLocationSource(),
   DateTime? now,
   KitchenSource? kitchens,
+  DishRepository? dishRepo,
   ReviewRepository? reviewRepo,
   void Function(MockVendorStatsRepository, MockReviewRepository)? seed,
   String language = 'en',
@@ -106,7 +107,7 @@ Future<_Harness> _pump(
         Provider<KitchenSource>.value(
           value: kitchens ?? VendorKitchenSource(MockVendorRepository()),
         ),
-        Provider<DishRepository>.value(value: MockDishRepository()),
+        Provider<DishRepository>.value(value: dishRepo ?? MockDishRepository()),
         Provider<VendorStatsRepository>.value(value: stats),
         Provider<ReviewRepository>.value(value: reviewRepo ?? reviews),
       ],
@@ -212,6 +213,36 @@ void main() {
         semantics.dispose();
       },
     );
+
+    testWidgets('menu updates after an empty snapshot without reopening', (
+      tester,
+    ) async {
+      final dishes = MockDishRepository();
+      final originalMenu = await dishes.watchByVendor(_umm).first;
+      for (final dish in originalMenu) {
+        await dishes.update(dish.copyWith(isAvailable: false));
+      }
+
+      await _pump(tester, dishRepo: dishes);
+      expect(find.text('Menu (0)'), findsOneWidget);
+      expect(find.byKey(const Key('profile-menu-empty')), findsOneWidget);
+
+      // Like Firestore's server response arriving after its cached snapshot.
+      final cabbage = originalMenu.firstWhere((d) => d.id == 'dish_1');
+      await dishes.update(cabbage.copyWith(isAvailable: true));
+      await tester.pumpAndSettle();
+      expect(find.text('Menu (1)'), findsOneWidget);
+      expect(find.byKey(const Key('profile-menu-empty')), findsNothing);
+      await _scrollTo(tester, find.byKey(const ValueKey('menu-dish_1')));
+      expect(find.text('Stuffed Cabbage'), findsOneWidget);
+
+      await dishes.update(cabbage.copyWith(isAvailable: false));
+      await tester.pumpAndSettle();
+      expect(find.text('Menu (0)'), findsOneWidget);
+      expect(find.byKey(const ValueKey('menu-dish_1')), findsNothing);
+      expect(find.byKey(const Key('profile-menu-empty')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('tapping a dish opens dishDetails', (tester) async {
       await _pump(tester);

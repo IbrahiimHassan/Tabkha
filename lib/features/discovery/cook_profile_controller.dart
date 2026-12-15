@@ -49,6 +49,7 @@ class CookProfileController extends ChangeNotifier {
 
   int _generation = 0;
   bool _disposed = false;
+  StreamSubscription<List<Dish>>? _menuSubscription;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -59,6 +60,10 @@ class CookProfileController extends ChangeNotifier {
     status = ProfileStatus.loading;
     _notify();
     try {
+      final previous = _menuSubscription;
+      _menuSubscription = null;
+      await previous?.cancel();
+      if (gen != _generation || _disposed) return;
       final v = await kitchens.fetch(vendorId);
       if (gen != _generation || _disposed) return;
       if (v == null) {
@@ -66,27 +71,56 @@ class CookProfileController extends ChangeNotifier {
         _notify();
         return;
       }
+      final firstMenu = Completer<void>();
+      var metadataLoaded = false;
+      var menuFailed = false;
+      // Firestore can emit an empty or stale local cache before the server
+      // responds. Keep listening so that snapshot cannot freeze the menu.
+      _menuSubscription = dishes.watchVerifiedDishes().listen(
+        (list) {
+          if (gen != _generation || _disposed) return;
+          menu = list
+              .where(
+                (d) =>
+                    d.vendorId == vendorId && d.isAvailable && d.vendorVerified,
+              )
+              .toList();
+          menuFailed = false;
+          if (!firstMenu.isCompleted) firstMenu.complete();
+          if (metadataLoaded) {
+            status = ProfileStatus.ready;
+            _notify();
+          }
+        },
+        onError: (Object error, StackTrace stack) {
+          if (gen != _generation || _disposed) return;
+          menuFailed = true;
+          if (!firstMenu.isCompleted) firstMenu.completeError(error, stack);
+          if (metadataLoaded) {
+            status = ProfileStatus.error;
+            _notify();
+          }
+        },
+      );
       final results = await Future.wait([
-        dishes.watchVerifiedDishes().first,
+        firstMenu.future,
         _loadStats(),
         _loadReviews(),
       ]);
       if (gen != _generation || _disposed) return;
       vendor = v;
-      menu = (results[0] as List<Dish>)
-          .where(
-            (d) => d.vendorId == vendorId && d.isAvailable && d.vendorVerified,
-          )
-          .toList();
       vendorStats = results[1] as VendorStats?;
       final r = results[2] as List<Review>?;
       reviewsFailed = r == null;
       reviewList = r ?? const [];
-      status = ProfileStatus.ready;
+      metadataLoaded = true;
+      status = menuFailed ? ProfileStatus.error : ProfileStatus.ready;
       _notify();
       if (distanceKm == null) unawaited(_locate(v));
     } catch (_) {
       if (gen != _generation || _disposed) return;
+      unawaited(_menuSubscription?.cancel());
+      _menuSubscription = null;
       status = ProfileStatus.error;
       _notify();
     }
@@ -136,6 +170,7 @@ class CookProfileController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_menuSubscription?.cancel());
     super.dispose();
   }
 }
